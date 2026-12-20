@@ -829,3 +829,7 @@ dialog .tools{justify-content:flex-end;margin-bottom:0}
 .lib-notice{margin:12px 0 0;padding-top:10px;border-top:1px solid var(--line);font-size:12.5px;color:var(--muted);max-width:90ch}
 .set-install{margin:10px 0 0}.set-install:has(button[hidden]){display:none}
 #rememberState{margin:8px 0 0}
+
+/* Start panel shown in place of the findings when the document is empty. */
+.start-empty{padding:22px 18px;color:var(--muted)}.start-empty h3{margin:0 0 6px;color:var(--ink);font-size:16px}.start-empty p{margin:0 0 12px}
+.start-actions{display:flex;flex-wrap:wrap;gap:8px}

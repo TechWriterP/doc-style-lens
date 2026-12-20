@@ -12,7 +12,7 @@ function load(page,{store,protocol='file:'}={}){
  const sandbox={document,confirm:()=>true,console,setTimeout,clearTimeout,TextEncoder,TextDecoder,URL,Blob,structuredClone,queueMicrotask,atob,btoa,
   location:{protocol,hash:''},navigator:{serviceWorker:{register:url=>{registered.push(url);return Promise.resolve()}}},addEventListener:(name,fn)=>{listeners[name]=fn}};
  if(store!==undefined)Object.defineProperty(sandbox,'localStorage',{get(){if(store==='blocked')throw Error('SecurityError');return store}});
- const ctx=vm.createContext(sandbox);vm.runInContext(page.split('<script>')[1].split('</script>')[0],ctx);
+ const ctx=vm.createContext(sandbox);vm.runInContext(page.split('<script>')[1].split('</script>')[0],ctx);vm.runInContext("$('sample').onclick()",ctx);
  return {e:new Proxy({},{get:(_,k)=>document.getElementById(k)}),ctx,listeners,registered,document,run:code=>{const v=vm.runInContext(code,ctx);return v&&typeof v==='object'?JSON.parse(JSON.stringify(v)):v}};
 }
 const saved=store=>JSON.parse(store.getItem(KEY));

@@ -23,6 +23,7 @@ Remembered settings, Private badge, install button, service worker, Content Secu
 Accept all review list, filters, exclusions, protection, overlap, stale, batch undo, change record, and Word checks passed
 Copy, Paste, and Clear checks passed.
 Top bar settings, document actions, Escape handling, and review-due state checks passed.
+Empty start, start panel, sample, paste, open, and empty review checks passed.
 Suggested draft generator and change editor checks passed.
 Compare model, rendering, escaping, navigation, layouts, formatted Preview, per-change undo, typed restore, combined changes, routes, and Word replay checks passed
 9 AI context scenarios and AI view checks passed

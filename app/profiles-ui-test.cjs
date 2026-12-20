@@ -5,6 +5,8 @@ const ids=new Set([...html.split('<script>')[0].matchAll(/\bid=(?:"([^"]+)"|'([^
 global.document={getElementById:k=>ids.has(k)?elements[k]??={value:k==='vendor'?'All':'',dataset:{},selectedIndex:0,checked:false,selectionStart:0,selectionEnd:0,focus(){},setSelectionRange(start,end){this.selectionStart=start;this.selectionEnd=end}}:null,createElement:()=>({click(){downloads.push({name:this.download,blob:blobs.get(this.href)})}})};
 global.confirm=()=>true;URL.createObjectURL=blob=>{const id='blob:'+blobs.size;blobs.set(id,blob);return id};URL.revokeObjectURL=()=>{};
 vm.runInThisContext(html.split('<script>')[1].split('</script>')[0]);
+// The app opens empty; these checks start from the sample document.
+vm.runInThisContext("$('sample').onclick()");
 const e=elements,input=text=>{e.source.value=text;e.source.oninput();e.run.onclick()},select=i=>{e.organization.selectedIndex=i;e.organization.onchange()},report=async()=>{e.json.onclick();return JSON.parse(await downloads.findLast(x=>x.name==='docstylelens-report.json').blob.text())};
 const importProfile=async value=>e.organizationFile.onchange({target:{files:[{size:JSON.stringify(value).length,text:async()=>JSON.stringify(value)}]}});
 const toggle=(id,checked)=>e.conventionList.onchange({target:{dataset:{org:id},checked}});

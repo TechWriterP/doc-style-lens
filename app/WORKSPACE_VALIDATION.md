@@ -415,10 +415,17 @@ Changes: the Private badge, remembered settings (device-ui.js and the Saved on t
 - Actual Chrome observations, online version: app/site served by `python3 -m http.server` at http://localhost:8765/ in headless Chrome 159 at 1440 × 900. The service worker activated and controlled the page after a reload, and its cache held the start page and the eight site files other than sw.js. Chrome reported the manifest with no errors and no installability errors. With the network emulated as offline, a reload opened the app with Ready and 17 findings. The first run found that the policy blocked the app's own icons, so Chrome refused installation; `img-src 'self'` fixed it, and the rerun showed no violations.
 - Not observed: the Install as an app button appearing, because headless Chrome didn't fire the browser's install event; the button logic is covered by the simulated test. The GitHub Actions workflow hasn't run, because the project isn't in a GitHub repository yet. Safari and Firefox weren't tested.
 
+## Empty document at startup
+
+The app opens with an empty document and a Start a review panel instead of the reviewed sample.
+
+- Automated (simulated): start-ui-test.cjs checks the empty start, the start panel and its three buttons, the quiet Review content button, Review content on an empty document ("Enter content first."), Clear, Paste with an allowed and a blocked clipboard, and typing then reviewing. The test found that the findings list attaches its click handler only after a review, so the start panel's buttons did nothing on a fresh start; the start panel now attaches its own handler. The other UI simulations now load the sample first.
+- Actual Chrome observations: headless Chrome 159 on macOS, opened through the file URL at 1440 × 900 in light and dark themes and at 760 × 1000. The page opened in Edit mode with an empty text box showing its paste hint, the cursor in the text box, No document in the footer, a quiet Review content button, and the Start a review panel (in the Findings tab at 760). Load sample document showed 17 findings in Review mode; Clear document returned to the start panel; Paste text with clipboard access blocked kept Edit mode and showed the clipboard message. Typing a sentence made Review content primary, and Command+Enter reviewed it (2 findings). Horizontal overflow was 0, with no policy violations and no console errors.
+
 ## Current release
 
-- docstylelens.html: 1,200,859 bytes; SHA-256 `f1ea86eb731bde79e9c65a5245210b060aa56ec1d8024affbcc41cebd57afe02`.
-- docstylelens.zip: 201,254 bytes; SHA-256 `7f48e0aac44b922edfbb6a77dd4dabca248676aac6064380b43796545638139a`. It contains the HTML and both parser licenses.
-- site/index.html: 1,201,040 bytes; SHA-256 `9e1b321695f000d699a09bd26c54de5233381a50db4ed480ef9ea3b4544a18f6`. The site folder also contains the manifest, four icons, sw.js, and both parser licenses.
+- docstylelens.html: 1,201,795 bytes; SHA-256 `f4c81082c2068119dae8e086d8eabdba56c7b475e6e7ac95416f57a227bb6ddc`.
+- docstylelens.zip: 201,447 bytes; SHA-256 `db94281f7cca4bccc2a244f990c3dd3bb55725f48f0bb710564cf265237721cd`. It contains the HTML and both parser licenses.
+- site/index.html: 1,201,976 bytes; SHA-256 `6e9c79099b654fbead479214d8a4d1854a17ee345e746b53a16bdec2f75eacb0`. The site folder also contains the manifest, four icons, sw.js, and both parser licenses.
 
 The release contains the full 753-record catalog and all 245 rule IDs.

@@ -1,5 +1,9 @@
 # Development history
 
+## Empty document at startup
+
+Doc Style Lens now opens with an empty document instead of the sample, so writers can paste or type their own content at once. The document opens in Edit mode with the cursor in the text box, and the footer shows **No document**. The Findings panel shows **Start a review** with **Open file…**, **Paste text**, and **Load sample document**. **Review content** stays a quiet button until the document has text. The sample is still available from the start panel and the **Open** menu. Clearing the document returns to the same start. The page no longer embeds the sample text in the text box.
+
 ## Archive kept out of the repository
 
 Added `archive/` to `.gitignore`. Its research files contain text extracted from the Microsoft Writing Style Guide, so the folder stays on the local computer and is never pushed to GitHub. The build, the checks, and the online site don't use it. The independence notice in both READMEs now says that the app, rather than the project, doesn't include a copy of the guide. PUBLISHING.md explains how to confirm that the folder is ignored before the first push.

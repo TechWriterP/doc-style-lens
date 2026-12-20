@@ -9,6 +9,8 @@ global.confirm=()=>{confirmCalls++;return confirmResult};
 const clip={text:'',failWrite:false,failRead:false,async writeText(t){if(this.failWrite)throw new Error('denied');this.text=t},async readText(){if(this.failRead)throw new Error('denied');return this.text}};
 Object.defineProperty(globalThis,'navigator',{value:{clipboard:clip},configurable:true,writable:true});
 vm.runInThisContext(html.split('<script>')[1].split('</script>')[0]);
+// The app opens empty; these checks start from the sample document.
+vm.runInThisContext("$('sample').onclick()");
 const e=elements,state=name=>vm.runInThisContext(name);
 const sample=e.source.value;
 
@@ -58,7 +60,7 @@ const sample=e.source.value;
  e.source.value=sample;e.source.oninput();e.run.onclick();e.cards.onclick({target:{dataset:{accept:'0'}}});confirmCalls=0;
  assert.equal(e.docClear.onclick(),true);assert.equal(confirmCalls,1);
  assert.equal(e.source.value,'');assert.equal(state('changeEvents').length,0);assert.equal(state('changeHistory').length,0);assert.equal(state('result'),null);
- assert.equal(state('docMode'),'edit');assert.equal(e.heading.textContent,'Findings');assert.match(e.cards.innerHTML,/Paste or type content/);
+ assert.equal(state('docMode'),'edit');assert.equal(e.heading.textContent,'Findings');assert.match(e.cards.innerHTML,/<h3>Start a review<\/h3>/);assert.equal(e.documentLabel.textContent,'No document');
  assert.equal(e.docCopy.disabled,true);assert.equal(e.docClear.disabled,true);assert.match(e.toastMessage.textContent,/^Cleared\./);
  // Negative: Copy and Clear do nothing on an empty copy.
  clip.text='kept';assert.equal(await copyDocument(),false);assert.equal(clip.text,'kept');assert.equal(clearDocument(),false);

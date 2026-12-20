@@ -88,6 +88,8 @@ const ids=new Set([...html.split('<script>')[0].matchAll(/\bid=(?:"([^"]+)"|'([^
 global.document={getElementById:k=>ids.has(k)?elements[k]??={value:k==='vendor'?'All':'',dataset:{},selectedIndex:0,checked:false,selectionStart:0,selectionEnd:0,focus(){},setSelectionRange(){}}:null,createElement:()=>({click(){}})};
 global.confirm=()=>true;
 vm.runInThisContext(html.split('<script>')[1].split('</script>')[0]);
+// The app opens empty; these checks start from the sample document.
+vm.runInThisContext("$('sample').onclick()");
 const e=elements,state=name=>vm.runInThisContext(name);
 const click=(el,data)=>el.onclick({target:{closest:()=>({dataset:data,id:data.id})}});
 let copied='';Object.defineProperty(globalThis,'navigator',{value:{clipboard:{writeText:async t=>{copied=t}}},configurable:true});

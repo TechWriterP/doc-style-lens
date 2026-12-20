@@ -6,6 +6,8 @@ const ids=new Set([...html.split('<script>')[0].matchAll(/\bid=(?:"([^"]+)"|'([^
 global.document={getElementById:k=>ids.has(k)?elements[k]??={value:k==='vendor'?'All':'',dataset:{},selectedIndex:0,checked:false,selectionStart:0,selectionEnd:0,focus(){},setSelectionRange(start,end){this.selectionStart=start;this.selectionEnd=end}}:null,createElement:()=>({click(){downloads.push({name:this.download,blob:blobs.get(this.href)})}})};
 global.confirm=()=>true;URL.createObjectURL=blob=>{const id='blob:'+blobs.size;blobs.set(id,blob);return id};URL.revokeObjectURL=()=>{};
 vm.runInThisContext(html.split('<script>')[1].split('</script>')[0]);
+// The app opens empty; these checks start from the sample document.
+vm.runInThisContext("$('sample').onclick()");
 const e=elements,state=name=>vm.runInThisContext(name);
 const input=text=>{e.source.value=text;e.source.oninput();e.run.onclick()};
 const key=(k,tagName='BODY',extra={})=>workspaceKey({key:k,target:{tagName},preventDefault(){},...extra});

@@ -6,7 +6,7 @@ An offline editorial workspace for technical documentation, based on the Microso
 
 To host it online and let writers install it as an app, see [Publish on GitHub Pages](PUBLISHING.md).
 
-Open the HTML in Chrome. The sample starts with Ready, 17 findings, and each finding underlined in the document. The original file stays intact, and AI assistance remains optional.
+Open the HTML in Chrome. The app opens with an empty document, ready for you to paste, type, or open your content. To try it first, select **Load sample document**: the sample shows 17 findings, each underlined in the document. The original file stays intact, and AI assistance remains optional.
 
 ## Review a document
 

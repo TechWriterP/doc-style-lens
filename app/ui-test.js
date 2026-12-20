@@ -7,6 +7,8 @@ const declared=new Set(ids);
 global.document={getElementById:k=>declared.has(k)?(elements[k]??={dataset:{},value:k==='vendor'?'All':'',selectedIndex:0,checked:false}):null,createElement:()=>({click(){downloads.push(this.download)}})};
 global.confirm=()=>true;
 require('node:vm').runInThisContext(html.split('<script>')[1].split('</script>')[0]);
+// The app opens empty; these checks start from the sample document.
+require('node:vm').runInThisContext("$('sample').onclick()");
 assert.equal(elements.heading.textContent,'17 findings');assert.match(elements.boot.textContent,/Ready/);elements.sample.onclick();assert.equal(elements.heading.textContent,'17 findings');
 elements.csv.onclick();elements.json.onclick();assert.deepEqual(downloads,['docstylelens-report.csv','docstylelens-report.json']);
 elements.source.value='Click **Save**.';elements.source.oninput();assert(elements.csv.disabled);elements.run.onclick();assert.equal(elements.heading.textContent,'0 findings');

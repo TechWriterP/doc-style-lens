@@ -6,6 +6,8 @@ const ids=new Set([...html.split('<script>')[0].matchAll(/\bid=(?:"([^"]+)"|'([^
 global.document={getElementById:k=>ids.has(k)?elements[k]??={value:k==='vendor'?'All':'',dataset:{},selectedIndex:0,checked:false,selectionStart:0,selectionEnd:0,attrs:{},setAttribute(n,v){this.attrs[n]=v},getAttribute(n){return this.attrs[n]},focus(){focused=k},setSelectionRange(){}}:null,createElement:()=>({click(){}})};
 let focused='';global.confirm=()=>true;
 vm.runInThisContext(html.split('<script>')[1].split('</script>')[0]);
+// The app opens empty; these checks start from the sample document.
+vm.runInThisContext("$('sample').onclick()");
 const e=elements,state=n=>vm.runInThisContext(n),key=(k,extra={})=>workspaceKey({key:k,target:{tagName:'BODY'},preventDefault(){},...extra});
 // The menus start closed in the markup.
 assert.match(html,/<div id=settingsPanel class=popover hidden/);
@@ -21,8 +23,8 @@ for(const id of ['openFile','sample','docPaste','docCopy','docClear'])assert(!ne
 const bar=html.slice(html.indexOf('<header class=toolbar>'),html.indexOf('</header>')),foot=html.slice(html.indexOf('<div class=editor-footer>'));
 assert(!bar.includes('id=documentLabel')&&!bar.includes('id=stats'));assert.match(foot,/^<div class=editor-footer><span class=doc-id[^>]*><b id=documentLabel>[^<]*<\/b><small id=stats><\/small><\/span><span class=legend/);
 e.source.value='One two three.\nFour.';e.source.oninput();assert.equal(e.stats.textContent,'4 words · 2 lines');assert.equal(e.documentLabel.textContent,'Pasted text');
-// Edge cases: empty text shows zero words and one line, and single counts are singular.
-e.source.value='';e.source.oninput();assert.equal(e.stats.textContent,'0 words · 1 line');e.source.value='Hello';e.source.oninput();assert.equal(e.stats.textContent,'1 word · 1 line');e.source.value=state('example');e.source.oninput();
+// Edge cases: empty text shows no counts and the label No document, and single counts are singular.
+e.source.value='';e.source.oninput();assert.equal(e.stats.textContent,'');assert.equal(e.documentLabel.textContent,'No document');e.source.value='Hello';e.source.oninput();assert.equal(e.stats.textContent,'1 word · 1 line');e.source.value=state('example');e.source.oninput();
 assert(!html.includes('id=fileMenu'));assert(!html.slice(html.indexOf('<header class=toolbar>'),html.indexOf('</header>')).includes('id=exportShortcut'));
 // The Export icon opens a menu: the main export for the open file, the other copy, Copy text, and Reports and options.
 goRoute('review');e.exportShortcut.onclick({stopPropagation(){}});assert.equal(e.exportMenu.hidden,false);assert.equal(state('currentRoute'),'review');

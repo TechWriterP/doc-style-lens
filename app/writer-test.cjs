@@ -5,6 +5,8 @@ global.document={getElementById:k=>ids.has(k)?elements[k]??={value:k==='vendor'?
 global.confirm=()=>true;
 URL.createObjectURL=blob=>{const id='blob:'+blobs.size;blobs.set(id,blob);return id};URL.revokeObjectURL=()=>{};
 vm.runInThisContext(html.split('<script>')[1].split('</script>')[0]);
+// The app opens empty; these checks start from the sample document.
+vm.runInThisContext("$('sample').onclick()");
 const e=elements,state=name=>vm.runInThisContext(name);
 const input=text=>{e.source.value=text;e.source.oninput();e.run.onclick()};
 const finding=index=>e.cards.onclick({target:{dataset:{change:String(index)}}});

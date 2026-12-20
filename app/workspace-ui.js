@@ -464,12 +464,27 @@ async function pasteDocument(){
  if(!replaceText(text))return false;
  toast('Pasted and reviewed '+text.trim().split(/\s+/).length+' words.');return true;
 }
+// Empty document: Edit mode with the text box ready, and a start panel in place of the findings.
+const docLabel=()=>!src.value?'No document':src.value===example?'Sample document':'Pasted text';
+function showEmptyDocument(){
+ setDocMode('edit');
+ $('cards').innerHTML='<div class=start-empty><h3>Start a review</h3><p>Paste or type your content in the document, then click <b>Review content</b>. You can also:</p>'+
+  '<p class=start-actions><button data-start=open>Open file…</button><button data-start=paste>Paste text</button><button class=quiet data-start=sample>Load sample document</button></p>'+
+  '<p class=muted>Word, Markdown, MDX, and text files are supported. Reviews run in your browser.</p></div>';
+ $('notice').textContent='No content to review.';$('heading').textContent='Findings';
+ // The findings list sets its own click handler when it renders, so the start panel sets one too.
+ $('cards').onclick=e=>{const t=e.target.closest?.('[data-start]')||e.target,kind=t.dataset?.start;if(kind)return startAction(kind)};
+}
+function startAction(kind){
+ if(kind==='open')return $('openFile').onclick();
+ if(kind==='paste')return pasteDocument();
+ if(kind==='sample')return replaceText(example);
+}
 function clearDocument(){
  if(!src.value&&!imported)return false;
  if((changeEvents.length||src.value!==example&&src.value.trim())&&!confirm('Clear the review copy? Its approved changes and comparison with the original are cleared. Copy or export the text first if you need it.'))return false;
  wordSession=null;changeHistory=[];changeEvents=[];changeSequence=0;clearIgnored();
- src.value='';comparison=null;imported=null;filename='';sourceKey='';showDocument();reset();setDocMode('edit');
- $('cards').innerHTML='<p class=empty>Paste or type content, open a file, or load the sample to start a review.</p>';$('notice').textContent='No content to review.';
+ src.value='';comparison=null;imported=null;filename='';sourceKey='';showDocument();reset();showEmptyDocument();
  src.focus?.();toast('Cleared. Paste or type content, or open a file.');return true;
 }
 $('docCopy').onclick=()=>copyDocument();
@@ -477,7 +492,8 @@ $('docPaste').onclick=()=>{closePopovers();return pasteDocument()};
 $('docClear').onclick=()=>{closePopovers();return clearDocument()};
 // ---------- Top bar menus and review state ----------
 // Review content is the primary action only when the findings are out of date; otherwise it is a quiet secondary button.
-function reviewDue(due){const b=$('run');if(b){b.className=due?'primary':'';b.dataset.due=String(!!due)}}
+// An empty document has nothing to review, so the button stays quiet until there is text.
+function reviewDue(due){const b=$('run');due=due&&!!src.value.trim();if(b){b.className=due?'primary':'';b.dataset.due=String(due)}}
 function settingsSummary(){
  const profile=['Software documentation','Microsoft only'][$('profile').selectedIndex]||'Software documentation',audience=$('audience').value==='general'?'General':'Technical',cloud=$('vendor').value&&$('vendor').value!=='All'?$('vendor').value:'All clouds';
  const text=profile+' · '+audience+' · '+cloud;$('settingsSummary').textContent=text;$('settingsButton').title='Review settings: '+text;return text;

@@ -50,7 +50,7 @@
 <div class=compare-bar><span id=compareSummary role=status aria-live=polite>No changes yet.</span><span class=toolbar-grow></span><span class=mini-seg role=group aria-label="Comparison layout"><button id=compareInline aria-pressed=true>Inline</button><button id=compareSide aria-pressed=false>Side by side</button></span><label class=check><input id=compareOnly type=checkbox>Changed lines only</label><span class=compare-nav><button id=comparePrev class="quiet icon-tool" aria-label="Previous change" title="Previous change (Shift+N)">↑</button><button id=compareNext class="quiet icon-tool" aria-label="Next change" title="Next change (N)">↓</button><span id=comparePos></span></span></div>
 <div id=compareBody class=compare-body role=region aria-label="Comparison with the original text. Select a change for details and Undo."></div>
 </div>
-<textarea id=source aria-label="Text or Markdown" spellcheck=false placeholder="Paste text or Markdown here, or open a DOCX, Markdown, MDX, or text file.">SAMPLE_HTML</textarea>
+<textarea id=source aria-label="Text or Markdown" spellcheck=false placeholder="Paste or type text or Markdown here, or open a Word, Markdown, MDX, or text file."></textarea>
 </div>
 <div class=editor-footer><span class=doc-id title="Current document"><b id=documentLabel>Sample document</b><small id=stats></small></span><span class=legend aria-label="Legend"><span><i class=sev-Major></i>Major</span><span><i class=sev-Minor></i>Minor</span><span><i class=sev-Suggestion></i>Suggestion</span><span><ins>approved</ins></span><span><i class=hatch></i>protected</span></span><span class=compare-legend aria-label="Compare legend"><span><ins>inserted</ins> <del>deleted</del> approved</span><span class=cmp-typed><ins>inserted</ins> <del>deleted</del> typed</span></span><small><kbd>⌘</kbd>/<kbd>Ctrl</kbd>+<kbd>Enter</kbd> to review</small><small class=footer-note>Working copy only. Your original file stays unchanged. Hatched lines are protected and not reviewed.</small></div>
 <p id=error role=alert></p>
@@ -262,11 +262,11 @@ const $=id=>document.getElementById(id),src=$('source'),esc=v=>String(v).replace
 let result=null,imported=null,filename='',reviewRevision=0,settingsStale='';
 function showDocument(){
  const info=$('docState');
- $('documentLabel').textContent=filename|| (src.value===example?'Sample document':'Pasted text');if(!imported){info.textContent='';return}
+ $('documentLabel').textContent=filename||docLabel();if(!imported){info.textContent='';return}
  const d=imported;
  info.innerHTML='<b>'+esc(filename)+'</b> · '+esc(d.format)+(d.format==='DOCX'?' · '+d.tables.length+' tables · '+d.images.length+' images<p>Review copy only. Editing this view removes Word locations.</p>':'')+(d.warnings.length?'<details><summary>Import notes ('+d.warnings.length+')</summary>'+d.warnings.map(x=>'<p>'+esc(x)+'</p>').join('')+'</details>':'')
 }
-function stats(){ if(!filename)$('documentLabel').textContent=src.value===example?'Sample document':'Pasted text';$('docCopy').disabled=$('docClear').disabled=!src.value;settingsSummary();const w=src.value.trim()?src.value.trim().split(/\s+/).length:0,l=src.value.split('\n').length;$('stats').textContent=w+(w===1?' word · ':' words · ')+l+(l===1?' line':' lines') }
+function stats(){ if(!filename)$('documentLabel').textContent=docLabel();$('docCopy').disabled=$('docClear').disabled=!src.value;settingsSummary();const w=src.value.trim()?src.value.trim().split(/\s+/).length:0,l=src.value.split('\n').length;$('stats').textContent=src.value?w+(w===1?' word · ':' words · ')+l+(l===1?' line':' lines'):'' }
 function reset(){syncComparison();reviewRevision++;clearEditorial();invalidateWriter();invalidateWordExport();if(imported&&src.value!==imported.text){imported=null;$('docState').textContent='Edited copy. Findings use source lines only.'}if(sourceKey!==src.value){sourceKey=src.value;evidence={}}$('audit').disabled=true;$('summary').innerHTML='';coverageClear();clearAI();stats();result=null;$('csv').disabled=$('json').disabled=true;$('cards').innerHTML='<p class=empty>Your review needs refreshing. Click Review content to see current findings.</p>';$('error').textContent='';$('heading').textContent='Findings';$('notice').textContent='Review the current text to see findings.';settingsStale='';clearTextChanges();settingsPanel();wordStatus();staleWorkspace()}
 function render(){
  if(!result)return;wordStatus();if(imported)attachLocations(result,imported);statusPanel();
@@ -309,10 +309,10 @@ RULES_UI_CODE
 WORKSPACE_UI_CODE
 DEVICE_UI_CODE
 $('json').onclick=()=>exportFile(true);$('csv').onclick=()=>exportFile(false);reset();
-if(!src.value)src.value=example;
-run();
-setDocMode('review');
+// The app opens with an empty document, ready for the writer's own content. The sample loads from Open.
+showEmptyDocument();
 startRouting();
+if(!src.value&&currentRoute==='review')src.focus?.();
 $('boot').className='ready-status';
 $('boot').textContent='Ready.';
 </script></body></html>

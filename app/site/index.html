@@ -830,6 +830,10 @@ dialog .tools{justify-content:flex-end;margin-bottom:0}
 .lib-notice{margin:12px 0 0;padding-top:10px;border-top:1px solid var(--line);font-size:12.5px;color:var(--muted);max-width:90ch}
 .set-install{margin:10px 0 0}.set-install:has(button[hidden]){display:none}
 #rememberState{margin:8px 0 0}
+
+/* Start panel shown in place of the findings when the document is empty. */
+.start-empty{padding:22px 18px;color:var(--muted)}.start-empty h3{margin:0 0 6px;color:var(--ink);font-size:16px}.start-empty p{margin:0 0 12px}
+.start-actions{display:flex;flex-wrap:wrap;gap:8px}
 </style></head><body>
 <a class=skip-link href="#cards">Skip to findings</a>
 <nav class=rail aria-label="Workspace">
@@ -881,29 +885,7 @@ dialog .tools{justify-content:flex-end;margin-bottom:0}
 <div class=compare-bar><span id=compareSummary role=status aria-live=polite>No changes yet.</span><span class=toolbar-grow></span><span class=mini-seg role=group aria-label="Comparison layout"><button id=compareInline aria-pressed=true>Inline</button><button id=compareSide aria-pressed=false>Side by side</button></span><label class=check><input id=compareOnly type=checkbox>Changed lines only</label><span class=compare-nav><button id=comparePrev class="quiet icon-tool" aria-label="Previous change" title="Previous change (Shift+N)">↑</button><button id=compareNext class="quiet icon-tool" aria-label="Next change" title="Next change (N)">↓</button><span id=comparePos></span></span></div>
 <div id=compareBody class=compare-body role=region aria-label="Comparison with the original text. Select a change for details and Undo."></div>
 </div>
-<textarea id=source aria-label="Text or Markdown" spellcheck=false placeholder="Paste text or Markdown here, or open a DOCX, Markdown, MDX, or text file."># Configure a multi-cloud migration.
-
-In order to start, open the web site.  Select **Save**.
-In the Region list, select **West**.
-Select the text to copy it.
-
-The following table lists the migration statuses:
-
-| Status… | Action |
-| --- | --- |
-| Ready | Click on **Start**. |
-| Pending | — |
-
-Use AWS EC2 and VMWare for this example.
-Enable real time monitoring for the on-premise server.
-The request will timeout after 60 seconds.
-
-```sh
-echo &quot;AWS EC2 and multi-cloud&quot;
-```
-
-Keep `SAAS` and [this link](https://example.org/SAAS) intact.
-</textarea>
+<textarea id=source aria-label="Text or Markdown" spellcheck=false placeholder="Paste or type text or Markdown here, or open a Word, Markdown, MDX, or text file."></textarea>
 </div>
 <div class=editor-footer><span class=doc-id title="Current document"><b id=documentLabel>Sample document</b><small id=stats></small></span><span class=legend aria-label="Legend"><span><i class=sev-Major></i>Major</span><span><i class=sev-Minor></i>Minor</span><span><i class=sev-Suggestion></i>Suggestion</span><span><ins>approved</ins></span><span><i class=hatch></i>protected</span></span><span class=compare-legend aria-label="Compare legend"><span><ins>inserted</ins> <del>deleted</del> approved</span><span class=cmp-typed><ins>inserted</ins> <del>deleted</del> typed</span></span><small><kbd>⌘</kbd>/<kbd>Ctrl</kbd>+<kbd>Enter</kbd> to review</small><small class=footer-note>Working copy only. Your original file stays unchanged. Hatched lines are protected and not reviewed.</small></div>
 <p id=error role=alert></p>
@@ -4882,11 +4864,11 @@ const $=id=>document.getElementById(id),src=$('source'),esc=v=>String(v).replace
 let result=null,imported=null,filename='',reviewRevision=0,settingsStale='';
 function showDocument(){
  const info=$('docState');
- $('documentLabel').textContent=filename|| (src.value===example?'Sample document':'Pasted text');if(!imported){info.textContent='';return}
+ $('documentLabel').textContent=filename||docLabel();if(!imported){info.textContent='';return}
  const d=imported;
  info.innerHTML='<b>'+esc(filename)+'</b> · '+esc(d.format)+(d.format==='DOCX'?' · '+d.tables.length+' tables · '+d.images.length+' images<p>Review copy only. Editing this view removes Word locations.</p>':'')+(d.warnings.length?'<details><summary>Import notes ('+d.warnings.length+')</summary>'+d.warnings.map(x=>'<p>'+esc(x)+'</p>').join('')+'</details>':'')
 }
-function stats(){ if(!filename)$('documentLabel').textContent=src.value===example?'Sample document':'Pasted text';$('docCopy').disabled=$('docClear').disabled=!src.value;settingsSummary();const w=src.value.trim()?src.value.trim().split(/\s+/).length:0,l=src.value.split('\n').length;$('stats').textContent=w+(w===1?' word · ':' words · ')+l+(l===1?' line':' lines') }
+function stats(){ if(!filename)$('documentLabel').textContent=docLabel();$('docCopy').disabled=$('docClear').disabled=!src.value;settingsSummary();const w=src.value.trim()?src.value.trim().split(/\s+/).length:0,l=src.value.split('\n').length;$('stats').textContent=src.value?w+(w===1?' word · ':' words · ')+l+(l===1?' line':' lines'):'' }
 function reset(){syncComparison();reviewRevision++;clearEditorial();invalidateWriter();invalidateWordExport();if(imported&&src.value!==imported.text){imported=null;$('docState').textContent='Edited copy. Findings use source lines only.'}if(sourceKey!==src.value){sourceKey=src.value;evidence={}}$('audit').disabled=true;$('summary').innerHTML='';coverageClear();clearAI();stats();result=null;$('csv').disabled=$('json').disabled=true;$('cards').innerHTML='<p class=empty>Your review needs refreshing. Click Review content to see current findings.</p>';$('error').textContent='';$('heading').textContent='Findings';$('notice').textContent='Review the current text to see findings.';settingsStale='';clearTextChanges();settingsPanel();wordStatus();staleWorkspace()}
 function render(){
  if(!result)return;wordStatus();if(imported)attachLocations(result,imported);statusPanel();
@@ -6496,12 +6478,27 @@ async function pasteDocument(){
  if(!replaceText(text))return false;
  toast('Pasted and reviewed '+text.trim().split(/\s+/).length+' words.');return true;
 }
+// Empty document: Edit mode with the text box ready, and a start panel in place of the findings.
+const docLabel=()=>!src.value?'No document':src.value===example?'Sample document':'Pasted text';
+function showEmptyDocument(){
+ setDocMode('edit');
+ $('cards').innerHTML='<div class=start-empty><h3>Start a review</h3><p>Paste or type your content in the document, then click <b>Review content</b>. You can also:</p>'+
+  '<p class=start-actions><button data-start=open>Open file…</button><button data-start=paste>Paste text</button><button class=quiet data-start=sample>Load sample document</button></p>'+
+  '<p class=muted>Word, Markdown, MDX, and text files are supported. Reviews run in your browser.</p></div>';
+ $('notice').textContent='No content to review.';$('heading').textContent='Findings';
+ // The findings list sets its own click handler when it renders, so the start panel sets one too.
+ $('cards').onclick=e=>{const t=e.target.closest?.('[data-start]')||e.target,kind=t.dataset?.start;if(kind)return startAction(kind)};
+}
+function startAction(kind){
+ if(kind==='open')return $('openFile').onclick();
+ if(kind==='paste')return pasteDocument();
+ if(kind==='sample')return replaceText(example);
+}
 function clearDocument(){
  if(!src.value&&!imported)return false;
  if((changeEvents.length||src.value!==example&&src.value.trim())&&!confirm('Clear the review copy? Its approved changes and comparison with the original are cleared. Copy or export the text first if you need it.'))return false;
  wordSession=null;changeHistory=[];changeEvents=[];changeSequence=0;clearIgnored();
- src.value='';comparison=null;imported=null;filename='';sourceKey='';showDocument();reset();setDocMode('edit');
- $('cards').innerHTML='<p class=empty>Paste or type content, open a file, or load the sample to start a review.</p>';$('notice').textContent='No content to review.';
+ src.value='';comparison=null;imported=null;filename='';sourceKey='';showDocument();reset();showEmptyDocument();
  src.focus?.();toast('Cleared. Paste or type content, or open a file.');return true;
 }
 $('docCopy').onclick=()=>copyDocument();
@@ -6509,7 +6506,8 @@ $('docPaste').onclick=()=>{closePopovers();return pasteDocument()};
 $('docClear').onclick=()=>{closePopovers();return clearDocument()};
 // ---------- Top bar menus and review state ----------
 // Review content is the primary action only when the findings are out of date; otherwise it is a quiet secondary button.
-function reviewDue(due){const b=$('run');if(b){b.className=due?'primary':'';b.dataset.due=String(!!due)}}
+// An empty document has nothing to review, so the button stays quiet until there is text.
+function reviewDue(due){const b=$('run');due=due&&!!src.value.trim();if(b){b.className=due?'primary':'';b.dataset.due=String(due)}}
 function settingsSummary(){
  const profile=['Software documentation','Microsoft only'][$('profile').selectedIndex]||'Software documentation',audience=$('audience').value==='general'?'General':'Technical',cloud=$('vendor').value&&$('vendor').value!=='All'?$('vendor').value:'All clouds';
  const text=profile+' · '+audience+' · '+cloud;$('settingsSummary').textContent=text;$('settingsButton').title='Review settings: '+text;return text;
@@ -6649,10 +6647,10 @@ if(document.querySelector?.('link[rel=manifest]')&&globalThis.navigator?.service
 restoreSettings();storePanel();
 
 $('json').onclick=()=>exportFile(true);$('csv').onclick=()=>exportFile(false);reset();
-if(!src.value)src.value=example;
-run();
-setDocMode('review');
+// The app opens with an empty document, ready for the writer's own content. The sample loads from Open.
+showEmptyDocument();
 startRouting();
+if(!src.value&&currentRoute==='review')src.focus?.();
 $('boot').className='ready-status';
 $('boot').textContent='Ready.';
 </script></body></html>

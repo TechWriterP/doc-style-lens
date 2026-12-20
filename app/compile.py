@@ -31,7 +31,6 @@ def render(inventory,site=False):
         'DEVICE_UI_CODE':P('device-ui.js').read_text(),
         # Only the online build links its web app manifest; the standalone file stays one self-contained page.
         'SITE_HEAD':SITE_HEAD if site else '',
-        'SAMPLE_HTML':html.escape(P('sample.md').read_text()),
         'SAMPLE_TEXT':js(P('sample.md').read_text()),
         'INVENTORY':js(inventory),
         'ENGINE_CODE':engine,
