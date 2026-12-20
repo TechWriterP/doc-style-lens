@@ -431,6 +431,14 @@ Reported: after opening a Markdown file, reviewing, and fixing one finding, the 
 - Automated (simulated): review-flow-test.cjs replaces the findings list with a stand-in that deletes the editor if it is still inside. It checks Review content, typing, a settings change, Clear document, Load sample document, and a settings change before a review, and that only setCards writes the list. Run against the previous build, the check fails with the reported TypeError.
 - Actual Chrome observations: headless Chrome 159 on macOS, opened through the file URL at 1440 × 900. Before the fix, the error reproduced with all 12 Markdown files tried after Write a fix…, Review draft…, or Edit… followed by Review content. After the fix, 7 of those files (CHANGELOG.md, TESTING.md, app/README.md, advanced.md, sample.md, context-sample.md, and UX_AUDIT.md) were rerun with no errors. A mouse-and-keyboard walk-through with advanced.md (Review content, Write a fix…, typing, Preview change, Approve and apply, Review content, Accept all) kept the findings (10, then 9), opened the Accept all dialog, and logged no errors. With the editor open, Review content, Clear document, Load sample document, and a settings change also worked, and the editor opened again afterward.
 
+## Real-browser tests
+
+browser-test.cjs drives headless Chrome through the Chrome DevTools Protocol with real input events. It needs no packages.
+
+- Actual Chrome observations (automated): Chrome 159.0.8154.110 on macOS, opened through the file URL and, for the online version, from a local web server. All 10 scenarios passed in about 20 seconds: Empty start; Type and review; Sample: accept, ignore, and undo; Markdown file: Write a fix, Review content, Accept all (reported defect); Change editor survives Review content, Clear, and settings; Word file: import and export the Word copy; Every view, Compare, and Preview; Narrow window: no sideways scrolling; Remembered settings across a reload; Online version: service worker, install, and offline.
+- Against the build before the change editor fix, the reported-defect scenario failed and listed the script errors ("Cannot set properties of null").
+- While the test was written, three test-side issues were corrected: a helper that closed an already open finding card, the wrong Export menu item for the Word copy, and a hard reload that bypasses the service worker. None was an app defect.
+
 ## Current release
 
 - docstylelens.html: 1,202,046 bytes; SHA-256 `0d296e682c8125c9f8fce8428636866f3a21f6264044005080d2e4a58b4a2511`.

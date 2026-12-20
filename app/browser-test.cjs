@@ -1,0 +1,193 @@
+'use strict';
+// Real-browser end-to-end checks. Unlike the simulated UI tests, these drive an actual headless Chrome through the
+// Chrome DevTools Protocol with real mouse, keyboard, and file input, so DOM defects such as deleted elements show up.
+// Every scenario fails on a script error, a console error or warning, a Content Security Policy violation, or a request
+// to another website. No packages are needed: the script talks to Chrome over the WebSocket built into Node.js.
+//
+// Run: node browser-test.cjs [docstylelens.html]. Set CHROME_PATH to choose a browser. When Chrome isn't found, the
+// checks are skipped with a message, unless REQUIRE_BROWSER=1 is set (the GitHub Actions workflow sets it).
+const {spawn,spawnSync,execFileSync}=require('node:child_process'),fs=require('node:fs'),os=require('node:os'),path=require('node:path'),http=require('node:http');
+const assert=require('node:assert/strict');
+if(!globalThis.WebSocket){
+ // Node.js 20 needs a flag for the built-in WebSocket; later versions have it on by default.
+ const r=spawnSync(process.execPath,['--experimental-websocket','--no-warnings',__filename,...process.argv.slice(2)],{stdio:'inherit'});process.exit(r.status??1);
+}
+const appDir=path.resolve(path.dirname(process.argv[2]||path.join(__dirname,'docstylelens.html')));
+const pageFile=path.resolve(process.argv[2]||path.join(appDir,'docstylelens.html')),siteDir=path.join(appDir,'site');
+const fileUrl='file://'+pageFile.split(path.sep).map(encodeURIComponent).join('/').replace(/^\/\//,'/');
+
+function findChrome(){
+ const candidates=[process.env.CHROME_PATH,'/Applications/Google Chrome.app/Contents/MacOS/Google Chrome','/Applications/Chromium.app/Contents/MacOS/Chromium',
+  'C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe','C:\\Program Files (x86)\\Google\\Chrome\\Application\\chrome.exe'].filter(Boolean);
+ for(const c of candidates)if(fs.existsSync(c))return c;
+ for(const name of ['google-chrome','google-chrome-stable','chromium','chromium-browser']){try{return execFileSync('which',[name],{encoding:'utf8'}).trim()}catch{}}
+ return '';
+}
+const chrome=findChrome();
+if(!chrome){
+ if(process.env.REQUIRE_BROWSER==='1'){console.error('Real-browser checks need Chrome. Set CHROME_PATH.');process.exit(1)}
+ console.log('Real-browser checks SKIPPED: Chrome was not found. Set CHROME_PATH to run them.');process.exit(0);
+}
+
+const sleep=ms=>new Promise(r=>setTimeout(r,ms));
+async function launch(){
+ const profile=fs.mkdtempSync(path.join(os.tmpdir(),'dsl-browser-')),downloads=fs.mkdtempSync(path.join(os.tmpdir(),'dsl-downloads-'));
+ const args=['--headless=new','--remote-debugging-port=0','--user-data-dir='+profile,'--no-first-run','--no-default-browser-check','--disable-gpu','--window-size=1440,900','about:blank'];
+ if(process.env.CI)args.unshift('--no-sandbox');
+ const proc=spawn(chrome,args,{stdio:['ignore','ignore','pipe']});
+ const port=await new Promise((resolve,reject)=>{let buf='';proc.stderr.on('data',d=>{buf+=d;const m=buf.match(/DevTools listening on ws:\/\/[^:]+:(\d+)/);if(m)resolve(m[1])});setTimeout(()=>reject(Error('Chrome did not start: '+buf.slice(0,400))),20000)});
+ const version=await (await fetch(`http://127.0.0.1:${port}/json/version`)).json();
+ const target=(await (await fetch(`http://127.0.0.1:${port}/json`)).json()).find(t=>t.type==='page');
+ const ws=new WebSocket(target.webSocketDebuggerUrl);await new Promise((res,rej)=>{ws.onopen=res;ws.onerror=rej});
+ const bws=new WebSocket(version.webSocketDebuggerUrl);await new Promise((res,rej)=>{bws.onopen=res;bws.onerror=rej});
+ let id=0;const pending=new Map(),problems=[],allowedOrigins=new Set();
+ const handle=(socket,m)=>{const d=JSON.parse(m.data);
+  if(d.id&&pending.has(d.id)){pending.get(d.id)(d);pending.delete(d.id);return}
+  if(d.method==='Runtime.exceptionThrown')problems.push('Script error: '+(d.params.exceptionDetails.exception?.description||d.params.exceptionDetails.text).split('\n')[0]);
+  if(d.method==='Runtime.consoleAPICalled'&&['error','warning','assert'].includes(d.params.type))problems.push('Console '+d.params.type+': '+d.params.args.map(a=>a.value??a.description).join(' '));
+  if(d.method==='Network.requestWillBeSent'){const u=d.params.request.url;if(!/^(file|data|blob|about|chrome-extension):/.test(u)&&!allowedOrigins.has(new URL(u).origin))problems.push('Network request to '+u)}
+  if(d.method==='Page.javascriptDialogOpening')send('Page.handleJavaScriptDialog',{accept:true});
+ };
+ ws.onmessage=m=>handle(ws,m);bws.onmessage=m=>handle(bws,m);
+ const send=(method,params={},socket=ws)=>new Promise((res,rej)=>{const i=++id;pending.set(i,d=>d.error?rej(Error(method+': '+d.error.message)):res(d.result));socket.send(JSON.stringify({id:i,method,params}))});
+ for(const m of ['Runtime.enable','Page.enable','Network.enable','DOM.enable'])await send(m);
+ await send('Browser.setDownloadBehavior',{behavior:'allow',downloadPath:downloads},bws);
+ await send('Page.addScriptToEvaluateOnNewDocument',{source:"addEventListener('securitypolicyviolation',e=>console.error('CSP violation: '+e.violatedDirective+' '+e.blockedURI))"});
+ const b={version:version.Browser,problems,downloads,allowedOrigins,send,
+  async eval(expr){const r=await send('Runtime.evaluate',{expression:expr,returnByValue:true,awaitPromise:true});if(r.exceptionDetails)throw Error('In page: '+(r.exceptionDetails.exception?.description||r.exceptionDetails.text));return r.result.value},
+  q(fn){return b.eval('(()=>{'+fn+'})()')},
+  async waitFor(expr,what,ms=8000){const end=Date.now()+ms;let last;while(Date.now()<end){try{last=await b.eval(expr);if(last)return last}catch{}await sleep(80)}throw Error('Timed out waiting for '+what+' (last value: '+JSON.stringify(last)+')')},
+  async size(width,height){await send('Emulation.setDeviceMetricsOverride',{width,height,deviceScaleFactor:1,mobile:false})},
+  async open(url){await send('Page.navigate',{url});await b.waitFor("document.readyState==='complete'&&document.getElementById('boot')?.textContent==='Ready.'",'the app to start',15000)},
+  // A hard reload (ignoreCache) bypasses the service worker, so the online-version scenario uses a normal reload.
+  async reload(hard=true){await send('Page.reload',{ignoreCache:hard});await sleep(300);await b.waitFor("document.readyState==='complete'&&document.getElementById('boot')?.textContent==='Ready.'",'the app to restart',15000)},
+  async click(selector){
+   const box=await b.eval(`(()=>{const e=document.querySelector(${JSON.stringify(selector)});if(!e)return null;e.scrollIntoView({block:'center'});const r=e.getBoundingClientRect();return r.width&&r.height?{x:r.x+r.width/2,y:r.y+r.height/2}:null})()`);
+   if(!box)throw Error('No visible element '+selector);
+   for(const type of ['mousePressed','mouseReleased'])await send('Input.dispatchMouseEvent',{type,x:box.x,y:box.y,button:'left',clickCount:1});await sleep(120);
+  },
+  async type(text){await send('Input.insertText',{text});await sleep(120)},
+  async key(key,modifiers=0){const code=key.length===1?'Key'+key.toUpperCase():key,vk={Enter:13,Escape:27,End:35}[key]||key.toUpperCase().charCodeAt(0);
+   for(const type of ['keyDown','keyUp'])await send('Input.dispatchKeyEvent',{type,key,code,windowsVirtualKeyCode:vk,modifiers});await sleep(120)},
+  async files(selector,list){const {root}=await send('DOM.getDocument');const {nodeId}=await send('DOM.querySelector',{nodeId:root.nodeId,selector});await send('DOM.setFileInputFiles',{nodeId,files:list})},
+  close(){try{ws.close();bws.close()}catch{}proc.kill();for(const dir of [profile,downloads])try{fs.rmSync(dir,{recursive:true,force:true})}catch{}},
+ };
+ return b;
+}
+
+const heading='document.getElementById("heading").textContent';
+const findings=n=>`${heading}===${JSON.stringify(n+(n===1?' finding':' findings'))}`;
+// Selects the first finding that offers the given action and returns its button selector.
+async function pickFinding(b,actionSelector,label=''){
+ // Opening a card that is already open would close it, so only closed cards are clicked.
+ const ok=await b.q(`for(const s of document.querySelectorAll('#cards .finding-summary')){if(!s.closest('.finding')?.classList.contains('is-active'))s.click();const a=[...document.querySelectorAll('#cards .is-active ${actionSelector}')].find(x=>x.textContent.includes(${JSON.stringify(label)}));if(a)return true}return false`);
+ if(!ok){const seen=await b.q(`return {heading:document.getElementById('heading').textContent,actions:[...new Set([...document.querySelectorAll('#cards .is-active button')].map(x=>x.textContent.trim()))].slice(0,12)}`);assert.fail('No finding offers '+actionSelector+' '+label+'. Seen: '+JSON.stringify(seen))}return '#cards .is-active '+actionSelector;
+}
+const results=[];
+async function scenario(b,name,fn){
+ const before=b.problems.length;
+ try{await fn()}catch(err){const seen=b.problems.slice(before);err.message=name+': '+err.message+(seen.length?'\nBrowser problems: '+seen.join(' | '):'');throw err}
+ const found=b.problems.slice(before);
+ if(found.length)throw Error(name+': '+found.join(' | '));
+ results.push(name);
+}
+
+(async()=>{
+ const b=await launch();
+ try{
+  await scenario(b,'Empty start',async()=>{
+   await b.open(fileUrl);
+   const s=await b.q(`const q=x=>document.querySelector(x);return {text:q('#source').value,mode:q('#viewReview').dataset.mode,panel:!!q('#cards .start-empty'),label:q('#documentLabel').textContent,focus:document.activeElement.id}`);
+   assert.deepEqual(s,{text:'',mode:'edit',panel:true,label:'No document',focus:'source'});
+   await b.click('#run');assert.equal(await b.eval("document.getElementById('error').textContent"),'Enter content first.');
+  });
+  await scenario(b,'Type and review',async()=>{
+   await b.click('#source');await b.type('In order to start, open the web site.');
+   await b.click('#run');await b.waitFor(findings(2),'2 findings');
+  });
+  await scenario(b,'Sample: accept, ignore, and undo',async()=>{
+   await b.click('#moreMenuButton');await b.click('#docClear');await b.waitFor("!!document.querySelector('#cards .start-empty')",'the start panel');
+   await b.click('#cards [data-start=sample]');await b.waitFor(findings(17),'17 findings');
+   await b.click(await pickFinding(b,'[data-accept]'));await b.waitFor(findings(16),'16 findings after Accept');
+   await b.click('#toastUndo');await b.waitFor(findings(17),'17 findings after Undo');
+   await b.click(await pickFinding(b,'[data-ignore]'));await b.waitFor("/1 ignored/.test(document.getElementById('progressText').textContent)",'1 ignored');
+  });
+  await scenario(b,'Markdown file: Write a fix, Review content, Accept all (reported defect)',async()=>{
+   await b.files('#file',[path.join(appDir,'advanced.md')]);await b.waitFor(findings(10),'10 findings in advanced.md');
+   await b.click(await pickFinding(b,'[data-change]','Write a fix'));await b.waitFor("document.getElementById('changeEditor')?.hidden===false",'the change editor');
+   await b.click('#replacement');await b.key('End');await b.type(' now');await b.click('#previewChange');await b.click('#applyChange');
+   await b.waitFor(findings(9),'9 findings after the fix');
+   await b.click('#run');await b.waitFor(findings(9),'9 findings after Review content');
+   await b.click('#bulkAccept');await b.waitFor("document.getElementById('bulkDialog').open",'the Accept all dialog');
+   await b.click('#bulkApply');await b.waitFor("!document.getElementById('bulkDialog').open",'Accept all to finish');
+   const left=await b.eval(heading);assert.match(left,/^\d+ findings?$/);assert(parseInt(left)<9,'Accept all applied changes');
+  });
+  await scenario(b,'Change editor survives Review content, Clear, and settings',async()=>{
+   await b.click('#cards [data-start=sample]').catch(async()=>{await b.click('#openMenuButton');await b.click('#sample')});
+   await b.waitFor(findings(17),'17 findings');
+   // Edit…, Write a fix…, and Review draft… all open the same change editor.
+   const open=async()=>{await b.click(await pickFinding(b,'[data-change]'));await b.waitFor("document.getElementById('changeEditor')?.hidden===false",'the change editor')};
+   const alive=()=>b.waitFor("!!document.getElementById('changeEditor')",'the change editor to stay in the page');
+   await open();await b.click('#run');await alive();await b.waitFor(findings(17),'17 findings');
+   await open();await b.q("const a=document.getElementById('audience');a.value='general';a.dispatchEvent(new Event('change'));return 1");await alive();
+   await b.click('#run');await open();await b.click('#moreMenuButton');await b.click('#docClear');await alive();
+   await b.click('#cards [data-start=sample]');await b.waitFor(findings(17),'17 findings');await open();
+   await b.q("const a=document.getElementById('audience');a.value='technical';a.dispatchEvent(new Event('change'));return 1");await b.click('#run');
+  });
+  await scenario(b,'Word file: import and export the Word copy',async()=>{
+   await b.files('#file',[path.join(appDir,'fixture.docx')]);await b.waitFor(findings(10),'10 findings in fixture.docx');
+   await b.click(await pickFinding(b,'[data-accept]'));await b.waitFor(findings(9),'9 findings after Accept');
+   const download=async ending=>{const end=Date.now()+10000;while(Date.now()<end){const f=fs.readdirSync(b.downloads).find(n=>n.endsWith(ending));if(f)return path.join(b.downloads,f);await sleep(100)}throw Error('No '+ending+' file was downloaded')};
+   await b.click('#exportShortcut');await b.click('#exportMenuWord');
+   const word=await download('.docx');assert.equal(fs.readFileSync(word).subarray(0,2).toString(),'PK','The Word copy is a ZIP package');
+   await b.click('#exportShortcut');await b.click('#exportMenuCopy');
+   const copy=fs.readFileSync(await download('-reviewed.md'),'utf8');assert(copy.length>50,'The review copy has the document text');
+  });
+  await scenario(b,'Every view, Compare, and Preview',async()=>{
+   await b.click('#openMenuButton');await b.click('#sample');await b.waitFor(findings(17),'17 findings');
+   await b.click('#modeCompare');await b.waitFor("document.getElementById('viewReview').dataset.mode==='compare'",'Compare mode');
+   await b.click('#modeReview');await b.click('#previewToggle');await b.waitFor("!document.getElementById('preview').hidden",'the preview');await b.click('#previewToggle');
+   for(const [nav,view] of [['navWord','viewWord'],['navAI','viewAI'],['navCoverage','viewCoverage'],['navRules','viewRules'],['navSettings','viewSettings'],['navWorkspace','viewReview']]){
+    await b.click('#'+nav);await b.waitFor(`!document.getElementById('${view}')?.hidden`,view);
+   }
+   await b.click('#navCoverage');await b.waitFor("document.querySelectorAll('#ruleTable tr').length>10",'the Coverage rule table');
+   await b.click('#navRules');await b.click('#libSearch');await b.type('0029');await b.waitFor("/^2 /.test(document.getElementById('libShown').textContent)",'2 matching rules');
+   await b.click('#navWorkspace');
+  });
+  await scenario(b,'Narrow window: no sideways scrolling',async()=>{
+   await b.size(760,1000);
+   for(const nav of ['navWorkspace','navWord','navAI','navCoverage','navRules','navSettings']){
+    await b.click('#'+nav);await sleep(150);const over=await b.eval('document.documentElement.scrollWidth-innerWidth');assert(over<=0,nav+' scrolls sideways by '+over+' px');
+   }
+   await b.click('#navWorkspace');await b.size(1440,900);
+  });
+  await scenario(b,'Remembered settings across a reload',async()=>{
+   await b.click('#navSettings');
+   await b.q("const a=document.getElementById('setAudience');a.value='general';a.dispatchEvent(new Event('change'));const v=document.getElementById('setVendor');v.value='Azure';v.dispatchEvent(new Event('change'));return 1");
+   await b.reload();assert.deepEqual(await b.q("return [document.getElementById('audience').value,document.getElementById('vendor').value,document.getElementById('source').value]"),['general','Azure','']);
+   await b.click('#navSettings');await b.click('#rememberSettings');await b.reload();
+   assert.deepEqual(await b.q("return [document.getElementById('audience').value,document.getElementById('rememberSettings').checked]"),['technical',false]);
+   await b.eval('localStorage.clear()');
+  });
+  await scenario(b,'Online version: service worker, install, and offline',async()=>{
+   if(!fs.existsSync(path.join(siteDir,'index.html')))throw Error('Build app/site first');
+   const types={'.html':'text/html','.js':'text/javascript','.webmanifest':'application/manifest+json','.svg':'image/svg+xml','.png':'image/png','.md':'text/markdown'};
+   const server=http.createServer((req,res)=>{const name=decodeURIComponent(new URL(req.url,'http://x').pathname).replace(/^\/+/,'')||'index.html',file=path.join(siteDir,name);
+    if(!file.startsWith(siteDir)||!fs.existsSync(file)){res.writeHead(404);return res.end()}res.writeHead(200,{'content-type':types[path.extname(file)]||'application/octet-stream'});fs.createReadStream(file).pipe(res)});
+   await new Promise(r=>server.listen(0,'127.0.0.1',r));const origin='http://127.0.0.1:'+server.address().port;b.allowedOrigins.add(origin);
+   try{
+    await b.open(origin+'/');await b.waitFor("navigator.serviceWorker.ready.then(r=>r.active?.state==='activated')",'the service worker');
+    await b.reload(false);await b.waitFor('!!navigator.serviceWorker.controller','the service worker to control the page');
+    assert.deepEqual((await b.send('Page.getInstallabilityErrors')).installabilityErrors,[]);
+    await b.send('Network.emulateNetworkConditions',{offline:true,latency:0,downloadThroughput:-1,uploadThroughput:-1});
+    await b.reload(false);assert.equal(await b.eval('navigator.onLine'),false);
+    await b.click('#cards [data-start=sample]');await b.waitFor(findings(17),'17 findings offline');
+    await b.send('Network.emulateNetworkConditions',{offline:false,latency:0,downloadThroughput:-1,uploadThroughput:-1});
+    // Offline page loads report failed requests to the console; they are expected here and cleared.
+    b.problems.splice(0,b.problems.length,...b.problems.filter(p=>!/ERR_INTERNET_DISCONNECTED|Failed to load resource/.test(p)));
+   }finally{server.close()}
+  });
+  console.log('Real-browser checks passed in '+b.version+': '+results.join('; ')+'.');
+ }catch(err){console.error(err.message||err);console.error('Completed before the failure: '+(results.join('; ')||'none'));process.exitCode=1}
+ finally{b.close()}
+})();

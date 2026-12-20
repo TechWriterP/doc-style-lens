@@ -1,5 +1,9 @@
 # Development history
 
+## Real-browser tests
+
+Added browser-test.cjs, which runs 10 user scenarios in headless Chrome with real mouse, keyboard, and file input, and fails on any script error, console error, security policy violation, or outside network request. It covers the empty start, typing and reviewing, Accept, Undo, Ignore, the reported Markdown defect, the change editor during reviews, clearing, and settings changes, Word import and both exports, every view, Compare and Preview, the narrow layout, remembered settings, and the online version offline. It runs with python3 verify.py and in GitHub Actions, where Chrome is required. Run against the previous build, it fails on the reported defect and names the script errors.
+
 ## Fix: Review content and Accept all stopped working after Write a fix
 
 Fixed a defect reported with a Markdown file. After **Write a fix…**, **Review draft…**, or **Edit…** opened the change editor inside a finding card, **Review content** replaced the findings list and deleted the editor from the page. Every later review then failed with a script error, so the findings disappeared, the app asked for a new review, and **Review content** and **Accept all** did nothing. Clearing the document or changing a setting before a review could cause the same failure. Every update of the findings list now goes through one function that first moves the editor back above the list. review-flow-test.cjs adds a regression check that fails on the previous build.

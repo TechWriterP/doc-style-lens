@@ -29,4 +29,5 @@ Compare model, rendering, escaping, navigation, layouts, formatted Preview, per-
 9 AI context scenarios and AI view checks passed
 Coverage answer, checklist, rule table, context checks, Not reviewed, layout answers, and consistency checks passed
 Verified 245 IDs
+Real-browser checks passed in Chrome/159.0.8154.110: Empty start; Type and review; Sample: accept, ignore, and undo; Markdown file: Write a fix, Review content, Accept all (reported defect); Change editor survives Review content, Clear, and settings; Word file: import and export the Word copy; Every view, Compare, and Preview; Narrow window: no sideways scrolling; Remembered settings across a reload; Online version: service worker, install, and offline.
 Verified identical inventory, standalone HTML, portable ZIP, online site, and automated checks.

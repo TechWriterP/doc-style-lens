@@ -39,7 +39,10 @@ jobs:
             echo "::warning::The rebuild differs from the committed build files. Run python3 verify.py locally and commit the outputs."
             git diff --stat -- app
           fi
-      - name: Run all checks
+      # REQUIRE_BROWSER makes the real-browser checks fail instead of skipping if Chrome is missing on the runner.
+      - name: Run all checks, including real-browser checks in Chrome
+        env:
+          REQUIRE_BROWSER: '1'
         run: python3 verify.py
       - name: Package the online version
         if: github.event_name != 'pull_request'
