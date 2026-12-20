@@ -1,0 +1,61 @@
+# Tests Doc Style Lens and publishes the online version (app/site) to GitHub Pages.
+# Every push to main runs python3 verify.py first; the site is published only when every check passes.
+# Pull requests run the checks without publishing.
+name: Verify and publish
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+      # Rebuild with this runner's tools, so the published site always comes from the committed sources. Compressed files
+      # (the ZIP and PNG icons) can differ by a few bytes between zlib versions, so a difference is reported, not fatal.
+      - name: Rebuild from the sources
+        working-directory: app
+        run: python3 compile.py
+      - name: Report any difference from the committed builds
+        run: |
+          if ! git diff --quiet -- app; then
+            echo "::warning::The rebuild differs from the committed build files. Run python3 verify.py locally and commit the outputs."
+            git diff --stat -- app
+          fi
+      - name: Run all checks
+        run: python3 verify.py
+      - name: Package the online version
+        if: github.event_name != 'pull_request'
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: app/site
+
+  publish:
+    if: github.event_name != 'pull_request'
+    needs: verify
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4

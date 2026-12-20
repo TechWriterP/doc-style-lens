@@ -1,0 +1,31 @@
+72 163 10 35
+735 735
+161 403
+Context validation and simulated local model passed
+DOCX import and 19 Markdown scenarios passed
+UI handler smoke tests passed
+AI panel events passed
+Status, focus, export and layout events passed
+Standalone Word import and stale location protection passed
+17 correction and rewrite scenarios passed
+Writer UI approval, rewrite, protection, stale preview, undo, AI, Word, and downloaded artifact checks passed
+18 Word package, comment, tracked-change, preservation, and exception scenarios passed
+34 contextual pattern, assessment, AI boundary, CLI, and Word integration scenarios passed
+Context checks, Coverage status, drafts, JSON/CSV exports, approval/undo, Settings toggle, profile separation, and Word invalidation checks passed
+43 organization profile, validation, protection, context, and CLI scenarios passed
+Settings summary, out-of-date findings, protected names, convention switches, Save as profile, Microsoft isolation, cloud provider, imports, Word invalidation, approval provenance, and session limits checks passed
+Workspace navigation, finding search/filter, approval mapping, stale feedback, export scope, and startup checks passed
+Annotated review, one-click accept, Ignore, severity filters, shortcuts, views, preview, and export scope checks passed
+Typing keeps findings, combined filters, plain change lines, Ignore rule confirmation, done panel, keyboard selection, and document menu checks passed
+Rule library browsing, search, filters, detail, fix types, profile states, links, tabs, catalog export, and style guide registry checks passed
+Remembered settings, Private badge, install button, service worker, Content Security Policy, and online site checks passed.
+22 Markdown preview formatting, untrusted-content, and exception scenarios passed
+Accept all review list, filters, exclusions, protection, overlap, stale, batch undo, change record, and Word checks passed
+Copy, Paste, and Clear checks passed.
+Top bar settings, document actions, Escape handling, and review-due state checks passed.
+Suggested draft generator and change editor checks passed.
+Compare model, rendering, escaping, navigation, layouts, formatted Preview, per-change undo, typed restore, combined changes, routes, and Word replay checks passed
+9 AI context scenarios and AI view checks passed
+Coverage answer, checklist, rule table, context checks, Not reviewed, layout answers, and consistency checks passed
+Verified 245 IDs
+Verified identical inventory, standalone HTML, portable ZIP, online site, and automated checks.

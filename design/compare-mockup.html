@@ -1,0 +1,285 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Doc Style Lens · Compare mode mockup</title>
+<!-- Design mockup only. Static data from app/sample.md after Accept all, plus one typed edit. Not wired to the engine. -->
+<style>
+:root{color-scheme:light;--ink:#1c3046;--muted:#627087;--faint:#8a97a8;--teal:#087c70;--teal-soft:#e6f4f1;--bar:#102c43;--rail:#0d2436;--line:#e0e7ec;--canvas:#f5f7fa;--card:#fff;--raised:#f8fafc;--focus:#2679ce;
+--ins:#0f7a4f;--ins-bg:#dcf3e6;--del:#b42318;--del-bg:#fde8e6;--typed:#6d3fc0;--typed-bg:#efe8fb;--pin:#7c3aed;--sugg:#2563eb;--minor:#a16207}
+[data-theme=dark]{color-scheme:dark;--ink:#e3eaf2;--muted:#94a3b8;--faint:#6f8297;--teal:#2bb5a3;--teal-soft:#123b38;--bar:#1d3c58;--rail:#0b1824;--line:#24384b;--canvas:#0f1d2a;--card:#14263a;--raised:#172c40;
+--ins:#4ade80;--ins-bg:#0f3324;--del:#f87171;--del-bg:#3b1a1a;--typed:#c4b0f5;--typed-bg:#2c2148;--pin:#a78bfa;--sugg:#7aa7ff;--minor:#facc15}
+*{box-sizing:border-box}
+body{margin:0;font:14px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;color:var(--ink);background:var(--canvas);height:100vh;display:grid;grid-template-rows:auto 1fr;overflow:hidden}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:2px solid var(--focus);outline-offset:2px}
+svg{width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.top{display:flex;align-items:center;gap:14px;padding:8px 16px;background:var(--bar);color:#fff}
+.product{font-weight:700;font-size:16px}.product em{font-style:normal;color:#5fd3bd}
+.doc-id{border-left:1px solid #ffffff33;padding-left:14px;line-height:1.2}.doc-id small{display:block;color:#b9c8d6;font-size:12px}
+.grow{flex:1}
+.bar-button{border:1px solid #ffffff40;background:#ffffff14;border-radius:8px;padding:5px 12px;color:#fff;font-size:13px}
+.offline{font-size:12px;color:#c8f2e7}.offline:before{content:"● ";color:#34c38f}
+.main{display:grid;grid-template-columns:72px 1fr;min-height:0}
+.rail{background:var(--rail);display:flex;flex-direction:column;align-items:center;padding:12px 0;gap:6px}
+.rail button{width:60px;border:0;border-radius:10px;background:none;color:#9fb3c6;padding:7px 0;font-size:11px;display:flex;flex-direction:column;align-items:center;gap:2px}
+.rail button[aria-current=page]{background:#ffffff1f;color:#fff;box-shadow:inset 3px 0 0 #5fd3bd}
+.rail .spacer{flex:1}
+.rail .gone{opacity:.45;text-decoration:line-through;color:#ff9b9b;pointer-events:none}
+.workspace{display:grid;grid-template-columns:minmax(0,1fr) 400px;min-height:0}
+.doc-column{display:flex;flex-direction:column;min-height:0;padding:14px 18px;gap:10px}
+.doc-head{display:flex;gap:10px;align-items:center}
+.seg{display:flex;border:1px solid var(--line);border-radius:8px;overflow:hidden;background:var(--card)}
+.seg button{border:0;background:none;padding:5px 14px;font-weight:600;font-size:13px;color:var(--muted)}
+.seg button[aria-pressed=true]{background:var(--teal-soft);color:var(--teal)}
+.seg .count{font-size:11px;font-weight:700;border-radius:999px;background:var(--teal);color:#fff;padding:0 6px;margin-left:4px}
+.btn{border:1px solid var(--line);background:var(--card);border-radius:8px;padding:5px 12px;font-weight:600;font-size:13px}
+.btn.primary{background:var(--teal);border-color:var(--teal);color:#fff}
+.btn.small{padding:3px 9px;font-size:12px}
+.btn:disabled{opacity:.5;cursor:default}
+.icons{display:flex;gap:2px;color:var(--faint)}.icons span{width:30px;height:30px;display:grid;place-items:center}
+.paper{flex:1;min-height:0;display:flex;flex-direction:column;background:var(--card);border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.compare-bar{display:flex;flex-wrap:wrap;align-items:center;gap:10px;padding:9px 14px;border-bottom:1px solid var(--line);background:var(--raised);font-size:13px}
+.compare-bar b{font-weight:700}
+.compare-bar .muted{color:var(--muted)}
+.mini-seg{display:flex;border:1px solid var(--line);border-radius:7px;overflow:hidden}
+.mini-seg button{border:0;background:var(--card);padding:3px 10px;font-size:12px;font-weight:600;color:var(--muted)}
+.mini-seg button[aria-pressed=true]{background:var(--ink);color:var(--card)}
+.check{display:flex;gap:6px;align-items:center;font-size:12.5px}
+.nav{display:flex;gap:4px;align-items:center;font-size:12.5px;color:var(--muted)}
+.diff{flex:1;overflow:auto;padding:12px 0;font:13.5px/2 ui-monospace,SFMono-Regular,Menlo,monospace}
+.ln{display:grid;grid-template-columns:48px 1fr;padding-right:16px}
+.ln i{font-style:normal;text-align:right;padding-right:14px;color:var(--muted);font-size:12px}
+.ln.changed i{color:var(--ink);font-weight:700}
+.ln.code span{background:repeating-linear-gradient(135deg,transparent 0 6px,var(--raised) 6px 12px)}
+.gap{grid-template-columns:48px 1fr;color:var(--faint);font:12px/2 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;font-style:italic}
+.chg{cursor:pointer;border-radius:3px;padding:1px 0}
+.chg:hover,.chg.active{outline:2px solid var(--focus);outline-offset:1px}
+del{background:var(--del-bg);color:var(--del);text-decoration:line-through;text-decoration-thickness:1.5px}
+ins{background:var(--ins-bg);color:var(--ins);text-decoration:none;border-bottom:2px solid var(--ins)}
+.typed del{background:var(--typed-bg);color:var(--typed)}
+.typed ins{background:var(--typed-bg);color:var(--typed);border-bottom:2px dashed var(--typed)}
+.ws{opacity:.7}
+.side{display:grid;grid-template-columns:1fr 1fr}
+.side .col{min-width:0;border-right:1px solid var(--line)}
+.side .col:last-child{border-right:0}
+.side h3{margin:0 0 4px;padding:0 16px 6px 64px;font:600 12px -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color:var(--muted);border-bottom:1px solid var(--line)}
+.legend{display:flex;gap:14px;font-size:12px;color:var(--muted);align-items:center;flex-wrap:wrap}
+.legend del,.legend ins{font-family:ui-monospace,Menlo,monospace}
+.pop{position:fixed;z-index:20;width:330px;background:var(--card);border:1px solid var(--line);border-radius:12px;box-shadow:0 12px 36px #0003;padding:12px 14px;font-size:13px}
+.pop[hidden]{display:none}
+.pop h4{margin:0;font-size:14px}
+.pop .meta{color:var(--muted);font-size:12px;margin:2px 0 8px}
+.pop .swap{font-family:ui-monospace,Menlo,monospace;font-size:12.5px;background:var(--raised);border-radius:7px;padding:6px 8px;margin-bottom:8px}
+.pop .why{margin:0 0 10px;color:var(--muted)}
+.pop .row{display:flex;gap:6px}
+.panel{border-left:1px solid var(--line);background:var(--card);display:flex;flex-direction:column;min-height:0}
+.panel-head{padding:14px 18px 8px}
+.panel-head h2{margin:0;font-size:18px}
+.panel-head p{margin:2px 0 0;font-size:12px;color:var(--muted)}
+.progress{height:6px;border-radius:9px;background:var(--line);margin-top:8px;overflow:hidden}.progress span{display:block;height:100%;width:88%;background:var(--teal)}
+.finding{border-top:1px solid var(--line);padding:10px 18px;font-size:13px}
+.finding b{display:block}.finding small{color:var(--muted)}
+.dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--sugg);margin-right:6px}
+.pin{display:inline-grid;place-items:center;width:20px;height:20px;border-radius:50%;background:var(--pin);color:#fff;font-size:11px;font-weight:700;flex:none;vertical-align:middle;border:0;padding:0;font-style:normal}
+.notes{position:fixed;right:16px;bottom:16px;width:430px;max-height:72vh;overflow:auto;background:var(--card);border:1px solid var(--line);border-radius:12px;box-shadow:0 12px 40px #0003;padding:14px 16px;z-index:10;font-size:13px}
+.notes[hidden]{display:none}
+.notes h2{margin:0 0 6px;font-size:15px;display:flex;justify-content:space-between;align-items:center}
+.notes ol{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:8px}
+.notes li{display:flex;gap:8px}
+.notes-toggle{position:fixed;right:16px;bottom:16px;z-index:9;border:0;background:var(--pin);color:#fff;border-radius:999px;padding:8px 14px;font-weight:600}
+.toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);background:var(--ink);color:var(--card);border-radius:10px;padding:8px 14px;font-size:13px;z-index:30}
+.toast[hidden]{display:none}
+</style>
+</head>
+<body>
+<header class="top">
+ <span class="product">Doc Style <em>Lens</em></span>
+ <span class="doc-id">Sample document<small>88 words · 23 lines</small></span>
+ <span class="grow"></span>
+ <button class="bar-button">Software documentation · Technical · All clouds ▾</button>
+ <span class="offline">Offline</span>
+ <button class="bar-button" id="theme" aria-label="Switch theme">◐</button>
+</header>
+<div class="main">
+ <nav class="rail" aria-label="Views">
+  <button aria-current="page"><svg viewBox="0 0 24 24"><path d="M6 3h9l4 4v14H6z"/><path d="M9 12h7M9 16h7"/></svg>Review</button>
+  <button class="gone" aria-hidden="true" tabindex="-1"><svg viewBox="0 0 24 24"><path d="M4 20h4L19 9l-4-4L4 16z"/></svg>Changes</button>
+  <button><svg viewBox="0 0 24 24"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>Export</button>
+  <button><svg viewBox="0 0 24 24"><path d="M12 3l2 5 5 2-5 2-2 5-2-5-5-2 5-2z"/></svg>AI</button>
+  <span class="spacer"></span>
+  <button><svg viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-8M22 20H2"/></svg>Coverage</button>
+  <button><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M5 19l2-2M17 7l2-2"/></svg>Settings</button>
+ </nav>
+ <div class="workspace">
+  <section class="doc-column" aria-label="Document">
+   <div class="doc-head">
+    <div class="seg" role="group" aria-label="Document mode"><button aria-pressed="false">Review</button><button aria-pressed="false">Edit</button><button aria-pressed="false">Preview</button><button aria-pressed="true" title="Compare with the document as opened (C)">Compare<span class="count" id="modeCount">16</span></button></div>
+    <span class="pin">1</span>
+    <span class="grow"></span>
+    <span class="icons" aria-hidden="true"><span>✎</span><span>▤</span><span>⎘</span><span>⇩</span><span>🗑</span></span>
+    <button class="btn">Review content</button>
+   </div>
+   <div class="paper">
+    <div class="compare-bar">
+     <span><b id="summary">16 changes</b> <span class="muted" id="breakdown">· 15 approved · 1 typed</span> <span class="muted">· compared with the document as opened</span></span>
+     <span class="pin">2</span>
+     <span class="grow"></span>
+     <div class="mini-seg" role="group" aria-label="Layout"><button id="inline" aria-pressed="true">Inline</button><button id="side" aria-pressed="false">Side by side</button></div>
+     <label class="check"><input type="checkbox" id="only"> Changed lines only</label>
+     <span class="nav"><button class="btn small" id="prev" title="Previous change (Shift+N)">↑</button><button class="btn small" id="next" title="Next change (N)">↓</button><span id="pos">Change 1 of 16</span></span>
+     <span class="pin">4</span>
+    </div>
+    <div class="diff" id="diff"></div>
+   </div>
+   <div class="legend"><span><ins>inserted</ins> <del>deleted</del> approved change</span><span class="typed"><ins>inserted</ins> <del>deleted</del> typed in Edit mode</span><span>Click a change for details and Undo <span class="pin">3</span></span></div>
+  </section>
+  <aside class="panel" aria-label="Findings">
+   <div class="panel-head"><h2>2 findings</h2><p>15 approved · 0 ignored · 2 open</p><div class="progress"><span></span></div></div>
+   <div class="finding"><b><span class="dot"></span>List and table introductions</b><small>Ln 7 · ORG-005 · Review draft…</small></div>
+   <div class="finding"><b><span class="dot"></span>Missing table values</b><small>Ln 12 · MSWSG-RULE-0043 · Review draft…</small></div>
+   <div class="finding" style="color:var(--muted);font-size:12.5px">The Findings panel stays as it is in Compare mode. Approving a finding adds a change here.</div>
+  </aside>
+ </div>
+</div>
+
+<div class="pop" id="pop" hidden role="dialog" aria-labelledby="popTitle">
+ <h4 id="popTitle"></h4><p class="meta" id="popMeta"></p><div class="swap" id="popSwap"></div><p class="why" id="popWhy"></p>
+ <div class="row"><button class="btn small primary" id="popUndo">Undo this change</button><button class="btn small" id="popClose">Close</button></div>
+</div>
+<div class="toast" id="toast" hidden></div>
+
+<button class="notes-toggle" id="notesToggle" hidden>Design notes</button>
+<aside class="notes" id="notes" aria-label="Design notes">
+ <h2>Design notes <button class="btn small" id="notesClose">Hide</button></h2>
+ <ol>
+  <li><span class="pin">1</span><span><b>Compare is a document mode.</b> It sits beside Review, Edit, and Preview, with a count of changes, and opens with C. The Changes view leaves the navigation, which drops to five views.</span></li>
+  <li><span class="pin">2</span><span><b>Compared with the original text.</b> The baseline is the document as opened, pasted, or loaded as the sample; text typed from scratch is compared with the text at its first review. Compare reads the text itself, not a log, so edits typed in Edit mode appear too, in purple with a dashed underline.</span></li>
+  <li><span class="pin">3</span><span><b>Click a change.</b> A card shows the rule name and ID, how it was approved (one-click, Accept all, draft, or rewrite), and <b>Undo this change</b>. Undo works for any approved change that no later change or typed edit overlaps; otherwise the card says why. Typed edits offer <b>Restore original text</b>. Undoing reruns the review. ⌘Z and the toast's Undo still undo the last approval.</span></li>
+  <li><span class="pin">4</span><span><b>Move through changes.</b> Use the arrows or N and Shift+N. <b>Changed lines only</b> hides unchanged lines. <b>Side by side</b> shows the original and current text in two columns.</span></li>
+  <li><span class="pin">5</span><span><b>Export.</b> The JSON change log export is removed: the app keeps no records. Export review copy and Word tracked changes stay. For Word imports, typed edits still cannot become tracked changes; Compare shows the writer which edits those are.</span></li>
+  <li><span class="pin">6</span><span><b>Try it.</b> Click a highlighted change, undo one, switch to Side by side, and select Changed lines only.</span></li>
+ </ol>
+</aside>
+
+<script>
+// Mockup behavior only. Each line is a list of text runs and changes {n, del, ins}.
+const changes={
+ 1:{rule:'multicloud',id:'MSWSG-WORD-0117',authority:'Microsoft',how:'One-click accept',why:'Use multicloud as one word, without a hyphen.'},
+ 2:{rule:'Heading periods',id:'MSWSG-RULE-0017',authority:'Microsoft',how:'Accept all',why:'Don’t end headings with a period.'},
+ 3:{rule:'Concise wording',id:'MSWSG-RULE-0008',authority:'Microsoft',how:'Accept all',why:'Use to instead of in order to.'},
+ 4:{rule:'website',id:'MSWSG-WORD-0142',authority:'Microsoft',how:'Accept all',why:'Use website, one word.'},
+ 5:{rule:'Period spacing',id:'MSWSG-RULE-0016',authority:'Microsoft',how:'Accept all',why:'Use one space after a period.'},
+ 6:{rule:'Click a control',id:'ORG-001',authority:'Organization',how:'Accept all',why:'Use click for a single button.'},
+ 7:{rule:'Choose one option',id:'ORG-002',authority:'Organization',how:'Accept all',why:'Use choose when the reader picks one of several options.'},
+ 8:{typed:true},
+ 9:{rule:'Table introduction punctuation',id:'MSWSG-RULE-0029',authority:'Microsoft',how:'Accept all',why:'End a table introduction with a period.'},
+ 10:{rule:'Header punctuation',id:'MSWSG-RULE-0052',authority:'Microsoft',how:'Accept all',why:'Don’t use ending punctuation in table headers.'},
+ 11:{rule:'Click a control',id:'ORG-001',authority:'Organization',how:'Accept all',why:'Use click, not click on.'},
+ 12:{rule:'Amazon Web Services (AWS) terminology',id:'ORG-007',authority:'Organization',how:'Accept all',why:'Use Amazon EC2 on first mention.'},
+ 13:{rule:'VMware terminology',id:'ORG-010',authority:'Organization',how:'Accept all',why:'Use the VMware capitalization.'},
+ 14:{rule:'real-time monitoring',id:'MSWSG-WORD-0161',authority:'Microsoft',how:'Accept all',why:'Hyphenate real-time before a noun.'},
+ 15:{rule:'on-premises',id:'MSWSG-WORD-0119',authority:'Microsoft',how:'Accept all',why:'Use on-premises, not on-premise.'},
+ 16:{rule:'will time out',id:'MSWSG-WORD-0163',authority:'Microsoft',how:'Accept all',why:'Use time out as a verb.'}
+};
+const C=(n,del,ins)=>({n,del,ins});
+const doc=[
+ ['# Configure a ',C(1,'multi-cloud','multicloud'),' migration',C(2,'.','')],
+ [''],
+ [C(3,'In order to','To'),' start, open the ',C(4,'web site','website'),'.',C(5,'  ',' '),C(6,'Select','Click'),' **Save**.'],
+ ['In the Region list, ',C(7,'select','choose'),' **West**.'],
+ ['Select the text',C(8,' to copy it.',', and then press Ctrl+C.')],
+ [''],
+ ['The following table lists the migration statuses',C(9,':','.')],
+ [''],
+ ['| Status',C(10,'…',''),' | Action |'],
+ ['| --- | --- |'],
+ ['| Ready | ',C(11,'Click on','Click'),' **Start**. |'],
+ ['| Pending | — |'],
+ [''],
+ ['Use ',C(12,'AWS EC2','Amazon EC2'),' and ',C(13,'VMWare','VMware'),' for this example.'],
+ ['Enable ',C(14,'real time monitoring','real-time monitoring'),' for the ',C(15,'on-premise','on-premises'),' server.'],
+ ['The request ',C(16,'will timeout','will time out'),' after 60 seconds.'],
+ [''],
+ ['```sh',{code:1}],
+ ['echo "AWS EC2 and multi-cloud"',{code:1}],
+ ['```',{code:1}],
+ [''],
+ ['Keep `SAAS` and [this link](https://example.org/SAAS) intact.'],
+ ['']
+];
+const undone=new Set();let layout='inline',only=false,cur=0;
+const esc=s=>s.replace(/&/g,'&amp;').replace(/</g,'&lt;');
+const show=s=>esc(s).replace(/ {2,}/g,m=>'<span class=ws>'+'·'.repeat(m.length)+'</span>')||'';
+const isChange=x=>x&&typeof x==='object'&&x.n;
+const live=x=>isChange(x)&&!undone.has(x.n);
+function runs(line,mode){ // mode: inline | before | after
+ return line.filter(x=>!(x&&x.code)).map(x=>{
+  if(!isChange(x))return esc(x);
+  if(undone.has(x.n))return esc(x.del);
+  const cls='chg'+(changes[x.n].typed?' typed':'');
+  const d=x.del?'<del>'+show(x.del)+'</del>':'',i=x.ins?'<ins>'+show(x.ins)+'</ins>':'';
+  return '<span class="'+cls+'" data-n="'+x.n+'" tabindex="0" role="button" aria-label="Change '+x.n+'">'+(mode==='before'?d||'<del>∅</del>':mode==='after'?i||'<ins>∅</ins>':d+i)+'</span>';
+ }).join('');
+}
+function lineHtml(line,i,mode){
+ const changed=line.some(live),code=line.some(x=>x&&x.code);
+ return '<div class="ln'+(changed?' changed':'')+(code?' code':'')+'" data-line="'+(i+1)+'"><i>'+(i+1)+'</i><span>'+(runs(line,mode)||'&nbsp;')+'</span></div>';
+}
+function body(mode){
+ let out='',skipped=0;
+ doc.forEach((line,i)=>{
+  if(only&&!line.some(live)){skipped++;return}
+  if(skipped){out+='<div class="ln gap"><i></i><span>⋯ '+skipped+' unchanged '+(skipped===1?'line':'lines')+'</span></div>';skipped=0}
+  out+=lineHtml(line,i,mode);
+ });
+ if(skipped)out+='<div class="ln gap"><i></i><span>⋯ '+skipped+' unchanged '+(skipped===1?'line':'lines')+'</span></div>';
+ return out;
+}
+function render(){
+ const d=document.getElementById('diff');
+ d.innerHTML=layout==='inline'?body('inline'):'<div class=side><div class=col><h3>Original</h3>'+body('before')+'</div><div class=col><h3>Current</h3>'+body('after')+'</div></div>';
+ const all=Object.keys(changes).map(Number).filter(n=>!undone.has(n)),typed=all.filter(n=>changes[n].typed).length;
+ document.getElementById('summary').textContent=all.length+' '+(all.length===1?'change':'changes');
+ document.getElementById('breakdown').textContent='· '+(all.length-typed)+' approved · '+typed+' typed';
+ document.getElementById('modeCount').textContent=all.length;
+ cur=Math.min(cur,all.length-1);document.getElementById('pos').textContent=all.length?'Change '+(cur+1)+' of '+all.length:'No changes';
+}
+function liveList(){return Object.keys(changes).map(Number).filter(n=>!undone.has(n))}
+function focusChange(k){
+ const list=liveList();if(!list.length)return;cur=(k+list.length)%list.length;render();
+ const el=document.querySelector('.chg[data-n="'+list[cur]+'"]');if(el){el.classList.add('active');el.scrollIntoView({block:'center',behavior:'smooth'})}
+}
+const pop=document.getElementById('pop');let popN=null;
+function openPop(el){
+ const n=Number(el.dataset.n),c=changes[n],x=doc.flat().find(y=>isChange(y)&&y.n===n);popN=n;
+ document.getElementById('popTitle').textContent=c.typed?'Typed edit':c.rule;
+ document.getElementById('popMeta').textContent=c.typed?'Typed in Edit mode · not linked to a rule':c.id+' · '+c.authority+' · Approved with '+c.how;
+ document.getElementById('popSwap').innerHTML='<del>'+(show(x.del)||'∅')+'</del> → <ins>'+(show(x.ins)||'[removed]')+'</ins>';
+ document.getElementById('popWhy').textContent=c.typed?'Typed edits are not part of Word tracked changes. Restoring the original text replaces your typing.':c.why;
+ document.getElementById('popUndo').textContent=c.typed?'Restore original text':'Undo this change';
+ const r=el.getBoundingClientRect();pop.style.left=Math.min(r.left,innerWidth-350)+'px';pop.style.top=(r.bottom+8)+'px';pop.hidden=false;
+ document.getElementById('popUndo').focus();
+}
+document.getElementById('diff').addEventListener('click',e=>{const el=e.target.closest('.chg');if(el)openPop(el)});
+document.getElementById('diff').addEventListener('keydown',e=>{const el=e.target.closest('.chg');if(el&&(e.key==='Enter'||e.key===' ')){e.preventDefault();openPop(el)}});
+document.getElementById('popClose').onclick=()=>{pop.hidden=true};
+document.getElementById('popUndo').onclick=()=>{
+ undone.add(popN);pop.hidden=true;render();
+ const t=document.getElementById('toast');t.textContent=(changes[popN].typed?'Original text restored.':'Change undone. Findings refreshed.');t.hidden=false;setTimeout(()=>t.hidden=true,2500);
+};
+document.getElementById('inline').onclick=()=>{layout='inline';document.getElementById('inline').setAttribute('aria-pressed','true');document.getElementById('side').setAttribute('aria-pressed','false');render()};
+document.getElementById('side').onclick=()=>{layout='side';document.getElementById('side').setAttribute('aria-pressed','true');document.getElementById('inline').setAttribute('aria-pressed','false');render()};
+document.getElementById('only').onchange=e=>{only=e.target.checked;render()};
+document.getElementById('next').onclick=()=>focusChange(cur+1);
+document.getElementById('prev').onclick=()=>focusChange(cur-1);
+document.addEventListener('keydown',e=>{if(e.target.matches('input,textarea'))return;if(e.key==='n')focusChange(cur+1);if(e.key==='N')focusChange(cur-1);if(e.key==='Escape')pop.hidden=true});
+document.addEventListener('click',e=>{if(!pop.hidden&&!pop.contains(e.target)&&!e.target.closest('.chg'))pop.hidden=true});
+document.getElementById('theme').onclick=()=>document.documentElement.dataset.theme=document.documentElement.dataset.theme==='dark'?'':'dark';
+document.getElementById('notesClose').onclick=()=>{document.getElementById('notes').hidden=true;document.getElementById('notesToggle').hidden=false};
+document.getElementById('notesToggle').onclick=()=>{document.getElementById('notes').hidden=false;document.getElementById('notesToggle').hidden=true};
+render();
+</script>
+</body>
+</html>

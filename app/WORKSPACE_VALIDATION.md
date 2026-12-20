@@ -1,0 +1,424 @@
+# Workspace refresh and cleanup validation
+
+The project owner requested a more attractive, user-friendly UI and a simpler project folder after Phase 8. Phase 9 has not started. Review detection, approved conventions, profile behavior, source protection, and optional AI behavior are unchanged.
+
+## Interface changes
+
+- Added a navy workspace navigation rail, clearer typography, consistent spacing, and source/findings panels with an explicit review action.
+- Grouped secondary tools behind expandable sections and moved rule counts into an expandable summary below the workspace. Counts remain distinct from the number of findings.
+- Added finding search by wording, rule, title, origin, and suggestion, combined with existing filters. Search changes the visible cards only; exports retain all findings.
+- Added source/sample labeling, refresh feedback, keyboard hints, visible focus styles, a skip link, tool focus after navigation, reduced-motion support, and responsive navigation.
+- Retained explicit previews and writer approval. Search preserves the correct finding-to-source mapping.
+- Added names to dynamic assessment and layout controls and disabled irrelevant autofill on profile and reviewer name fields.
+
+ui.css and workspace-ui.js are editable sources embedded by compile.py. The HTML remains a single offline file without external fonts or assets.
+
+## Actual Chrome observations
+
+Validated on December 19, 2026, on macOS 27.2.1 with installed Chrome 159.0.8154.110. OS and Chrome versions were checked from local system/application metadata. Opened a new Chrome tab and navigated to the local app/mswsg-reviewer.html through the address bar. Existing unrelated tabs were retained. Only the supplied sample was used; no content was sent to a service.
+
+| Check | Observed result |
+|---|---|
+| Startup | Ready, visible source sample, and 17 findings. |
+| Desktop display | Inspected screenshots of the initial design and final layout. The navigation, options, source editor, finding search, highlighted quotations, and review-change controls remain visible with consistent spacing. Moving rule counts below the workspace brought more source text into view. |
+| Search | Entered VMWare. The heading remained 17 findings; the visible count became 1 shown and displayed VMware terminology. |
+| Clear | Clear restored all 17 visible findings. |
+| Navigation | Context review opened the contextual panel and moved keyboard focus to it. Source text and finding count remained unchanged. |
+| Reload | Reloaded the rebuilt layout and observed Ready and 17 findings. |
+| Console | DevTools reported 0 messages in console. Its separate Issues panel reported three unnamed form controls and one missing autocomplete attribute. Names and autocomplete metadata were added after this observation; the resulting Issues count was not independently rechecked. |
+| Narrow layout | Used Chrome's Responsive device toolbar at 400 × 714 CSS pixels. Inspected screenshots of the top navigation/options and expanded contextual tool. The navigation scrolls horizontally, controls wrap, the source and findings stack, and the inspected panel text remains within the viewport. |
+| Restoration | Disabled device emulation and closed DevTools. A final screenshot confirmed the desktop workspace was restored. |
+
+Native automation initially reported an application-change error and later timed out, resetting its kernel. A fresh app binding and exposed window-raise action allowed the final visual, search, navigation, console, and responsive checks to complete. These failures are tooling observations, not evidence of an application error.
+
+The final form-name/autofill changes affect metadata and passed automated checks; they were not separately rechecked in Chrome. No new desktop Word-export acceptance, actual import/export download acceptance, or complete accessibility audit was performed in this UI pass. The existing import, correction, profile, and Word workflows passed the automated suites. Historical Phase 6–8 browser evidence is preserved under archive/history and is not presented as a new acceptance run.
+
+## Automated verification
+
+The final [verification log](evidence/verify-workspace.txt) records a passing python3 verify.py run:
+
+- 735 rule cases and 403 overlapping regression examples.
+- All 245 rule IDs verified.
+- Existing context simulation, DOCX import, and 19 Markdown scenarios.
+- Strict standalone startup and UI events, including initial Ready and 17 findings.
+- 17 correction/rewrite scenarios and writer UI workflow checks.
+- 18 Word package/export scenarios and Word UI checks.
+- 30 contextual scenarios and contextual UI checks.
+- 43 organization-profile scenarios and profile UI checks.
+- New workspace checks for navigation, search, combined filters, correct approval mapping after search, complete export scope, query escaping, refresh feedback, and startup.
+
+The temporary build reproduced inventory.json, mswsg-reviewer.html, and mswsg-reviewer.zip byte for byte. The portable ZIP passed integrity checks, contains the HTML and both parser licenses, and embeds the exact standalone HTML.
+
+## Cleanup and preservation
+
+The active app folder now has one current HTML/ZIP pair with stable names. Moved 37 superseded releases, migration/startup compatibility tools, an obsolete optional browser smoke script, unused generated reports, and historical validation/evidence files to archive/history. No archived file was overwritten. Three small guide/example snapshots retain valid references from historical validation documents. Disposable Finder metadata was removed from the active root/app folders and ignored for future work.
+
+The [cleanup manifest](evidence/cleanup.json) lists every move with its SHA-256 value. Verified each moved file unchanged, all 187 pre-existing archive files unchanged, and 23 critical active core/data files unchanged. These include the baseline inventories and source evidence, complete inventory, engine, importer, formats, context/AI logic, profile logic, writer approval logic, Word/ZIP export logic, fixture, case data, and CLI. Parser sources and licenses remain bundled. Historical materials are retained for reference and are outside the active build.
+
+Tests, fixtures, parser libraries/licenses, baseline evidence, optional local AI helper, CLI, build sources, and current usage documentation remain because they support maintained features or verification. Updated build/test defaults and current documentation links to the stable release paths. Historical migration scripts must not be rerun against current sources.
+
+## Workspace refresh release (superseded)
+
+- mswsg-reviewer.html: 941,868 bytes; SHA-256 `3d78ce8d382f21a8fbaa8ad07a4f242d3a9d7a0e74c33a25f9f2ec89e4cb6586`. Preserved as archive/history/mswsg-reviewer-8-workspace.html.
+- mswsg-reviewer.zip: 127,442 bytes; SHA-256 `6b72c37860da2852d81c35166240f89e046ed642265508ed9c5700f359e81aad`. Preserved as archive/history/mswsg-reviewer-8-workspace.zip.
+
+The release contained the full 753-record catalog and all 245 rule IDs. Existing partial-coverage, Word desktop interoperability, and optional live-AI validation limitations remain. Other browsers and operating systems were not tested in this pass.
+
+# Annotated review and views validation
+
+The project owner approved the [annotated review design](../design/annotated-review-mockup.html) and requested a multi-page workspace. Phase 9 has not started. Detection, rules, inventories, profiles, importers, Word export, and the CLI are unchanged. Only ui.html, ui.css, workspace-ui.js, writer-ui.js, workspace-test.cjs, the new review-ui-test.cjs, and verify.py changed.
+
+## Interface changes
+
+- Replaced the expandable tool sections with seven hash-routed views: Review, Context, Changes, Export, AI, Coverage, and Settings. The browser Back and Forward buttons move between views. The HTML remains one offline file.
+- Added an annotated Review mode that underlines each finding by severity, hatches protected and skipped lines, and highlights approved insertions. Underlines and finding rows select each other. Edit mode retains the source field.
+- Replaced finding cards with compact rows, severity chips, a session progress line, and expandable details. Search, filters, severity chips, and Ignore affect only the visible list.
+- Added one-click **Accept** for known literal replacements through the existing approval checks, session **Ignore** and **Ignore rule** with Restore, a change editor beside the findings, confirmations with Undo, keyboard shortcuts, a shortcuts dialog, light and dark themes, and Document and Findings tabs with bottom navigation below 900 pixels.
+- Change-log events record their approval method. Previewed approvals, undo, protection, invalidation, and exports are otherwise unchanged.
+
+## Simulated checks
+
+verify.py ran the complete suite and reproduced inventory.json, mswsg-reviewer.html, and mswsg-reviewer.zip byte for byte. See the [verification log](evidence/verify-annotated-review.txt). The new review-ui-test.cjs adds positive, negative, and exception cases for the changed behavior. These checks run the bundled script in Node.js against simulated controls; they do not establish layout or browser behavior.
+
+## Actual Chrome observations
+
+Observed on December 19, 2026, on macOS 27.2.1 with Chrome 159.0.8154.110 in headless mode. The app was opened with its local file URL, app/mswsg-reviewer.html, and controlled through the Chrome DevTools Protocol with dispatched mouse and keyboard input. Viewports were 1440 × 900 and 500 × 900 CSS pixels, with light and dark color schemes emulated. Only the supplied sample was used, and no content was sent to a service. Screenshots of each state were inspected.
+
+| Check | Observed result |
+|---|---|
+| Startup | Ready, Review mode, 17 findings, 17 underlines, 17 rows, and 0 console errors or warnings. |
+| Underline selection | Selecting the VMWare underline selected the VMWare → VMware row. |
+| Shortcuts | J and K moved the selection. A accepted real time monitoring → real-time monitoring: 16 findings, a highlighted insertion, a confirmation with Undo, and selection moved to the next finding. Command+Z restored 17 findings and the original text. ? opened the shortcuts dialog. |
+| Ignore | I hid a finding: 1 ignored, 16 rows, and 17 findings in the heading. Undo in the confirmation restored it. Ignore rule and the Ignored chip showed and restored ignored rows. |
+| Change editor | With the Major chip selected, Write a fix… opened the change editor for ORG-005 with the original sentence. Approve and apply remained disabled until preview. |
+| Views | Each navigation button showed one view and set its address and page title, for example #export and Export · MSWSG Reviewer. The browser Back button returned to the previous view. |
+| Rewrite selection | A selection in the annotated document mapped to the exact review-copy text: request will timeout after 60 seconds. |
+| Exports | Downloaded CSV and JSON each contained 17 findings while one finding was ignored. |
+| Themes | Light and dark screenshots were inspected for the Review and Context views. |
+| Narrow layout | At 500 pixels, the page did not scroll horizontally. Bottom navigation, Document and Findings tabs, and all toolbar options were available. Selecting an underline opened the Findings tab with the selected finding visible. |
+| Reload | Reload returned to Ready, Review mode, and 17 findings. |
+
+The browser checks found and fixed four display defects before release: the Findings tab did not scroll to a finding selected from the document, the Audience and Cloud options were hidden below 900 pixels, spaces were marked in multiword suggestions, and the startup status used excessive space.
+
+Not tested: a visible desktop Chrome window opened from Finder, the 400-pixel viewport (headless Chrome enforces a 500-pixel minimum), other browsers, a screen reader, Word or advanced.md imports in the browser, and Microsoft Word desktop. The automated suites cover the import and Word workflows.
+
+## Markdown preview validation
+
+Added on December 19, 2026, at the project owner's request. Only preview.js, ui.html, ui.css, workspace-ui.js, writer-ui.js, compile.py, review-ui-test.cjs, the new preview-test.cjs, and verify.py changed. verify.py passed with 22 preview scenarios and the new Preview UI checks. See the [verification log](evidence/verify-annotated-review.txt).
+
+Observed with the same headless Chrome 159.0.8154.110 setup on macOS 27.2.1, using the local file URL and the Chrome DevTools Protocol. Screenshots were inspected.
+
+| Check | Observed result |
+|---|---|
+| Sample | Preview showed the heading, paragraphs, 3 bold labels, the table, the code block, and inline code in light and dark themes. The findings list was unchanged and the legend was hidden outside Review mode. |
+| Untrusted content | A pasted document with a script tag, an image with an onerror attribute, a javascript: link, a remote image, an MDX component, and an iframe rendered no script, image, or iframe elements and no event attributes. A test flag set by the script and handlers remained unset. Only the https link was active. |
+| Network | No requests other than file, data, and blob URLs were observed during the session. |
+| Inert link | Clicking the javascript: link did not run code or navigate. |
+| Layout | At 1440 and 1100 pixels, the toolbar and document header each used one row. At 500 pixels, the page did not scroll horizontally. |
+| Regression | The full review scenario and the relocated Load sample button behaved as before, with 0 console errors. |
+
+Not tested: a visible desktop window, other browsers, a screen reader, and Preview of imported Word or MDX files in the browser. The automated suites cover plain-text Preview.
+
+## Accept all validation
+
+Added on December 20, 2026, at the project owner's request. Only ui.html, ui.css, workspace-ui.js, writer-ui.js, the new bulk-ui-test.cjs, and verify.py changed. verify.py passed, including bulk-ui-test.cjs. See the [verification log](evidence/verify-annotated-review.txt).
+
+Observed with headless Chrome 159.0.8154.110 on macOS 27.2.1, using the local file URL and the Chrome DevTools Protocol with dispatched mouse and keyboard input. Screenshots were inspected.
+
+| Check | Observed result |
+|---|---|
+| Button and checklist | Accept all (15) opened a checklist of 15 changes. The summary reported 2 findings that need judgment. |
+| Selection | Clearing one change showed Apply 14 changes. Esc closed the dialog with no source change. Shift+A reopened it with all 15 selected. |
+| Apply | Applying left 2 findings (ORG-005 and MSWSG-RULE-0043), showed 13 highlighted insertions and 2 removals, and kept the code block and inline code unchanged. The confirmation read Applied 15 changes. |
+| Undo | Undo in the confirmation restored 17 findings and the original text. |
+| Narrow layout | At 500 pixels, the dialog fit within the viewport. |
+| Console | 0 errors or warnings. |
+
+The Word fixture gave the expected result in automated checks: 8 changes applied, tracked export refused because 3 edits touch fields or mixed formatting, and comment-only export available. Not tested in Chrome: Word files, a visible desktop window, other browsers, and a screen reader.
+
+## Copy, Paste, and Clear validation
+
+Added on December 20, 2026, at the project owner's request. Only ui.html, ui.css, workspace-ui.js, the new clipboard-ui-test.cjs, and verify.py changed. verify.py passed, including clipboard-ui-test.cjs. See the [verification log](evidence/verify-annotated-review.txt).
+
+Observed with headless Chrome 159.0.8154.110 on macOS 27.2.1, using the local file URL and the Chrome DevTools Protocol with dispatched mouse input and clipboard permission granted. Screenshots were inspected.
+
+| Check | Observed result |
+|---|---|
+| Copy | After one Accept, Copy showed Copied 92 words with 1 approved change. The clipboard matched the 538-character review copy. |
+| Paste | Paste over the edited copy asked for confirmation, then replaced the copy with 2 lines from the clipboard and showed 3 findings in Review mode. |
+| Clear | Clear asked for confirmation, then showed an empty Edit view, the Findings heading, and unavailable Copy and Clear buttons. |
+| Header layout | The document header used one row at 1440, 1300, and 1100 pixels in Review, Edit, and Preview modes, and wrapped at 1000 and 500 pixels. Below 1500 pixels, Rewrite selection shows Rewrite. Light and dark themes were checked. |
+| Console | 0 errors or warnings and no network requests. |
+
+The blocked clipboard fallbacks are covered only by simulated checks. Not tested: a visible desktop window, a browser prompt for clipboard permission, other browsers, and a screen reader.
+
+## Top bar color validation
+
+Added on December 20, 2026, at the project owner's request because the top bar was hard to distinguish from the content. Only ui.css changed. verify.py passed.
+
+Observed with headless Chrome 159.0.8154.110 on macOS 27.2.1, using the local file URL and the Chrome DevTools Protocol. Screenshots were inspected.
+
+| Check | Observed result |
+|---|---|
+| Light theme | The toolbar background was rgb(16, 44, 67), matching the navigation rail, with light text in the document label and the Profile, Audience, and Cloud selectors. |
+| Dark theme | The toolbar background was rgb(29, 60, 88), distinct from the rail and the page. |
+| Layout | The toolbar stayed on one row at 1440 and 1100 pixels and wrapped at 500 pixels, as before. |
+| Console | 0 errors or warnings. |
+
+Not tested: open native menus, a visible desktop window, other browsers, and Windows high-contrast mode.
+
+## Rename validation
+
+Added on December 20, 2026, at the project owner's request. The application is now Doc Style Lens. The previous current release, mswsg-reviewer.html (SHA-256 `b10a5067…`) and mswsg-reviewer.zip (SHA-256 `414bc235…`), was moved unchanged to archive/history as mswsg-reviewer-9-before-rename.html and .zip. verify.py passed with the new output names. Rule IDs and review results are unchanged.
+
+Observed with headless Chrome 159.0.8154.110 on macOS 27.2.1, using the local file URL and the Chrome DevTools Protocol. The page title read Document review · Doc Style Lens and changed to Export · Doc Style Lens in the Export view. The home link was named Doc Style Lens home, the navigation rail showed the lens icon, and the default Word reviewer name was Doc Style Lens. The console showed 0 errors or warnings. Not tested: a visible desktop window and other browsers.
+
+## Top bar product name validation
+
+Added on December 20, 2026, at the project owner's request so users can identify the tool. Only ui.html and ui.css changed. verify.py passed.
+
+Observed with headless Chrome 159.0.8154.110 on macOS 27.2.1, using the local file URL and the Chrome DevTools Protocol. Screenshots were inspected. The wordmark Doc Style Lens appeared at the left of the top bar in light and dark themes. The bar used one row at 1440, 1250, and 1100 pixels and wrapped at 1000 pixels, as before. At 700 and 500 pixels, the wordmark showed the lens icon; at 500 pixels it occupied its own first row. The console showed 0 errors or warnings. Not tested: a visible desktop window and other browsers.
+
+## Top bar and document header redesign validation
+
+Added on December 20, 2026, after a UI and UX audit requested by the project owner. See [the audit](../design/UX_AUDIT.md). Only ui.html, ui.css, workspace-ui.js, the new topbar-ui-test.cjs, and verify.py changed. verify.py passed, including topbar-ui-test.cjs.
+
+Observed with headless Chrome 159.0.8154.110 on macOS 27.2.1, using the local file URL and the Chrome DevTools Protocol with dispatched mouse and keyboard input. Screenshots were inspected.
+
+| Check | Observed result |
+|---|---|
+| Review settings | The button read Software documentation · Technical · All clouds. Clicking it opened the panel, set aria-expanded to true, and moved focus to Profile. Changing Cloud provider to AWS updated the summary and highlighted Review content. Esc closed the panel and returned focus to the button. |
+| Document menu | The menu next to Open file listed Paste text from clipboard, Load sample document, and Clear document. A click outside closed it. Load sample document closed the menu and loaded the sample. |
+| Review content | It was a secondary button after startup, became primary after a settings change, and returned to secondary after review. |
+| Layout | The top bar and the document header each used one row at 1440, 1250, 1100, and 1000 pixels. At 500 pixels, the settings panel stayed within the viewport (12 to 312 pixels). Light and dark themes were checked. |
+| Console | 0 errors or warnings. |
+
+Not tested: a visible desktop window, other browsers, a screen reader, and Windows high-contrast mode.
+
+## Suggested drafts validation
+
+Added on December 20, 2026, at the project owner's request: Write a fix findings should suggest improved content. Only ui.html, ui.css, workspace-ui.js, writer-ui.js, compile.py, the new drafts.js and drafts-test.cjs, the updated ui-test.js, writer-test.cjs, and review-ui-test.cjs, and verify.py changed. verify.py passed, including drafts-test.cjs. Across the rule test cases, 178 of the 225 rules without a fixed replacement produce a draft.
+
+Observed with headless Chrome 159.0.8154.110 on macOS 27.2.1, using the local file URL and the Chrome DevTools Protocol with dispatched mouse input.
+
+| Check | Observed result |
+|---|---|
+| Finding card | After Accept all left 2 findings, selecting List and table introductions showed Suggested draft: Use the following table to find the action for each migration status. The action read Review draft…. |
+| Change editor | Review draft… filled the replacement, showed the preview under After approval, and enabled Approve and apply. The panel offered two wordings and Start from the original text. Approving changed line 7 and left 1 finding. |
+| Missing value | The draft was \| Pending \| Not applicable \|. Choosing None updated the replacement and the preview. Start from the original text restored the original row and disabled Approve and apply. |
+| Heading | One remaining finding read 1 finding. |
+| Console | 0 errors or warnings. |
+
+The editorial quality of each draft is a judgment for the writer; the drafts are rule-based proposals, not verified content. Not tested: a visible desktop window, other browsers, and a screen reader.
+
+## Document panel scrolling validation
+
+Added on December 20, 2026, at the project owner's request. Only ui.css changed. verify.py passed.
+
+Observed with headless Chrome 159.0.8154.110 on macOS 27.2.1 at 1440 by 900 pixels, using the local file URL and the Chrome DevTools Protocol with dispatched mouse-wheel input on a 191-line document with 136 findings.
+
+| Check | Observed result |
+|---|---|
+| Review and Preview | Scrolling moved only the document panel (2,500 and 2,939 pixels). The mode switch stayed at 69 pixels from the top, the legend stayed visible, and the page did not scroll. |
+| Edit | The text box scrolled on its own (4,257 pixels), with the header and footer in place. |
+| Finding selection | Selecting the last finding scrolled the document panel to its underline, which was in view. |
+| Change editor | The editor fit within the findings panel, and the list kept 185 pixels. |
+| Narrow layout | At 500 pixels, the page scrolled as before. |
+| Console | 0 errors or warnings. |
+
+Not tested: a visible desktop window, trackpad momentum scrolling, other browsers, and a screen reader.
+
+## Document action icons validation
+
+Added on December 20, 2026, at the project owner's request. Only ui.html, ui.css, workspace-ui.js, and topbar-ui-test.cjs changed. verify.py passed.
+
+Observed with headless Chrome 159.0.8154.110 on macOS 27.2.1, using the local file URL and the Chrome DevTools Protocol with dispatched mouse input and clipboard permission granted.
+
+| Check | Observed result |
+|---|---|
+| Order | The header read Review, Edit, Preview, Rewrite selection, Open file, Load sample document, Paste text from clipboard, Copy text, Clear document, and Review content. |
+| Actions | Open file opened the file chooser. Copy text reported Copied 92 words with 1 approved change. Clear document emptied the text after confirmation and disabled Copy text. Load sample document restored 17 findings. Paste text from clipboard reviewed the pasted text. |
+| Layout | The document header used one row at 1440, 1250, and 1100 pixels and two rows at 1000 and 500 pixels. The top bar used one row from 1000 pixels up. |
+| Console | 0 errors or warnings. |
+
+Not tested: a visible desktop window, other browsers, and a screen reader.
+
+## Export icon validation
+
+Added on December 20, 2026, at the project owner's request. Only ui.html, ui.css, and topbar-ui-test.cjs changed. verify.py passed.
+
+Observed with headless Chrome 159.0.8154.110 on macOS 27.2.1, using the local file URL and the Chrome DevTools Protocol. The top bar no longer contained Export. The Export icon in the document header opened #export with the title Export · Doc Style Lens, and the browser Back button returned to the review. The document header used one row at 1440, 1250, and 1100 pixels and two rows at 1000 and 500 pixels. The console showed 0 errors or warnings. Not tested: a visible desktop window, other browsers, and a screen reader.
+
+## Context checks with every review, and context drafts
+
+Simulated checks: editorial-ui-test.cjs covers automatic context with every review, a document without context patterns, the Settings toggle off with the manual Run context checks button, and the existing assessments, exports, approval, undo, and Word invalidation. drafts-test.cjs adds positive, negative, and exception cases for the four context drafts and the change editor flow, including a draft that covers a continuation line and undo. python3 verify.py passed; the log is in evidence/verify-annotated-review.txt.
+
+Actual browser observations: headless Chrome 159.0.8154.110 on macOS, opened through the file URL at 1440 × 900 pixels. After context-sample.md was pasted and Review content was clicked, the Findings list showed 5 findings, 4 labeled Context pattern, without opening the Context view. The Ln 12 card showed a suggested draft with two numbered steps. Review draft… showed both source lines under Before, the split-step draft in the replacement, and its note. Approving it replaced lines 12 and 13 with the two steps. The Context view reported the context findings and hid Run context checks. No console errors or network requests occurred.
+
+Editorial judgment: the drafts are starting points. Removing an introduction or a repeated step is not right when it carries a prerequisite or a required repetition; the notes say so. Following steps are not renumbered automatically.
+
+## Sign-off tab replaces the Context view
+
+Simulated checks: editorial-test.cjs adds passage, hint, and patterns-off scenarios (34 scenarios). editorial-ui-test.cjs covers the 7-question sign-off at startup, linked passages and selection, the Not applicable hint, answers, counts and badge, JSON and CSV contents, persistence when passages only move (negative), the changed-text flag and Still accurate (positive), filters, approval and undo, removing an answer, the Settings toggle off with the manual run, Microsoft-only questions, clearing on document load, and Word summary and Needs revision comments. workspace-test.cjs confirms that the Context view is gone and #context opens the Sign-off tab. writer-test.cjs expects the added sign-off summary comment. python3 verify.py passed; the log is in evidence/verify-annotated-review.txt.
+
+Actual browser observations: headless Chrome 159.0.8154.110 on macOS, opened through the file URL. At 1440 × 900 pixels, the rail showed Review, Changes, Export, AI, Coverage, and Settings, with a badge of 7 on Review. After context-sample.md was reviewed, the Sign-off tab showed 0 of 7. Clicking the Ln 12–13 passage of Completion behavior highlighted lines 12 and 13. Answering Needs revision with a note changed the count to 1 of 7 and the badge to 6. After "click Save" was changed and the text reviewed again, the answer was kept and marked "Text changed since you answered (Ln 12)", with the earlier text; the count was 0 of 7 with 1 to recheck. Still accurate restored 1 of 7. The Left Arrow key moved between the panel tabs. #context opened the Review view on the Sign-off tab. Coverage listed the four context checks. Light and dark screenshots were inspected. At 800 pixels, the Sign-off tab appeared inside the Findings pane, and a passage click switched to the Document pane with the line highlighted. No console errors or network requests occurred.
+
+Editorial judgment: passage links are structural heuristics. They point the writer to likely places to check; they do not limit what the writer should read.
+
+## Sign off all
+
+Simulated checks: editorial-ui-test.cjs covers the dialog proposals (a flagged Needs revision answer is confirmed, and answered questions are excluded), clearing one question, the shared evidence note, the Sign off all method in JSON, an individual answer clearing that method, Undo restoring earlier answers and the changed-text flag, Not applicable proposals for questions with hints, the unavailable button when every question is answered, and an empty selection. python3 verify.py passed; the log is in evidence/verify-annotated-review.txt.
+
+Actual browser observations: headless Chrome 159.0.8154.110 on macOS, opened through the file URL at 1440 × 900 pixels, with context-sample.md reviewed. Sign off all… appeared beside the sign-off summary. The dialog listed 7 questions, with Table meaning proposed as Not applicable ("No tables found in this document") and the others as Verified, with linked passage counts. Signing off showed 7 of 7, hid the badge, and showed a toast with Undo. Undo returned to 0 of 7. Escape closed the dialog. No console errors or network requests occurred.
+
+Editorial judgment: Sign off all is a convenience for a writer who has already checked the document. The dialog text and the JSON method keep bulk answers distinguishable from individual ones.
+
+## Sign-off removed
+
+Simulated checks: editorial-ui-test.cjs confirms that the Context view, the Sign-off tab, the badge, and the Sign off all dialog are absent, and it covers automatic context checks, Coverage status, drafts, JSON and CSV exports, approval and undo, the Settings toggle with the manual run, profile separation, and Word invalidation. A Word copy has no sign-off comments. workspace-test.cjs confirms that #context opens the Review view. python3 verify.py passed; the log is in evidence/verify-annotated-review.txt.
+
+Actual browser observations: headless Chrome 159.0.8154.110 on macOS, opened through the file URL at 1440 × 900 pixels. The rail showed Review, Changes, Export, AI, Coverage, and Settings, with no badge. After context-sample.md was reviewed, the Findings panel showed 5 findings with no panel tabs. #context opened the Review view. Coverage showed the Context checks card and Rules that need your judgment with 7 items. No console errors or network requests occurred.
+
+## Review copy file name
+
+Simulated checks: writer-test.cjs clears the document, pastes text, exports the review copy, and expects docstylelens-reviewed.md with the pasted text, and no download name that starts with mswsg. Opened files keep their names, for example notes-reviewed.txt. python3 verify.py passed; the log is in evidence/verify-annotated-review.txt. No browser check was needed: the change affects only the download name.
+
+## Compare mode replaces the Changes view
+
+Simulated checks: compare-test.cjs covers the Compare model, rendering, and view, with positive, negative, and exception cases. It undoes 15 Accept all changes one at a time in a different order and checks that the approval history replays to the review copy after each undo and ends at the original sample. It undoes one change in fixture.docx and expects 1 approved change as a tracked revision in the Word copy. The writer, review, bulk, workspace, profiles, context, and draft tests no longer use the removed Changes view, undo button, or change log export. python3 verify.py passed; the log is in evidence/verify-annotated-review.txt.
+
+Actual browser observations: headless Chrome 159.0.8154.110 on macOS, opened through the file URL at 1440 × 900 pixels in the light and dark themes, and at 1100 and 520 pixels wide. The rail showed Review, Export, AI, Coverage, and Settings. After Accept all, Compare showed a count of 15 and "15 changes · 15 approved · 0 typed · compared with the original text", with green insertions and red deletions in both themes, the Compare legend in place of the severity legend, and a sticky toolbar on one row at 1440 pixels. Typed text showed as a purple dashed insertion and "16 changes · 15 approved · 1 typed"; its card showed Typed edit and Restore original text, which restored 15 changes. The card for change 3 showed Concise wording, MSWSG-RULE-0008 · Microsoft · Approved with Accept all, In order to → To, and the rule guidance; Undo this change left 14 changes and the message "Change undone. Findings refreshed." N moved from change 3 to 5, and Shift+N moved back to 4. Side by side showed Original and Current columns without horizontal scrolling, and Changed lines only showed collapsed "1 unchanged line" rows. #changes opened Compare mode. No console errors or network requests occurred. At 520 pixels, the toolbar wrapped to two rows. The page is 532 pixels wide at that width, both before and after Compare opens; the extra 12 pixels come from the visually hidden status element, not from Compare. The C shortcut typed into the text box when Edit mode had focus, as shortcuts are paused in text fields.
+
+## Preview layout in Compare
+
+Simulated checks: compare-test.cjs renders formatted comparisons with the bundled Marked parser. Positive cases confirm headings, bold text, list items, and table cells keep their structure on both sides with each change highlighted inside them, and that the Preview layout opens change cards and supports undo. Negative cases confirm no highlights without changes and that scripts and javascript: links stay inert. Exception cases cover changes that end on a code fence, table delimiter row, or rule; a change inside a link destination; a pure insertion shown as ∅; whitespace-only changes; marker characters already in the text; and plain-text documents. python3 verify.py passed; the log is in evidence/verify-annotated-review.txt.
+
+Actual browser observations: headless Chrome 159.0.8154.110 on macOS, opened through the file URL, after Accept all and a typed edit, at 1440 × 900 pixels in the light and dark themes and at 1100 and 520 pixels wide. Preview was pressed and Changed lines only was disabled. Original and Current each showed one heading, one table, and one code block, rendered as in Preview mode, with all 16 changes highlighted: approved changes in green and red, the typed edit in purple with a dashed underline. No highlight was moved out of a table. The typed change opened its card; N moved from change 8 to 10 with both columns marked; undoing change 2 kept the Preview layout and showed 15 changes. Returning to Inline enabled Changed lines only. The columns were 437 pixels wide at 1440 pixels and 267 pixels at 1100 pixels, without horizontal scrolling; at 520 pixels they stacked. No console errors or network requests occurred.
+
+## Preview is a toggle for every mode
+
+Simulated checks: review-ui-test.cjs confirms that the Preview mode button and the Compare Preview layout button are gone. It turns Preview on in Review and expects formatted text with clickable finding marks, then switches to Edit and expects the split editor with a preview that updates after typing, then to Compare and expects the formatted comparison with the layout options and Changed lines only unavailable. P turns Preview off in any mode, but not while typing. Rewrite selection is refused in Review with Preview and works in Edit; related lines turn Preview off. Scripts, javascript: links, and remote images stay inert. compare-test.cjs uses the toggle for the formatted comparison. python3 verify.py passed; the log is in evidence/verify-annotated-review.txt.
+
+Actual browser observations: headless Chrome 159.0.8154.110 on macOS, opened through the file URL, at 1440 × 900 pixels in the light and dark themes. The mode switch showed Review, Edit, and Compare, followed by the Preview toggle. Review with Preview showed the formatted sample with 18 underline segments for 14 findings; clicking one selected its finding, and J moved the selection. Of the 15 findings underlined in the annotated view, the colon on line 7 was not underlined because it falls inside the longer list-introduction finding. Edit with Preview showed the editor and the preview side by side, 437 pixels each, and the heading updated after typing. Compare with Preview showed the formatted comparison with Side by side and Changed lines only unavailable; P turned Preview off and Compare returned to Inline, and Review then showed the annotated view. No console errors or network requests occurred. The document header was one row at 1600, 1440, and 1250 pixels; at 1100 pixels, Review content moved to a second row. At 1100 pixels the split editor and preview were 267 pixels each; at 700 pixels they stacked.
+
+## Export follows the open file
+
+Simulated checks: writer-test.cjs exports the Word copy in one click and checks the summary, the Added as a comment instead list, that Don't export; let me fix it first downloads nothing, and the not-revised note when tracked changes are off. compare-test.cjs checks that typed edits become tracked insertions and deletions with a Tracked change from the writer comment, that a change undone in Compare is left out, that two typed regions in one edit stay separate from an approved change between them, and that a stale review disables the export. bulk-ui-test.cjs covers the fallback, stop, and tracked-off cases after Accept all. review-ui-test.cjs confirms that reports leave out ignored findings by default (16 JSON findings, 17 CSV rows with the header) and include them, marked as ignored, when Include ignored findings is selected. topbar-ui-test.cjs checks the Export menu, Esc, Reports and options…, Command+S while typing, and that Export rule status is in Coverage.
+
+Actual browser observations: headless Chrome 159.0.8154.110 on macOS, opened through the file URL, at 1440 × 900 pixels in the light and dark themes and at 760 pixels wide. For the sample, the Export view showed the review copy as the main card with Copy text and a slim Word line with Open Word file; the reports note read "Reports contain the 17 findings you haven't ignored." Command+S in the source text box downloaded docstylelens-reviewed.md and showed the toast "Exported docstylelens-reviewed.md."; Chrome did not open its own Save Page dialog. After fixture.docx was opened, the Word copy became the main card with the Markdown copy below it. Export Word copy downloaded fixture-reviewed.docx and showed 0 approved changes tracked, 0 typed edits tracked, and 10 finding comments. After Accept all applied 8 changes, Don't export; let me fix it first downloaded nothing and listed 3 changes with plain-language reasons; Add it as a comment instead exported 5 tracked changes and Added as a comment instead (3). The header Export menu listed Export Word copy with ⌘S, Export review copy, Copy text, and Reports and options…; arrow keys wrapped through the items, and Esc closed the menu and returned focus to the icon. Coverage showed Export rule status. No page had horizontal overflow, console errors, or network requests.
+
+Display fix found in Chrome: the menu items first laid out in one row, because the document header's inline-flex button rule outranked the menu rule. The menu rule now uses the menu ID, and the items show the name above the file name, as in the mockup.
+
+Editorial judgment: in the dark theme, the yellow reason chips in the fallback list are strong but readable.
+
+## Ask AI for a second opinion
+
+Simulated checks: ai-test.cjs covers 9 context scenarios with positive, negative, and exception cases. Protected text becomes placeholders (UI-1, CODE-1, LINK-1) that map back to the source; changed, reordered, or cut placeholders are rejected; and text that already reads UI-1 stays text. IP addresses, host names, keys, secret values, and GUIDs are found and masked only on request, while version numbers, file names, and code spans are not listed. Focus themes limit the rules, and unknown themes are refused. A reason that matches another requested rule marks the suggestion ruleFit uncertain; a matching reason or an unrelated reason does not. Replies wrapped in prose and code fences are read, and each rejection has a plain reason. The AI view checks cover the empty state, section cards, preview highlights, masking, focus chips, the rule search, copy, results, Next section, Review N suggestions, the finding card note, and clearing after an edit. ui-test.js, bulk-ui-test.cjs, editorial-ui-test.cjs, profiles-ui-test.cjs, review-ui-test.cjs, and writer-test.cjs now open the request without the removed Prepare request button.
+
+Actual browser observations: headless Chrome 159.0.8154.110 on macOS, opened through the file URL, with a pasted 21-line text at 1440 × 900 pixels in the light and dark themes and at 760 pixels wide. The AI view showed two section cards, In progress and Not sent. The preview showed URL-1, EMAIL-1, UI-1, and UI-2 as placeholders and highlighted 10.20.4.15 and build01.contoso.local; the box read "2 items may be sensitive". Mask removed 10.20.4.15 from the raw request. Clarity listed 6 rules. Copy request showed "Copied. Paste it into your approved AI chat, then paste the reply below.", marked steps 1 and 2 done, and set the card to Copied. A reply wrapped in a sentence and a code fence added 2 suggestions; the summary showed AI-assigned rule, "Rule may not fit: the reason sounds like When the implied actor is ambiguous", and "Line 5: the quoted text “select the West region” isn’t on line 5." The card changed to Reply added (2). Review 2 suggestions opened Review with the AI suggestion card, which named the rule chosen by the AI. No page had horizontal overflow, console errors, or network requests.
+
+Editorial judgment: the request counts include "0 read-only context lines" for the first section; it is accurate but could be hidden in a later change.
+
+## Coverage shows what was checked
+
+Simulated checks: coverage-ui-test.cjs covers the empty state; the plain answer for the sample (245 rules, 16 with 17 findings, 199 with none, 3 that need input, and 27 that don't apply) and the AI line; Check these yourself with table items for the sample and step items for context-sample.md; the note that names hidden items; Useful introductions hidden in Microsoft-only mode; the rule table with 245 rows, group filters, search, plain reasons, guidance links, high-confidence order, and findings links that open Review filtered to the rule; plain context-check results; Not reviewed with fenced code and inline code lines; table layout answers that rerun the review; and consistency, so a rule in the checklist is never marked Doesn't apply. ui-test.js and editorial-ui-test.cjs now assert the new text.
+
+Actual browser observations: headless Chrome 159.0.8154.110 on macOS, opened through the file URL, with the sample at 1440 × 900 pixels in the light and dark themes and at 760 pixels wide. Coverage read "245 rules checked · 16 rules found 17 issues · 199 found nothing · 30 not checked: 3 need your input, 27 don’t apply". Check these yourself listed Table layout, Table meaning, Actors and timing, and Useful introductions, and named the four step checks that weren't shown. Clicking Yes for column widths reran the review, changed the answer to 2 need your input, and kept focus on the answer. Found issues showed 16 rules. The findings link for Period spacing opened Review with the search MSWSG-RULE-0016. Show under Not reviewed highlighted lines 18 to 20. No page had console errors or network requests.
+
+Display fixes found in Chrome: the hidden radio inputs made the page 16 pixels wider than the window; they now sit inside their labels, and the page has no horizontal overflow. Answer controls with fewer choices are right-aligned.
+
+## Settings in one place
+
+Simulated checks: profiles-ui-test.cjs was rewritten for the new Settings view. It checks the Reviewing as summary and the ten conventions with their guidance, examples, IDs, and findings counts. After a review, turning off ORG-001 keeps the findings and shows the Settings changed banner. It also disables the CSV, JSON, and rule status exports and clears a prepared change and the AI request. A JSON export attempt downloads nothing, and Re-run review applies the change and records the profile as "(edited)". Protected names apply only when added, with Enter or a pasted list, and carry This session or Team profile. Duplicates, blank text, and names longer than 120 characters are refused. Save as profile asks for a name, refuses the built-in name, and saves the conventions. Switching profiles with unsaved changes asks first, and declining keeps the edits; Discard changes restores the profile. Microsoft only disables team settings with an explanation and keeps the page and top-bar controls in step. A cloud provider shows Not checked for the other providers' conventions. The Word import option doesn't mark the review out of date. Import escaping, refused files, the 20-profile and 32 KiB limits, Word export waiting for a rerun, and approval provenance are also covered. editorial-ui-test.cjs, topbar-ui-test.cjs, and writer-test.cjs pass with the new behavior.
+
+Actual browser observations: headless Chrome 159.0.8154.110 on macOS, opened through the file URL, with the sample at 1280 × 900 pixels in the light and dark themes and at 760 pixels wide. Settings read "Reviewing as: Software documentation · Technical audience · All clouds · 10 of 10 team conventions · 0 protected names · Context checks on". Clicking the ORG-001 switch kept 17 findings in Review, showed "Settings changed. Click a control turned off.", disabled Export CSV, made Review content the primary action, and kept focus on the switch. Review read "… · Settings changed. Click Review content to update these findings." Typing Migration Plan and pressing Enter added a This session chip and kept focus in the field. Save as profile… showed the name field with focus. Microsoft only showed the explanation and the dimmed cloud provider. The bottom bar stayed visible while scrolling. No page had horizontal overflow, and the console showed no errors.
+
+Display fixes found in Chrome: the Software documentation button wrapped to two lines at 1280 pixels, so the profile column is wider. While a profile is being named, the bottom bar shows a short prompt and hides Discard changes, so it fits on one line.
+
+Editorial judgment: the findings counts in the conventions list come from the last review, so after a change they describe the previous settings until the review is rerun. The banner says so.
+
+## Centered page width
+
+The Export, AI, Coverage, and Settings views were capped at 1,000 pixels and aligned to the left, which left empty space on the right of wide windows. At the project owner's request, these views now use a centered column up to 1,280 pixels wide. The Export cards and reports also had their own 980-pixel limits, which were removed so that they fill the column. The Review view is unchanged.
+
+Actual browser observations: headless Chrome 159.0.8154.110 on macOS, opened through the file URL, with the sample. At 1,920 × 1,000 pixels, each of the four views was 1,280 pixels wide, with 284 pixels on each side. At 1,280 and 760 pixels, the views filled the space beside or above the navigation. No view had horizontal overflow, and the console showed no errors. The 12-pixel overflow of the Review view at 760 pixels comes from the visually hidden startup status and was not changed.
+
+Simulated checks: python3 verify.py passed; no test depends on the page width.
+
+## Review view overflow at narrow widths
+
+The startup status message, "Ready.", is visually hidden but read by screen readers. A layout rule for the document area set its width to 100 percent, and because that rule used the element ID, it outranked the 1-pixel width of the hidden-text class. The message became as wide as the window and started 12 pixels in, so the Review view scrolled 12 pixels sideways on narrow screens. The hidden-text size now always applies.
+
+Actual browser observations: headless Chrome 159.0.8154.110 on macOS, opened through the file URL, with the sample. At 760 pixels, the page was 760 pixels wide (previously 772), and no element extended past the window. The Review view had no horizontal overflow at 1,920, 1,280, 760, or 400 pixels. The status element is 1 × 1 pixel, still reads "Ready.", and keeps role status. A screenshot of the Review view at 760 pixels showed no visible change. The console showed no errors.
+
+Simulated checks: python3 verify.py passed, including the top-bar check that the startup message stays in the page for assistive technology.
+
+## Review layout redesign
+
+Added on December 20, 2026, after the project owner approved design/review-mockup.html. Only ui.html, ui.css, workspace-ui.js, writer-ui.js, word-ui.js, editorial-ui.js, ai-ui.js, dashboard.js, profiles-ui.js, the affected UI tests, the new review-flow-test.cjs, and verify.py changed. Detection, rules, profiles, and export formats did not change.
+
+The Review view keeps findings while the writer types, marks findings on edited lines as Text changed, and refreshes the review before it applies a finding from an unchanged line. Severity has a shape and line weight as well as a color. The header is one row, findings start collapsed, one row of filter chips replaces the severity chips and the filter list, change lines for punctuation and spacing are in words, and each finding has a plain rule line. Ignore rule asks first and shows the count. The change editor opens inside the finding. The document actions are labeled Open, Copy, Export, and More menus. An All findings handled panel lists the next steps. The High confidence and Needs review filters were removed; confidence appears under Exceptions.
+
+Actual browser observations: headless Chrome 159.0.8154.110 on macOS, opened through the file URL, with the sample.
+
+- At 1,440 × 900 pixels, light and dark: no finding was selected at startup, and the filter chips (Major 1, Minor 12, Suggestion 4, Microsoft 11, Team 6) fit on one row after the findings column was widened to 490 pixels. The markers measured 14 pixels square for Major, a 9-pixel circle for Minor, and a rotated 8-pixel diamond for Suggestion.
+- Write a fix… on List and table introductions placed the change editor inside the finding, with Approve and apply visible at the bottom of the window.
+- Changing web site to website on line 3 kept 17 findings, marked line 3, showed "Text changed on line 3. Findings on changed lines are marked. Others still apply.", and tagged the four line 3 findings.
+- The Open and More menus opened below their buttons inside the window. Ignore rule… showed "Ignore all 1 finding for Choose one option in this session?". After Accept all and ignoring the rest, the list showed All findings handled.
+- At 1,920 × 1,080 pixels, the same flow behaved the same way. At 760 × 1,000 pixels, the findings tab and the Document tab menus fit the window.
+- No horizontal overflow and no console errors appeared at any size.
+
+Simulated checks: python3 verify.py passed. review-flow-test.cjs adds positive, negative, and exception cases for typing, line mapping, filters, plain change lines, Ignore rule, the done panel, keyboard selection, and the menus. Ten existing UI tests were updated for the filter chips, collapsed findings, and kept findings. See the [verification log](evidence/verify-annotated-review.txt).
+
+Editorial judgment: the plain change lines and next steps follow the approved mockup wording.
+
+## Rule library
+
+Added on December 20, 2026, after the project owner approved design/rules-mockup.html and asked for Microsoft and Team rules only, with the structure ready for later style guides. Only ui.html, ui.css, compile.py, the new rules-ui.js, workspace-ui.js, dashboard.js, coverage-ui-test.cjs, review-flow-test.cjs, the new rules-ui-test.cjs, and verify.py changed. Detection, rule data, profiles, and report formats did not change.
+
+The Rules view lists the 245 rules from db.rules: 235 Microsoft Writing Style Guide rules and 10 team conventions. A style guide registry assigns each rule to a guide by its ID prefix. Google and Apple appear as Planned with no rules. Fix types are derived in the browser from each rule's flagged example, using the same Accept and draft logic as Review.
+
+Actual browser observations: headless Chrome 159.0.8154.110 on macOS, opened through the file URL, with the sample.
+
+- At 1,440 × 900 pixels, light and dark: the view showed 245 rules from 2 sources and Heading capitalization with its examples and evidence. Within 2.5 seconds, the chips showed One-click fix 17, Suggested draft 172, Needs your judgment 56, and In this document 16.
+- Word list with W listed 24 rules, and website showed 1 finding in this review. Click a control showed 2 findings and its status.
+- The Style guides, Compare guides, Product names, and Other checks tabs opened. Product names listed 753 names with Vendor and Domain columns and Cloud services, AWS, Azure, Google Cloud, and VMware chips, and the Download rule catalog menu opened below its button.
+- Selecting the rule ID on the multi-cloud finding opened #rules at multicloud. Selecting a rule ID in the Coverage table opened the library at that rule. Show in Review returned to #review with the rule ID in the search and 1 shown. Pressing / focused the rule search.
+- At 1,920 × 1,080 and 760 × 1,000 pixels, the same flow worked. At 760 pixels, the guides and topics wrap above the list and the navigation has six items at the bottom.
+- No horizontal overflow and no console errors appeared.
+
+Simulated checks: python3 verify.py passed. rules-ui-test.cjs adds positive, negative, and exception cases, including a temporary second-guide rule that joins by its prefix and appears in Compare guides, and a temporary second product name domain. coverage-ui-test.cjs and review-flow-test.cjs were updated for the linked rule IDs. See the [verification log](evidence/verify-annotated-review.txt).
+
+Editorial judgment: topics come from the Microsoft guide section that each rule links to, so a few rules, such as Heading capitalization, appear under Formatting and accessibility instead of Capitalization. A curated shared topic list is needed before a second guide is added.
+
+## Document name in the editor footer
+
+The document name and the word and line counts moved from the top bar to the left of the Review editor footer, before the legend.
+
+- Automated (simulated): topbar-ui-test.cjs checks that the name and counts are absent from the top bar and are the first item in the editor footer. It also checks the counts for pasted text (4 words · 2 lines), single counts (1 word · 1 line), and empty text (0 words · 1 line).
+- Actual Chrome observations: headless Chrome 159 on macOS, opened through the file URL at 1440 × 900 in light and dark themes and at 760 × 1000. In Review, Edit, and Compare modes the footer showed "Sample document · 92 words · 23 lines" at the left, before the legend. The top bar showed only the product name, Review settings, the offline indicator, and the theme switch. In the Rules view the document details didn't appear. Horizontal overflow was 0 and there were no console errors.
+
+## Independence and trademark notice
+
+Added an **About Doc Style Lens** card at the end of Settings, a short notice on the Style guides tab of the Rules view, and an "Independence and trademarks" section in both READMEs.
+
+- Automated (simulated): rules-ui-test.cjs checks the notice text in Settings and on the Style guides tab, including the link to Settings. It also checks that the notice doesn't appear in the top bar or the Review view.
+- Actual Chrome observations: headless Chrome 159 on macOS, opened through the file URL at 1440 × 900 in light and dark themes and at 760 × 1000. The About card appeared after Importing Word files and above the team profile bar, without overlap. The Style guides tab showed the short notice under How style guides work together, and its link opened Settings. Horizontal overflow was 0 and there were no console errors. Screenshots were inspected at 1440 light (Settings) and 760 (Style guides); the dark theme was checked by measurement only.
+- Editorial judgment: the wording follows Microsoft's trademark guidance to avoid implying endorsement. It isn't legal advice; legal or compliance review is still recommended before public or commercial distribution.
+
+## Online version
+
+Changes: the Private badge, remembered settings (device-ui.js and the Saved on this device card), the installable online build in app/site (manifest, icons, and sw.js), a Content Security Policy in both builds, the GitHub Actions workflow, and PUBLISHING.md.
+
+- Automated (simulated): device-ui-test.cjs runs the page script in a fresh context for each simulated reload, with shared in-memory storage. It checks restored settings and profiles; that session-only names, document text, and findings aren't stored; that invalid values, unknown fields, other versions, and malformed JSON are ignored and stored profile names are escaped; blocked and full storage; turning Remember off and on; the install button; service worker registration only for the online build over HTTP or HTTPS; the policy in both builds; and the site files. verify.py now compares every file in app/site.
+- Actual Chrome observations, standalone file: headless Chrome 159 on macOS, opened through the file URL at 1440 × 900 in light and dark themes and at 760 × 1000. The badge read Private (hidden at 760, as before). After changing the audience to General, the cloud provider to Azure, and the theme, a real page reload (navigation type "reload") restored all three, and the review used them. With Remember off, local storage held only `{"version":1,"remember":false}`, and a reload showed the defaults. Every view and the Compare mode opened with no policy violations and no console errors. The Saved on this device card was inspected in a screenshot at 1440.
+- Actual Chrome observations, online version: app/site served by `python3 -m http.server` at http://localhost:8765/ in headless Chrome 159 at 1440 × 900. The service worker activated and controlled the page after a reload, and its cache held the start page and the eight site files other than sw.js. Chrome reported the manifest with no errors and no installability errors. With the network emulated as offline, a reload opened the app with Ready and 17 findings. The first run found that the policy blocked the app's own icons, so Chrome refused installation; `img-src 'self'` fixed it, and the rerun showed no violations.
+- Not observed: the Install as an app button appearing, because headless Chrome didn't fire the browser's install event; the button logic is covered by the simulated test. The GitHub Actions workflow hasn't run, because the project isn't in a GitHub repository yet. Safari and Firefox weren't tested.
+
+## Current release
+
+- docstylelens.html: 1,200,859 bytes; SHA-256 `f1ea86eb731bde79e9c65a5245210b060aa56ec1d8024affbcc41cebd57afe02`.
+- docstylelens.zip: 201,254 bytes; SHA-256 `7f48e0aac44b922edfbb6a77dd4dabca248676aac6064380b43796545638139a`. It contains the HTML and both parser licenses.
+- site/index.html: 1,201,040 bytes; SHA-256 `9e1b321695f000d699a09bd26c54de5233381a50db4ed480ef9ea3b4544a18f6`. The site folder also contains the manifest, four icons, sw.js, and both parser licenses.
+
+The release contains the full 753-record catalog and all 245 rule IDs.

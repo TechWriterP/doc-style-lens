@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Doc Style Lens · Coverage mockup</title>
+<style>
+:root{color-scheme:light;--ink:#1c3046;--muted:#627087;--faint:#8a97a8;--teal:#087c70;--teal-soft:#e6f4f1;--bar:#102c43;--rail:#0d2436;--line:#e0e7ec;--canvas:#f5f7fa;--card:#fff;--raised:#f8fafc;--focus:#2679ce;
+--ins:#0f7a4f;--ins-bg:#dcf3e6;--major:#c2410c;--major-bg:#fff1e8;--pin:#7c3aed;--warn:#a16207;--warn-bg:#fdf3d7;--blue:#2563eb;--blue-bg:#eaf1ff;--ms-bg:#e8eef6;--ms-ink:#33507a;--team-bg:#efe9fb;--team-ink:#5b3da8;--grey-bg:#eef1f5}
+[data-theme=dark]{color-scheme:dark;--ink:#e3eaf2;--muted:#94a3b8;--faint:#6f8297;--teal:#2bb5a3;--teal-soft:#123b38;--bar:#1d3c58;--rail:#0b1824;--line:#24384b;--canvas:#0f1d2a;--card:#14263a;--raised:#172c40;
+--ins:#4ade80;--ins-bg:#0f3324;--major:#fb923c;--major-bg:#3a2112;--pin:#a78bfa;--warn:#facc15;--warn-bg:#3a2f0b;--blue:#7aa7ff;--blue-bg:#162a4a;--ms-bg:#1d3350;--ms-ink:#9cc0ef;--team-bg:#2c2148;--team-ink:#c4b0f5;--grey-bg:#1b3046}
+*{box-sizing:border-box}
+body{margin:0;font:14px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;color:var(--ink);background:var(--canvas);height:100vh;display:grid;grid-template-rows:auto 1fr;overflow:hidden}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:2px solid var(--focus);outline-offset:2px}
+svg{width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+[hidden]{display:none!important}
+.top{display:flex;align-items:center;gap:14px;padding:8px 16px;background:var(--bar);color:#fff}
+.product{font-weight:700;font-size:16px}.product em{font-style:normal;color:#5fd3bd}
+.doc-id{border-left:1px solid #ffffff33;padding-left:14px;line-height:1.2}.doc-id small{display:block;color:#b9c8d6;font-size:12px}
+.grow{flex:1}
+.bar-button{border:1px solid #ffffff40;background:#ffffff14;border-radius:8px;padding:5px 12px;color:#fff;font-size:13px}
+.offline{font-size:12px;color:#c8f2e7}.offline:before{content:"● ";color:#34c38f}
+.main{display:grid;grid-template-columns:72px 1fr;min-height:0}
+.rail{background:var(--rail);display:flex;flex-direction:column;align-items:center;padding:12px 0;gap:6px}
+.rail button{width:60px;border:0;border-radius:10px;background:none;color:#9fb3c6;padding:7px 0;font-size:11px;display:flex;flex-direction:column;align-items:center;gap:2px}
+.rail button[aria-current=page]{background:#ffffff1f;color:#fff;box-shadow:inset 3px 0 0 #5fd3bd}
+.rail .spacer{flex:1}
+.btn{border:1px solid var(--line);background:var(--card);border-radius:8px;padding:6px 13px;font-weight:600;font-size:13px}
+.btn.small{padding:3px 9px;font-size:12px}
+.btn:disabled{opacity:.55;cursor:default}
+.link{border:0;background:none;color:var(--teal);padding:0;font-weight:600;text-decoration:underline;font-size:inherit}
+.muted{color:var(--muted)}
+.pin{display:inline-grid;place-items:center;width:20px;height:20px;border-radius:50%;background:var(--pin);color:#fff;font-size:11px;font-weight:700;flex:none;vertical-align:middle;border:0;padding:0;font-style:normal}
+.mock{position:fixed;max-width:calc(100vw - 16px);flex-wrap:wrap;justify-content:center;left:50%;top:60px;transform:translateX(-50%);z-index:50;display:flex;gap:10px;align-items:center;background:var(--pin);color:#fff;border-radius:999px;padding:5px 8px 5px 14px;font-size:12px;box-shadow:0 6px 20px #0003}
+.mock .seg{display:flex;background:#ffffff26;border-radius:999px;padding:2px}
+.mock .seg button{border:0;background:none;color:#fff;border-radius:999px;padding:3px 10px;font-size:12px;font-weight:600}
+.mock .seg button[aria-pressed=true]{background:#fff;color:var(--pin)}
+.view{overflow:auto;padding:84px 32px 40px}
+.view-inner{max-width:1000px}
+.eyebrow{margin:0;font-size:11px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+h1{margin:2px 0 4px;font-size:26px}
+.lede{margin:0 0 16px;color:var(--muted);max-width:760px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px 20px;margin-bottom:14px}
+.card h2{margin:0 0 4px;font-size:16px;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.card-head{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+/* Answer */
+.answer{border:2px solid var(--teal)}
+.answer-line{font-size:18px;font-weight:700;margin:0 0 10px;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.answer-line span:not(.pin){font-weight:400;color:var(--muted);font-size:14px}
+.bar{display:flex;height:10px;border-radius:999px;overflow:hidden;background:var(--grey-bg);margin-bottom:12px}
+.bar i{display:block}
+.groups{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.group{text-align:left;border:1px solid var(--line);background:var(--card);border-radius:12px;padding:10px 12px;display:grid;gap:1px}
+.group strong{font-size:22px;line-height:1.1}
+.group b{font-size:13px}
+.group small{color:var(--muted);font-size:12px}
+.group:hover{background:var(--raised)}
+.sw{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:6px;vertical-align:baseline}
+.c-found{background:var(--major)}.c-input{background:var(--blue)}.c-na{background:var(--faint)}.c-ok{background:var(--ins)}
+.ai-line{margin:12px 0 0;font-size:13px;color:var(--muted)}
+/* Checklist */
+.check-list{list-style:none;margin:10px 0 0;padding:0;display:grid;gap:10px}
+.check-item{border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+.check-item h3{margin:0;font-size:14px;display:flex;gap:8px;align-items:baseline;flex-wrap:wrap}
+.check-item p{margin:4px 0 0;font-size:13.5px}
+.where{font-size:12px;color:var(--muted)}
+.ids{font-size:12px;color:var(--faint)}
+.quote{font:12.5px/1.6 ui-monospace,Menlo,monospace;background:var(--raised);border:1px solid var(--line);border-radius:8px;padding:6px 10px;margin:8px 0 0;overflow-wrap:anywhere}
+.qa{display:grid;grid-template-columns:1fr auto;gap:6px 14px;align-items:center;margin-top:10px;font-size:13.5px}
+.seg3{display:flex;border:1px solid var(--line);border-radius:8px;overflow:hidden}
+.seg3 button{border:0;background:var(--card);padding:3px 10px;font-size:12.5px;font-weight:600;border-right:1px solid var(--line)}
+.seg3 button:last-child{border-right:0}
+.seg3 button[aria-pressed=true]{background:var(--teal);color:#fff}
+.tag{display:inline-block;border-radius:6px;padding:0 7px;font-size:11.5px;font-weight:700;white-space:nowrap}
+.t-input{background:var(--blue-bg);color:var(--blue)}.t-found{background:var(--major-bg);color:var(--major)}.t-ok{background:var(--ins-bg);color:var(--ins)}.t-na{background:var(--grey-bg);color:var(--muted)}.t-self{background:var(--warn-bg);color:var(--warn)}
+.t-ms{background:var(--ms-bg);color:var(--ms-ink)}.t-team{background:var(--team-bg);color:var(--team-ink)}
+.not-shown{margin:10px 0 0;font-size:12.5px;color:var(--muted)}
+/* Rules */
+.chips{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:10px 0}
+.chip{border:1px solid var(--line);background:var(--card);border-radius:999px;padding:3px 11px;font-size:12.5px;font-weight:600}
+.chip[aria-pressed=true]{background:var(--teal);border-color:var(--teal);color:#fff}
+.search{border:1px solid var(--line);border-radius:8px;padding:4px 10px;background:var(--card);font-size:13px;width:220px;margin-left:auto}
+table{width:100%;border-collapse:collapse;font-size:13px}
+th{text-align:left;font-size:11.5px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);border-bottom:1px solid var(--line);padding:6px 8px}
+td{border-bottom:1px solid var(--line);padding:8px;vertical-align:top}
+td .ids{display:block}
+.num{text-align:right;white-space:nowrap}
+.table-foot{font-size:12.5px;color:var(--muted);margin-top:8px}
+/* Context and skipped */
+.rows{list-style:none;margin:8px 0 0;padding:0}
+.rows li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;padding:8px 0;border-bottom:1px solid var(--line);font-size:13.5px;align-items:center}
+.rows li:last-child{border-bottom:0}
+details.limits summary{cursor:pointer;font-weight:700;font-size:15px}
+details.limits ul{margin:8px 0 0;padding-left:20px;font-size:13.5px}
+details.limits li{margin:4px 0}
+.split{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.split .card{margin-bottom:14px}
+/* Notes */
+.notes{position:fixed;right:16px;bottom:16px;width:340px;max-height:60vh;overflow:auto;background:var(--card);border:1px solid var(--line);border-radius:14px;box-shadow:0 10px 30px #0003;padding:12px 14px;font-size:12.5px;z-index:40}
+.notes h2{margin:0 0 6px;font-size:14px;display:flex;align-items:center}
+.notes ol{margin:0;padding:0;list-style:none;display:grid;gap:7px}
+.notes li{display:grid;grid-template-columns:22px 1fr;gap:6px}
+.notes-toggle{position:fixed;right:16px;bottom:16px;z-index:40}
+.toast{position:fixed;bottom:22px;left:50%;transform:translateX(-50%);background:#102c43;color:#fff;border-radius:10px;padding:8px 14px;font-size:13px;z-index:60}
+@media (max-width:900px){.groups{grid-template-columns:1fr 1fr}.split{grid-template-columns:1fr}.view{padding:96px 16px 40px}.search{margin-left:0;width:100%}.notes{width:calc(100vw - 32px)}.hide-narrow{display:none}}
+</style>
+</head>
+<body>
+<header class="top">
+ <span class="product">Doc Style <em>Lens</em></span>
+ <span class="doc-id"><span id="docName">Sample document</span><small id="docMeta">92 words · 23 lines</small></span>
+ <span class="grow"></span>
+ <button class="bar-button">Software documentation · Technical · All clouds ▾</button>
+ <span class="offline">Offline</span>
+ <button class="bar-button" id="theme" aria-label="Switch theme">◐</button>
+</header>
+
+<div class="mock" role="group" aria-label="Mockup controls">
+ <span>Mockup</span>
+ <span class="seg"><button id="sSample" aria-pressed="true">Sample (table, no steps)</button><button id="sProc" aria-pressed="false">Procedure (steps, no table)</button></span>
+</div>
+
+<div class="main">
+ <nav class="rail" aria-label="Views">
+  <button><svg viewBox="0 0 24 24"><path d="M6 3h9l4 4v14H6z"/><path d="M9 12h7M9 16h7"/></svg>Review</button>
+  <button><svg viewBox="0 0 24 24"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>Export</button>
+  <button><svg viewBox="0 0 24 24"><path d="M12 3l2 5 5 2-5 2-2 5-2-5-5-2 5-2z"/></svg>AI</button>
+  <span class="spacer"></span>
+  <button aria-current="page"><svg viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-8M22 20H2"/></svg>Coverage</button>
+  <button><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M5 19l2-2M17 7l2-2"/></svg>Settings</button>
+ </nav>
+
+ <section class="view" aria-labelledby="covTitle">
+  <div class="view-inner">
+   <p class="eyebrow">What this review covered</p>
+   <h1 id="covTitle">Coverage</h1>
+   <p class="lede">What Doc Style Lens checked in this document, what it couldn’t check, and what to check yourself. A review with no issues doesn’t certify compliance with the style guide.</p>
+
+   <!-- 1. Plain answer -->
+   <div class="card answer">
+    <p class="answer-line" id="answerLine"></p>
+    <div class="bar" id="bar" aria-hidden="true"></div>
+    <div class="groups" id="groups" role="group" aria-label="Filter rules by result"></div>
+    <p class="ai-line"><span class="pin">7</span> AI second opinion: <b>not used</b> for this review · <button class="link" data-toast="Mockup: opens the AI view">Open AI</button></p>
+   </div>
+
+   <!-- 2. Check these yourself -->
+   <div class="card">
+    <h2>Check these yourself <span class="pin">2</span> <span class="tag t-self" id="selfCount"></span></h2>
+    <p class="muted" style="margin:0;font-size:13.5px">No pattern can confirm these, because they depend on meaning, the published page, or how the product behaves. Only items that apply to this document are listed.</p>
+    <ul class="check-list" id="checklist"></ul>
+    <p class="not-shown" id="notShown"></p>
+   </div>
+
+   <!-- 3. Rules -->
+   <div class="card" id="rulesCard">
+    <div class="card-head"><h2>Rules <span class="pin">3</span></h2><span class="grow"></span><button class="btn small" data-toast="Downloaded review-status.csv">Export rule status</button></div>
+    <p class="muted" style="margin:0;font-size:13px">Every rule and its result. Export rule status downloads this table as CSV for an audit or a lead.</p>
+    <div class="chips" id="chips" role="group" aria-label="Result"></div>
+    <input class="search" id="search" placeholder="Search rules, such as heading" aria-label="Search rules" style="margin:0 0 10px">
+    <table>
+     <thead><tr><th>Rule</th><th class="hide-narrow">Source</th><th>Result</th><th class="hide-narrow">Why</th><th class="num">Findings</th></tr></thead>
+     <tbody id="ruleRows"></tbody>
+    </table>
+    <p class="table-foot" id="tableFoot"></p>
+   </div>
+
+   <div class="split">
+    <!-- 4. Context checks -->
+    <div class="card">
+     <h2>Context checks <span class="pin">4</span></h2>
+     <p class="muted" style="margin:0;font-size:13px">They compare related lines, such as an introduction and its heading, and run with every review.</p>
+     <ul class="rows" id="contextRows"></ul>
+    </div>
+    <!-- 5. Skipped -->
+    <div class="card">
+     <h2>Not reviewed <span class="pin">5</span></h2>
+     <p class="muted" style="margin:0;font-size:13px">Content the review skips or reads only in part.</p>
+     <ul class="rows" id="skipRows"></ul>
+    </div>
+   </div>
+
+   <!-- 6. Limits -->
+   <div class="card">
+    <details class="limits">
+     <summary>Limits of this review <span class="pin">6</span></summary>
+     <ul>
+      <li>Each rule pattern finds only some forms of the guidance it names. Complex Markdown, multiline lists, code, and product names can cause missed or incorrect findings.</li>
+      <li>Bold text is treated as a UI label and isn’t changed. Inline code, fenced code, and link targets aren’t reviewed.</li>
+      <li>Cloud checks use a limited set of names and former names. Check vendor changes against your edition.</li>
+      <li>Word files are reviewed as Markdown text. Page layout, headers, footers, and existing comments aren’t reviewed. Paragraph numbers count body paragraphs, including those in table cells.</li>
+      <li>The Microsoft only profile turns off team and vendor conventions.</li>
+      <li>AI suggestions are optional and need your approval.</li>
+     </ul>
+    </details>
+   </div>
+  </div>
+ </section>
+</div>
+
+<aside class="notes" id="notes" aria-label="Design notes">
+ <h2>Design notes <span class="grow"></span><button class="btn small" id="notesClose">Hide</button></h2>
+ <ol>
+  <li><span class="pin">1</span><span><b>A plain answer first.</b> One sentence and four groups: Found issues, Needs your input, Doesn’t apply, No issues found. “Failed” and “Requires verification” become Found issues, marked high confidence or review. Select a group to filter the rules.</span></li>
+  <li><span class="pin">2</span><span><b>Check these yourself, for this document.</b> Built from the document: table questions appear next to each table, and step checks appear only when there are numbered steps. No check marks, so nothing is recorded.</span></li>
+  <li><span class="pin">3</span><span><b>One rule table.</b> Filter chips and search replace five collapsed lists. Each row has a plain reason, Microsoft or Team, and a findings count that opens Review filtered to that rule. Export rule status sits on the table it exports.</span></li>
+  <li><span class="pin">4</span><span><b>Context checks in plain words:</b> “Checked, no issues” or “No numbered steps in this document”, instead of candidate counts.</span></li>
+  <li><span class="pin">5</span><span><b>Not reviewed, with links.</b> Each skipped passage opens in the document. Word import omissions appear here too.</span></li>
+  <li><span class="pin">6</span><span><b>Limits, collapsed.</b> A short list replaces “What the prototype checks”, with outdated wording removed.</span></li>
+  <li><span class="pin">7</span><span><b>AI status as a link</b> to the AI view, such as “1 of 2 sections”.</span></li>
+  <li><span class="pin">8</span><span><b>One answer per rule.</b> A rule that needs your judgment shows “Also check yourself” instead of Doesn’t apply, so the page never contradicts itself.</span></li>
+ </ol>
+</aside>
+<button class="btn notes-toggle" id="notesToggle" hidden>Design notes</button>
+<div class="toast" id="toast" hidden role="status"></div>
+
+<script>
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const R=(id,title,src,res,why,n=0,extra='')=>({id,title,src,res,why,n,extra});
+const scenarios={
+ sample:{name:'Sample document',meta:'92 words · 23 lines',total:245,found:16,findings:17,high:2,input:3,na:27,ok:199,
+  checklist:[
+   {tag:'Needs your input',cls:'t-input',title:'Table layout',where:'Table at lines 9–12',ids:'MSWSG-RULE-0045 · 0046 · 0049',text:'Look at the published page. Your answers let three table rules give a result.',quote:'| Status… | Action |',qa:['Column widths suit their content','Headers are visually distinct','Headers stay visible on long tables']},
+   {tag:'Also check yourself',cls:'t-self',title:'Table meaning',where:'Table at lines 9–12',ids:'MSWSG-RULE-0042 · 0047',text:'The headers name the type of data, and the entries help the reader compare. The pattern found no issues, but it can’t judge meaning.'},
+   {tag:'Also check yourself',cls:'t-self',title:'Actors and timing',where:'Lines 14–16',ids:'MSWSG-RULE-0060 · 0061',text:'It’s clear who does each action, and when.',quote:'The request will timeout after 60 seconds.'}
+  ],
+  notShown:'Not shown: Starting context, Completion behavior, Action grouping, and List structure. This document has no numbered steps or lists, so those rules don’t apply.',
+  context:[['Procedure introductions','Checked, no issues','t-ok'],['Repeated adjacent actions','No numbered steps in this document','t-na'],['Sibling list phrasing','No lists in this document','t-na'],['Actions across UI locations','No numbered steps in this document','t-na']],
+  skipped:[['Lines 18–20 · Fenced code block','Show'],['Line 22 · Inline code and a link target','Show']]},
+ proc:{name:'install-agent.md',meta:'214 words · 31 lines',total:245,found:9,findings:11,high:3,input:0,na:35,ok:201,
+  checklist:[
+   {tag:'Also check yourself',cls:'t-self',title:'Starting context',where:'Steps at lines 6–14',ids:'MSWSG-RULE-0009',text:'The reader can tell where the procedure starts, such as the page or pane.',quote:'1. Select Add agent.'},
+   {tag:'Also check yourself',cls:'t-self',title:'Completion behavior',where:'Step 5, line 12',ids:'MSWSG-RULE-0010',text:'Save and similar steps match what the product does. Check that the change applies when the reader selects Save.',quote:'5. Select **Save**.'},
+   {tag:'Also check yourself',cls:'t-self',title:'Action grouping',where:'Step 3, line 9',ids:'MSWSG-RULE-0002',text:'Actions on different screens are separate steps.',quote:'3. Enter the key, and then open Settings and turn on Logging.'},
+   {tag:'Also check yourself',cls:'t-self',title:'List structure and purpose',where:'List at lines 20–24',ids:'MSWSG-RULE-0019 · 0027',text:'List items are comparable, and the introduction says what the list is for.'}
+  ],
+  notShown:'Not shown: Table layout and Table meaning. This document has no tables, so those rules don’t apply.',
+  context:[['Procedure introductions','1 finding','t-found'],['Repeated adjacent actions','Checked, no issues','t-ok'],['Sibling list phrasing','1 finding','t-found'],['Actions across UI locations','Checked, no issues','t-ok']],
+  skipped:[['Lines 26–29 · Fenced code block','Show']]}
+};
+const rules=[
+ R('MSWSG-RULE-0016','Period spacing','Microsoft','found','A high-confidence finding: two spaces after a period.',1,'high'),
+ R('MSWSG-RULE-0029','Table introduction punctuation','Microsoft','found','A high-confidence finding: the table introduction ends with a colon.',1,'high'),
+ R('MSWSG-RULE-0008','Concise wording','Microsoft','found','A finding to review: “In order to”.',1),
+ R('MSWSG-RULE-0017','Heading periods','Microsoft','found','A finding to review: the heading ends with a period.',1),
+ R('MSWSG-RULE-0043','Missing values','Microsoft','found','A finding to review: an empty table cell.',1),
+ R('MSWSG-WORD-0117','multicloud','Microsoft','found','A finding to review: “multi-cloud”.',2),
+ R('ORG-001','UI verbs','Team','found','A finding to review: “Click on”.',1),
+ R('MSWSG-RULE-0045','Column width','Microsoft','input','Needs your answer about the published table.',0),
+ R('MSWSG-RULE-0046','Header styling','Microsoft','input','Needs your answer about the published table.',0),
+ R('MSWSG-RULE-0049','Long tables','Microsoft','input','Needs your answer about the published table.',0),
+ R('MSWSG-RULE-0001','Sequential actions','Microsoft','na','This document has no numbered steps.',0),
+ R('MSWSG-RULE-0002','Separate actions','Microsoft','na','This document has no numbered steps.',0),
+ R('MSWSG-RULE-0007','Input methods','Microsoft','na','Turned off by the Technical audience.',0),
+ R('MSWSG-RULE-0024','Alt text','Microsoft','na','This document has no images.',0),
+ R('MSWSG-RULE-0005','Heading capitalization','Microsoft','ok','No issues found in the reviewed text.',0),
+ R('MSWSG-RULE-0006','US spelling','Microsoft','ok','No issues found in the reviewed text.',0),
+ R('MSWSG-RULE-0042','Column structure','Microsoft','ok','No issues found in the reviewed text.',0,'self'),
+ R('MSWSG-RULE-0047','Specific column headers','Microsoft','ok','No issues found in the reviewed text.',0,'self'),
+ R('MSWSG-RULE-0061','When the implied actor is ambiguous','Microsoft','ok','No issues found in the reviewed text.',0,'self'),
+ R('ORG-003','Cloud provider names','Team','ok','No issues found in the reviewed text.',0)
+];
+const groupInfo={found:['Found issues','c-found','t-found'],input:['Needs your input','c-input','t-input'],na:['Doesn’t apply','c-na','t-na'],ok:['No issues found','c-ok','t-ok']};
+let cur='sample',filter='all';
+function render(){
+ const s=scenarios[cur];
+ $('docName').textContent=s.name;$('docMeta').textContent=s.meta;
+ $('answerLine').innerHTML='<span class="pin">1</span>'+s.total+' rules checked <span>· '+s.found+' found '+s.findings+' issues · '+s.ok+' found nothing · '+(s.input+s.na)+' not checked'+(s.input?': '+s.input+' need your input, '+s.na+' don’t apply':': they don’t apply to this document')+'</span>';
+ const counts={found:s.found,input:s.input,na:s.na,ok:s.ok};
+ $('bar').innerHTML=Object.entries(counts).map(([k,n])=>'<i class="'+groupInfo[k][1]+'" style="width:'+(n/s.total*100)+'%"></i>').join('');
+ const sub={found:s.findings+' findings · '+s.high+' high confidence',input:s.input?'Answer below in Check these yourself':'Nothing needed',na:'Wrong content type or profile',ok:'No match in the reviewed text'};
+ $('groups').innerHTML=Object.entries(counts).map(([k,n])=>'<button class="group" data-filter="'+k+'"><strong>'+n+'</strong><b><span class="sw '+groupInfo[k][1]+'"></span>'+groupInfo[k][0]+'</b><small>'+sub[k]+'</small></button>').join('');
+ $('selfCount').textContent=s.checklist.length+' for this document';
+ $('checklist').innerHTML=s.checklist.map((c,i)=>'<li class="check-item"><h3>'+esc(c.title)+' <span class="tag '+c.cls+'">'+c.tag+'</span>'+(i===1&&cur==='sample'?' <span class="pin">8</span>':'')+'<span class="grow"></span><span class="where">'+esc(c.where)+' · <button class="link" data-toast="Mockup: shows the passage in the document">Show</button></span></h3><p>'+esc(c.text)+'</p><span class="ids">'+esc(c.ids)+'</span>'+(c.quote?'<div class="quote">'+esc(c.quote)+'</div>':'')+(c.qa?'<div class="qa">'+c.qa.map(q=>'<span>'+esc(q)+'</span><span class="seg3" role="group" aria-label="'+esc(q)+'"><button aria-pressed="false">Yes</button><button aria-pressed="false">No</button><button aria-pressed="true">Not sure</button></span>').join('')+'</div>':'')+'</li>').join('');
+ $('notShown').textContent=s.notShown;
+ $('contextRows').innerHTML=s.context.map(([n,st,cls])=>'<li><span>'+esc(n)+'</span><span class="tag '+cls+'">'+esc(st)+'</span></li>').join('');
+ $('skipRows').innerHTML=s.skipped.map(([t])=>'<li><span>'+esc(t)+'</span><button class="link" data-toast="Mockup: shows the lines in the document">Show</button></li>').join('')+'<li><span class="muted">Word import omissions are listed here for Word files.</span><span></span></li>';
+ renderRules();
+}
+function renderRules(){
+ const s=scenarios[cur],q=$('search').value.trim().toLowerCase();
+ const counts={all:s.total,found:s.found,input:s.input,na:s.na,ok:s.ok};
+ $('chips').innerHTML=[['all','All'],['found','Found issues'],['input','Needs your input'],['na','Doesn’t apply'],['ok','No issues found']].map(([k,l])=>'<button class="chip" data-filter="'+k+'" aria-pressed="'+(filter===k)+'">'+l+' '+counts[k]+'</button>').join('');
+ let rows=rules.filter(r=>(filter==='all'||r.res===filter)&&(!q||(r.title+' '+r.id).toLowerCase().includes(q)));
+ if(cur==='proc')rows=rows.filter(r=>r.res!=='input');
+ $('ruleRows').innerHTML=rows.map(r=>'<tr><td><b>'+esc(r.title)+'</b><span class="ids">'+esc(r.id)+' · <button class="link" data-toast="Mockup: opens the Microsoft guidance">Guidance</button></span></td><td class="hide-narrow"><span class="tag '+(r.src==='Team'?'t-team':'t-ms')+'">'+r.src+'</span></td><td><span class="tag '+groupInfo[r.res][2]+'">'+groupInfo[r.res][0]+'</span>'+(r.extra==='high'?'<br><small class="muted">High confidence</small>':'')+(r.extra==='self'?'<br><span class="tag t-self" style="margin-top:3px">Also check yourself</span>':'')+'</td><td class="hide-narrow">'+esc(r.why)+'</td><td class="num">'+(r.n?'<button class="link" data-toast="Mockup: opens Review filtered to '+esc(r.title)+'">'+r.n+' →</button>':'<span class="muted">0</span>')+'</td></tr>').join('')||'<tr><td colspan="5" class="muted">No rules match.</td></tr>';
+ $('tableFoot').textContent='Mockup shows '+rows.length+' sample rows of '+counts[filter]+'. Search finds any rule by title or ID.';
+}
+document.addEventListener('click',e=>{
+ const f=e.target.closest('[data-filter]');if(f){filter=f.dataset.filter;renderRules();if(f.classList.contains('group'))$('rulesCard').scrollIntoView({behavior:'smooth',block:'start'});return}
+ const t=e.target.closest('[data-toast]');if(t){$('toast').textContent=t.dataset.toast;$('toast').hidden=false;clearTimeout(window.tt);window.tt=setTimeout(()=>$('toast').hidden=true,2400)}
+ const b=e.target.closest('.seg3 button');if(b){for(const o of b.parentNode.children)o.setAttribute('aria-pressed',o===b)}
+});
+$('search').oninput=renderRules;
+const scenario=k=>{cur=k;filter='all';$('sSample').setAttribute('aria-pressed',k==='sample');$('sProc').setAttribute('aria-pressed',k==='proc');render()};
+$('sSample').onclick=()=>scenario('sample');$('sProc').onclick=()=>scenario('proc');
+$('theme').onclick=()=>document.documentElement.dataset.theme=document.documentElement.dataset.theme==='dark'?'light':'dark';
+$('notesClose').onclick=()=>{$('notes').hidden=true;$('notesToggle').hidden=false};
+$('notesToggle').onclick=()=>{$('notes').hidden=false;$('notesToggle').hidden=true};
+render();
+</script>
+</body>
+</html>

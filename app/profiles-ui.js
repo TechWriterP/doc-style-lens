@@ -1,0 +1,160 @@
+// ---------- Settings ----------
+// Changes apply to the session at once. After a review, a change keeps the current findings visible and marks them
+// out of date until the writer reruns the review; reports wait for that rerun. Saved profiles are remembered on this
+// device when Remember settings is on (device-ui.js); otherwise they last until the page closes.
+let organizationProfiles=[OrganizationProfiles.defaults(db)],organizationIndex=0,organizationRevision=0,sessionTerms=[],organizationMessage='',organizationNaming=false;
+const cloneProfile=p=>JSON.parse(JSON.stringify(p));
+let organizationDraft=cloneProfile(organizationProfiles[0]);
+const organizationDirty=()=>JSON.stringify(organizationDraft)!==JSON.stringify(organizationProfiles[organizationIndex]);
+// Unsaved edits are named so that reports and change records never present them as a saved profile.
+function organizationActive(){
+ if(!organizationDirty())return organizationProfiles[organizationIndex];
+ const suffix=organizationIndex?' (unsaved changes)':' (edited)',base=organizationProfiles[organizationIndex].name;
+ return {...organizationDraft,name:base.slice(0,80-suffix.length).trim()+suffix};
+}
+const organizationSettings=()=>JSON.stringify([organizationRevision,organizationActive(),sessionTerms]);
+const conventionIds=()=>Object.keys(db.rules).filter(id=>id.startsWith('ORG-')).sort();
+const isMicrosoftOnly=()=>$('profile').selectedIndex===1;
+const cloudLabel=()=>$('vendor').value&&$('vendor').value!=='All'?$('vendor').value:'All clouds';
+
+function settingsChanged(what){
+ organizationRevision++;organizationMessage='';
+ if(!result){saveSettings();reset();return}
+ saveSettings();settingsStale=what;reviewRevision++;invalidateWriter();invalidateWordExport();clearAI();
+ $('csv').disabled=$('json').disabled=$('audit').disabled=true;reviewDue(true);stats();render();settingsPanel();
+}
+function settingsPanel(){
+ const ms=isMicrosoftOnly(),audience=$('audience').value||'technical';
+ $('setProfileSoftware').checked=!ms;$('setProfileMicrosoft').checked=ms;$('setAudience').value=audience;$('setVendor').value=$('vendor').value||'All';
+ $('vendor').disabled=$('setVendor').disabled=$('historyMode').disabled=ms;
+ $('setProfileHelp').textContent=ms?'Microsoft Writing Style Guide only. Team conventions, cloud provider, and former names are off.':'Microsoft Writing Style Guide plus your team conventions.';
+ $('setVendorHelp').textContent=ms?'Not used with Microsoft only. Cloud terms are team conventions.':'Limits cloud terminology checks to one provider.';
+ $('historyHelp').textContent=ms?'Not used with Microsoft only. Former names are checked by team conventions.':'For release notes and history pages, where an old name such as Azure Active Directory is correct.';
+ for(const id of ['organization','saveOrganization','importOrganization','discardOrganization','removeOrganization','termScopeTeam','organizationName','confirmSaveOrganization'])$(id).disabled=ms;
+ if(ms&&$('termScopeTeam').checked){$('termScopeTeam').checked=false;$('termScopeSession').checked=true}
+ $('teamOff').hidden=!ms;
+ conventionList();termChips();organizationBar();
+ const on=organizationDraft.enabledRules.length,protectedCount=sessionTerms.length+(ms?0:organizationDraft.protectedTerms.length);
+ $('settingsWho').innerHTML='<b>Reviewing as:</b> '+[ms?'Microsoft only':'Software documentation',(audience==='general'?'General':'Technical')+' audience',ms?'':cloudLabel(),ms?'No team conventions':on+' of '+conventionIds().length+' team conventions',protectedCount+(protectedCount===1?' protected name':' protected names'),!ms&&$('historyMode').checked?'Former names allowed':'',contextChecks?'Context checks on':'Context checks off'].filter(Boolean).map(s=>'<span>'+esc(s)+'</span>').join('');
+ $('settingsStale').hidden=!settingsStale;
+ $('settingsStaleText').innerHTML=settingsStale?'<b>Settings changed.</b> '+esc(settingsStale)+'. The current findings stay until you re-run the review. Your edits and decisions are kept.':'';
+ $('reportState').textContent=reviewOutdated()?staleWhat()+' Click Review content to export reports that match the current '+(settingsStale?'settings.':'text.'):'';
+}
+function conventionList(){
+ const ms=isMicrosoftOnly(),ids=conventionIds(),rows=result?new Map(result.execution.map(x=>[x.id,x])):new Map();
+ const groups=[['Writing',ids.filter(id=>!/terminology/i.test(db.rules[id].title))],['Cloud terminology',ids.filter(id=>/terminology/i.test(db.rules[id].title))]];
+ $('conventionList').innerHTML=groups.filter(g=>g[1].length).map(([name,list])=>'<li class=set-group>'+name+'</li>'+list.map(id=>{
+  const r=db.rules[id],on=organizationDraft.enabledRules.includes(id),row=rows.get(id),count=result?result.findings.filter(f=>f.id===id).length:0;
+  const skipped=!ms&&on&&row&&row.status.startsWith('Not ')&&row.reason==='Profile or provider excluded';
+  const status=!result||ms||!on?'<span class=muted>—</span>':skipped?'<span class=muted>Not checked</span>':count?'<button class=link data-rule="'+esc(id)+'" title="Show these findings in Review">'+count+(count===1?' finding':' findings')+'</button>':'<span class=muted>No findings</span>';
+  return '<li><span class=set-switch><input type=checkbox data-org="'+esc(id)+'"'+(on?' checked':'')+(ms?' disabled':'')+' aria-label="'+esc(r.title)+'" aria-describedby="conv-'+esc(id)+'"><i></i></span>'+
+   '<div><h3>'+esc(r.title)+' <span class="cov-tag set-team">'+esc(id)+'</span></h3><p id="conv-'+esc(id)+'">'+esc(r.guidance)+(r.example?' <code>'+esc(r.example)+'</code>':'')+'</p>'+
+   (skipped?'<p><i>Not checked because the cloud provider is '+esc(cloudLabel())+'.</i></p>':'')+'</div><span class=set-count>'+status+'</span></li>'}).join('')).join('');
+ $('conventionCount').textContent=ms?'':organizationDraft.enabledRules.length+' of '+ids.length+' on';
+}
+function termChips(){
+ const ms=isMicrosoftOnly(),chips=[...sessionTerms.map((t,i)=>[t,'session',i]),...organizationDraft.protectedTerms.map((t,i)=>[t,'team',i])];
+ $('termList').innerHTML=chips.map(([t,scope,i])=>{const off=scope==='team'&&ms;
+  return '<span class="set-chip'+(off?' is-off':'')+'"'+(off?' title="Team profile names are not used with Microsoft only"':'')+'><code>'+esc(t)+'</code><span class="set-scope'+(scope==='team'?' is-team">Team profile':'">This session')+'</span><button class=quiet data-term="'+i+'" data-scope="'+scope+'" aria-label="Remove protected name '+esc(t)+'">×</button></span>'}).join('');
+ $('termCount').textContent=sessionTerms.length+' this session · '+organizationDraft.protectedTerms.length+' in team profile';
+}
+function organizationBar(){
+ const ms=isMicrosoftOnly(),dirty=organizationDirty(),builtIn=organizationIndex===0,name=organizationProfiles[organizationIndex].name;
+ $('organizationDot').className='set-dot'+(ms?' is-idle':dirty?' is-dirty':'');
+ $('organizationState').innerHTML=organizationMessage?esc(organizationMessage):organizationNaming&&!ms?'<b>Name this profile.</b> It keeps the current conventions and team protected names.':ms?'<b>Team profile not used</b> with Microsoft only.':dirty?'<b>Unsaved changes to '+(builtIn?'the built-in conventions':esc(name))+'.</b> They apply to this session. '+(builtIn?'Save them as a profile to reuse them.':'Save to keep them in the profile.'):'<b>'+esc(name)+'</b>'+(builtIn?' (built-in)':'')+' · '+(remembering()?'Profiles are kept on this device. Export a profile to share it.':'Profiles reset when you close this page. Export a profile to keep it.');
+ $('organizationNameForm').hidden=!organizationNaming||ms;
+ $('saveOrganization').hidden=ms||organizationNaming||!builtIn&&!dirty;$('saveOrganization').textContent=builtIn?'Save as profile…':'Save profile';
+ $('discardOrganization').hidden=ms||!dirty||organizationNaming;$('removeOrganization').hidden=ms||builtIn;
+}
+function organizationNote(text){organizationMessage=text;organizationBar()}
+function organizationChoices(){
+ $('organization').innerHTML=organizationProfiles.map((p,i)=>'<option value="'+i+'">'+esc(p.name)+(i?'':' (built-in)')+'</option>').join('');$('organization').selectedIndex=organizationIndex;
+}
+function installOrganization(profile){
+ if(profile.name.toLowerCase()===OrganizationProfiles.defaultName.toLowerCase()){
+  if(JSON.stringify(profile)!==JSON.stringify(OrganizationProfiles.defaults(db)))throw Error('The built-in conventions are read-only. Use another profile name.');
+  organizationIndex=0;
+ }else{
+  const index=organizationProfiles.findIndex(p=>p.name.toLowerCase()===profile.name.toLowerCase());
+  if(index<0&&organizationProfiles.length>=21)throw Error('Keep at most 20 custom profiles.');
+  if(index<0){organizationProfiles.push(profile);organizationIndex=organizationProfiles.length-1}else{organizationProfiles[index]=profile;organizationIndex=index}
+ }
+ organizationDraft=cloneProfile(organizationProfiles[organizationIndex]);organizationNaming=false;organizationChoices();
+ settingsChanged('Team profile “'+organizationProfiles[organizationIndex].name+'” applied');
+}
+const keepUnsaved=()=>!organizationDirty()||confirm('Discard unsaved changes to the team conventions?');
+
+// Review profile: the page controls and the top-bar popover share one set of values.
+$('profile').onchange=()=>settingsChanged('Profile changed to '+(isMicrosoftOnly()?'Microsoft only':'Software documentation'));
+$('audience').onchange=()=>settingsChanged('Audience changed to '+($('audience').value==='general'?'General':'Technical'));
+$('vendor').onchange=()=>settingsChanged('Cloud provider changed to '+cloudLabel());
+$('setProfileSoftware').onchange=()=>{$('profile').selectedIndex=0;$('profile').onchange()};
+$('setProfileMicrosoft').onchange=()=>{$('profile').selectedIndex=1;$('profile').onchange()};
+$('setAudience').onchange=()=>{$('audience').value=$('setAudience').value;$('audience').onchange()};
+$('setVendor').onchange=()=>{$('vendor').value=$('setVendor').value;$('vendor').onchange()};
+$('useSoftware').onclick=()=>{$('profile').selectedIndex=0;$('profile').onchange();$('setProfileSoftware').focus?.()};
+$('historyMode').onchange=()=>settingsChanged($('historyMode').checked?'Former product names are no longer flagged':'Former product names are flagged again');
+$('extras').onchange=()=>(saveSettings(),toast($('extras').checked?'Headers, footers, footnotes, and endnotes are included the next time you import a Word file.':'Headers, footers, footnotes, and endnotes are left out the next time you import a Word file.'));
+$('rerunReview').onclick=()=>{$('run').onclick();if(result)toast('Review updated with the new settings.')};
+
+// Protected names: one list, each name scoped to this session or to the team profile. Names apply when added, not per keystroke.
+function addTerms(text){
+ const team=$('termScopeTeam').checked&&!isMicrosoftOnly(),list=team?organizationDraft.protectedTerms:sessionTerms;
+ const items=[...new Set(String(text).split(/[,\r\n]+/).map(t=>t.trim()).filter(Boolean))].filter(t=>!list.includes(t));
+ if(!items.length){$('termInput').value='';return false}
+ try{
+  if(items.some(t=>t.length>120||/[\x00-\x1f\x7f]/.test(t)))throw Error('Keep each protected name to one line of 120 characters or fewer.');
+  if(list.length+items.length>100)throw Error('Keep at most 100 protected names in '+(team?'the team profile':'this session')+'.');
+  if(team)OrganizationProfiles.validate({...organizationDraft,protectedTerms:[...list,...items]},db);
+ }catch(err){$('termState').textContent=err.message;return false}
+ list.push(...items);$('termInput').value='';$('termState').textContent='';
+ settingsChanged(items.length>1?items.length+' protected names added':'Protected name “'+items[0]+'” added');$('termInput').focus?.();return true;
+}
+$('termInput').onkeydown=e=>{if(e.key==='Enter'||e.key===','){e.preventDefault?.();addTerms($('termInput').value)}};
+$('termInput').onpaste=e=>{const text=e.clipboardData?.getData('text')||'';if(/[,\r\n]/.test(text)){e.preventDefault?.();addTerms($('termInput').value+text)}};
+$('addTerm').onclick=()=>addTerms($('termInput').value);
+$('termList').onclick=e=>{
+ const t=e.target.closest?.('[data-term]')||e.target,d=t.dataset||{};if(d.term===undefined)return;
+ const list=d.scope==='team'?organizationDraft.protectedTerms:sessionTerms,[name]=list.splice(Number(d.term),1);
+ settingsChanged('Protected name “'+name+'” removed');$('termInput').focus?.();
+};
+
+// Team conventions apply to the session at once; saving only keeps them in a named profile.
+$('conventionList').onchange=e=>{
+ const id=e.target.dataset?.org;if(!id)return;
+ const rules=new Set(organizationDraft.enabledRules);e.target.checked?rules.add(id):rules.delete(id);organizationDraft.enabledRules=[...rules].sort();
+ settingsChanged(db.rules[id].title+' turned '+(e.target.checked?'on':'off'));
+ $('conventionList').querySelector?.('[data-org="'+id+'"]')?.focus?.();
+};
+$('conventionList').onclick=e=>{
+ const t=e.target.closest?.('[data-rule]')||e.target,id=t.dataset?.rule;if(!id)return;
+ setFindingFilter();$('findingSearch').value=id;showRoute('review');goRoute('review');showPane('findings');render();
+};
+$('organization').onchange=()=>{
+ if(!keepUnsaved()){$('organization').selectedIndex=organizationIndex;return}
+ organizationIndex=$('organization').selectedIndex;organizationDraft=cloneProfile(organizationProfiles[organizationIndex]);organizationNaming=false;
+ settingsChanged('Team profile changed to '+organizationProfiles[organizationIndex].name);
+};
+$('saveOrganization').onclick=()=>{
+ if(organizationIndex){try{installOrganization(OrganizationProfiles.validate({...organizationDraft,name:organizationProfiles[organizationIndex].name},db));organizationNote('Profile saved. '+keepHint())}catch(err){organizationNote(err.message)}return}
+ organizationNaming=true;organizationMessage='';organizationBar();$('organizationName').focus?.();
+};
+$('confirmSaveOrganization').onclick=()=>{
+ try{installOrganization(OrganizationProfiles.validate({...organizationDraft,name:$('organizationName').value},db));$('organizationName').value='';organizationNote('Profile saved. '+keepHint());$('saveOrganization').focus?.()}
+ catch(err){organizationNote(err.message)}
+};
+$('cancelSaveOrganization').onclick=()=>{organizationNaming=false;organizationMessage='';organizationBar();$('saveOrganization').focus?.()};
+$('organizationName').onkeydown=e=>{if(e.key==='Enter'){e.preventDefault?.();$('confirmSaveOrganization').onclick()}else if(e.key==='Escape'){e.preventDefault?.();e.stopPropagation?.();$('cancelSaveOrganization').onclick()}};
+$('discardOrganization').onclick=()=>{organizationDraft=cloneProfile(organizationProfiles[organizationIndex]);settingsChanged('Unsaved convention changes discarded');$('saveOrganization').focus?.()};
+$('removeOrganization').onclick=()=>{
+ if(!organizationIndex)return;const [removed]=organizationProfiles.splice(organizationIndex,1);organizationIndex=0;organizationDraft=cloneProfile(organizationProfiles[0]);organizationChoices();
+ settingsChanged('Profile “'+removed.name+'” removed');organizationNote('Profile removed. The built-in conventions are active.');
+};
+$('exportOrganization').onclick=()=>downloadWriter(JSON.stringify(organizationActive(),null,2),'application/json','docstylelens-organization-profile.json');
+$('importOrganization').onclick=()=>$('organizationFile').click();
+$('organizationFile').onchange=async e=>{
+ const file=e.target.files[0];if(!file)return;e.target.value='';
+ try{if(file.size>32768)throw Error('Choose a profile JSON file no larger than 32 KiB.');const profile=OrganizationProfiles.parse(await file.text(),db);if(!keepUnsaved())return;installOrganization(profile);organizationNote('Profile imported and applied. '+keepHint())}
+ catch(err){organizationNote('Profile not imported. '+err.message)}
+};
+organizationChoices();

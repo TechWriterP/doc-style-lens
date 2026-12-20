@@ -1,0 +1,20 @@
+{
+  "version": 1,
+  "name": "Product documentation example",
+  "enabledRules": [
+    "ORG-001",
+    "ORG-002",
+    "ORG-003",
+    "ORG-004",
+    "ORG-005",
+    "ORG-006",
+    "ORG-007",
+    "ORG-008",
+    "ORG-009",
+    "ORG-010"
+  ],
+  "protectedTerms": [
+    "Migration Plan",
+    "Execute Migration"
+  ]
+}

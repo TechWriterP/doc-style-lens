@@ -1,0 +1,3696 @@
+{
+  "enabled": [
+    "MSWSG-WORD-0042",
+    "MSWSG-WORD-0043",
+    "MSWSG-WORD-0044",
+    "MSWSG-WORD-0045",
+    "MSWSG-WORD-0046",
+    "MSWSG-WORD-0047",
+    "MSWSG-WORD-0048",
+    "MSWSG-WORD-0049",
+    "MSWSG-WORD-0050",
+    "MSWSG-WORD-0051",
+    "MSWSG-WORD-0052",
+    "MSWSG-WORD-0053",
+    "MSWSG-WORD-0054",
+    "MSWSG-WORD-0055",
+    "MSWSG-WORD-0056",
+    "MSWSG-WORD-0057",
+    "MSWSG-WORD-0058",
+    "MSWSG-WORD-0059",
+    "MSWSG-WORD-0060",
+    "MSWSG-WORD-0061",
+    "MSWSG-WORD-0062",
+    "MSWSG-WORD-0063",
+    "MSWSG-WORD-0064",
+    "MSWSG-WORD-0065",
+    "MSWSG-WORD-0066",
+    "MSWSG-WORD-0067",
+    "MSWSG-WORD-0068",
+    "MSWSG-WORD-0069",
+    "MSWSG-WORD-0070",
+    "MSWSG-WORD-0130",
+    "MSWSG-WORD-0131",
+    "MSWSG-WORD-0132",
+    "MSWSG-WORD-0133",
+    "MSWSG-WORD-0134",
+    "MSWSG-WORD-0135",
+    "MSWSG-WORD-0136",
+    "MSWSG-WORD-0137",
+    "MSWSG-WORD-0138",
+    "MSWSG-WORD-0139",
+    "MSWSG-WORD-0140",
+    "MSWSG-WORD-0141",
+    "MSWSG-WORD-0142",
+    "MSWSG-WORD-0143",
+    "MSWSG-WORD-0144",
+    "MSWSG-WORD-0145",
+    "MSWSG-WORD-0146",
+    "MSWSG-WORD-0147",
+    "MSWSG-WORD-0148",
+    "MSWSG-WORD-0149",
+    "MSWSG-WORD-0150",
+    "MSWSG-WORD-0151",
+    "MSWSG-WORD-0152",
+    "MSWSG-WORD-0153",
+    "MSWSG-WORD-0154",
+    "MSWSG-WORD-0155",
+    "MSWSG-WORD-0156",
+    "MSWSG-WORD-0157",
+    "MSWSG-WORD-0158",
+    "MSWSG-WORD-0159",
+    "MSWSG-WORD-0160",
+    "MSWSG-WORD-0161",
+    "MSWSG-WORD-0162",
+    "MSWSG-WORD-0163",
+    "MSWSG-WORD-0078",
+    "MSWSG-WORD-0079",
+    "MSWSG-WORD-0080",
+    "MSWSG-WORD-0081",
+    "MSWSG-WORD-0082",
+    "MSWSG-WORD-0087",
+    "MSWSG-WORD-0098",
+    "MSWSG-WORD-0103",
+    "MSWSG-WORD-0114",
+    "MSWSG-WORD-0116",
+    "MSWSG-WORD-0117",
+    "MSWSG-WORD-0118",
+    "MSWSG-WORD-0119",
+    "MSWSG-WORD-0120",
+    "MSWSG-WORD-0121",
+    "MSWSG-WORD-0122",
+    "MSWSG-WORD-0124",
+    "MSWSG-WORD-0126",
+    "MSWSG-WORD-0128",
+    "MSWSG-WORD-0008",
+    "MSWSG-WORD-0009",
+    "MSWSG-WORD-0015",
+    "MSWSG-WORD-0018",
+    "MSWSG-WORD-0019",
+    "MSWSG-WORD-0021",
+    "MSWSG-WORD-0023",
+    "MSWSG-WORD-0024",
+    "MSWSG-WORD-0026",
+    "MSWSG-WORD-0028",
+    "MSWSG-WORD-0034",
+    "MSWSG-WORD-0035",
+    "MSWSG-WORD-0037",
+    "MSWSG-WORD-0039",
+    "MSWSG-WORD-0040",
+    "MSWSG-WORD-0041",
+    "MSWSG-WORD-0090",
+    "MSWSG-WORD-0100",
+    "MSWSG-WORD-0102",
+    "MSWSG-WORD-0104",
+    "MSWSG-WORD-0111",
+    "MSWSG-WORD-0003",
+    "MSWSG-WORD-0004",
+    "MSWSG-WORD-0005",
+    "MSWSG-WORD-0010",
+    "MSWSG-WORD-0011",
+    "MSWSG-WORD-0017",
+    "MSWSG-WORD-0020",
+    "MSWSG-WORD-0025",
+    "MSWSG-WORD-0027",
+    "MSWSG-WORD-0029",
+    "MSWSG-WORD-0030",
+    "MSWSG-WORD-0031",
+    "MSWSG-WORD-0036",
+    "MSWSG-WORD-0038",
+    "MSWSG-WORD-0074",
+    "MSWSG-WORD-0075",
+    "MSWSG-WORD-0086",
+    "MSWSG-WORD-0089",
+    "MSWSG-WORD-0106",
+    "MSWSG-WORD-0107",
+    "MSWSG-WORD-0108",
+    "MSWSG-WORD-0110",
+    "MSWSG-WORD-0112",
+    "MSWSG-WORD-0123",
+    "MSWSG-WORD-0125",
+    "MSWSG-WORD-0127",
+    "MSWSG-WORD-0129",
+    "MSWSG-RULE-0072",
+    "MSWSG-RULE-0059",
+    "MSWSG-RULE-0065",
+    "MSWSG-RULE-0064",
+    "MSWSG-RULE-0057",
+    "MSWSG-RULE-0025",
+    "MSWSG-RULE-0055",
+    "MSWSG-RULE-0056",
+    "MSWSG-RULE-0024",
+    "MSWSG-RULE-0066",
+    "MSWSG-RULE-0069",
+    "MSWSG-RULE-0020",
+    "MSWSG-RULE-0008",
+    "MSWSG-RULE-0016",
+    "MSWSG-RULE-0017",
+    "MSWSG-RULE-0023",
+    "MSWSG-RULE-0027",
+    "MSWSG-RULE-0028",
+    "MSWSG-RULE-0029",
+    "MSWSG-RULE-0040",
+    "MSWSG-RULE-0043",
+    "MSWSG-RULE-0052",
+    "ORG-001",
+    "ORG-002",
+    "ORG-005",
+    "ORG-006",
+    "ORG-007",
+    "ORG-008",
+    "ORG-009",
+    "ORG-010",
+    "MSWSG-RULE-0007"
+  ],
+  "results": [
+    {
+      "id": "MSWSG-WORD-0042",
+      "text": "audio book",
+      "expected": true,
+      "opt": {
+        "team": true
+      },
+      "actual": true
+    },
+    {
+      "id": "MSWSG-WORD-0042",
+      "text": "audiobook",
+      "expected": false,
+      "opt": {
+        "team": true
+      },
+      "actual": false
+    },
+    {
+      "id": "MSWSG-WORD-0043",
+      "text": "back light",
+      "expected": true,
+      "opt": {
+        "team": true
+      },
+      "actual": true
+    },
+    {
+      "id": "MSWSG-WORD-0043",
+      "text": "backlight",
+      "expected": false,
+      "opt": {
+        "team": true
+      },
+      "actual": false
+    },
+    {
+      "id": "MSWSG-WORD-0044",
+      "text": "break point",
+      "expected": true,
+      "opt": {
+        "team": true
+      },
+      "actual": true
+    },
+    {
+      "id": "MSWSG-WORD-0044",
+      "text": "breakpoint",
+      "expected": false,
+      "opt": {
+        "team": true
+      },
+      "actual": false
+    },
+    {
+      "id": "MSWSG-WORD-0045",
+      "text": "codepoint",
+      "expected": true,
+      "opt": {
+        "team": true
+      },
+      "actual": true
+    },
+    {
+      "id": "MSWSG-WORD-0045",
+      "text": "code point",
+      "expected": false,
+      "opt": {
+        "team": true
+      },
+      "actual": false
+    },
+    {
+      "id": "MSWSG-WORD-0046",
+      "text": "context sensitive",
+      "expected": true,
+      "opt": {
+        "team": true
+      },
+      "actual": true
+    },
+    {
+      "id": "MSWSG-WORD-0046",
+      "text": "context-sensitive",
+      "expected": false,
+      "opt": {
+        "team": true
+      },
+      "actual": false
+    },
+    {
+      "id": "MSWSG-WORD-0047",
+      "text": "databinding",
+      "expected": true,
+      "opt": {
+        "team": true
+      },
+      "actual": true
+    },
+    {
+      "id": "MSWSG-WORD-0047",
+      "text": "data binding",
+      "expected": false,
+      "opt": {
+        "team": true
+      },
+      "actual": false
+    },
+    {
+      "id": "MSWSG-WORD-0048",
+      "text": "data base",
+      "expected": true,
+      "opt": {
+        "team": true
+      },
+      "actual": true
+    },
+    {
+      "id": "MSWSG-WORD-0048",
+      "text": "database",
+      "expected": false,
+      "opt": {
+        "team": true
+      },
+      "actual": false
+    },
+    {
+      "id": "MSWSG-WORD-0049",
+      "text": "data center",
+      "expected": true,
+      "opt": {
+        "team": true
+      },
+      "actual": true
+    },
+    {
+      "id": "MSWSG-WORD-0049",
+      "text": "datacenter",
+      "expected": false,
+      "opt": {
+        "team": true
+      },
+      "actual": false
+    },
+    {
+      "id": "MSWSG-WORD-0050",
+      "text": "data gram",
+      "expected": true,
+      "opt": {
+        "team": true
+      },
+      "actual": true
+    },
+    {
+      "id": "MSWSG-WORD-0050",
+      "text": "datagram",
+      "expected": false,
+      "opt": {
+        "team": true
+      },
+      "actual": false
+    },
+    {
+      "id": "MSWSG-WORD-0051",
+      "text": "data sheet",
+      "expected": true,
+      "opt": {
+        "team": true
+      },
+      "actual": true
+    },
+    {
+      "id": "MSWSG-WORD-0051",
+      "text": "datasheet",
+      "expected": false,
+      "opt": {
+        "team": true
+      },
+      "actual": false
+    },
+    {
+      "id": "MSWSG-WORD-0052",
+      "text": "end line",
+      "expected": true,
+      "opt": {
+        "team": true
+      },
+      "actual": true
+    },
+    {
+      "id": "MSWSG-WORD-0052",
+      "text": "endline",
+      "expected": false,
+      "opt": {
+        "team": true
+      },
+      "actual": false
+    },
+    {
+      "id": "MSWSG-WORD-0053",
+      "text": "end point",
+      "expected": true,
+      "opt": {
+        "team": true
+      },
+      "actual": true
+    },
+    {
+      "id": "MSWSG-WORD-0053",
+      "text": "endpoint",
+      "expected": false,
+      "opt": {
+        "team": true
+      },
+      "actual": false
+    },
+    {
+      "id": "MSWSG-WORD-0054",
+      "text": "gamepad",
+      "expected": true,
+      "opt": {
+        "team": true
+      },
+      "actual": true
+    },
+    {
+      "id": "MSWSG-WORD-0054",
+      "text": "game pad",
+      "expected": false,
+      "opt": {
+        "team": true
+      },
+      "actual": false
+    },
+    {
+      "id": "MSWSG-WORD-0055",
+      "text": "grid line",
+      "expected": true,
+      "opt": {
+        "team": true
+      },
+      "actual": true
+    },
+    {
+      "id": "MSWSG-WORD-0055",
+      "text": "gridline",
+      "expected": false,
+      "opt": {
+        "team": true
+      },
+      "actual": false
+    },
+    {
+      "id": "MSWSG-WORD-0056",
+      "text": "meta file",
+      "expected": true,
+      "opt": {
+        "team": true
+      },
+      "actual": true
+    },
+    {
+      "id": "MSWSG-WORD-0056",
+      "text": "metafile",
+      "expected": false,
+      "opt": {
+        "team": true
+      },
+      "actual": false
+    },
+    {
+      "id": "MSWSG-WORD-0057",
+      "text": "mono space",
+      "expected": true,
+      "opt": {
+        "team": true
+      },
+      "actual": true
+    },
+    {
+      "id": "MSWSG-WORD-0057",
+      "text": "monospace",
+      "expected": false,
+      "opt": {
+        "team": true
+      },
+      "actual": false
+    },
+    {
+      "id": "MSWSG-WORD-0058",
+      "text": "name space",
+      "expected": true,
+      "opt": {
+        "team": true
+      },
+      "actual": true
+    },
+    {
+      "id": "MSWSG-WORD-0058",
+      "text": "namespace",
+      "expected": false,
+      "opt": {
+        "team": true
+      },
+      "actual": false
+    },
+    {
+      "id": "MSWSG-WORD-0059",
+      "text": "news reader",
+      "expected": true,
+      "opt": {
+        "team": true
+      },
+      "actual": true
+    },
+    {
+      "id": "MSWSG-WORD-0059",
+      "text": "newsreader",
+      "expected": false,
+      "opt": {
+        "team": true
+      },
+      "actual": false
+    },
+    {
+      "id": "MSWSG-WORD-0060",
+      "text": "screen shot",
+      "expected": true,
+      "opt": {
+        "team": true
+      },
+      "actual": true
+    },
+    {
+      "id": "MSWSG-WORD-0060",
+      "text": "screenshot",
+      "expected": false,
+      "opt": {
+        "team": true
+      },
+      "actual": false
+    },
+    {
+      "id": "MSWSG-WORD-0061",
+      "text": "sitemap",
+      "expected": true,
+      "opt": {
+        "team": true
+      },
+      "actual": true
+    },
+    {
+      "id": "MSWSG-WORD-0061",
+      "text": "site map",
+      "expected": false,
+      "opt": {
+        "team": true
+      },
+      "actual": false
+    },
+    {
+      "id": "MSWSG-WORD-0062",
+      "text": "task bar",
+      "expected": true,
+      "opt": {
+        "team": true
+      },
+      "actual": true
+    },
+    {
+      "id": "MSWSG-WORD-0062",
+      "text": "taskbar",
+      "expected": false,
+      "opt": {
+        "team": true
+      },
+      "actual": false
+    },
+    {
+      "id": "MSWSG-WORD-0063",
+      "text": "timestamp",
+      "expected": true,
+      "opt": {
+        "team": true
+      },
+      "actual": true
+    },
+    {
+      "id": "MSWSG-WORD-0063",
+      "text": "time stamp",
+      "expected": false,
+      "opt": {
+        "team": true
+      },
+      "actual": false
+    },
+    {
+      "id": "MSWSG-WORD-0064",
+      "text": "tool kit",
+      "expected": true,
+      "opt": {
+        "team": true
+      },
+      "actual": true
+    },
+    {
+      "id": "MSWSG-WORD-0064",
+      "text": "toolkit",
+      "expected": false,
+      "opt": {
+        "team": true
+      },
+      "actual": false
+    },
+    {
+      "id": "MSWSG-WORD-0065",
+      "text": "touch sensitive",
+      "expected": true,
+      "opt": {
+        "team": true
+      },
+      "actual": true
+    },
+    {
+      "id": "MSWSG-WORD-0065",
+      "text": "touch-sensitive",
+      "expected": false,
+      "opt": {
+        "team": true
+      },
+      "actual": false
+    },
+    {
+      "id": "MSWSG-WORD-0066",
+      "text": "turn key",
+      "expected": true,
+      "opt": {
+        "team": true
+      },
+      "actual": true
+    },
+    {
+      "id": "MSWSG-WORD-0066",
+      "text": "turnkey",
+      "expected": false,
+      "opt": {
+        "team": true
+      },
+      "actual": false
+    },
+    {
+      "id": "MSWSG-WORD-0067",
+      "text": "whitespace",
+      "expected": true,
+      "opt": {
+        "team": true
+      },
+      "actual": true
+    },
+    {
+      "id": "MSWSG-WORD-0067",
+      "text": "white space",
+      "expected": false,
+      "opt": {
+        "team": true
+      },
+      "actual": false
+    },
+    {
+      "id": "MSWSG-WORD-0068",
+      "text": "wire frame",
+      "expected": true,
+      "opt": {
+        "team": true
+      },
+      "actual": true
+    },
+    {
+      "id": "MSWSG-WORD-0068",
+      "text": "wireframe",
+      "expected": false,
+      "opt": {
+        "team": true
+      },
+      "actual": false
+    },
+    {
+      "id": "MSWSG-WORD-0069",
+      "text": "workstyle",
+      "expected": true,
+      "opt": {
+        "team": true
+      },
+      "actual": true
+    },
+    {
+      "id": "MSWSG-WORD-0069",
+      "text": "work style",
+      "expected": false,
+      "opt": {
+        "team": true
+      },
+      "actual": false
+    },
+    {
+      "id": "MSWSG-WORD-0070",
+      "text": "work group",
+      "expected": true,
+      "opt": {
+        "team": true
+      },
+      "actual": true
+    },
+    {
+      "id": "MSWSG-WORD-0070",
+      "text": "workgroup",
+      "expected": false,
+      "opt": {
+        "team": true
+      },
+      "actual": false
+    },
+    {
+      "id": "MSWSG-WORD-0130",
+      "text": "ebook",
+      "expected": true,
+      "opt": {
+        "team": true
+      },
+      "actual": true
+    },
+    {
+      "id": "MSWSG-WORD-0130",
+      "text": "e-book",
+      "expected": false,
+      "opt": {
+        "team": true
+      },
+      "actual": false
+    },
+    {
+      "id": "MSWSG-WORD-0131",
+      "text": "off-line",
+      "expected": true,
+      "opt": {
+        "team": true
+      },
+      "actual": true
+    },
+    {
+      "id": "MSWSG-WORD-0131",
+      "text": "offline",
+      "expected": false,
+      "opt": {
+        "team": true
+      },
+      "actual": false
+    },
+    {
+      "id": "MSWSG-WORD-0132",
+      "text": "on-line",
+      "expected": true,
+      "opt": {
+        "team": true
+      },
+      "actual": true
+    },
+    {
+      "id": "MSWSG-WORD-0132",
+      "text": "online",
+      "expected": false,
+      "opt": {
+        "team": true
+      },
+      "actual": false
+    },
+    {
+      "id": "MSWSG-WORD-0133",
+      "text": "read only",
+      "expected": true,
+      "opt": {
+        "team": true
+      },
+      "actual": true
+    },
+    {
+      "id": "MSWSG-WORD-0133",
+      "text": "read-only",
+      "expected": false,
+      "opt": {
+        "team": true
+      },
+      "actual": false
+    },
+    {
+      "id": "MSWSG-WORD-0134",
+      "text": "read-write",
+      "expected": true,
+      "opt": {
+        "team": true
+      },
+      "actual": true
+    },
+    {
+      "id": "MSWSG-WORD-0134",
+      "text": "read/write",
+      "expected": false,
+      "opt": {
+        "team": true
+      },
+      "actual": false
+    },
+    {
+      "id": "MSWSG-WORD-0135",
+      "text": "write only",
+      "expected": true,
+      "opt": {
+        "team": true
+      },
+      "actual": true
+    },
+    {
+      "id": "MSWSG-WORD-0135",
+      "text": "write-only",
+      "expected": false,
+      "opt": {
+        "team": true
+      },
+      "actual": false
+    },
+    {
+      "id": "MSWSG-WORD-0136",
+      "text": "World Wide Web",
+      "expected": true,
+      "opt": {
+        "team": true
+      },
+      "actual": true
+    },
+    {
+      "id": "MSWSG-WORD-0136",
+      "text": "web",
+      "expected": false,
+      "opt": {
+        "team": true
+      },
+      "actual": false
+    },
+    {
+      "id": "MSWSG-WORD-0137",
+      "text": "synch",
+      "expected": true,
+      "opt": {
+        "team": true
+      },
+      "actual": true
+    },
+    {
+      "id": "MSWSG-WORD-0137",
+      "text": "sync",
+      "expected": false,
+      "opt": {
+        "team": true
+      },
+      "actual": false
+    },
+    {
+      "id": "MSWSG-WORD-0138",
+      "text": "synchs",
+      "expected": true,
+      "opt": {
+        "team": true
+      },
+      "actual": true
+    },
+    {
+      "id": "MSWSG-WORD-0138",
+      "text": "syncs",
+      "expected": false,
+      "opt": {
+        "team": true
+      },
+      "actual": false
+    },
+    {
+      "id": "MSWSG-WORD-0139",
+      "text": "synched",
+      "expected": true,
+      "opt": {
+        "team": true
+      },
+      "actual": true
+    },
+    {
+      "id": "MSWSG-WORD-0139",
+      "text": "synced",
+      "expected": false,
+      "opt": {
+        "team": true
+      },
+      "actual": false
+    },
+    {
+      "id": "MSWSG-WORD-0140",
+      "text": "synching",
+      "expected": true,
+      "opt": {
+        "team": true
+      },
+      "actual": true
+    },
+    {
+      "id": "MSWSG-WORD-0140",
+      "text": "syncing",
+      "expected": false,
+      "opt": {
+        "team": true
+      },
+      "actual": false
+    },
+    {
+      "id": "MSWSG-WORD-0141",
+      "text": "web page",
+      "expected": true,
+      "opt": {
+        "team": true
+      },
+      "actual": true
+    },
+    {
+      "id": "MSWSG-WORD-0141",
+      "text": "webpage",
+      "expected": false,
+      "opt": {
+        "team": true
+      },
+      "actual": false
+    },
+    {
+      "id": "MSWSG-WORD-0142",
+      "text": "web site",
+      "expected": true,
+      "opt": {
+        "team": true
+      },
+      "actual": true
+    },
+    {
+      "id": "MSWSG-WORD-0142",
+      "text": "website",
+      "expected": false,
+      "opt": {
+        "team": true
+      },
+      "actual": false
+    },
+    {
+      "id": "MSWSG-WORD-0143",
+      "text": "web cam",
+      "expected": true,
+      "opt": {
+        "team": true
+      },
+      "actual": true
+    },
+    {
+      "id": "MSWSG-WORD-0143",
+      "text": "webcam",
+      "expected": false,
+      "opt": {
+        "team": true
+      },
+      "actual": false
+    },
+    {
+      "id": "MSWSG-WORD-0144",
+      "text": "web cast",
+      "expected": true,
+      "opt": {
+        "team": true
+      },
+      "actual": true
+    },
+    {
+      "id": "MSWSG-WORD-0144",
+      "text": "webcast",
+      "expected": false,
+      "opt": {
+        "team": true
+      },
+      "actual": false
+    },
+    {
+      "id": "MSWSG-WORD-0145",
+      "text": "web master",
+      "expected": true,
+      "opt": {
+        "team": true
+      },
+      "actual": true
+    },
+    {
+      "id": "MSWSG-WORD-0145",
+      "text": "webmaster",
+      "expected": false,
+      "opt": {
+        "team": true
+      },
+      "actual": false
+    },
+    {
+      "id": "MSWSG-WORD-0146",
+      "text": "web zine",
+      "expected": true,
+      "opt": {
+        "team": true
+      },
+      "actual": true
+    },
+    {
+      "id": "MSWSG-WORD-0146",
+      "text": "webzine",
+      "expected": false,
+      "opt": {
+        "team": true
+      },
+      "actual": false
+    },
+    {
+      "id": "MSWSG-WORD-0147",
+      "text": "web centric",
+      "expected": true,
+      "opt": {
+        "team": true
+      },
+      "actual": true
+    },
+    {
+      "id": "MSWSG-WORD-0147",
+      "text": "web-centric",
+      "expected": false,
+      "opt": {
+        "team": true
+      },
+      "actual": false
+    },
+    {
+      "id": "MSWSG-WORD-0148",
+      "text": "web based",
+      "expected": true,
+      "opt": {
+        "team": true
+      },
+      "actual": true
+    },
+    {
+      "id": "MSWSG-WORD-0148",
+      "text": "web-based",
+      "expected": false,
+      "opt": {
+        "team": true
+      },
+      "actual": false
+    },
+    {
+      "id": "MSWSG-WORD-0149",
+      "text": "web enabled",
+      "expected": true,
+      "opt": {
+        "team": true
+      },
+      "actual": true
+    },
+    {
+      "id": "MSWSG-WORD-0149",
+      "text": "web-enabled",
+      "expected": false,
+      "opt": {
+        "team": true
+      },
+      "actual": false
+    },
+    {
+      "id": "MSWSG-WORD-0150",
+      "text": "webaddress",
+      "expected": true,
+      "opt": {
+        "team": true
+      },
+      "actual": true
+    },
+    {
+      "id": "MSWSG-WORD-0150",
+      "text": "web address",
+      "expected": false,
+      "opt": {
+        "team": true
+      },
+      "actual": false
+    },
+    {
+      "id": "MSWSG-WORD-0151",
+      "text": "webapp",
+      "expected": true,
+      "opt": {
+        "team": true
+      },
+      "actual": true
+    },
+    {
+      "id": "MSWSG-WORD-0151",
+      "text": "web app",
+      "expected": false,
+      "opt": {
+        "team": true
+      },
+      "actual": false
+    },
+    {
+      "id": "MSWSG-WORD-0152",
+      "text": "webbrowser",
+      "expected": true,
+      "opt": {
+        "team": true
+      },
+      "actual": true
+    },
+    {
+      "id": "MSWSG-WORD-0152",
+      "text": "web browser",
+      "expected": false,
+      "opt": {
+        "team": true
+      },
+      "actual": false
+    },
+    {
+      "id": "MSWSG-WORD-0153",
+      "text": "webcontent",
+      "expected": true,
+      "opt": {
+        "team": true
+      },
+      "actual": true
+    },
+    {
+      "id": "MSWSG-WORD-0153",
+      "text": "web content",
+      "expected": false,
+      "opt": {
+        "team": true
+      },
+      "actual": false
+    },
+    {
+      "id": "MSWSG-WORD-0154",
+      "text": "webcrawler",
+      "expected": true,
+      "opt": {
+        "team": true
+      },
+      "actual": true
+    },
+    {
+      "id": "MSWSG-WORD-0154",
+      "text": "web crawler",
+      "expected": false,
+      "opt": {
+        "team": true
+      },
+      "actual": false
+    },
+    {
+      "id": "MSWSG-WORD-0155",
+      "text": "webdocument",
+      "expected": true,
+      "opt": {
+        "team": true
+      },
+      "actual": true
+    },
+    {
+      "id": "MSWSG-WORD-0155",
+      "text": "web document",
+      "expected": false,
+      "opt": {
+        "team": true
+      },
+      "actual": false
+    },
+    {
+      "id": "MSWSG-WORD-0156",
+      "text": "webfolder",
+      "expected": true,
+      "opt": {
+        "team": true
+      },
+      "actual": true
+    },
+    {
+      "id": "MSWSG-WORD-0156",
+      "text": "web folder",
+      "expected": false,
+      "opt": {
+        "team": true
+      },
+      "actual": false
+    },
+    {
+      "id": "MSWSG-WORD-0157",
+      "text": "webpart",
+      "expected": true,
+      "opt": {
+        "team": true
+      },
+      "actual": true
+    },
+    {
+      "id": "MSWSG-WORD-0157",
+      "text": "web part",
+      "expected": false,
+      "opt": {
+        "team": true
+      },
+      "actual": false
+    },
+    {
+      "id": "MSWSG-WORD-0158",
+      "text": "command line tool",
+      "expected": true,
+      "opt": {
+        "team": true
+      },
+      "actual": true
+    },
+    {
+      "id": "MSWSG-WORD-0158",
+      "text": "command-line tool",
+      "expected": false,
+      "opt": {
+        "team": true
+      },
+      "actual": false
+    },
+    {
+      "id": "MSWSG-WORD-0159",
+      "text": "command line parameter",
+      "expected": true,
+      "opt": {
+        "team": true
+      },
+      "actual": true
+    },
+    {
+      "id": "MSWSG-WORD-0159",
+      "text": "command-line parameter",
+      "expected": false,
+      "opt": {
+        "team": true
+      },
+      "actual": false
+    },
+    {
+      "id": "MSWSG-WORD-0160",
+      "text": "in real-time",
+      "expected": true,
+      "opt": {
+        "team": true
+      },
+      "actual": true
+    },
+    {
+      "id": "MSWSG-WORD-0160",
+      "text": "in real time",
+      "expected": false,
+      "opt": {
+        "team": true
+      },
+      "actual": false
+    },
+    {
+      "id": "MSWSG-WORD-0161",
+      "text": "real time monitoring",
+      "expected": true,
+      "opt": {
+        "team": true
+      },
+      "actual": true
+    },
+    {
+      "id": "MSWSG-WORD-0161",
+      "text": "real-time monitoring",
+      "expected": false,
+      "opt": {
+        "team": true
+      },
+      "actual": false
+    },
+    {
+      "id": "MSWSG-WORD-0162",
+      "text": "time out error",
+      "expected": true,
+      "opt": {
+        "team": true
+      },
+      "actual": true
+    },
+    {
+      "id": "MSWSG-WORD-0162",
+      "text": "timeout error",
+      "expected": false,
+      "opt": {
+        "team": true
+      },
+      "actual": false
+    },
+    {
+      "id": "MSWSG-WORD-0163",
+      "text": "will timeout",
+      "expected": true,
+      "opt": {
+        "team": true
+      },
+      "actual": true
+    },
+    {
+      "id": "MSWSG-WORD-0163",
+      "text": "will time out",
+      "expected": false,
+      "opt": {
+        "team": true
+      },
+      "actual": false
+    },
+    {
+      "id": "MSWSG-WORD-0078",
+      "text": "child folder",
+      "expected": true,
+      "opt": {
+        "team": true
+      },
+      "actual": true
+    },
+    {
+      "id": "MSWSG-WORD-0078",
+      "text": "subfolder",
+      "expected": false,
+      "opt": {
+        "team": true
+      },
+      "actual": false
+    },
+    {
+      "id": "MSWSG-WORD-0079",
+      "text": "data record",
+      "expected": true,
+      "opt": {
+        "team": true
+      },
+      "actual": true
+    },
+    {
+      "id": "MSWSG-WORD-0079",
+      "text": "record",
+      "expected": false,
+      "opt": {
+        "team": true
+      },
+      "actual": false
+    },
+    {
+      "id": "MSWSG-WORD-0080",
+      "text": "display adapter",
+      "expected": true,
+      "opt": {
+        "team": true
+      },
+      "actual": true
+    },
+    {
+      "id": "MSWSG-WORD-0080",
+      "text": "video card",
+      "expected": false,
+      "opt": {
+        "team": true
+      },
+      "actual": false
+    },
+    {
+      "id": "MSWSG-WORD-0081",
+      "text": "display driver",
+      "expected": true,
+      "opt": {
+        "team": true
+      },
+      "actual": true
+    },
+    {
+      "id": "MSWSG-WORD-0081",
+      "text": "video driver",
+      "expected": false,
+      "opt": {
+        "team": true
+      },
+      "actual": false
+    },
+    {
+      "id": "MSWSG-WORD-0082",
+      "text": "e-form",
+      "expected": true,
+      "opt": {
+        "team": true
+      },
+      "actual": true
+    },
+    {
+      "id": "MSWSG-WORD-0082",
+      "text": "form",
+      "expected": false,
+      "opt": {
+        "team": true
+      },
+      "actual": false
+    },
+    {
+      "id": "MSWSG-WORD-0087",
+      "text": "graphics adapter",
+      "expected": true,
+      "opt": {
+        "team": true
+      },
+      "actual": true
+    },
+    {
+      "id": "MSWSG-WORD-0087",
+      "text": "video card",
+      "expected": false,
+      "opt": {
+        "team": true
+      },
+      "actual": false
+    },
+    {
+      "id": "MSWSG-WORD-0098",
+      "text": "soft copy",
+      "expected": true,
+      "opt": {
+        "team": true
+      },
+      "actual": true
+    },
+    {
+      "id": "MSWSG-WORD-0098",
+      "text": "electronic document",
+      "expected": false,
+      "opt": {
+        "team": true
+      },
+      "actual": false
+    },
+    {
+      "id": "MSWSG-WORD-0103",
+      "text": "working memory",
+      "expected": true,
+      "opt": {
+        "team": true
+      },
+      "actual": true
+    },
+    {
+      "id": "MSWSG-WORD-0103",
+      "text": "available memory",
+      "expected": false,
+      "opt": {
+        "team": true
+      },
+      "actual": false
+    },
+    {
+      "id": "MSWSG-WORD-0114",
+      "text": "cross tenant",
+      "expected": true,
+      "opt": {
+        "team": true
+      },
+      "actual": true
+    },
+    {
+      "id": "MSWSG-WORD-0114",
+      "text": "cross-tenant",
+      "expected": false,
+      "opt": {
+        "team": true
+      },
+      "actual": false
+    },
+    {
+      "id": "MSWSG-WORD-0116",
+      "text": "hoster",
+      "expected": true,
+      "opt": {
+        "team": true
+      },
+      "actual": true
+    },
+    {
+      "id": "MSWSG-WORD-0116",
+      "text": "hosting provider",
+      "expected": false,
+      "opt": {
+        "team": true
+      },
+      "actual": false
+    },
+    {
+      "id": "MSWSG-WORD-0117",
+      "text": "multi-cloud",
+      "expected": true,
+      "opt": {
+        "team": true
+      },
+      "actual": true
+    },
+    {
+      "id": "MSWSG-WORD-0117",
+      "text": "multicloud",
+      "expected": false,
+      "opt": {
+        "team": true
+      },
+      "actual": false
+    },
+    {
+      "id": "MSWSG-WORD-0118",
+      "text": "multi-tenant",
+      "expected": true,
+      "opt": {
+        "team": true
+      },
+      "actual": true
+    },
+    {
+      "id": "MSWSG-WORD-0118",
+      "text": "multitenant",
+      "expected": false,
+      "opt": {
+        "team": true
+      },
+      "actual": false
+    },
+    {
+      "id": "MSWSG-WORD-0119",
+      "text": "on-premise",
+      "expected": true,
+      "opt": {
+        "team": true
+      },
+      "actual": true
+    },
+    {
+      "id": "MSWSG-WORD-0119",
+      "text": "on-premises",
+      "expected": false,
+      "opt": {
+        "team": true
+      },
+      "actual": false
+    },
+    {
+      "id": "MSWSG-WORD-0120",
+      "text": "off-premise",
+      "expected": true,
+      "opt": {
+        "team": true
+      },
+      "actual": true
+    },
+    {
+      "id": "MSWSG-WORD-0120",
+      "text": "off-premises",
+      "expected": false,
+      "opt": {
+        "team": true
+      },
+      "actual": false
+    },
+    {
+      "id": "MSWSG-WORD-0121",
+      "text": "server-less",
+      "expected": true,
+      "opt": {
+        "team": true
+      },
+      "actual": true
+    },
+    {
+      "id": "MSWSG-WORD-0121",
+      "text": "serverless",
+      "expected": false,
+      "opt": {
+        "team": true
+      },
+      "actual": false
+    },
+    {
+      "id": "MSWSG-WORD-0122",
+      "text": "IAAS",
+      "expected": true,
+      "opt": {
+        "team": true
+      },
+      "actual": true
+    },
+    {
+      "id": "MSWSG-WORD-0122",
+      "text": "IaaS",
+      "expected": false,
+      "opt": {
+        "team": true
+      },
+      "actual": false
+    },
+    {
+      "id": "MSWSG-WORD-0124",
+      "text": "ITAAS",
+      "expected": true,
+      "opt": {
+        "team": true
+      },
+      "actual": true
+    },
+    {
+      "id": "MSWSG-WORD-0124",
+      "text": "ITaaS",
+      "expected": false,
+      "opt": {
+        "team": true
+      },
+      "actual": false
+    },
+    {
+      "id": "MSWSG-WORD-0126",
+      "text": "PAAS",
+      "expected": true,
+      "opt": {
+        "team": true
+      },
+      "actual": true
+    },
+    {
+      "id": "MSWSG-WORD-0126",
+      "text": "PaaS",
+      "expected": false,
+      "opt": {
+        "team": true
+      },
+      "actual": false
+    },
+    {
+      "id": "MSWSG-WORD-0128",
+      "text": "SAAS",
+      "expected": true,
+      "opt": {
+        "team": true
+      },
+      "actual": true
+    },
+    {
+      "id": "MSWSG-WORD-0128",
+      "text": "SaaS",
+      "expected": false,
+      "opt": {
+        "team": true
+      },
+      "actual": false
+    },
+    {
+      "id": "MSWSG-WORD-0008",
+      "text": "Send an e-mail.",
+      "expected": true,
+      "opt": {
+        "team": true
+      },
+      "actual": true
+    },
+    {
+      "id": "MSWSG-WORD-0008",
+      "text": "Send an email.",
+      "expected": false,
+      "opt": {
+        "team": true
+      },
+      "actual": false
+    },
+    {
+      "id": "MSWSG-WORD-0009",
+      "text": "Choose red and/or blue.",
+      "expected": true,
+      "opt": {
+        "team": true
+      },
+      "actual": true
+    },
+    {
+      "id": "MSWSG-WORD-0009",
+      "text": "Choose red, blue, or both.",
+      "expected": false,
+      "opt": {
+        "team": true
+      },
+      "actual": false
+    },
+    {
+      "id": "MSWSG-WORD-0015",
+      "text": "Enter a filename.",
+      "expected": true,
+      "opt": {
+        "team": true
+      },
+      "actual": true
+    },
+    {
+      "id": "MSWSG-WORD-0015",
+      "text": "Enter a file name.",
+      "expected": false,
+      "opt": {
+        "team": true
+      },
+      "actual": false
+    },
+    {
+      "id": "MSWSG-WORD-0018",
+      "text": "Log in to the portal.",
+      "expected": true,
+      "opt": {
+        "team": true
+      },
+      "actual": true
+    },
+    {
+      "id": "MSWSG-WORD-0018",
+      "text": "Sign in to the portal.",
+      "expected": false,
+      "opt": {
+        "team": true
+      },
+      "actual": false
+    },
+    {
+      "id": "MSWSG-WORD-0019",
+      "text": "Click Okay.",
+      "expected": true,
+      "opt": {
+        "team": true
+      },
+      "actual": true
+    },
+    {
+      "id": "MSWSG-WORD-0019",
+      "text": "Click OK.",
+      "expected": false,
+      "opt": {
+        "team": true
+      },
+      "actual": false
+    },
+    {
+      "id": "MSWSG-WORD-0021",
+      "text": "Signoff from the portal.",
+      "expected": true,
+      "opt": {
+        "team": true
+      },
+      "actual": true
+    },
+    {
+      "id": "MSWSG-WORD-0021",
+      "text": "Sign out of the portal.",
+      "expected": false,
+      "opt": {
+        "team": true
+      },
+      "actual": false
+    },
+    {
+      "id": "MSWSG-WORD-0023",
+      "text": "Administrate users.",
+      "expected": true,
+      "opt": {
+        "team": true
+      },
+      "actual": true
+    },
+    {
+      "id": "MSWSG-WORD-0023",
+      "text": "Administer users.",
+      "expected": false,
+      "opt": {
+        "team": true
+      },
+      "actual": false
+    },
+    {
+      "id": "MSWSG-WORD-0024",
+      "text": "Restart afterwards.",
+      "expected": true,
+      "opt": {
+        "team": true
+      },
+      "actual": true
+    },
+    {
+      "id": "MSWSG-WORD-0024",
+      "text": "Restart afterward.",
+      "expected": false,
+      "opt": {
+        "team": true
+      },
+      "actual": false
+    },
+    {
+      "id": "MSWSG-WORD-0026",
+      "text": "Open the catalogue.",
+      "expected": true,
+      "opt": {
+        "team": true
+      },
+      "actual": true
+    },
+    {
+      "id": "MSWSG-WORD-0026",
+      "text": "Open the catalog.",
+      "expected": false,
+      "opt": {
+        "team": true
+      },
+      "actual": false
+    },
+    {
+      "id": "MSWSG-WORD-0028",
+      "text": "Imbed a chart.",
+      "expected": true,
+      "opt": {
+        "team": true
+      },
+      "actual": true
+    },
+    {
+      "id": "MSWSG-WORD-0028",
+      "text": "Embed a chart.",
+      "expected": false,
+      "opt": {
+        "team": true
+      },
+      "actual": false
+    },
+    {
+      "id": "MSWSG-WORD-0034",
+      "text": "Enter a numerical value.",
+      "expected": true,
+      "opt": {
+        "team": true
+      },
+      "actual": true
+    },
+    {
+      "id": "MSWSG-WORD-0034",
+      "text": "Enter a numeric value.",
+      "expected": false,
+      "opt": {
+        "team": true
+      },
+      "actual": false
+    },
+    {
+      "id": "MSWSG-WORD-0035",
+      "text": "Use the numeric keyboard.",
+      "expected": true,
+      "opt": {
+        "team": true
+      },
+      "actual": true
+    },
+    {
+      "id": "MSWSG-WORD-0035",
+      "text": "Use the numeric keypad.",
+      "expected": false,
+      "opt": {
+        "team": true
+      },
+      "actual": false
+    },
+    {
+      "id": "MSWSG-WORD-0037",
+      "text": "Connect the power cable.",
+      "expected": true,
+      "opt": {
+        "team": true
+      },
+      "actual": true
+    },
+    {
+      "id": "MSWSG-WORD-0037",
+      "text": "Connect the power cord.",
+      "expected": false,
+      "opt": {
+        "team": true
+      },
+      "actual": false
+    },
+    {
+      "id": "MSWSG-WORD-0039",
+      "text": "Drag towards the edge.",
+      "expected": true,
+      "opt": {
+        "team": true
+      },
+      "actual": true
+    },
+    {
+      "id": "MSWSG-WORD-0039",
+      "text": "Drag toward the edge.",
+      "expected": false,
+      "opt": {
+        "team": true
+      },
+      "actual": false
+    },
+    {
+      "id": "MSWSG-WORD-0040",
+      "text": "Move upwards.",
+      "expected": true,
+      "opt": {
+        "team": true
+      },
+      "actual": true
+    },
+    {
+      "id": "MSWSG-WORD-0040",
+      "text": "Move upward.",
+      "expected": false,
+      "opt": {
+        "team": true
+      },
+      "actual": false
+    },
+    {
+      "id": "MSWSG-WORD-0041",
+      "text": "The volume is useable.",
+      "expected": true,
+      "opt": {
+        "team": true
+      },
+      "actual": true
+    },
+    {
+      "id": "MSWSG-WORD-0041",
+      "text": "The volume is usable.",
+      "expected": false,
+      "opt": {
+        "team": true
+      },
+      "actual": false
+    },
+    {
+      "id": "MSWSG-WORD-0090",
+      "text": "i.e.",
+      "expected": true,
+      "opt": {
+        "team": true
+      },
+      "actual": true
+    },
+    {
+      "id": "MSWSG-WORD-0090",
+      "text": "that is",
+      "expected": false,
+      "opt": {
+        "team": true
+      },
+      "actual": false
+    },
+    {
+      "id": "MSWSG-WORD-0100",
+      "text": "Uncheck Notifications.",
+      "expected": true,
+      "opt": {
+        "team": true
+      },
+      "actual": true
+    },
+    {
+      "id": "MSWSG-WORD-0100",
+      "text": "Clear Notifications.",
+      "expected": false,
+      "opt": {
+        "team": true
+      },
+      "actual": false
+    },
+    {
+      "id": "MSWSG-WORD-0102",
+      "text": "Upsize the cluster.",
+      "expected": true,
+      "opt": {
+        "team": true
+      },
+      "actual": true
+    },
+    {
+      "id": "MSWSG-WORD-0102",
+      "text": "Scale up the cluster.",
+      "expected": false,
+      "opt": {
+        "team": true
+      },
+      "actual": false
+    },
+    {
+      "id": "MSWSG-WORD-0104",
+      "text": "Domain Name Server (DNS)",
+      "expected": true,
+      "opt": {
+        "team": true
+      },
+      "actual": true
+    },
+    {
+      "id": "MSWSG-WORD-0104",
+      "text": "Domain Name System (DNS)",
+      "expected": false,
+      "opt": {
+        "team": true
+      },
+      "actual": false
+    },
+    {
+      "id": "MSWSG-WORD-0111",
+      "text": "cloud native app",
+      "expected": true,
+      "opt": {
+        "team": true
+      },
+      "actual": true
+    },
+    {
+      "id": "MSWSG-WORD-0111",
+      "text": "cloud-native app",
+      "expected": false,
+      "opt": {
+        "team": true
+      },
+      "actual": false
+    },
+    {
+      "id": "MSWSG-WORD-0003",
+      "text": "Highlight the text to copy it.",
+      "expected": true,
+      "opt": {
+        "team": true
+      },
+      "actual": true
+    },
+    {
+      "id": "MSWSG-WORD-0003",
+      "text": "Select the text to copy it.",
+      "expected": false,
+      "opt": {
+        "team": true
+      },
+      "actual": false
+    },
+    {
+      "id": "MSWSG-WORD-0004",
+      "text": "Please open Settings.",
+      "expected": true,
+      "opt": {
+        "team": true
+      },
+      "actual": true
+    },
+    {
+      "id": "MSWSG-WORD-0004",
+      "text": "Open Settings.",
+      "expected": false,
+      "opt": {
+        "team": true
+      },
+      "actual": false
+    },
+    {
+      "id": "MSWSG-WORD-0005",
+      "text": "Signin to the console.",
+      "expected": true,
+      "opt": {
+        "team": true
+      },
+      "actual": true
+    },
+    {
+      "id": "MSWSG-WORD-0005",
+      "text": "Sign in to the console.",
+      "expected": false,
+      "opt": {
+        "team": true
+      },
+      "actual": false
+    },
+    {
+      "id": "MSWSG-WORD-0010",
+      "text": "Backup the database.",
+      "expected": true,
+      "opt": {
+        "team": true
+      },
+      "actual": true
+    },
+    {
+      "id": "MSWSG-WORD-0010",
+      "text": "Back up the database.",
+      "expected": false,
+      "opt": {
+        "team": true
+      },
+      "actual": false
+    },
+    {
+      "id": "MSWSG-WORD-0011",
+      "text": "Schedule a back up.",
+      "expected": true,
+      "opt": {
+        "team": true
+      },
+      "actual": true
+    },
+    {
+      "id": "MSWSG-WORD-0011",
+      "text": "Schedule a backup.",
+      "expected": false,
+      "opt": {
+        "team": true
+      },
+      "actual": false
+    },
+    {
+      "id": "MSWSG-WORD-0017",
+      "text": "Deinstall the app.",
+      "expected": true,
+      "opt": {
+        "team": true
+      },
+      "actual": true
+    },
+    {
+      "id": "MSWSG-WORD-0017",
+      "text": "Uninstall the app.",
+      "expected": false,
+      "opt": {
+        "team": true
+      },
+      "actual": false
+    },
+    {
+      "id": "MSWSG-WORD-0020",
+      "text": "Right click the file.",
+      "expected": true,
+      "opt": {
+        "team": true
+      },
+      "actual": true
+    },
+    {
+      "id": "MSWSG-WORD-0020",
+      "text": "Right-click the file.",
+      "expected": false,
+      "opt": {
+        "team": true
+      },
+      "actual": false
+    },
+    {
+      "id": "MSWSG-WORD-0025",
+      "text": "Use alphabetic order.",
+      "expected": true,
+      "opt": {
+        "team": true
+      },
+      "actual": true
+    },
+    {
+      "id": "MSWSG-WORD-0025",
+      "text": "Use alphabetical order.",
+      "expected": false,
+      "opt": {
+        "team": true
+      },
+      "actual": false
+    },
+    {
+      "id": "MSWSG-WORD-0027",
+      "text": "The examples center around costs.",
+      "expected": true,
+      "opt": {
+        "team": true
+      },
+      "actual": true
+    },
+    {
+      "id": "MSWSG-WORD-0027",
+      "text": "The examples center on costs.",
+      "expected": false,
+      "opt": {
+        "team": true
+      },
+      "actual": false
+    },
+    {
+      "id": "MSWSG-WORD-0029",
+      "text": "Look inside of the folder.",
+      "expected": true,
+      "opt": {
+        "team": true
+      },
+      "actual": true
+    },
+    {
+      "id": "MSWSG-WORD-0029",
+      "text": "Look inside the folder.",
+      "expected": false,
+      "opt": {
+        "team": true
+      },
+      "actual": false
+    },
+    {
+      "id": "MSWSG-WORD-0030",
+      "text": "Use a mathematic expression.",
+      "expected": true,
+      "opt": {
+        "team": true
+      },
+      "actual": true
+    },
+    {
+      "id": "MSWSG-WORD-0030",
+      "text": "Use a mathematical expression.",
+      "expected": false,
+      "opt": {
+        "team": true
+      },
+      "actual": false
+    },
+    {
+      "id": "MSWSG-WORD-0031",
+      "text": "A multithread app",
+      "expected": true,
+      "opt": {
+        "team": true
+      },
+      "actual": true
+    },
+    {
+      "id": "MSWSG-WORD-0031",
+      "text": "A multithreaded app",
+      "expected": false,
+      "opt": {
+        "team": true
+      },
+      "actual": false
+    },
+    {
+      "id": "MSWSG-WORD-0036",
+      "text": "Click outside of the box.",
+      "expected": true,
+      "opt": {
+        "team": true
+      },
+      "actual": true
+    },
+    {
+      "id": "MSWSG-WORD-0036",
+      "text": "Click outside the box.",
+      "expected": false,
+      "opt": {
+        "team": true
+      },
+      "actual": false
+    },
+    {
+      "id": "MSWSG-WORD-0038",
+      "text": "Use protect mode.",
+      "expected": true,
+      "opt": {
+        "team": true
+      },
+      "actual": true
+    },
+    {
+      "id": "MSWSG-WORD-0038",
+      "text": "Use protected mode.",
+      "expected": false,
+      "opt": {
+        "team": true
+      },
+      "actual": false
+    },
+    {
+      "id": "MSWSG-WORD-0074",
+      "text": "Press Backtab.",
+      "expected": true,
+      "opt": {
+        "team": true
+      },
+      "actual": true
+    },
+    {
+      "id": "MSWSG-WORD-0074",
+      "text": "Press Shift+Tab.",
+      "expected": false,
+      "opt": {
+        "team": true
+      },
+      "actual": false
+    },
+    {
+      "id": "MSWSG-WORD-0075",
+      "text": "Blank the cell.",
+      "expected": true,
+      "opt": {
+        "team": true
+      },
+      "actual": true
+    },
+    {
+      "id": "MSWSG-WORD-0075",
+      "text": "Clear the cell.",
+      "expected": false,
+      "opt": {
+        "team": true
+      },
+      "actual": false
+    },
+    {
+      "id": "MSWSG-WORD-0086",
+      "text": "Finalize setup.",
+      "expected": true,
+      "opt": {
+        "team": true
+      },
+      "actual": true
+    },
+    {
+      "id": "MSWSG-WORD-0086",
+      "text": "Complete setup.",
+      "expected": false,
+      "opt": {
+        "team": true
+      },
+      "actual": false
+    },
+    {
+      "id": "MSWSG-WORD-0089",
+      "text": "Iconize the window.",
+      "expected": true,
+      "opt": {
+        "team": true
+      },
+      "actual": true
+    },
+    {
+      "id": "MSWSG-WORD-0089",
+      "text": "Minimize the window.",
+      "expected": false,
+      "opt": {
+        "team": true
+      },
+      "actual": false
+    },
+    {
+      "id": "MSWSG-WORD-0106",
+      "text": "Quit the app.",
+      "expected": true,
+      "opt": {
+        "team": true
+      },
+      "actual": true
+    },
+    {
+      "id": "MSWSG-WORD-0106",
+      "text": "Close the app.",
+      "expected": false,
+      "opt": {
+        "team": true
+      },
+      "actual": false
+    },
+    {
+      "id": "MSWSG-WORD-0107",
+      "text": "Quit the session.",
+      "expected": true,
+      "opt": {
+        "team": true
+      },
+      "actual": true
+    },
+    {
+      "id": "MSWSG-WORD-0107",
+      "text": "Sign out.",
+      "expected": false,
+      "opt": {
+        "team": true
+      },
+      "actual": false
+    },
+    {
+      "id": "MSWSG-WORD-0108",
+      "text": "Quit the connection.",
+      "expected": true,
+      "opt": {
+        "team": true
+      },
+      "actual": true
+    },
+    {
+      "id": "MSWSG-WORD-0108",
+      "text": "End the connection.",
+      "expected": false,
+      "opt": {
+        "team": true
+      },
+      "actual": false
+    },
+    {
+      "id": "MSWSG-WORD-0110",
+      "text": "cloud bursting configuration",
+      "expected": true,
+      "opt": {
+        "team": true
+      },
+      "actual": true
+    },
+    {
+      "id": "MSWSG-WORD-0110",
+      "text": "cloud-bursting configuration",
+      "expected": false,
+      "opt": {
+        "team": true
+      },
+      "actual": false
+    },
+    {
+      "id": "MSWSG-WORD-0112",
+      "text": "cloud-born application",
+      "expected": true,
+      "opt": {
+        "team": true
+      },
+      "actual": true
+    },
+    {
+      "id": "MSWSG-WORD-0112",
+      "text": "cloud-native application",
+      "expected": false,
+      "opt": {
+        "team": true
+      },
+      "actual": false
+    },
+    {
+      "id": "MSWSG-WORD-0123",
+      "text": "infrastructure-as-a-service model",
+      "expected": true,
+      "opt": {
+        "team": true
+      },
+      "actual": true
+    },
+    {
+      "id": "MSWSG-WORD-0123",
+      "text": "infrastructure as a service model",
+      "expected": false,
+      "opt": {
+        "team": true
+      },
+      "actual": false
+    },
+    {
+      "id": "MSWSG-WORD-0125",
+      "text": "IT-as-a-service model",
+      "expected": true,
+      "opt": {
+        "team": true
+      },
+      "actual": true
+    },
+    {
+      "id": "MSWSG-WORD-0125",
+      "text": "IT as a service model",
+      "expected": false,
+      "opt": {
+        "team": true
+      },
+      "actual": false
+    },
+    {
+      "id": "MSWSG-WORD-0127",
+      "text": "platform-as-a-service model",
+      "expected": true,
+      "opt": {
+        "team": true
+      },
+      "actual": true
+    },
+    {
+      "id": "MSWSG-WORD-0127",
+      "text": "platform as a service model",
+      "expected": false,
+      "opt": {
+        "team": true
+      },
+      "actual": false
+    },
+    {
+      "id": "MSWSG-WORD-0129",
+      "text": "software-as-a-service model",
+      "expected": true,
+      "opt": {
+        "team": true
+      },
+      "actual": true
+    },
+    {
+      "id": "MSWSG-WORD-0129",
+      "text": "software as a service model",
+      "expected": false,
+      "opt": {
+        "team": true
+      },
+      "actual": false
+    },
+    {
+      "id": "MSWSG-RULE-0072",
+      "text": "Concierto migrate",
+      "expected": true,
+      "opt": {
+        "team": true
+      },
+      "actual": true
+    },
+    {
+      "id": "MSWSG-RULE-0072",
+      "text": "Concierto Migrate",
+      "expected": false,
+      "opt": {
+        "team": true
+      },
+      "actual": false
+    },
+    {
+      "id": "MSWSG-RULE-0059",
+      "text": "The user should open Settings.",
+      "expected": true,
+      "opt": {
+        "team": true
+      },
+      "actual": true
+    },
+    {
+      "id": "MSWSG-RULE-0059",
+      "text": "Open Settings.",
+      "expected": false,
+      "opt": {
+        "team": true
+      },
+      "actual": false
+    },
+    {
+      "id": "MSWSG-RULE-0065",
+      "text": "three VM’s",
+      "expected": true,
+      "opt": {
+        "team": true
+      },
+      "actual": true
+    },
+    {
+      "id": "MSWSG-RULE-0065",
+      "text": "three VMs",
+      "expected": false,
+      "opt": {
+        "team": true
+      },
+      "actual": false
+    },
+    {
+      "id": "MSWSG-RULE-0064",
+      "text": "it’s value",
+      "expected": true,
+      "opt": {
+        "team": true
+      },
+      "actual": true
+    },
+    {
+      "id": "MSWSG-RULE-0064",
+      "text": "its value",
+      "expected": false,
+      "opt": {
+        "team": true
+      },
+      "actual": false
+    },
+    {
+      "id": "MSWSG-RULE-0057",
+      "text": "Create a Virtual Machine (VM).",
+      "expected": true,
+      "opt": {
+        "team": true
+      },
+      "actual": true
+    },
+    {
+      "id": "MSWSG-RULE-0057",
+      "text": "Create a virtual machine (VM).",
+      "expected": false,
+      "opt": {
+        "team": true
+      },
+      "actual": false
+    },
+    {
+      "id": "MSWSG-RULE-0025",
+      "text": "Bucketize the records.",
+      "expected": true,
+      "opt": {
+        "team": true
+      },
+      "actual": true
+    },
+    {
+      "id": "MSWSG-RULE-0025",
+      "text": "Group the records.",
+      "expected": false,
+      "opt": {
+        "team": true
+      },
+      "actual": false
+    },
+    {
+      "id": "MSWSG-RULE-0055",
+      "text": "Save changes NOW.",
+      "expected": true,
+      "opt": {
+        "team": true
+      },
+      "actual": true
+    },
+    {
+      "id": "MSWSG-RULE-0055",
+      "text": "Save changes now.",
+      "expected": false,
+      "opt": {
+        "team": true
+      },
+      "actual": false
+    },
+    {
+      "id": "MSWSG-RULE-0056",
+      "text": "AutoScale the cluster.",
+      "expected": true,
+      "opt": {
+        "team": true
+      },
+      "actual": true
+    },
+    {
+      "id": "MSWSG-RULE-0056",
+      "text": "Scale the cluster automatically.",
+      "expected": false,
+      "opt": {
+        "team": true
+      },
+      "actual": false
+    },
+    {
+      "id": "MSWSG-RULE-0024",
+      "text": "Review logs, alerts, etc.",
+      "expected": true,
+      "opt": {
+        "team": true
+      },
+      "actual": true
+    },
+    {
+      "id": "MSWSG-RULE-0024",
+      "text": "Review logs, alerts, and similar records.",
+      "expected": false,
+      "opt": {
+        "team": true
+      },
+      "actual": false
+    },
+    {
+      "id": "MSWSG-RULE-0066",
+      "text": "After setup restart the app.",
+      "expected": true,
+      "opt": {
+        "team": true
+      },
+      "actual": true
+    },
+    {
+      "id": "MSWSG-RULE-0066",
+      "text": "After setup, restart the app.",
+      "expected": false,
+      "opt": {
+        "team": true
+      },
+      "actual": false
+    },
+    {
+      "id": "MSWSG-RULE-0069",
+      "text": "Save the file; then close it.",
+      "expected": true,
+      "opt": {
+        "team": true
+      },
+      "actual": true
+    },
+    {
+      "id": "MSWSG-RULE-0069",
+      "text": "Save the file. Then close it.",
+      "expected": false,
+      "opt": {
+        "team": true
+      },
+      "actual": false
+    },
+    {
+      "id": "MSWSG-RULE-0020",
+      "text": "- Item 0\n- Item 1\n- Item 2\n- Item 3\n- Item 4\n- Item 5\n- Item 6\n- Item 7",
+      "expected": true,
+      "opt": {
+        "team": true
+      },
+      "actual": true
+    },
+    {
+      "id": "MSWSG-RULE-0020",
+      "text": "- Item 1\n- Item 2",
+      "expected": false,
+      "opt": {
+        "team": true
+      },
+      "actual": false
+    },
+    {
+      "id": "MSWSG-RULE-0008",
+      "text": "In order to retry, reopen the app.",
+      "expected": true,
+      "opt": {
+        "team": true
+      },
+      "actual": true
+    },
+    {
+      "id": "MSWSG-RULE-0008",
+      "text": "To retry, reopen the app.",
+      "expected": false,
+      "opt": {
+        "team": true
+      },
+      "actual": false
+    },
+    {
+      "id": "MSWSG-RULE-0016",
+      "text": "Stop.  Wait.",
+      "expected": true,
+      "opt": {
+        "team": true
+      },
+      "actual": true
+    },
+    {
+      "id": "MSWSG-RULE-0016",
+      "text": "Stop. Wait.",
+      "expected": false,
+      "opt": {
+        "team": true
+      },
+      "actual": false
+    },
+    {
+      "id": "MSWSG-RULE-0017",
+      "text": "# Create a backup.",
+      "expected": true,
+      "opt": {
+        "team": true
+      },
+      "actual": true
+    },
+    {
+      "id": "MSWSG-RULE-0017",
+      "text": "# Create a backup",
+      "expected": false,
+      "opt": {
+        "team": true
+      },
+      "actual": false
+    },
+    {
+      "id": "MSWSG-RULE-0023",
+      "text": "![](state.png)",
+      "expected": true,
+      "opt": {
+        "team": true
+      },
+      "actual": true
+    },
+    {
+      "id": "MSWSG-RULE-0023",
+      "text": "![Ready to migrate](state.png)",
+      "expected": false,
+      "opt": {
+        "team": true
+      },
+      "actual": false
+    },
+    {
+      "id": "MSWSG-RULE-0027",
+      "text": "- Linux\n- Windows",
+      "expected": true,
+      "opt": {
+        "team": true
+      },
+      "actual": true
+    },
+    {
+      "id": "MSWSG-RULE-0027",
+      "text": "## Platforms\n\n- Linux\n- Windows",
+      "expected": false,
+      "opt": {
+        "team": true
+      },
+      "actual": false
+    },
+    {
+      "id": "MSWSG-RULE-0028",
+      "text": "The following formats are supported,\n\n- Linux\n- Windows",
+      "expected": true,
+      "opt": {
+        "team": true
+      },
+      "actual": true
+    },
+    {
+      "id": "MSWSG-RULE-0028",
+      "text": "The following formats are supported:\n\n- Linux\n- Windows",
+      "expected": false,
+      "opt": {
+        "team": true
+      },
+      "actual": false
+    },
+    {
+      "id": "MSWSG-RULE-0029",
+      "text": "Use the table to choose a mode:\n\n| State | Action |\n|---|---|\n| Ready | Start |",
+      "expected": true,
+      "opt": {
+        "team": true
+      },
+      "actual": true
+    },
+    {
+      "id": "MSWSG-RULE-0029",
+      "text": "Use the table to choose a mode.\n\n| State | Action |\n|---|---|\n| Ready | Start |",
+      "expected": false,
+      "opt": {
+        "team": true
+      },
+      "actual": false
+    },
+    {
+      "id": "MSWSG-RULE-0040",
+      "text": "## Regions\n|Region|\n|---|\n|West|",
+      "expected": true,
+      "opt": {
+        "team": true
+      },
+      "actual": true
+    },
+    {
+      "id": "MSWSG-RULE-0040",
+      "text": "## Jobs\n\n| State | Action |\n|---|---|\n| Ready | Start |",
+      "expected": false,
+      "opt": {
+        "team": true
+      },
+      "actual": false
+    },
+    {
+      "id": "MSWSG-RULE-0043",
+      "text": "## Jobs\n\n| State | Action |\n|---|---|\n| Ready | — |",
+      "expected": true,
+      "opt": {
+        "team": true
+      },
+      "actual": true
+    },
+    {
+      "id": "MSWSG-RULE-0043",
+      "text": "## Jobs\n\n| State | Action |\n|---|---|\n| Ready | Start |",
+      "expected": false,
+      "opt": {
+        "team": true
+      },
+      "actual": false
+    },
+    {
+      "id": "MSWSG-RULE-0052",
+      "text": "## Jobs\n\n| State | Action… |\n|---|---|\n| Ready | Start |",
+      "expected": true,
+      "opt": {
+        "team": true
+      },
+      "actual": true
+    },
+    {
+      "id": "MSWSG-RULE-0052",
+      "text": "## Jobs\n\n| State | Action |\n|---|---|\n| Ready | Start |",
+      "expected": false,
+      "opt": {
+        "team": true
+      },
+      "actual": false
+    },
+    {
+      "id": "ORG-001",
+      "text": "Select Save.",
+      "expected": true,
+      "opt": {
+        "team": true
+      },
+      "actual": true
+    },
+    {
+      "id": "ORG-001",
+      "text": "Click Save.",
+      "expected": false,
+      "opt": {
+        "team": true
+      },
+      "actual": false
+    },
+    {
+      "id": "ORG-002",
+      "text": "In the Region list, click West.",
+      "expected": true,
+      "opt": {
+        "team": true
+      },
+      "actual": true
+    },
+    {
+      "id": "ORG-002",
+      "text": "In the Region list, choose West.",
+      "expected": false,
+      "opt": {
+        "team": true
+      },
+      "actual": false
+    },
+    {
+      "id": "ORG-005",
+      "text": "The table shows migration statuses.\n\n| State | Action |\n|---|---|\n| Ready | Start |",
+      "expected": true,
+      "opt": {
+        "team": true
+      },
+      "actual": true
+    },
+    {
+      "id": "ORG-005",
+      "text": "Use the table to check readiness.\n\n| State | Action |\n|---|---|\n| Ready | Start |",
+      "expected": false,
+      "opt": {
+        "team": true
+      },
+      "actual": false
+    },
+    {
+      "id": "ORG-006",
+      "text": "## Migration prerequisites\nThe following list shows the migration prerequisites.\n\n- Linux\n- Windows",
+      "expected": true,
+      "opt": {
+        "team": true
+      },
+      "actual": true
+    },
+    {
+      "id": "ORG-006",
+      "text": "## Migration prerequisites\n\n- Linux\n- Windows",
+      "expected": false,
+      "opt": {
+        "team": true
+      },
+      "actual": false
+    },
+    {
+      "id": "ORG-007",
+      "text": "AWS EC2",
+      "expected": true,
+      "opt": {
+        "team": true
+      },
+      "actual": true
+    },
+    {
+      "id": "ORG-007",
+      "text": "Amazon EC2",
+      "expected": false,
+      "opt": {
+        "team": true
+      },
+      "actual": false
+    },
+    {
+      "id": "ORG-008",
+      "text": "Azure VirtualMachines",
+      "expected": true,
+      "opt": {
+        "team": true
+      },
+      "actual": true
+    },
+    {
+      "id": "ORG-008",
+      "text": "Azure Virtual Machines",
+      "expected": false,
+      "opt": {
+        "team": true
+      },
+      "actual": false
+    },
+    {
+      "id": "ORG-009",
+      "text": "Google EC2",
+      "expected": true,
+      "opt": {
+        "team": true
+      },
+      "actual": true
+    },
+    {
+      "id": "ORG-009",
+      "text": "Compute Engine",
+      "expected": false,
+      "opt": {
+        "team": true
+      },
+      "actual": false
+    },
+    {
+      "id": "ORG-010",
+      "text": "VMware VSphere",
+      "expected": true,
+      "opt": {
+        "team": true
+      },
+      "actual": true
+    },
+    {
+      "id": "ORG-010",
+      "text": "VMware vSphere",
+      "expected": false,
+      "opt": {
+        "team": true
+      },
+      "actual": false
+    },
+    {
+      "id": "MSWSG-RULE-0007",
+      "text": "Click Save.",
+      "expected": true,
+      "opt": {
+        "team": false
+      },
+      "actual": true
+    },
+    {
+      "id": "MSWSG-RULE-0007",
+      "text": "Select Save.",
+      "expected": false,
+      "opt": {
+        "team": false
+      },
+      "actual": false
+    },
+    {
+      "id": "ORG-007",
+      "text": "AWS EC2",
+      "expected": true,
+      "opt": {
+        "provider": "AWS"
+      },
+      "actual": true
+    },
+    {
+      "id": "ORG-007",
+      "text": "Amazon EC2",
+      "expected": false,
+      "opt": {},
+      "actual": false
+    },
+    {
+      "id": "ORG-007",
+      "text": "AWS S3",
+      "expected": true,
+      "opt": {
+        "provider": "AWS"
+      },
+      "actual": true
+    },
+    {
+      "id": "ORG-007",
+      "text": "Amazon S3",
+      "expected": false,
+      "opt": {},
+      "actual": false
+    },
+    {
+      "id": "ORG-007",
+      "text": "AWS VPC",
+      "expected": true,
+      "opt": {
+        "provider": "AWS"
+      },
+      "actual": true
+    },
+    {
+      "id": "ORG-007",
+      "text": "Amazon VPC",
+      "expected": false,
+      "opt": {},
+      "actual": false
+    },
+    {
+      "id": "ORG-007",
+      "text": "Amazon Web Service (AWS)",
+      "expected": true,
+      "opt": {
+        "provider": "AWS"
+      },
+      "actual": true
+    },
+    {
+      "id": "ORG-007",
+      "text": "Amazon Web Services (AWS)",
+      "expected": false,
+      "opt": {},
+      "actual": false
+    },
+    {
+      "id": "ORG-007",
+      "text": "Amazon Lambda",
+      "expected": true,
+      "opt": {
+        "provider": "AWS"
+      },
+      "actual": true
+    },
+    {
+      "id": "ORG-007",
+      "text": "AWS Lambda",
+      "expected": false,
+      "opt": {},
+      "actual": false
+    },
+    {
+      "id": "ORG-007",
+      "text": "AWS Application Migration Service",
+      "expected": true,
+      "opt": {
+        "provider": "AWS"
+      },
+      "actual": true
+    },
+    {
+      "id": "ORG-007",
+      "text": "AWS Transform MGN",
+      "expected": false,
+      "opt": {},
+      "actual": false
+    },
+    {
+      "id": "ORG-007",
+      "text": "AWS Application Migration Service",
+      "expected": false,
+      "opt": {
+        "history": true
+      },
+      "actual": false
+    },
+    {
+      "id": "ORG-007",
+      "text": "AWS MGN",
+      "expected": true,
+      "opt": {
+        "provider": "AWS"
+      },
+      "actual": true
+    },
+    {
+      "id": "ORG-007",
+      "text": "AWS Transform MGN",
+      "expected": false,
+      "opt": {},
+      "actual": false
+    },
+    {
+      "id": "ORG-007",
+      "text": "AWS MGN",
+      "expected": false,
+      "opt": {
+        "history": true
+      },
+      "actual": false
+    },
+    {
+      "id": "ORG-008",
+      "text": "Azure BlobStorage",
+      "expected": true,
+      "opt": {
+        "provider": "Azure"
+      },
+      "actual": true
+    },
+    {
+      "id": "ORG-008",
+      "text": "Azure Blob Storage",
+      "expected": false,
+      "opt": {},
+      "actual": false
+    },
+    {
+      "id": "ORG-008",
+      "text": "Azure Migrate",
+      "expected": true,
+      "opt": {
+        "provider": "Azure"
+      },
+      "actual": true
+    },
+    {
+      "id": "ORG-008",
+      "text": "Azure Catalyst",
+      "expected": false,
+      "opt": {},
+      "actual": false
+    },
+    {
+      "id": "ORG-008",
+      "text": "Azure Migrate",
+      "expected": false,
+      "opt": {
+        "history": true
+      },
+      "actual": false
+    },
+    {
+      "id": "ORG-008",
+      "text": "Azure VirtualMachines",
+      "expected": true,
+      "opt": {
+        "provider": "Azure"
+      },
+      "actual": true
+    },
+    {
+      "id": "ORG-008",
+      "text": "Azure Virtual Machines",
+      "expected": false,
+      "opt": {},
+      "actual": false
+    },
+    {
+      "id": "ORG-008",
+      "text": "Azure VPC",
+      "expected": true,
+      "opt": {
+        "provider": "Azure"
+      },
+      "actual": true
+    },
+    {
+      "id": "ORG-008",
+      "text": "Azure Virtual Network",
+      "expected": false,
+      "opt": {},
+      "actual": false
+    },
+    {
+      "id": "ORG-008",
+      "text": "Microsoft AZURE",
+      "expected": true,
+      "opt": {
+        "provider": "Azure"
+      },
+      "actual": true
+    },
+    {
+      "id": "ORG-008",
+      "text": "Microsoft Azure",
+      "expected": false,
+      "opt": {},
+      "actual": false
+    },
+    {
+      "id": "ORG-008",
+      "text": "Azure Active Directory",
+      "expected": true,
+      "opt": {
+        "provider": "Azure"
+      },
+      "actual": true
+    },
+    {
+      "id": "ORG-008",
+      "text": "Microsoft Entra ID",
+      "expected": false,
+      "opt": {},
+      "actual": false
+    },
+    {
+      "id": "ORG-008",
+      "text": "Azure Active Directory",
+      "expected": false,
+      "opt": {
+        "history": true
+      },
+      "actual": false
+    },
+    {
+      "id": "ORG-008",
+      "text": "Azure AD",
+      "expected": true,
+      "opt": {
+        "provider": "Azure"
+      },
+      "actual": true
+    },
+    {
+      "id": "ORG-008",
+      "text": "Microsoft Entra ID",
+      "expected": false,
+      "opt": {},
+      "actual": false
+    },
+    {
+      "id": "ORG-008",
+      "text": "Azure AD",
+      "expected": false,
+      "opt": {
+        "history": true
+      },
+      "actual": false
+    },
+    {
+      "id": "ORG-009",
+      "text": "Cloud Functions",
+      "expected": true,
+      "opt": {
+        "provider": "Google Cloud"
+      },
+      "actual": true
+    },
+    {
+      "id": "ORG-009",
+      "text": "Cloud Run functions",
+      "expected": false,
+      "opt": {},
+      "actual": false
+    },
+    {
+      "id": "ORG-009",
+      "text": "Cloud Functions",
+      "expected": false,
+      "opt": {
+        "history": true
+      },
+      "actual": false
+    },
+    {
+      "id": "ORG-009",
+      "text": "GCP S3",
+      "expected": true,
+      "opt": {
+        "provider": "Google Cloud"
+      },
+      "actual": true
+    },
+    {
+      "id": "ORG-009",
+      "text": "Cloud Storage",
+      "expected": false,
+      "opt": {},
+      "actual": false
+    },
+    {
+      "id": "ORG-009",
+      "text": "Google EC2",
+      "expected": true,
+      "opt": {
+        "provider": "Google Cloud"
+      },
+      "actual": true
+    },
+    {
+      "id": "ORG-009",
+      "text": "Compute Engine",
+      "expected": false,
+      "opt": {},
+      "actual": false
+    },
+    {
+      "id": "ORG-009",
+      "text": "GoogleCloud",
+      "expected": true,
+      "opt": {
+        "provider": "Google Cloud"
+      },
+      "actual": true
+    },
+    {
+      "id": "ORG-009",
+      "text": "Google Cloud",
+      "expected": false,
+      "opt": {},
+      "actual": false
+    },
+    {
+      "id": "ORG-009",
+      "text": "Google Kubernetes Service",
+      "expected": true,
+      "opt": {
+        "provider": "Google Cloud"
+      },
+      "actual": true
+    },
+    {
+      "id": "ORG-009",
+      "text": "Google Kubernetes Engine (GKE)",
+      "expected": false,
+      "opt": {},
+      "actual": false
+    },
+    {
+      "id": "ORG-009",
+      "text": "GCP VNet",
+      "expected": true,
+      "opt": {
+        "provider": "Google Cloud"
+      },
+      "actual": true
+    },
+    {
+      "id": "ORG-009",
+      "text": "VPC network",
+      "expected": false,
+      "opt": {},
+      "actual": false
+    },
+    {
+      "id": "ORG-010",
+      "text": "VMWare",
+      "expected": true,
+      "opt": {
+        "provider": "VMware"
+      },
+      "actual": true
+    },
+    {
+      "id": "ORG-010",
+      "text": "VMware",
+      "expected": false,
+      "opt": {},
+      "actual": false
+    },
+    {
+      "id": "ORG-010",
+      "text": "VMware ESXI",
+      "expected": true,
+      "opt": {
+        "provider": "VMware"
+      },
+      "actual": true
+    },
+    {
+      "id": "ORG-010",
+      "text": "VMware ESXi",
+      "expected": false,
+      "opt": {},
+      "actual": false
+    },
+    {
+      "id": "ORG-010",
+      "text": "VMware VCenter Server",
+      "expected": true,
+      "opt": {
+        "provider": "VMware"
+      },
+      "actual": true
+    },
+    {
+      "id": "ORG-010",
+      "text": "VMware vCenter Server",
+      "expected": false,
+      "opt": {},
+      "actual": false
+    },
+    {
+      "id": "ORG-010",
+      "text": "VMware VSphere",
+      "expected": true,
+      "opt": {
+        "provider": "VMware"
+      },
+      "actual": true
+    },
+    {
+      "id": "ORG-010",
+      "text": "VMware vSphere",
+      "expected": false,
+      "opt": {},
+      "actual": false
+    },
+    {
+      "id": "*",
+      "text": "Select the text to copy it.",
+      "expected": false,
+      "opt": {},
+      "actual": false
+    },
+    {
+      "id": "*",
+      "text": "Right-click **Save**.",
+      "expected": false,
+      "opt": {},
+      "actual": false
+    },
+    {
+      "id": "*",
+      "text": "Select multiple files.",
+      "expected": false,
+      "opt": {},
+      "actual": false
+    },
+    {
+      "id": "*",
+      "text": "Select the checkbox.",
+      "expected": false,
+      "opt": {},
+      "actual": false
+    },
+    {
+      "id": "*",
+      "text": "Select **Notifications**.",
+      "expected": false,
+      "opt": {},
+      "actual": false
+    },
+    {
+      "id": "*",
+      "text": "Choose **Select users**.",
+      "expected": false,
+      "opt": {},
+      "actual": false
+    },
+    {
+      "id": "*",
+      "text": "`multi-cloud`",
+      "expected": false,
+      "opt": {},
+      "actual": false
+    },
+    {
+      "id": "*",
+      "text": "**VMWare**",
+      "expected": false,
+      "opt": {},
+      "actual": false
+    },
+    {
+      "id": "*",
+      "text": "[Link](https://example.org/VMWare)",
+      "expected": false,
+      "opt": {},
+      "actual": false
+    },
+    {
+      "id": "*",
+      "text": "~~~\nAWS EC2\n~~~",
+      "expected": false,
+      "opt": {},
+      "actual": false
+    },
+    {
+      "id": "*",
+      "text": "---\ntitle: SAAS\n---",
+      "expected": false,
+      "opt": {},
+      "actual": false
+    },
+    {
+      "id": "*",
+      "text": "<!-- AWS EC2 -->",
+      "expected": false,
+      "opt": {},
+      "actual": false
+    },
+    {
+      "id": "*",
+      "text": "The on-premises server is offline.",
+      "expected": false,
+      "opt": {},
+      "actual": false
+    },
+    {
+      "id": "*",
+      "text": "This is a read-only file.",
+      "expected": false,
+      "opt": {},
+      "actual": false
+    },
+    {
+      "id": "*",
+      "text": "Read only the first paragraph.",
+      "expected": false,
+      "opt": {},
+      "actual": false
+    },
+    {
+      "id": "*",
+      "text": "Use in real-time monitoring.",
+      "expected": false,
+      "opt": {},
+      "actual": false
+    },
+    {
+      "id": "*",
+      "text": "The request will time out.",
+      "expected": false,
+      "opt": {},
+      "actual": false
+    },
+    {
+      "id": "*",
+      "text": "## Jobs\n\n| State | Action |\n|---|---|\n| Ready | Start |",
+      "expected": false,
+      "opt": {},
+      "actual": false
+    },
+    {
+      "id": "ORG-007",
+      "text": "AWS EC2",
+      "expected": false,
+      "opt": {
+        "provider": "Azure"
+      },
+      "actual": false
+    },
+    {
+      "id": "ORG-001",
+      "text": "Select Save.",
+      "expected": false,
+      "opt": {
+        "team": false
+      },
+      "actual": false
+    },
+    {
+      "id": "ORG-002",
+      "text": "In the Region list, select West.",
+      "expected": true,
+      "opt": {},
+      "actual": true
+    },
+    {
+      "id": "*",
+      "text": "Click the drop-down list to open it.",
+      "expected": false,
+      "opt": {},
+      "actual": false
+    },
+    {
+      "id": "ORG-001",
+      "text": "Select the **Region** drop-down list.",
+      "expected": true,
+      "opt": {},
+      "actual": true
+    },
+    {
+      "id": "ORG-002",
+      "text": "Click **West** in the **Region** list.",
+      "expected": true,
+      "opt": {},
+      "actual": true
+    },
+    {
+      "id": "*",
+      "text": "Choose **West** in the **Region** list.",
+      "expected": false,
+      "opt": {},
+      "actual": false
+    },
+    {
+      "id": "*",
+      "text": "Cloud Functions",
+      "expected": false,
+      "opt": {},
+      "actual": false
+    },
+    {
+      "id": "ORG-009",
+      "text": "Google Cloud Functions",
+      "expected": true,
+      "opt": {},
+      "actual": true
+    }
+  ]
+}

@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Doc Style Lens · Settings mockup</title>
+<style>
+:root{color-scheme:light;--ink:#1c3046;--muted:#627087;--faint:#8a97a8;--teal:#087c70;--teal-soft:#e6f4f1;--bar:#102c43;--rail:#0d2436;--line:#e0e7ec;--canvas:#f5f7fa;--card:#fff;--raised:#f8fafc;--focus:#2679ce;
+--ins:#0f7a4f;--ins-bg:#dcf3e6;--major:#c2410c;--major-bg:#fff1e8;--pin:#7c3aed;--warn:#a16207;--warn-bg:#fdf3d7;--blue:#2563eb;--blue-bg:#eaf1ff;--ms-bg:#e8eef6;--ms-ink:#33507a;--team-bg:#efe9fb;--team-ink:#5b3da8;--grey-bg:#eef1f5}
+[data-theme=dark]{color-scheme:dark;--ink:#e3eaf2;--muted:#94a3b8;--faint:#6f8297;--teal:#2bb5a3;--teal-soft:#123b38;--bar:#1d3c58;--rail:#0b1824;--line:#24384b;--canvas:#0f1d2a;--card:#14263a;--raised:#172c40;
+--ins:#4ade80;--ins-bg:#0f3324;--major:#fb923c;--major-bg:#3a2112;--pin:#a78bfa;--warn:#facc15;--warn-bg:#3a2f0b;--blue:#7aa7ff;--blue-bg:#162a4a;--ms-bg:#1d3350;--ms-ink:#9cc0ef;--team-bg:#2c2148;--team-ink:#c4b0f5;--grey-bg:#1b3046}
+*{box-sizing:border-box}
+body{margin:0;font:14px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;color:var(--ink);background:var(--canvas);height:100vh;display:grid;grid-template-rows:auto 1fr;overflow:hidden}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:2px solid var(--focus);outline-offset:2px}
+svg{width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+[hidden]{display:none!important}
+.top{display:flex;align-items:center;gap:14px;padding:8px 16px;background:var(--bar);color:#fff}
+.product{font-weight:700;font-size:16px}.product em{font-style:normal;color:#5fd3bd}
+.doc-id{border-left:1px solid #ffffff33;padding-left:14px;line-height:1.2}.doc-id small{display:block;color:#b9c8d6;font-size:12px}
+.grow{flex:1}
+.bar-button{border:1px solid #ffffff40;background:#ffffff14;border-radius:8px;padding:5px 12px;color:#fff;font-size:13px}
+.offline{font-size:12px;color:#c8f2e7}.offline:before{content:"● ";color:#34c38f}
+.main{display:grid;grid-template-columns:72px 1fr;min-height:0}
+.rail{background:var(--rail);display:flex;flex-direction:column;align-items:center;padding:12px 0;gap:6px}
+.rail button{width:60px;border:0;border-radius:10px;background:none;color:#9fb3c6;padding:7px 0;font-size:11px;display:flex;flex-direction:column;align-items:center;gap:2px}
+.rail button[aria-current=page]{background:#ffffff1f;color:#fff;box-shadow:inset 3px 0 0 #5fd3bd}
+.rail .spacer{flex:1}
+.btn{border:1px solid var(--line);background:var(--card);border-radius:8px;padding:6px 13px;font-weight:600;font-size:13px}
+.btn.small{padding:3px 9px;font-size:12px}
+.btn:disabled{opacity:.55;cursor:default}
+.link{border:0;background:none;color:var(--teal);padding:0;font-weight:600;text-decoration:underline;font-size:inherit}
+.muted{color:var(--muted)}
+.pin{display:inline-grid;place-items:center;width:20px;height:20px;border-radius:50%;background:var(--pin);color:#fff;font-size:11px;font-weight:700;flex:none;vertical-align:middle;border:0;padding:0;font-style:normal}
+.mock{position:fixed;max-width:calc(100vw - 16px);flex-wrap:wrap;justify-content:center;left:50%;top:60px;transform:translateX(-50%);z-index:50;display:flex;gap:10px;align-items:center;background:var(--pin);color:#fff;border-radius:999px;padding:5px 8px 5px 14px;font-size:12px;box-shadow:0 6px 20px #0003}
+.mock .seg{display:flex;background:#ffffff26;border-radius:999px;padding:2px}
+.mock .seg button{border:0;background:none;color:#fff;border-radius:999px;padding:3px 10px;font-size:12px;font-weight:600}
+.mock .seg button[aria-pressed=true]{background:#fff;color:var(--pin)}
+.view{overflow:auto;padding:84px 32px 40px}
+.view-inner{max-width:1000px}
+.eyebrow{margin:0;font-size:11px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+h1{margin:2px 0 4px;font-size:26px}
+.lede{margin:0 0 16px;color:var(--muted);max-width:760px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px 20px;margin-bottom:14px}
+.card h2{margin:0 0 4px;font-size:16px;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.card-head{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+/* Answer */
+.muted{color:var(--muted)}
+.tag{display:inline-block;border-radius:6px;padding:0 7px;font-size:11.5px;font-weight:700;white-space:nowrap}
+.t-ms{background:var(--ms-bg);color:var(--ms-ink)}.t-team{background:var(--team-bg);color:var(--team-ink)}
+.notes{position:fixed;right:16px;bottom:16px;width:340px;max-height:60vh;overflow:auto;background:var(--card);border:1px solid var(--line);border-radius:14px;box-shadow:0 10px 30px #0003;padding:12px 14px;font-size:12.5px;z-index:40}
+.notes h2{margin:0 0 6px;font-size:14px;display:flex;align-items:center}
+.notes ol{margin:0;padding:0;list-style:none;display:grid;gap:7px}
+.notes li{display:grid;grid-template-columns:22px 1fr;gap:6px}
+.notes-toggle{position:fixed;right:16px;bottom:16px;z-index:40}
+.toast{position:fixed;bottom:22px;left:50%;transform:translateX(-50%);background:#102c43;color:#fff;border-radius:10px;padding:8px 14px;font-size:13px;z-index:60}
+/* Settings */
+.view{padding-bottom:110px}
+.who{display:flex;flex-wrap:wrap;gap:6px 8px;align-items:center;margin:0 0 14px;font-size:13.5px}
+.who b{margin-right:2px}
+.who .chip-s{background:var(--raised);border:1px solid var(--line);border-radius:999px;padding:1px 10px;font-size:12.5px}
+.stale{display:flex;gap:12px;align-items:center;flex-wrap:wrap;background:var(--warn-bg);border:1px solid #e9c46a;border-radius:12px;padding:10px 14px;margin:0 0 14px;font-size:13.5px}
+.stale svg{color:var(--warn);flex:none}
+.stale>span:nth-child(2){flex:1;min-width:260px}
+.btn.primary{background:var(--teal);border-color:var(--teal);color:#fff}
+.card h2 .pin{margin-left:auto}
+.card .sub{margin:0 0 12px;color:var(--muted);font-size:13.5px}
+.row3{display:grid;grid-template-columns:1.3fr 1fr 1fr;gap:16px}
+.field{display:grid;gap:4px;align-content:start}
+.field>span{font-weight:600;font-size:13px}
+.field small{color:var(--muted);font-size:12px}
+select,.text{border:1px solid var(--line);background:var(--card);border-radius:8px;padding:6px 10px;width:100%}
+select:disabled{opacity:.55}
+.seg2{display:grid;grid-template-columns:1fr 1fr;border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.seg2 button{border:0;background:var(--card);padding:6px 8px;font-size:13px;font-weight:600;text-align:center}
+.seg2 button+button{border-left:1px solid var(--line)}
+.seg2 button[aria-pressed=true]{background:var(--teal);color:#fff}
+.why{margin:10px 0 0;font-size:12.5px;color:var(--muted);display:flex;gap:6px;align-items:flex-start}
+.why svg{width:15px;height:15px;flex:none;margin-top:2px}
+/* Protected names */
+.chips{display:flex;flex-wrap:wrap;gap:6px;align-items:center;border:1px solid var(--line);border-radius:10px;padding:6px;background:var(--card)}
+.chips:focus-within{outline:2px solid var(--focus);outline-offset:1px}
+.pchip{display:inline-flex;align-items:center;gap:6px;border-radius:8px;padding:2px 4px 2px 9px;font-size:13px;background:var(--raised);border:1px solid var(--line)}
+.pchip code{font:12.5px ui-monospace,Menlo,monospace}
+.pchip .scope{font-size:11px;font-weight:700;border-radius:5px;padding:0 6px}
+.s-session{background:var(--blue-bg);color:var(--blue)}.s-team{background:var(--team-bg);color:var(--team-ink)}
+.pchip.off{opacity:.5}
+.pchip button{border:0;background:none;padding:0 4px;color:var(--muted);font-size:15px;line-height:1}
+.chips input{border:0;outline:0;background:none;flex:1;min-width:200px;padding:4px}
+.add-row{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:8px;font-size:12.5px;color:var(--muted)}
+.add-row label{display:flex;gap:6px;align-items:center}
+/* Conventions */
+.conv-head{display:flex;gap:10px;align-items:end;flex-wrap:wrap;margin-bottom:10px}
+.conv-head .field{min-width:260px}
+.conv{list-style:none;margin:0;padding:0;border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.conv li{display:grid;grid-template-columns:auto 1fr auto;gap:4px 12px;padding:10px 14px;align-items:start}
+.conv li+li{border-top:1px solid var(--line)}
+.conv h3{margin:0;font-size:14px;display:flex;gap:8px;align-items:baseline;flex-wrap:wrap}
+.conv p{margin:2px 0 0;font-size:13px;color:var(--muted)}
+.conv .ex{font:12.5px ui-monospace,Menlo,monospace;color:var(--ink);background:var(--raised);border-radius:6px;padding:0 6px}
+.conv .count{font-size:12.5px;white-space:nowrap;padding-top:2px}
+.conv.off{opacity:.5;pointer-events:none}
+.group-label{background:var(--raised);font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);padding:6px 14px!important;display:block!important}
+.switch{position:relative;width:34px;height:20px;margin-top:1px}
+.switch input{position:absolute;inset:0;opacity:0;margin:0;cursor:pointer}
+.switch i{position:absolute;inset:0;border-radius:999px;background:var(--line);transition:.15s}
+.switch i:after{content:"";position:absolute;width:16px;height:16px;left:2px;top:2px;border-radius:50%;background:#fff;box-shadow:0 1px 2px #0003;transition:.15s}
+.switch input:checked+i{background:var(--teal)}
+.switch input:checked+i:after{left:16px}
+.switch input:focus-visible+i{outline:2px solid var(--focus);outline-offset:2px}
+.opt{display:grid;grid-template-columns:auto 1fr;gap:2px 12px;padding:8px 0}
+.opt+.opt{border-top:1px solid var(--line)}
+.opt b{font-size:14px}
+.opt small{grid-column:2;color:var(--muted);font-size:12.5px}
+.opt.dis{opacity:.55}
+/* Sticky profile bar */
+.savebar{position:fixed;left:72px;right:0;bottom:0;z-index:30;background:var(--card);border-top:1px solid var(--line);box-shadow:0 -6px 18px #0000001a;padding:10px 32px;display:flex;gap:10px;align-items:center;flex-wrap:wrap;font-size:13.5px}
+.savebar .dot{width:9px;height:9px;border-radius:50%;background:var(--warn);flex:none}
+.savebar .dot.ok{background:var(--ins)}.savebar .dot.idle{background:var(--faint)}
+#saveText{flex:1;min-width:260px}
+.notes{bottom:84px}.notes-toggle{bottom:84px}
+@media (max-width:900px){.row3{grid-template-columns:1fr}.view{padding:96px 16px 140px}.notes{width:calc(100vw - 32px)}.savebar{padding:10px 16px}}
+</style>
+</head>
+<body>
+<header class="top">
+ <span class="product">Doc Style <em>Lens</em></span>
+ <span class="doc-id"><span>Sample document</span><small>92 words · 23 lines</small></span>
+ <span class="grow"></span>
+ <button class="bar-button" id="barProfile">Software documentation · Technical · All clouds ▾</button>
+ <span class="offline">Offline</span>
+ <button class="bar-button" id="theme" aria-label="Switch theme">◐</button>
+</header>
+
+<div class="mock" role="group" aria-label="Mockup controls">
+ <span>Mockup</span>
+ <span class="seg"><button id="mFresh" aria-pressed="true">Review up to date</button><button id="mStale" aria-pressed="false">After a change</button></span>
+</div>
+
+<div class="main">
+ <nav class="rail" aria-label="Views">
+  <button><svg viewBox="0 0 24 24"><path d="M6 3h9l4 4v14H6z"/><path d="M9 12h7M9 16h7"/></svg>Review</button>
+  <button><svg viewBox="0 0 24 24"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>Export</button>
+  <button><svg viewBox="0 0 24 24"><path d="M12 3l2 5 5 2-5 2-2 5-2-5-5-2 5-2z"/></svg>AI</button>
+  <span class="spacer"></span>
+  <button><svg viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-8M22 20H2"/></svg>Coverage</button>
+  <button aria-current="page"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M5 19l2-2M17 7l2-2"/></svg>Settings</button>
+ </nav>
+
+ <section class="view" aria-labelledby="setTitle">
+  <div class="view-inner">
+   <p class="eyebrow">How Doc Style Lens reviews</p>
+   <h1 id="setTitle">Settings</h1>
+   <p class="lede">Choose what to check and which names to leave alone. Settings last until you close this page. Export a team profile to reuse it.</p>
+
+   <!-- 1. Summary -->
+   <p class="who" id="who"></p>
+
+   <!-- 2. Stale banner -->
+   <div class="stale" id="stale" role="status" hidden>
+    <svg viewBox="0 0 24 24"><path d="M12 3l10 18H2z"/><path d="M12 10v5M12 18v.5"/></svg>
+    <span><b>Settings changed.</b> <span id="staleWhat">Findings, decisions, and edits are kept</span> until you re-run the review.</span>
+    <button class="btn primary" id="rerun">Re-run review</button>
+    <span class="pin">2</span>
+   </div>
+
+   <!-- 3. Review profile -->
+   <div class="card">
+    <h2>Review profile <span class="pin">3</span></h2>
+    <p class="sub">The same controls as <b>Review settings</b> in the top bar. Change them in either place.</p>
+    <div class="row3">
+     <div class="field"><span>Profile</span>
+      <div class="seg2" role="group" aria-label="Profile"><button id="pSoft" aria-pressed="true">Software documentation</button><button id="pMs" aria-pressed="false">Microsoft only</button></div>
+      <small id="profileHelp">Microsoft Writing Style Guide plus your team conventions.</small>
+     </div>
+     <label class="field"><span>Audience</span>
+      <select id="audience"><option>Technical</option><option>General</option></select>
+      <small>General readers get extra checks for jargon and abbreviations.</small>
+     </label>
+     <label class="field"><span>Cloud provider</span>
+      <select id="cloud"><option>All</option><option>AWS</option><option>Azure</option><option>Google Cloud</option><option>VMware</option></select>
+      <small id="cloudHelp">Limits terminology checks to one provider.</small>
+     </label>
+    </div>
+   </div>
+
+   <!-- 4. Protected names -->
+   <div class="card">
+    <h2>Protected names <span class="pin">4</span></h2>
+    <p class="sub">Product names, UI labels, and other exact text that the review never flags or changes. Case-sensitive.</p>
+    <div class="chips" id="chips"><input id="chipInput" placeholder="Type a name and press Enter, or paste a list" aria-label="Add a protected name"></div>
+    <div class="add-row">
+     <span>Add to:</span>
+     <label><input type="radio" name="scope" value="session" checked> This session only</label>
+     <label><input type="radio" name="scope" value="team"> Team profile</label>
+     <span class="grow"></span>
+     <span id="chipCount"></span>
+    </div>
+   </div>
+
+   <!-- 5. Team conventions -->
+   <div class="card" id="teamCard">
+    <h2>Team conventions <span class="tag t-team">Team</span> <span class="pin">5</span></h2>
+    <p class="sub">Your organization’s rules, kept separate from Microsoft guidance. Turning one off doesn’t change Microsoft rules or severity.</p>
+    <p class="why" id="teamOff" hidden><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 8v.5M12 11v5"/></svg><span>Team conventions are off because the profile is <b>Microsoft only</b>. <button class="link" id="toSoft">Switch to Software documentation</button> to use them.</span></p>
+    <div class="conv-head">
+     <label class="field"><span>Team profile</span><select id="teamProfile"><option>Built-in conventions (read-only)</option><option>Product documentation</option></select></label>
+     <span class="grow"></span>
+     <span class="muted" style="font-size:12.5px" id="convCount"></span>
+    </div>
+    <ul class="conv" id="conv"></ul>
+   </div>
+
+   <!-- 6. Review options -->
+   <div class="card">
+    <h2>Review options <span class="pin">6</span></h2>
+    <div class="opt" id="optFormer"><span class="switch"><input type="checkbox" id="former" aria-describedby="formerHelp"><i></i></span><b>Don’t flag former product names</b><small id="formerHelp">For release notes and history pages, where an old name such as Azure Active Directory is correct.</small></div>
+    <div class="opt"><span class="switch"><input type="checkbox" id="ctx" checked aria-describedby="ctxHelp"><i></i></span><b>Context checks</b><small id="ctxHelp">Repeated introductions and steps, mixed list items, and steps that span screens.</small></div>
+   </div>
+
+   <!-- 7. Importing -->
+   <div class="card">
+    <h2>Importing Word files <span class="pin">7</span></h2>
+    <div class="opt"><span class="switch"><input type="checkbox" id="extras" aria-describedby="extrasHelp"><i></i></span><b>Include headers, footers, footnotes, and endnotes</b><small id="extrasHelp">Applies the next time you import a file. The current document isn’t affected.</small></div>
+   </div>
+  </div>
+ </section>
+</div>
+
+<!-- 8. Sticky profile bar -->
+<div class="savebar" id="savebar" role="region" aria-label="Team profile">
+ <span class="dot" id="saveDot"></span>
+ <span id="saveText"></span>
+ <button class="btn" id="discard">Discard changes</button>
+ <button class="btn primary" id="saveAs">Save as profile…</button>
+ <button class="btn" data-toast="Mockup: downloads docstylelens-organization-profile.json">Export</button>
+ <button class="btn" data-toast="Mockup: opens a file picker for a profile JSON file">Import</button>
+ <span class="pin">8</span>
+</div>
+
+<aside class="notes" id="notes" aria-label="Design notes">
+ <h2>Design notes <span class="grow"></span><button class="btn small" id="notesClose">Hide</button></h2>
+ <ol>
+  <li><span class="pin">1</span><span><b>Reviewing as.</b> One line states every setting in effect, so writers can check them at a glance.</span></li>
+  <li><span class="pin">2</span><span><b>No silent clearing.</b> A change keeps the current findings, decisions, and edits and shows this banner with <b>Re-run review</b>. Typing applies when a name is added, not on every keystroke.</span></li>
+  <li><span class="pin">3</span><span><b>One place for all settings.</b> Profile, audience, and cloud provider move onto this page. The top-bar popover stays as a quick switcher bound to the same values.</span></li>
+  <li><span class="pin">4</span><span><b>One list of protected names.</b> Chips replace the comma field and the one-per-line box. Each chip shows its scope: This session or Team profile. Pasting a list adds many at once.</span></li>
+  <li><span class="pin">5</span><span><b>Conventions in plain words.</b> Each one shows its guidance, an example, its ID, and how many findings it produced in this review. The count opens Review filtered to that rule. Grouped into Writing and Cloud terminology.</span></li>
+  <li><span class="pin">6</span><span><b>Clear labels.</b> “Allow former product names” becomes “Don’t flag former product names” with an example of when to use it. Disabled options explain why.</span></li>
+  <li><span class="pin">7</span><span><b>Import options on their own.</b> The Word option says it applies to the next import.</span></li>
+  <li><span class="pin">8</span><span><b>Always-visible profile bar.</b> Changes apply to the session right away. The bar warns about unsaved profile changes and keeps Export in reach, because profiles reset when the page closes. Nothing is stored.</span></li>
+ </ol>
+</aside>
+<button class="btn notes-toggle" id="notesToggle" hidden>Design notes</button>
+<div class="toast" id="toast" role="status" hidden></div>
+
+<script>
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const CONV=[
+ ['Writing',[
+  ['ORG-001','Click a control','Assume a mouse for ordinary activation. Use click without on.','Click Save.',2],
+  ['ORG-002','Choose one option','When picking one alternative, choose takes precedence over click.','In the Region list, choose West.',0],
+  ['ORG-003','Preserve specific input methods','Keep explicit gestures, keyboard actions, and touch instructions.','Right-click the file.',0],
+  ['ORG-004','Protect labels and meaning','Keep UI labels verbatim. Flag ambiguous or multiple selections for review.','Click Select all.',1],
+  ['ORG-005','List and table introductions','Explain what the items represent and how they help the reader act or decide.','Use the migration status table to decide whether to retry a job.',1],
+  ['ORG-006','Vague or redundant introductions','Replace generic lead-ins, or remove a sentence that repeats the heading.','Migration prerequisites',1]]],
+ ['Cloud terminology',[
+  ['ORG-007','Amazon Web Services (AWS) terminology','Use the official Amazon or AWS prefix. Call a virtual server an EC2 instance.','Amazon EC2',0],
+  ['ORG-008','Microsoft Azure terminology','Use Microsoft Entra ID for the current identity service.','Azure Virtual Machines',1],
+  ['ORG-009','Google Cloud (GCP) terminology','Prefer Google Cloud in prose. Allow GCP in established labels.','Compute Engine',0],
+  ['ORG-010','VMware terminology','Use VMware capitalization. Distinguish vSphere from an ESXi host.','VMware vSphere',0]]]];
+const st={ms:false,stale:false,dirty:false,profile:0,on:new Set(CONV.flatMap(g=>g[1].map(c=>c[0]))),
+ chips:[['Migration Plan','session'],['Execute Migration','session'],['Concierto','team']],what:''};
+function toast(t){$('toast').textContent=t;$('toast').hidden=false;clearTimeout(toast.t);toast.t=setTimeout(()=>$('toast').hidden=true,2200)}
+function changed(what){st.stale=true;st.what=what;render()}
+function render(){
+ const cloud=$('cloud').value,team=!st.ms,n=st.on.size;
+ const teamChips=st.chips.filter(c=>c[1]==='team').length,sesChips=st.chips.length-teamChips;
+ $('barProfile').textContent=(st.ms?'Microsoft only':'Software documentation')+' · '+$('audience').value+' · '+(st.ms?'All clouds':cloud==='All'?'All clouds':cloud)+' ▾';
+ $('who').innerHTML='<b>Reviewing as:</b>'+[st.ms?'Microsoft only':'Software documentation',$('audience').value+' audience',st.ms?'All clouds':cloud==='All'?'All clouds':cloud,team?n+' of 10 team conventions':'No team conventions',(team?st.chips.length:sesChips)+' protected names',$('former').checked?'Former names allowed':null,$('ctx').checked?'Context checks on':'Context checks off'].filter(Boolean).map(s=>'<span class=chip-s>'+esc(s)+'</span>').join('');
+ $('stale').hidden=!st.stale;$('staleWhat').textContent=st.what?st.what+'. Current findings, decisions, and edits are kept':'Current findings, decisions, and edits are kept';
+ $('mFresh').setAttribute('aria-pressed',!st.stale);$('mStale').setAttribute('aria-pressed',st.stale);
+ $('pSoft').setAttribute('aria-pressed',!st.ms);$('pMs').setAttribute('aria-pressed',st.ms);
+ $('profileHelp').textContent=st.ms?'Microsoft Writing Style Guide only. Team conventions, cloud provider, and former names are off.':'Microsoft Writing Style Guide plus your team conventions.';
+ $('cloud').disabled=st.ms;$('cloudHelp').textContent=st.ms?'Not used with Microsoft only. Cloud terms are team conventions.':'Limits terminology checks to one provider.';
+ $('former').disabled=st.ms;$('optFormer').classList.toggle('dis',st.ms);$('formerHelp').textContent=st.ms?'Not used with Microsoft only. Former names are checked by team conventions.':'For release notes and history pages, where an old name such as Azure Active Directory is correct.';
+ $('teamOff').hidden=team;$('teamProfile').disabled=st.ms;$('teamProfile').selectedIndex=st.profile;
+ $('conv').className='conv'+(team?'':' off');
+ const hide=c=>cloud!=='All'&&c[0]>='ORG-007'&&!c[1].includes(cloud.replace('Google Cloud','Google'));
+ $('conv').innerHTML=CONV.map(([g,list])=>'<li class=group-label>'+g+'</li>'+list.map(c=>{
+  const other=team&&hide(c);
+  return '<li><span class=switch><input type=checkbox data-id="'+c[0]+'"'+(st.on.has(c[0])?' checked':'')+(team?'':' disabled')+' aria-label="'+esc(c[1])+'"><i></i></span>'+
+  '<div><h3>'+esc(c[1])+' <span class="tag t-team">'+c[0]+'</span></h3><p>'+esc(c[2])+' <span class=ex>'+esc(c[3])+'</span></p>'+(other?'<p><i>Not checked: cloud provider is '+esc(cloud)+'.</i></p>':'')+'</div>'+
+  '<span class=count>'+(!team||!st.on.has(c[0])||other?'<span class=muted>—</span>':c[4]?'<button class=link data-toast="Mockup: opens Review filtered to '+c[0]+'">'+c[4]+' finding'+(c[4]>1?'s':'')+'</button>':'<span class=muted>No findings</span>')+'</span></li>'}).join('')).join('');
+ $('convCount').textContent=team?n+' of 10 on':'';
+ $('chips').querySelectorAll('.pchip').forEach(e=>e.remove());
+ st.chips.forEach(([t,s],i)=>{const off=s==='team'&&!team;$('chipInput').insertAdjacentHTML('beforebegin','<span class="pchip'+(off?' off':'')+'"'+(off?' title="Team profile names are not used with Microsoft only"':'')+'><code>'+esc(t)+'</code><span class="scope '+(s==='team'?'s-team">Team profile':'s-session">This session')+'</span><button data-del="'+i+'" aria-label="Remove '+esc(t)+'">×</button></span>')});
+ $('chipCount').textContent=sesChips+' this session · '+teamChips+' in team profile';
+ const builtIn=st.profile===0;
+ $('saveDot').className='dot'+(st.ms?' idle':st.dirty?'':' ok');
+ $('saveText').innerHTML=st.ms?'<b>Team profile not used</b> with Microsoft only.':st.dirty?'<b>Unsaved changes to '+(builtIn?'the built-in conventions':'Product documentation')+'.</b> They apply to this session. '+(builtIn?'Save them as a profile to reuse them.':'Save to keep them in the profile.'):'<b>'+(builtIn?'Built-in conventions':'Product documentation')+'</b> · Profiles reset when you close this page. Export to keep one.';
+ $('discard').hidden=!st.dirty||st.ms;$('saveAs').hidden=st.ms;$('saveAs').textContent=builtIn?'Save as profile…':'Save profile';
+}
+$('pSoft').onclick=()=>{if(st.ms){st.ms=false;changed('Profile changed to Software documentation')}};
+$('pMs').onclick=()=>{if(!st.ms){st.ms=true;changed('Profile changed to Microsoft only')}};
+$('toSoft').onclick=()=>$('pSoft').click();
+$('audience').onchange=()=>changed('Audience changed to '+$('audience').value);
+$('cloud').onchange=()=>changed('Cloud provider changed to '+$('cloud').value);
+$('former').onchange=()=>changed($('former').checked?'Former product names allowed':'Former product names flagged');
+$('ctx').onchange=()=>changed('Context checks turned '+($('ctx').checked?'on':'off'));
+$('extras').onchange=()=>toast('Applies the next time you import a Word file');
+$('teamProfile').onchange=()=>{st.profile=$('teamProfile').selectedIndex;st.dirty=false;changed('Team profile changed')};
+$('conv').onchange=e=>{const id=e.target.dataset.id;if(!id)return;e.target.checked?st.on.add(id):st.on.delete(id);st.dirty=true;changed(id+' turned '+(e.target.checked?'on':'off'));document.querySelector('[data-id="'+id+'"]').focus()};
+$('chipInput').onkeydown=e=>{if(e.key==='Enter'||e.key===','){e.preventDefault();add(e.target.value)}else if(e.key==='Backspace'&&!e.target.value&&st.chips.length){st.chips.pop();changed('Protected name removed');$('chipInput').focus()}};
+$('chipInput').onpaste=e=>{const t=e.clipboardData.getData('text');if(/[,\n]/.test(t)){e.preventDefault();add(t)}};
+function add(text){const scope=document.querySelector('[name=scope]:checked').value;const items=text.split(/[,\n]/).map(s=>s.trim()).filter(s=>s&&!st.chips.some(c=>c[0]===s));if(!items.length)return;items.forEach(s=>st.chips.push([s,scope]));if(scope==='team')st.dirty=true;$('chipInput').value='';changed(items.length>1?items.length+' protected names added':'Protected name “'+items[0]+'” added');$('chipInput').focus()}
+$('chips').onclick=e=>{const i=e.target.dataset.del;if(i==null)return;const [t,s]=st.chips.splice(+i,1)[0];if(s==='team')st.dirty=true;changed('Protected name “'+t+'” removed');$('chipInput').focus()};
+$('rerun').onclick=()=>{st.stale=false;render();toast('Mockup: review re-run with the new settings')};
+$('discard').onclick=()=>{st.on=new Set(CONV.flatMap(g=>g[1].map(c=>c[0])));st.chips=st.chips.filter(c=>c[1]!=='team').concat([['Concierto','team']]);st.dirty=false;changed('Profile changes discarded')};
+$('saveAs').onclick=()=>{if(st.profile===0){const n=prompt('Profile name','Product documentation');if(!n)return;toast('Mockup: saved “'+n+'” for this session');st.profile=1}else toast('Mockup: profile saved for this session');st.dirty=false;render()};
+$('mFresh').onclick=()=>{st.stale=false;render()};
+$('mStale').onclick=()=>{st.stale=true;st.what='Protected name “Migration Plan” added';render()};
+document.addEventListener('click',e=>{const t=e.target.closest('[data-toast]');if(t)toast(t.dataset.toast)});
+$('barProfile').onclick=()=>toast('Mockup: the popover shows the same Profile, Audience, and Cloud provider controls');
+$('theme').onclick=()=>document.documentElement.dataset.theme=document.documentElement.dataset.theme==='dark'?'light':'dark';
+$('notesClose').onclick=()=>{$('notes').hidden=true;$('notesToggle').hidden=false};
+$('notesToggle').onclick=()=>{$('notes').hidden=false;$('notesToggle').hidden=true};
+render();
+</script>
+</body>
+</html>

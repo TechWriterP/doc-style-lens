@@ -1,0 +1,337 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Doc Style Lens · Sign-off mockup</title>
+<!-- Design mockup only. Static data based on app/context-sample.md. Not wired to the engine. -->
+<style>
+:root{color-scheme:light;--ink:#1c3046;--muted:#627087;--teal:#087c70;--teal-soft:#e6f4f1;--bar:#102c43;--rail:#0d2436;--line:#e0e7ec;--canvas:#f5f7fa;--card:#fff;--focus:#2679ce;
+--sugg:#2563eb;--warn:#a15c07;--warn-bg:#fff5dc;--bad:#b42318;--bad-bg:#fdecea;--ok:#0f7a4f;--ok-bg:#e3f6ec;--hl:#fff3b0;--pin:#7c3aed}
+[data-theme=dark]{color-scheme:dark;--ink:#e3eaf2;--muted:#94a3b8;--teal:#2bb5a3;--teal-soft:#123b38;--bar:#1d3c58;--rail:#0b1824;--line:#24384b;--canvas:#0f1d2a;--card:#14263a;
+--sugg:#7aa7ff;--warn:#f5b748;--warn-bg:#3a2c0e;--bad:#f87171;--bad-bg:#3b1a1a;--ok:#4ade80;--ok-bg:#0f3324;--hl:#4a3f0f;--pin:#a78bfa}
+*{box-sizing:border-box}
+body{margin:0;font:14px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;color:var(--ink);background:var(--canvas);height:100vh;display:grid;grid-template-rows:auto 1fr;overflow:hidden}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:2px solid var(--focus);outline-offset:2px}
+svg{width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+
+/* Top bar */
+.top{display:flex;align-items:center;gap:14px;padding:8px 16px;background:var(--bar);color:#fff}
+.product{font-weight:700;font-size:16px}.product em{font-style:normal;color:#5fd3bd}
+.doc-id{border-left:1px solid #ffffff33;padding-left:14px;line-height:1.2}.doc-id small{display:block;color:#b9c8d6;font-size:12px}
+.grow{flex:1}
+.bar-button{border:1px solid #ffffff40;background:#ffffff14;border-radius:8px;padding:5px 12px;color:#fff;font-size:13px}
+.offline{font-size:12px;color:#c8f2e7}.offline:before{content:"● ";color:#34c38f}
+
+/* Rail */
+.main{display:grid;grid-template-columns:72px 1fr;min-height:0}
+.rail{background:var(--rail);display:flex;flex-direction:column;align-items:center;padding:12px 0;gap:6px}
+.rail button{width:60px;border:0;border-radius:10px;background:none;color:#9fb3c6;padding:7px 0;font-size:11px;display:flex;flex-direction:column;align-items:center;gap:2px;position:relative}
+.rail button[aria-current=page]{background:#ffffff1f;color:#fff;box-shadow:inset 3px 0 0 #5fd3bd}
+.rail .spacer{flex:1}
+.rail .badge{position:absolute;top:2px;right:4px;background:#f5b748;color:#1c1c1c;border-radius:999px;font-size:10px;font-weight:700;padding:0 5px;line-height:16px}
+.rail .gone{opacity:.45;text-decoration:line-through;color:#ff9b9b;pointer-events:none}
+
+/* Workspace */
+.workspace{display:grid;grid-template-columns:minmax(0,1fr) 460px;min-height:0}
+.doc-column{display:flex;flex-direction:column;min-height:0;padding:14px 18px;gap:10px}
+.doc-head{display:flex;gap:10px;align-items:center}
+.seg{display:flex;border:1px solid var(--line);border-radius:8px;overflow:hidden;background:var(--card)}
+.seg span{padding:5px 14px;font-weight:600;font-size:13px}.seg span:first-child{background:var(--teal-soft);color:var(--teal)}
+.btn{border:1px solid var(--line);background:var(--card);border-radius:8px;padding:5px 12px;font-weight:600;font-size:13px}
+.btn.primary{background:var(--teal);border-color:var(--teal);color:#fff}
+.btn.small{padding:3px 9px;font-size:12px}
+.paper{flex:1;min-height:0;overflow:auto;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 0;font:13.5px/1.95 ui-monospace,SFMono-Regular,Menlo,monospace}
+.ln{display:grid;grid-template-columns:48px 1fr;padding-right:16px;transition:background .2s}
+.ln i{font-style:normal;text-align:right;padding-right:14px;color:var(--muted);font-size:12px}
+.ln.hl{background:var(--hl);box-shadow:inset 3px 0 0 var(--warn)}
+.ln.changed span{border-bottom:2px dotted var(--warn)}
+.u{border-bottom:2px dashed var(--sugg)}
+.legend{font-size:12px;color:var(--muted)}
+
+/* Panel */
+.panel{border-left:1px solid var(--line);background:var(--card);display:flex;flex-direction:column;min-height:0}
+.tabs{display:flex;gap:4px;padding:10px 14px 0;border-bottom:1px solid var(--line)}
+.tab{border:0;background:none;padding:8px 12px;font-weight:600;color:var(--muted);border-bottom:3px solid transparent;display:flex;gap:8px;align-items:center}
+.tab[aria-selected=true]{color:var(--ink);border-color:var(--teal)}
+.count{font-size:12px;font-weight:700;border-radius:999px;padding:0 8px;background:var(--canvas);border:1px solid var(--line)}
+.tab[aria-selected=true] .count{background:var(--teal-soft);color:var(--teal);border-color:transparent}
+.panel-body{overflow:auto;padding:14px;display:flex;flex-direction:column;gap:10px}
+.summary{display:flex;align-items:center;gap:12px}
+.ring{--p:43;width:46px;height:46px;border-radius:50%;background:conic-gradient(var(--teal) calc(var(--p)*1%),var(--line) 0);display:grid;place-items:center;flex:none}
+.ring b{width:36px;height:36px;border-radius:50%;background:var(--card);display:grid;place-items:center;font-size:12px}
+.summary p{margin:0;font-size:13px;color:var(--muted)}.summary h2{margin:0;font-size:16px}
+.filters{display:flex;gap:6px;flex-wrap:wrap}
+.filters button{border:1px solid var(--line);background:var(--card);border-radius:999px;padding:2px 10px;font-size:12px}
+.filters button[aria-pressed=true]{background:var(--ink);color:var(--card);border-color:var(--ink)}
+.q{border:1px solid var(--line);border-radius:10px;padding:10px 12px;background:var(--card)}
+.q.open{border-color:var(--teal);box-shadow:0 0 0 1px var(--teal)}
+.q.stale{border-color:var(--warn)}
+.q-head{display:flex;gap:10px;align-items:flex-start;width:100%;border:0;background:none;padding:0;text-align:left}
+.q-head h3{margin:0;font-size:14px;flex:1}
+.q-head small{display:block;font-weight:400;color:var(--muted);font-size:12px}
+.state{font-size:11px;font-weight:700;border-radius:999px;padding:1px 8px;white-space:nowrap}
+.s-none{background:var(--canvas);color:var(--muted);border:1px solid var(--line)}
+.s-ok{background:var(--ok-bg);color:var(--ok)}
+.s-rev{background:var(--bad-bg);color:var(--bad)}
+.s-na{background:var(--teal-soft);color:var(--teal)}
+.stale-note{display:flex;gap:8px;align-items:center;background:var(--warn-bg);color:var(--warn);border-radius:8px;padding:6px 10px;font-size:12.5px;font-weight:600;margin-top:8px}
+.stale-note .btn{margin-left:auto;color:var(--ink);white-space:nowrap}
+.q-body{display:none;margin-top:10px;font-size:13px}
+.q.open .q-body{display:block}
+.question{margin:0 0 8px}
+.passages{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px}
+.passage{border:1px solid var(--line);background:var(--canvas);border-radius:6px;padding:2px 8px;font-size:12px}
+.passage:hover{border-color:var(--teal);color:var(--teal)}
+.passage b{font-weight:700}
+fieldset{border:0;margin:0 0 8px;padding:0}
+legend{font-size:12px;color:var(--muted);margin-bottom:4px;padding:0}
+.choices{display:grid;grid-template-columns:repeat(4,1fr);gap:4px}
+.choices label{border:1px solid var(--line);border-radius:7px;padding:5px 6px;text-align:center;font-size:12px;cursor:pointer}
+.choices input{position:absolute;opacity:0}
+.choices input:checked+span{font-weight:700}
+.choices label:has(input:checked){border-color:var(--teal);background:var(--teal-soft);color:var(--teal)}
+.choices label:has(input:focus-visible){outline:2px solid var(--focus)}
+textarea{width:100%;min-height:52px;border:1px solid var(--line);border-radius:7px;background:var(--canvas);color:var(--ink);font:inherit;font-size:13px;padding:6px 8px;resize:vertical}
+.meta{font-size:11.5px;color:var(--muted);margin-top:4px}
+.hint{font-size:12px;color:var(--muted);background:var(--canvas);border-radius:7px;padding:6px 8px;margin-bottom:8px}
+.rules{font-size:11px;color:var(--muted)}
+
+/* Pins and notes */
+.pin{display:inline-grid;place-items:center;width:20px;height:20px;border-radius:50%;background:var(--pin);color:#fff;font-size:11px;font-weight:700;flex:none;vertical-align:middle;border:0;padding:0}
+.notes{position:fixed;right:16px;bottom:16px;width:420px;max-height:70vh;overflow:auto;background:var(--card);border:1px solid var(--line);border-radius:12px;box-shadow:0 12px 40px #0003;padding:14px 16px;z-index:10;font-size:13px}
+.notes[hidden]{display:none}
+.notes h2{margin:0 0 6px;font-size:15px;display:flex;justify-content:space-between;align-items:center}
+.notes ol{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:8px}
+.notes li{display:flex;gap:8px}
+.notes-toggle{position:fixed;right:16px;bottom:16px;z-index:9;border:0;background:var(--pin);color:#fff;border-radius:999px;padding:8px 14px;font-weight:600}
+
+/* Export view */
+.export{display:none;padding:24px 32px;overflow:auto}
+body.show-export .workspace{display:none}body.show-export .export{display:block}
+.export h1{margin:0 0 4px;font-size:22px}
+.cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:16px;max-width:1100px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px}
+.card h3{margin:0 0 6px;font-size:15px;display:flex;gap:8px;align-items:center}
+.card p{margin:0 0 8px;color:var(--muted);font-size:13px}
+pre{margin:0;background:var(--canvas);border-radius:8px;padding:10px;font-size:12px;overflow:auto;white-space:pre-wrap}
+.word{border:1px solid var(--line);border-left:4px solid var(--teal);border-radius:8px;padding:10px;font-size:12.5px;background:var(--canvas)}
+.word b{display:block}
+</style>
+</head>
+<body>
+<header class="top">
+ <span class="product">Doc Style <em>Lens</em></span>
+ <span class="doc-id">context-sample.md<small>58 words · 14 lines</small></span>
+ <span class="grow"></span>
+ <button class="bar-button">Software documentation · Technical · All clouds ▾</button>
+ <span class="offline">Offline</span>
+ <button class="bar-button" id="theme" aria-label="Switch theme">◐</button>
+</header>
+
+<div class="main">
+ <nav class="rail" aria-label="Views">
+  <button id="navReview" aria-current="page"><svg viewBox="0 0 24 24"><path d="M6 3h9l4 4v14H6z"/><path d="M9 12h7M9 16h7"/></svg>Review<span class="badge" title="Sign-off: 4 questions open">4</span></button>
+  <button class="gone" aria-hidden="true" tabindex="-1"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3"/></svg>Context</button>
+  <button><svg viewBox="0 0 24 24"><path d="M4 20h4L19 9l-4-4L4 16z"/></svg>Changes</button>
+  <button id="navExport"><svg viewBox="0 0 24 24"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>Export</button>
+  <button><svg viewBox="0 0 24 24"><path d="M12 3l2 5 5 2-5 2-2 5-2-5-5-2 5-2z"/></svg>AI</button>
+  <span class="spacer"></span>
+  <button><svg viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-8M22 20H2"/></svg>Coverage</button>
+  <button><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M5 19l2-2M17 7l2-2"/></svg>Settings</button>
+ </nav>
+
+ <div class="workspace">
+  <section class="doc-column" aria-label="Document">
+   <div class="doc-head">
+    <div class="seg"><span>Review</span><span>Edit</span><span>Preview</span></div>
+    <span class="grow"></span>
+    <button class="btn">Review content</button>
+   </div>
+   <div class="paper" id="paper">
+    <div class="ln" data-l="1"><i>1</i><span>## Create a backup</span></div>
+    <div class="ln" data-l="2"><i>2</i><span><span class="u">This procedure explains how to create a backup.</span></span></div>
+    <div class="ln" data-l="3"><i>3</i><span></span></div>
+    <div class="ln" data-l="4"><i>4</i><span>1. Open Settings.</span></div>
+    <div class="ln" data-l="5"><i>5</i><span>2. Select **Backup**, and then select **Create backup**.</span></div>
+    <div class="ln" data-l="6"><i>6</i><span></span></div>
+    <div class="ln" data-l="7"><i>7</i><span>## Set up an account</span></div>
+    <div class="ln" data-l="8"><i>8</i><span>- Create an account.</span></div>
+    <div class="ln" data-l="9"><i>9</i><span>- Assign the Backup Operator role.</span></div>
+    <div class="ln" data-l="10"><i>10</i><span></span></div>
+    <div class="ln" data-l="11"><i>11</i><span>## Configure the service</span></div>
+    <div class="ln" data-l="12"><i>12</i><span>1. In the Settings pane, enter a name.</span></div>
+    <div class="ln changed" data-l="13"><i>13</i><span>2. On the Overview page, select **Save**.</span></div>
+    <div class="ln" data-l="14"><i>14</i><span>3. Close the window.</span></div>
+   </div>
+   <div class="legend"><span class="pin">1</span> Clicking a passage in a question highlights it here. Line 13 changed after the writer answered <b>Completion behavior</b>.</div>
+  </section>
+
+  <aside class="panel" aria-label="Review panel">
+   <div class="tabs" role="tablist">
+    <button class="tab" role="tab" aria-selected="false">Findings <span class="count">1</span></button>
+    <button class="tab" role="tab" aria-selected="true">Sign-off <span class="count">3 of 7</span></button>
+    <span class="pin" style="margin:10px 0 0 auto">2</span>
+   </div>
+   <div class="panel-body">
+    <div class="summary">
+     <div class="ring" style="--p:43"><b>3/7</b></div>
+     <div><h2>Writer sign-off</h2><p>3 answered · 1 to recheck · 3 not reviewed. Your judgment, not an automatic result.</p></div>
+    </div>
+    <div class="filters" role="group" aria-label="Show questions">
+     <button aria-pressed="true">All 7</button><button aria-pressed="false">Open 4</button><button aria-pressed="false">Recheck 1</button><button aria-pressed="false">Answered 3</button>
+    </div>
+
+    <!-- 1 -->
+    <article class="q" data-q="1">
+     <button class="q-head" aria-expanded="false"><h3>Starting context<small>Can the reader tell where each procedure starts?</small></h3><span class="state s-ok">Verified</span></button>
+     <div class="q-body">
+      <p class="question">Can the intended reader identify the starting application, location, and required context?</p>
+      <div class="passages"><button class="passage" data-lines="4"><b>Ln 4</b> · Create a backup, step 1</button><button class="passage" data-lines="12"><b>Ln 12</b> · Configure the service, step 1</button></div>
+      <p class="meta">Answered Dec 20 · Note: “Both procedures start from Settings, which the reader opens from the portal home page.”</p>
+      <p class="rules">MSWSG-RULE-0009 · Microsoft</p>
+     </div>
+    </article>
+
+    <!-- 2: stale -->
+    <article class="q stale open" data-q="2">
+     <button class="q-head" aria-expanded="true"><h3>Completion behavior<small>Are Save and similar completion steps right?</small></h3><span class="state s-rev">Needs revision</span></button>
+     <div class="stale-note"><span class="pin">3</span> Text changed since you answered (Ln 13) <button class="btn small" data-lines="13">Show change</button></div>
+     <div class="q-body">
+      <p class="question">Have required completion actions or automatic saving been checked against product behavior?</p>
+      <div class="passages"><button class="passage" data-lines="5"><b>Ln 5</b> · Create backup</button><button class="passage" data-lines="13"><b>Ln 13</b> · select Save <span style="color:var(--warn)">● changed</span></button></div>
+      <fieldset><legend>Your assessment</legend><div class="choices">
+       <label><input type="radio" name="q2"><span>Not reviewed</span></label>
+       <label><input type="radio" name="q2" checked><span>Needs revision</span></label>
+       <label><input type="radio" name="q2"><span>Verified</span></label>
+       <label><input type="radio" name="q2"><span>Not applicable</span></label>
+      </div></fieldset>
+      <textarea aria-label="Evidence or reason">The Overview page saves automatically; the Save step may be wrong. Asked the product team.</textarea>
+      <p class="meta">Answered Dec 20 against the earlier text of line 13: “On the Overview page, click Save.”</p>
+      <div style="display:flex;gap:6px;margin-top:8px"><button class="btn small primary">Still accurate</button><button class="btn small">Change answer</button></div>
+      <p class="rules">MSWSG-RULE-0010 · Microsoft</p>
+     </div>
+    </article>
+
+    <!-- 3 -->
+    <article class="q" data-q="3">
+     <button class="q-head" aria-expanded="false"><h3>Action grouping<small>Are actions in different places in separate steps?</small></h3><span class="state s-none">Not reviewed</span></button>
+     <div class="q-body">
+      <p class="question">Are distinct actions separate while short actions in the same UI location stay together where appropriate?</p>
+      <div class="passages"><button class="passage" data-lines="5"><b>Ln 5</b> · two actions in one step</button><button class="passage" data-lines="12-13"><b>Ln 12–13</b> · split step</button></div>
+      <fieldset><legend>Your assessment</legend><div class="choices"><label><input type="radio" name="q3" checked><span>Not reviewed</span></label><label><input type="radio" name="q3"><span>Needs revision</span></label><label><input type="radio" name="q3"><span>Verified</span></label><label><input type="radio" name="q3"><span>Not applicable</span></label></div></fieldset>
+      <textarea aria-label="Evidence or reason" placeholder="Evidence or reason (optional)"></textarea>
+      <p class="rules">MSWSG-RULE-0002 · Microsoft</p>
+     </div>
+    </article>
+
+    <!-- 4 -->
+    <article class="q" data-q="4">
+     <button class="q-head" aria-expanded="false"><h3>List structure and purpose<small>Are list items comparable and the purpose clear?</small></h3><span class="state s-ok">Verified</span></button>
+     <div class="q-body">
+      <p class="question">Are sibling items comparable and consistently phrased, and is the list purpose clear from its heading or introduction?</p>
+      <div class="passages"><button class="passage" data-lines="8-9"><b>Ln 8–9</b> · Set up an account</button></div>
+      <p class="meta">Answered Dec 20 · No note.</p>
+      <p class="rules">MSWSG-RULE-0019, MSWSG-RULE-0027 · Microsoft</p>
+     </div>
+    </article>
+
+    <!-- 5 -->
+    <article class="q" data-q="5">
+     <button class="q-head" aria-expanded="false"><h3>Table meaning<small>Do table headers and entries help comparison?</small></h3><span class="state s-na">Not applicable</span></button>
+     <div class="q-body">
+      <div class="hint"><span class="pin">4</span> No tables found. You confirmed Not applicable.</div>
+      <p class="rules">MSWSG-RULE-0042, MSWSG-RULE-0047 · Microsoft</p>
+     </div>
+    </article>
+
+    <!-- 6 -->
+    <article class="q" data-q="6">
+     <button class="q-head" aria-expanded="false"><h3>Actors and timing<small>Is it clear who does what, and when?</small></h3><span class="state s-none">Not reviewed</span></button>
+     <div class="q-body">
+      <p class="question">Are the reader, other actors, conditions, and timing clear across related sentences?</p>
+      <div class="passages"><button class="passage" data-lines="9"><b>Ln 9</b> · Assign the role (who?)</button></div>
+      <fieldset><legend>Your assessment</legend><div class="choices"><label><input type="radio" name="q6" checked><span>Not reviewed</span></label><label><input type="radio" name="q6"><span>Needs revision</span></label><label><input type="radio" name="q6"><span>Verified</span></label><label><input type="radio" name="q6"><span>Not applicable</span></label></div></fieldset>
+      <textarea aria-label="Evidence or reason" placeholder="Evidence or reason (optional)"></textarea>
+      <p class="rules">MSWSG-RULE-0060, MSWSG-RULE-0061 · Microsoft</p>
+     </div>
+    </article>
+
+    <!-- 7 -->
+    <article class="q" data-q="7">
+     <button class="q-head" aria-expanded="false"><h3>Useful introductions<small>Team convention · Do introductions add context?</small></h3><span class="state s-none">Not reviewed</span></button>
+     <div class="q-body">
+      <p class="question">Do introductions explain useful context without repeating a self-explanatory heading? Do not invent a reader benefit.</p>
+      <div class="passages"><button class="passage" data-lines="2"><b>Ln 2</b> · procedure introduction</button></div>
+      <fieldset><legend>Your assessment</legend><div class="choices"><label><input type="radio" name="q7" checked><span>Not reviewed</span></label><label><input type="radio" name="q7"><span>Needs revision</span></label><label><input type="radio" name="q7"><span>Verified</span></label><label><input type="radio" name="q7"><span>Not applicable</span></label></div></fieldset>
+      <textarea aria-label="Evidence or reason" placeholder="Evidence or reason (optional)"></textarea>
+      <p class="rules">ORG-005, ORG-006 · Organization convention</p>
+     </div>
+    </article>
+   </div>
+  </aside>
+ </div>
+
+ <section class="export" aria-label="Export">
+  <h1>Export</h1>
+  <p style="color:var(--muted);margin:0">Sign-off: 3 of 7 answered · 1 to recheck · 3 not reviewed <span class="pin">5</span></p>
+  <div class="cards">
+   <div class="card"><h3>JSON report</h3><p>The full sign-off, including notes, dates, linked lines, and the text each answer was based on.</p>
+<pre>"signOff": {
+  "answered": 3, "total": 7, "recheck": 1,
+  "items": [{
+    "key": "completion",
+    "label": "Completion behavior",
+    "state": "Needs revision",
+    "notes": "The Overview page saves automatically…",
+    "lines": [5, 13],
+    "answeredAt": "2026-12-20",
+    "textChanged": true,
+    "answeredText": {
+      "13": "2. On the Overview page, click Save."
+    }
+  }, …]
+}</pre></div>
+   <div class="card"><h3>Word copy</h3><p>One summary comment on the document title, plus a comment at each passage marked Needs revision.</p>
+    <div class="word"><b>Doc Style Lens · Writer sign-off</b>3 of 7 answered. Verified: Starting context, List structure and purpose. Not applicable: Table meaning. Needs revision: Completion behavior (text changed after the answer). Not reviewed: Action grouping, Actors and timing, Useful introductions.</div>
+    <div class="word" style="margin-top:8px"><b>Completion behavior · Needs revision</b>Line 13. The Overview page saves automatically; the Save step may be wrong.</div>
+   </div>
+   <div class="card"><h3>Findings CSV</h3><p>Unchanged: findings only. The CSV has no sign-off columns, so existing spreadsheets keep working.</p></div>
+   <div class="card"><h3>Change log</h3><p>Unchanged. Approved edits keep their own record.</p></div>
+  </div>
+  <p style="margin-top:16px"><button class="btn" id="back">← Back to Review</button></p>
+ </section>
+</div>
+
+<button class="notes-toggle" id="notesToggle" hidden>Design notes</button>
+<aside class="notes" id="notes" aria-label="Design notes">
+ <h2>Design notes <button class="btn small" id="notesClose">Hide</button></h2>
+ <ol>
+  <li><span class="pin">1</span><span><b>Linked passages.</b> Each question lists the lines it is about, for example the first step of each procedure for Starting context. Clicking one highlights and scrolls to those lines; the question stays open.</span></li>
+  <li><span class="pin">2</span><span><b>Sign-off beside the document.</b> Sign-off becomes a tab next to Findings in the Review view, with a progress count. The Review icon shows a badge for open questions. The Context view is removed from the navigation: its four checks now run with every review, and their status moves to Coverage.</span></li>
+  <li><span class="pin">3</span><span><b>Answers survive edits.</b> Editing the document no longer clears answers. When a linked line changes, the answer is kept and flagged <i>Text changed since you answered</i>, with the earlier text. Choose <b>Still accurate</b> or change the answer. Flagged answers do not count as answered.</span></li>
+  <li><span class="pin">4</span><span><b>Not applicable hint.</b> When a question cannot apply, such as Table meaning in a document with no tables, the app says so. The writer still confirms Not applicable; nothing is answered automatically.</span></li>
+  <li><span class="pin">5</span><span><b>Results in the export.</b> JSON keeps the full sign-off. The Word copy adds a summary comment and a comment at each Needs revision passage. CSV and the change log stay unchanged.</span></li>
+  <li><span class="pin">6</span><span><b>Scope.</b> Seven questions in Software documentation, six in Microsoft only. Answers stay in this browser session until exported, as today. Click <b>Export</b> in the navigation to see the export view, and click a question to open it.</span></li>
+ </ol>
+</aside>
+
+<script>
+// Mockup behavior only: theme, expanding questions, passage highlights, export preview, and notes.
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+$('#theme').onclick=()=>document.documentElement.dataset.theme=document.documentElement.dataset.theme==='dark'?'':'dark';
+function highlight(spec){
+ const [a,b]=spec.split('-').map(Number);$$('.ln').forEach(l=>{const n=+l.dataset.l;l.classList.toggle('hl',n>=a&&n<=(b||a))});
+ document.querySelector('.ln[data-l="'+a+'"]').scrollIntoView({block:'center',behavior:'smooth'});
+}
+$$('.q-head').forEach(h=>h.onclick=()=>{const q=h.closest('.q'),open=!q.classList.contains('open');q.classList.toggle('open',open);h.setAttribute('aria-expanded',open);if(open){const p=q.querySelector('[data-lines]');if(p)highlight(p.dataset.lines)}});
+document.addEventListener('click',e=>{const p=e.target.closest('[data-lines]');if(p)highlight(p.dataset.lines)});
+$('#navExport').onclick=()=>{document.body.classList.add('show-export');$('#navExport').setAttribute('aria-current','page');$('#navReview').removeAttribute('aria-current')};
+$('#back').onclick=$('#navReview').onclick=()=>{document.body.classList.remove('show-export');$('#navReview').setAttribute('aria-current','page');$('#navExport').removeAttribute('aria-current')};
+$('#notesClose').onclick=()=>{$('#notes').hidden=true;$('#notesToggle').hidden=false};
+$('#notesToggle').onclick=()=>{$('#notes').hidden=false;$('#notesToggle').hidden=true};
+highlight('13');
+</script>
+</body>
+</html>

@@ -1,0 +1,215 @@
+{
+  "archivedFiles": [
+    {
+      "from": "app/mswsg-reviewer-7.html",
+      "to": "archive/history/mswsg-reviewer-7.html",
+      "sha256": "f6fa51f55a5c7d471a85bd408c8889367a0b068cfd3cbfbdb27bc94676a41ab4"
+    },
+    {
+      "from": "app/mswsg-reviewer-6.html",
+      "to": "archive/history/mswsg-reviewer-6.html",
+      "sha256": "47964f634b7b5b4ccc853d887a66ff1f0a78fac456719e26a960521d27550369"
+    },
+    {
+      "from": "app/mswsg-reviewer-4-1.html",
+      "to": "archive/history/mswsg-reviewer-4-1.html",
+      "sha256": "6a20058e30cdd3359ca518dae1719b97da63bd3d6eb836451bdfe97b2eb46816"
+    },
+    {
+      "from": "app/mswsg-reviewer-4-2.html",
+      "to": "archive/history/mswsg-reviewer-4-2.html",
+      "sha256": "6a20058e30cdd3359ca518dae1719b97da63bd3d6eb836451bdfe97b2eb46816"
+    },
+    {
+      "from": "app/mswsg-reviewer-5.html",
+      "to": "archive/history/mswsg-reviewer-5.html",
+      "sha256": "931bb2c94331928655f5d1435cfe0a904c0e60d22ddf8bcd369e52a8f9f58c04"
+    },
+    {
+      "from": "app/mswsg-reviewer-8.html",
+      "to": "archive/history/mswsg-reviewer-8.html",
+      "sha256": "b00be7b7d413122679268490859edad0fe935e048e59dc3ec89b341262d11953"
+    },
+    {
+      "from": "app/mswsg-reviewer-4.html",
+      "to": "archive/history/mswsg-reviewer-4.html",
+      "sha256": "2238dd174a4b26634cca7a219f5841c7af684102cf423fd5b22bdc844cc638f4"
+    },
+    {
+      "from": "app/mswsg-reviewer-8.zip",
+      "to": "archive/history/mswsg-reviewer-8.zip",
+      "sha256": "944c0bb19335b4188f809fc982156dec1d017504c2480e21b609a4fa8e6d6eac"
+    },
+    {
+      "from": "app/mswsg-reviewer-4-1.zip",
+      "to": "archive/history/mswsg-reviewer-4-1.zip",
+      "sha256": "3245b217a3cba5ef7abdfb81b8e547760acbf59fa7e0f9c65630ac48dfa73af5"
+    },
+    {
+      "from": "app/mswsg-reviewer-4-2.zip",
+      "to": "archive/history/mswsg-reviewer-4-2.zip",
+      "sha256": "0bd87356b0788adc2604cf2672bdfe48902d48afce2f6a1d626cc7ffbb5228b3"
+    },
+    {
+      "from": "app/mswsg-reviewer-5.zip",
+      "to": "archive/history/mswsg-reviewer-5.zip",
+      "sha256": "c01d54a29c337b7923fb857bfb41ed99ca4a9acbb16b59ab6f8d01ecb8f4b8b6"
+    },
+    {
+      "from": "app/mswsg-reviewer-6.zip",
+      "to": "archive/history/mswsg-reviewer-6.zip",
+      "sha256": "728ffa84bebb151d3e0059ad54df45bc23085223949850537e2c3f420e00ff21"
+    },
+    {
+      "from": "app/mswsg-reviewer-7.zip",
+      "to": "archive/history/mswsg-reviewer-7.zip",
+      "sha256": "83a8797ec49857ac8990ef9cfc806e3ba6ec1d5469a70b3bb56c0ed6d84bbf02"
+    },
+    {
+      "from": "app/mswsg-phase4.zip",
+      "to": "archive/history/mswsg-phase4.zip",
+      "sha256": "55142602493fc7a128d1b7565daf4f55f300ca48f6857d7300f293ea865ba258"
+    },
+    {
+      "from": "app/patch.py",
+      "to": "archive/history/patch.py",
+      "sha256": "c85031d7e15f59a965bf925c69dd2b57631469d0d74b7fee8a4691e57c99e84a"
+    },
+    {
+      "from": "app/integrate.py",
+      "to": "archive/history/integrate.py",
+      "sha256": "3113825479f57fcb311fa747e300d26360562665c3a7da53b9c4ffa2431d3031"
+    },
+    {
+      "from": "app/startup-fix.py",
+      "to": "archive/history/startup-fix.py",
+      "sha256": "5a563a72188b4db4a42f3719f7018966b6fddff82f22c3fcf91cbf2fc243f00d"
+    },
+    {
+      "from": "app/startup-test.cjs",
+      "to": "archive/history/startup-test.cjs",
+      "sha256": "d60e8b81bbff882805fff7db8a9a146165273d6a1b326660dd1a248f2b7d241c"
+    },
+    {
+      "from": "app/browser-test.cjs",
+      "to": "archive/history/browser-test.cjs",
+      "sha256": "8ac31b5ace683f2185d250abd93954fd06385afe4d69d88c80b63333dc36a6ed"
+    },
+    {
+      "from": "app/ai-panel.txt",
+      "to": "archive/history/ai-panel.txt",
+      "sha256": "72a7a788238a7a882abbabec0010355357602951542a4bf74b1e506d7d42b9f5"
+    },
+    {
+      "from": "app/results.json",
+      "to": "archive/history/results.json",
+      "sha256": "ed74f6b0419b21c5943406d4a02798a02ef2e32829928e930c5546725772354a"
+    },
+    {
+      "from": "app/sample-word-report.json",
+      "to": "archive/history/sample-word-report.json",
+      "sha256": "681437790481fddf8bfc567e5f3e1dca6f54c8135b3b7af36cd43a81e0abbb6c"
+    },
+    {
+      "from": "app/sample-markdown-report.json",
+      "to": "archive/history/sample-markdown-report.json",
+      "sha256": "49e155cb6ca6d34b75824a4e28fecbb05f06b79308e9ffc484fde7cd9717335b"
+    },
+    {
+      "from": "app/mswsg-coverage-3c.csv",
+      "to": "archive/history/mswsg-coverage-3c.csv",
+      "sha256": "f1bf10ed2e4fb0ce5e03bac5243d1617f8017770ec18097223fc8a804cd3e474"
+    },
+    {
+      "from": "app/phase4-coverage.csv",
+      "to": "archive/history/phase4-coverage.csv",
+      "sha256": "f1bf10ed2e4fb0ce5e03bac5243d1617f8017770ec18097223fc8a804cd3e474"
+    },
+    {
+      "from": "app/BROWSER_VALIDATION.md",
+      "to": "archive/history/BROWSER_VALIDATION.md",
+      "sha256": "6f1c3a39ffd0b3bb85997eb66a47d715927954e1279a5c98684ac58484181e3f"
+    },
+    {
+      "from": "app/PHASE5_VALIDATION.md",
+      "to": "archive/history/PHASE5_VALIDATION.md",
+      "sha256": "fc1c6c846b68a4dfbc729fc293c70a3dddbc9116716f351027aee0ad6cef46c2"
+    },
+    {
+      "from": "app/PHASE6_VALIDATION.md",
+      "to": "archive/history/PHASE6_VALIDATION.md",
+      "sha256": "e81328a9368c8417353633712f76323ae5cdfeffdf977a10a3847b56bfe27451"
+    },
+    {
+      "from": "app/PHASE7_VALIDATION.md",
+      "to": "archive/history/PHASE7_VALIDATION.md",
+      "sha256": "0213ffeb2a59c8206d72a110ebfbe9e07f03dd037faa1bc1e460f91b42535505"
+    },
+    {
+      "from": "app/PHASE8_VALIDATION.md",
+      "to": "archive/history/PHASE8_VALIDATION.md",
+      "sha256": "a394467a930325b75cedfa3e86fe4fe5ca935ae66170cc4e04a50d27e2c65b29"
+    },
+    {
+      "from": "app/evidence/verify-8.txt",
+      "to": "archive/history/evidence/verify-8.txt",
+      "sha256": "7c8921855725b24b3a3d410960c46450e942ed5cdfa8bb7dfac89a88090cb633"
+    },
+    {
+      "from": "app/evidence/preservation-8.json",
+      "to": "archive/history/evidence/preservation-8.json",
+      "sha256": "be57cbf2206066252e73c728cb2e50205ee5fead6403c27364cc9d2f70df1747"
+    },
+    {
+      "from": "app/evidence/verify-4-2.txt",
+      "to": "archive/history/evidence/verify-4-2.txt",
+      "sha256": "7b20d97b0110272d4193637ed225503dac11dc51526da9e43dce1415b6ca914c"
+    },
+    {
+      "from": "app/evidence/preservation-7.json",
+      "to": "archive/history/evidence/preservation-7.json",
+      "sha256": "33f8fbf3309025ee0453776d24f0789e8b9401bf73bd78281f5e1f70f8958de1"
+    },
+    {
+      "from": "app/evidence/verify-7.txt",
+      "to": "archive/history/evidence/verify-7.txt",
+      "sha256": "c84ed98285de3facd877c290e4ea5a6fb84cb9e1c606fb7e8b33457e7161fc9c"
+    },
+    {
+      "from": "app/evidence/verify-6.txt",
+      "to": "archive/history/evidence/verify-6.txt",
+      "sha256": "a433951b6072e2926fe3b3a2568c8adade522e306ecd4c108817e0389878366e"
+    },
+    {
+      "from": "app/evidence/verify-5.txt",
+      "to": "archive/history/evidence/verify-5.txt",
+      "sha256": "0d50704b1e12ab7d20c73114f4a4888dd1bf53d2e35b1b7e0e7710d24a537266"
+    }
+  ],
+  "unchangedCriticalFiles": [
+    "app/extended.js",
+    "app/docx.js",
+    "app/changes.js",
+    "app/word-export.js",
+    "app/fixture.docx",
+    "app/word-ui.js",
+    "app/ai-ui.js",
+    "app/cases.json",
+    "app/writer-ui.js",
+    "app/profiles.js",
+    "app/inventory.json",
+    "app/context.js",
+    "app/cli.js",
+    "app/previous.json",
+    "app/engine.js",
+    "app/zip.js",
+    "app/formats.js",
+    "app/editorial.js",
+    "app/baseline/writing-rules.json",
+    "app/baseline/evidence.json",
+    "app/baseline/sources.json",
+    "app/baseline/word-choice.json",
+    "app/baseline/organization.json"
+  ],
+  "existingArchiveFilesPreserved": 187
+}

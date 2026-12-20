@@ -1,0 +1,434 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Doc Style Lens · Review mockup</title>
+<style>
+:root{color-scheme:light;--ink:#1c3046;--muted:#627087;--faint:#8a97a8;--teal:#087c70;--teal-soft:#e6f4f1;--bar:#102c43;--rail:#0d2436;--line:#e0e7ec;--canvas:#f5f7fa;--card:#fff;--raised:#f8fafc;--focus:#2679ce;
+--ins:#0f7a4f;--ins-bg:#dcf3e6;--major:#c2410c;--major-bg:#fff1e8;--pin:#7c3aed;--warn:#a16207;--warn-bg:#fdf3d7;--blue:#2563eb;--blue-bg:#eaf1ff;--ms-bg:#e8eef6;--ms-ink:#33507a;--team-bg:#efe9fb;--team-ink:#5b3da8;--grey-bg:#eef1f5}
+[data-theme=dark]{color-scheme:dark;--ink:#e3eaf2;--muted:#94a3b8;--faint:#6f8297;--teal:#2bb5a3;--teal-soft:#123b38;--bar:#1d3c58;--rail:#0b1824;--line:#24384b;--canvas:#0f1d2a;--card:#14263a;--raised:#172c40;
+--ins:#4ade80;--ins-bg:#0f3324;--major:#fb923c;--major-bg:#3a2112;--pin:#a78bfa;--warn:#facc15;--warn-bg:#3a2f0b;--blue:#7aa7ff;--blue-bg:#162a4a;--ms-bg:#1d3350;--ms-ink:#9cc0ef;--team-bg:#2c2148;--team-ink:#c4b0f5;--grey-bg:#1b3046}
+*{box-sizing:border-box}
+body{margin:0;font:14px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;color:var(--ink);background:var(--canvas);height:100vh;display:grid;grid-template-rows:auto 1fr;overflow:hidden}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:2px solid var(--focus);outline-offset:2px}
+svg{width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+[hidden]{display:none!important}
+.top{display:flex;align-items:center;gap:14px;padding:8px 16px;background:var(--bar);color:#fff}
+.product{font-weight:700;font-size:16px}.product em{font-style:normal;color:#5fd3bd}
+.doc-id{border-left:1px solid #ffffff33;padding-left:14px;line-height:1.2}.doc-id small{display:block;color:#b9c8d6;font-size:12px}
+.grow{flex:1}
+.bar-button{border:1px solid #ffffff40;background:#ffffff14;border-radius:8px;padding:5px 12px;color:#fff;font-size:13px}
+.offline{font-size:12px;color:#c8f2e7}.offline:before{content:"● ";color:#34c38f}
+.main{display:grid;grid-template-columns:72px 1fr;min-height:0}
+.rail{background:var(--rail);display:flex;flex-direction:column;align-items:center;padding:12px 0;gap:6px}
+.rail button{width:60px;border:0;border-radius:10px;background:none;color:#9fb3c6;padding:7px 0;font-size:11px;display:flex;flex-direction:column;align-items:center;gap:2px}
+.rail button[aria-current=page]{background:#ffffff1f;color:#fff;box-shadow:inset 3px 0 0 #5fd3bd}
+.rail .spacer{flex:1}
+.btn{border:1px solid var(--line);background:var(--card);border-radius:8px;padding:6px 13px;font-weight:600;font-size:13px}
+.btn.small{padding:3px 9px;font-size:12px}
+.btn:disabled{opacity:.55;cursor:default}
+.link{border:0;background:none;color:var(--teal);padding:0;font-weight:600;text-decoration:underline;font-size:inherit}
+.muted{color:var(--muted)}
+.pin{display:inline-grid;place-items:center;width:20px;height:20px;border-radius:50%;background:var(--pin);color:#fff;font-size:11px;font-weight:700;flex:none;vertical-align:middle;border:0;padding:0;font-style:normal}
+.mock{position:fixed;max-width:calc(100vw - 16px);flex-wrap:wrap;justify-content:center;left:50%;top:60px;transform:translateX(-50%);z-index:50;display:flex;gap:10px;align-items:center;background:var(--pin);color:#fff;border-radius:999px;padding:5px 8px 5px 14px;font-size:12px;box-shadow:0 6px 20px #0003}
+.mock .seg{display:flex;background:#ffffff26;border-radius:999px;padding:2px}
+.mock .seg button{border:0;background:none;color:#fff;border-radius:999px;padding:3px 10px;font-size:12px;font-weight:600}
+.mock .seg button[aria-pressed=true]{background:#fff;color:var(--pin)}
+.view{overflow:auto;padding:84px 32px 40px}
+.view-inner{max-width:1000px}
+.eyebrow{margin:0;font-size:11px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+h1{margin:2px 0 4px;font-size:26px}
+.lede{margin:0 0 16px;color:var(--muted);max-width:760px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px 20px;margin-bottom:14px}
+.card h2{margin:0 0 4px;font-size:16px;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.card-head{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+/* Answer */
+.muted{color:var(--muted)}
+.tag{display:inline-block;border-radius:6px;padding:0 7px;font-size:11.5px;font-weight:700;white-space:nowrap}
+.t-ms{background:var(--ms-bg);color:var(--ms-ink)}.t-team{background:var(--team-bg);color:var(--team-ink)}
+.notes{position:fixed;right:16px;bottom:16px;width:340px;max-height:60vh;overflow:auto;background:var(--card);border:1px solid var(--line);border-radius:14px;box-shadow:0 10px 30px #0003;padding:12px 14px;font-size:12.5px;z-index:40}
+.notes h2{margin:0 0 6px;font-size:14px;display:flex;align-items:center}
+.notes ol{margin:0;padding:0;list-style:none;display:grid;gap:7px}
+.notes li{display:grid;grid-template-columns:22px 1fr;gap:6px}
+.notes-toggle{position:fixed;right:16px;bottom:16px;z-index:40}
+.toast{position:fixed;bottom:22px;left:50%;transform:translateX(-50%);background:#102c43;color:#fff;border-radius:10px;padding:8px 14px;font-size:13px;z-index:60}
+/* Review */
+:root{--sev-major:#c81e1e;--sev-minor:#b7791f;--sev-sug:#2563eb;--del:#b42318;--del-bg:#fde8e6}
+[data-theme=dark]{--sev-major:#f87171;--sev-minor:#fbbf24;--sev-sug:#7aa7ff;--del:#fca5a5;--del-bg:#3b1715}
+.review{display:grid;grid-template-columns:minmax(0,1fr) 490px;min-height:0;height:100%}
+.doc{display:flex;flex-direction:column;min-height:0;padding:76px 24px 12px}
+.doc-head{display:flex;align-items:center;gap:8px;flex-wrap:wrap;max-width:880px;width:100%;margin:0 auto 10px}
+.seg{display:flex;border:1px solid var(--line);border-radius:9px;overflow:hidden;background:var(--card)}
+.seg button{border:0;background:none;padding:5px 13px;font-weight:600;font-size:13px}
+.seg button[aria-pressed=true]{background:var(--teal-soft);color:var(--teal)}
+.tool{display:inline-flex;align-items:center;gap:5px;border:1px solid transparent;background:none;border-radius:8px;padding:5px 9px;font-size:13px;font-weight:600;color:var(--ink)}
+.tool:hover{background:var(--raised);border-color:var(--line)}
+.tool svg{width:16px;height:16px}
+.sep{width:1px;height:22px;background:var(--line)}
+.menu-wrap{position:relative}
+.menu{position:absolute;top:calc(100% + 4px);left:0;z-index:20;background:var(--card);border:1px solid var(--line);border-radius:10px;box-shadow:0 10px 30px #0002;padding:5px;min-width:220px;display:grid}
+.menu.right{left:auto;right:0}
+.menu button{border:0;background:none;text-align:left;padding:7px 10px;border-radius:7px;font-size:13px;display:grid}
+.menu button small{color:var(--muted);font-size:11.5px}
+.menu button:hover{background:var(--raised)}
+.menu .danger{color:var(--del)}
+.paper{flex:1;min-height:0;overflow:auto;max-width:880px;width:100%;margin:0 auto;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 0}
+.ln{display:grid;grid-template-columns:52px 1fr;font:14px/26px ui-monospace,Menlo,monospace;white-space:pre-wrap}
+.ln i{font-style:normal;text-align:right;padding-right:14px;color:var(--faint);font-size:12px}
+.ln.hatch span{background:repeating-linear-gradient(135deg,transparent 0 6px,var(--raised) 6px 12px);color:var(--muted)}
+.ln.changed i{color:var(--warn);font-weight:700}
+mark{background:none;color:inherit;cursor:pointer;border-radius:2px;padding:0 0 1px}
+mark.Major{border-bottom:3px solid var(--sev-major)}
+mark.Minor{border-bottom:1.5px solid var(--sev-minor)}
+mark.Suggestion{border-bottom:2px dashed var(--sev-sug)}
+mark.on{outline:2px solid var(--focus);outline-offset:1px;background:var(--raised)}
+mark.done{border:0;background:var(--ins-bg);color:var(--ins);cursor:default}
+mark.ign{border-bottom:1px dotted var(--faint)}
+textarea.src{flex:1;min-height:0;max-width:880px;width:100%;margin:0 auto;border:1px solid var(--line);border-radius:14px;padding:16px 18px;font:14px/26px ui-monospace,Menlo,monospace;background:var(--card);color:var(--ink);resize:none}
+.legend{max-width:880px;width:100%;margin:8px auto 0;display:flex;gap:14px;flex-wrap:wrap;font-size:12.5px;color:var(--muted);align-items:center}
+.legend .u{display:inline-block;width:22px;vertical-align:middle;margin-right:5px}
+.u.Major{border-bottom:3px solid var(--sev-major)}.u.Minor{border-bottom:1.5px solid var(--sev-minor)}.u.Suggestion{border-bottom:2px dashed var(--sev-sug)}
+/* Severity markers: shape plus color */
+.sev{display:inline-grid;place-items:center;width:18px;height:18px;flex:none;font-size:11px;font-weight:800;color:#fff}
+.sev.Major{background:var(--sev-major);border-radius:4px}
+.sev.Major:after{content:"!"}
+.sev.Minor{background:var(--sev-minor);border-radius:50%;width:12px;height:12px;margin:3px}
+.sev.Suggestion{background:none;width:12px;height:12px;margin:3px;border:2px solid var(--sev-sug);transform:rotate(45deg)}
+/* Findings */
+.fpanel{border-left:1px solid var(--line);background:var(--card);display:flex;flex-direction:column;min-height:0;padding-top:60px}
+.fhead{padding:12px 16px 10px;border-bottom:1px solid var(--line);display:grid;gap:9px}
+.frow{display:flex;align-items:center;gap:10px}
+.frow h2{margin:0;font-size:18px}
+.frow .prog{flex:1;display:grid;gap:3px;font-size:12px;color:var(--muted)}
+.prog .bar{height:5px;border-radius:999px;background:var(--grey-bg);overflow:hidden}
+.prog .bar i{display:block;height:100%;background:var(--teal);transition:width .2s}
+.btn.primary{background:var(--teal);border-color:var(--teal);color:#fff}
+.chips{display:flex;flex-wrap:wrap;gap:4px;align-items:center}
+.chip{display:inline-flex;align-items:center;gap:4px;border:1px solid var(--line);background:var(--card);border-radius:999px;padding:2px 7px;font-size:12px;font-weight:600}
+.chip b{font-weight:700;color:var(--muted)}
+.chip[aria-pressed=true]{background:var(--teal-soft);border-color:var(--teal);color:var(--teal)}
+.chip[aria-pressed=true] b{color:var(--teal)}
+.chip .sev{transform-origin:center}
+.chip .sev.Major{width:14px;height:14px;font-size:9px}.chip .sev.Minor,.chip .sev.Suggestion{width:9px;height:9px;margin:2px}
+.chip-sep{width:1px;height:18px;background:var(--line);margin:0 2px}
+.search{display:flex;gap:6px;align-items:center}
+.search input{flex:1;border:1px solid var(--line);border-radius:8px;padding:5px 10px;background:var(--card)}
+.fmeta{font-size:12px;color:var(--muted);display:flex;gap:6px;flex-wrap:wrap}
+.stalebar{display:flex;gap:8px;align-items:center;flex-wrap:wrap;background:var(--warn-bg);border-bottom:1px solid #e9c46a;padding:8px 16px;font-size:13px}
+.stalebar>span:first-child{flex:1;min-width:200px}
+.cards{flex:1;min-height:0;overflow:auto}
+.card-f{border-bottom:1px solid var(--line);padding:9px 16px 9px 13px;border-left:3px solid transparent;cursor:pointer}
+.card-f:hover{background:var(--raised)}
+.card-f.on{border-left-color:var(--teal);background:var(--card);cursor:default}
+.card-f.ign{opacity:.55}
+.c-line{display:flex;gap:8px;align-items:center}
+.c-what{flex:1;font-weight:600;font-size:13.5px;overflow-wrap:anywhere}
+.c-what del{color:var(--del);text-decoration:line-through}
+.c-what ins{color:var(--ins);text-decoration:none}
+.c-ln{font-size:12px;color:var(--muted);white-space:nowrap}
+.c-sub{display:flex;gap:6px;align-items:center;margin:2px 0 0 26px;font-size:12.5px;color:var(--muted);flex-wrap:wrap}
+.tag{display:inline-block;border-radius:5px;padding:0 6px;font-size:11px;font-weight:700}
+.t-ms{background:var(--ms-bg);color:var(--ms-ink)}.t-team{background:var(--team-bg);color:var(--team-ink)}.t-stale{background:var(--warn-bg);color:var(--warn)}
+.c-body{margin:8px 0 2px 26px;display:grid;gap:8px;font-size:13.5px}
+.ctx{font:12.5px/1.6 ui-monospace,Menlo,monospace;background:var(--raised);border:1px solid var(--line);border-radius:8px;padding:6px 10px;overflow-wrap:anywhere}
+.ctx mark{background:var(--warn-bg);border:0;cursor:default}
+.c-body p{margin:0}
+.why{color:var(--muted)}
+.rule{font-size:12.5px;color:var(--muted)}
+.rule a{color:var(--teal);font-weight:600}
+.acts{display:flex;gap:6px;align-items:center;flex-wrap:wrap}
+.acts .grow{min-width:4px}
+details.exc{font-size:12.5px;color:var(--muted)}
+details.exc summary{cursor:pointer}
+/* Inline change editor */
+.editor{border:1px solid var(--teal);border-radius:10px;overflow:hidden}
+.editor .ed-body{padding:10px 12px;display:grid;gap:7px}
+.editor label.opt{display:flex;gap:8px;align-items:flex-start;border:1px solid var(--line);border-radius:8px;padding:6px 9px;cursor:pointer;font-size:13px}
+.editor label.opt:has(input:checked){border-color:var(--teal);background:var(--teal-soft)}
+.editor textarea{width:100%;min-height:58px;border:1px solid var(--line);border-radius:8px;padding:6px 9px;font:13px/1.5 ui-monospace,Menlo,monospace;background:var(--card);color:var(--ink);resize:vertical}
+.editor .after{font:12.5px/1.6 ui-monospace,Menlo,monospace;background:var(--raised);border-radius:8px;padding:6px 10px;overflow-wrap:anywhere}
+.editor .after del{color:var(--del);background:var(--del-bg)}.editor .after ins{color:var(--ins);background:var(--ins-bg);text-decoration:none}
+.ed-acts{position:sticky;bottom:0;display:flex;gap:6px;padding:8px 12px;background:var(--raised);border-top:1px solid var(--line)}
+.small-label{font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.confirm{border:1px solid var(--line);border-radius:8px;padding:8px 10px;background:var(--raised);font-size:13px;display:grid;gap:6px}
+.done-panel{padding:22px 18px;display:grid;gap:10px;font-size:13.5px}
+.done-panel h3{margin:0;font-size:17px;display:flex;gap:8px;align-items:center}
+.done-panel ol{margin:0;padding-left:20px;display:grid;gap:6px}
+.shortcuts{border-top:1px solid var(--line);padding:7px 16px;font-size:12px;color:var(--muted);display:flex;gap:12px;flex-wrap:wrap}
+kbd{font:11px ui-monospace,Menlo,monospace;border:1px solid var(--line);border-bottom-width:2px;border-radius:4px;padding:0 4px;background:var(--card)}
+.view{padding:0}
+.notes{bottom:16px;left:auto;right:506px}.notes-toggle{right:506px}
+@media (max-width:1100px){.review{grid-template-columns:minmax(0,1fr) 400px}.notes,.notes-toggle{right:416px}}
+@media (max-width:900px){.review{display:block;overflow:auto;height:100%}.doc{padding:104px 12px 8px}.paper{flex:none;height:55vh}.fpanel{border-left:0;border-top:1px solid var(--line);padding-top:0}.cards{overflow:visible}.notes,.notes-toggle{right:16px}.label-wide{display:none}}
+</style>
+</head>
+<body>
+<header class="top">
+ <span class="product">Doc Style <em>Lens</em></span>
+ <span class="doc-id"><span>Sample document</span><small>92 words · 23 lines</small></span>
+ <span class="grow"></span>
+ <button class="bar-button">Software documentation · Technical · All clouds ▾</button>
+ <span class="offline">Offline</span>
+ <button class="bar-button" id="theme" aria-label="Switch theme">◐</button>
+</header>
+
+<div class="mock" role="group" aria-label="Mockup controls">
+ <span>Mockup</span>
+ <span class="seg-m seg"><button id="mFresh" aria-pressed="true">Up to date</button><button id="mTyped" aria-pressed="false">After typing</button><button id="mDone" aria-pressed="false">All handled</button></span>
+</div>
+
+<div class="main">
+ <nav class="rail" aria-label="Views">
+  <button aria-current="page"><svg viewBox="0 0 24 24"><path d="M6 3h9l4 4v14H6z"/><path d="M9 12h7M9 16h7"/></svg>Review</button>
+  <button><svg viewBox="0 0 24 24"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>Export</button>
+  <button><svg viewBox="0 0 24 24"><path d="M12 3l2 5 5 2-5 2-2 5-2-5-5-2 5-2z"/></svg>AI</button>
+  <span class="spacer"></span>
+  <button><svg viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-8M22 20H2"/></svg>Coverage</button>
+  <button><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M5 19l2-2M17 7l2-2"/></svg>Settings</button>
+ </nav>
+
+ <section class="view review" aria-label="Document review">
+  <div class="doc">
+   <div class="doc-head">
+    <span class="seg" role="group" aria-label="Document mode"><button id="mReview" aria-pressed="true">Review</button><button id="mEdit" aria-pressed="false">Edit</button><button data-toast="Mockup: Compare is unchanged">Compare</button></span>
+    <button class="tool" data-toast="Mockup: Preview is unchanged"><svg viewBox="0 0 24 24"><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>Preview</button>
+    <span class="grow"></span>
+    <span class="pin">8</span>
+    <span class="menu-wrap"><button class="tool" id="openBtn" aria-haspopup="menu" aria-expanded="false"><svg viewBox="0 0 24 24"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>Open ▾</button>
+     <span class="menu" id="openMenu" role="menu" hidden><button role="menuitem" data-toast="Mockup: opens a file picker">Open file…<small>Word, Markdown, MDX, or text</small></button><button role="menuitem" data-toast="Mockup: pastes from the clipboard">Paste text</button><button role="menuitem" data-toast="Mockup: loads the sample">Load sample document</button></span></span>
+    <button class="tool" data-toast="Mockup: copies the revised text"><svg viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg><span class="label-wide">Copy</span></button>
+    <button class="tool" data-toast="Mockup: opens the Export menu"><svg viewBox="0 0 24 24"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg><span class="label-wide">Export ▾</span></button>
+    <span class="menu-wrap"><button class="tool" id="moreBtn" aria-label="More document actions" aria-haspopup="menu" aria-expanded="false">⋯</button>
+     <span class="menu right" id="moreMenu" role="menu" hidden><button role="menuitem" data-toast="Mockup: Rewrite selection works as today">Rewrite selection…</button><button role="menuitem" class="danger" data-toast="Mockup: asks before clearing, as today">Clear document…</button></span></span>
+    <span class="sep"></span>
+    <button class="btn" id="runBtn">Review content</button>
+   </div>
+   <div class="paper" id="paper" role="region" aria-label="Annotated review copy"></div>
+   <textarea class="src" id="src" hidden aria-label="Text or Markdown" spellcheck="false"></textarea>
+   <div class="legend" aria-label="Legend"><span><span class="u Major"></span>Major</span><span><span class="u Minor"></span>Minor</span><span><span class="u Suggestion"></span>Suggestion</span><span><mark class="done" style="padding:0 4px">approved</mark></span><span>Hatched lines are protected and not reviewed. <span class="pin">3</span></span></div>
+  </div>
+
+  <aside class="fpanel" aria-label="Findings">
+   <div class="fhead">
+    <div class="frow"><h2 id="count"></h2><span class="prog"><span id="progText"></span><span class="bar"><i id="progBar"></i></span></span><button class="btn primary" id="acceptAll"></button><span class="pin">4</span></div>
+    <div class="chips" id="chips" role="group" aria-label="Filter findings"></div>
+    <div class="search"><input id="q" type="search" placeholder="Search findings" aria-label="Search findings"><button class="link" id="clearF" hidden>Clear filters</button><span class="pin">5</span></div>
+    <div class="fmeta"><span id="shown"></span><span>·</span><button class="link" data-toast="Mockup: opens Coverage">What was checked</button></div>
+   </div>
+   <div class="stalebar" id="stale" role="status" hidden><span><b>Text changed on line <span id="staleLines"></span>.</b> Findings on changed lines are marked. Others still apply.</span><button class="btn primary small" id="rerun">Re-run review</button><span class="pin">1</span></div>
+   <div class="cards" id="cards" tabindex="-1"></div>
+   <div class="shortcuts"><span><kbd>J</kbd> <kbd>K</kbd> move</span><span><kbd>A</kbd> accept</span><span><kbd>I</kbd> ignore</span><span><kbd>⌘Z</kbd> undo</span><span><kbd>?</kbd> all shortcuts</span></div>
+  </aside>
+ </section>
+</div>
+
+<aside class="notes" id="notes" aria-label="Design notes">
+ <h2>Design notes <span class="grow"></span><button class="btn small" id="notesClose">Hide</button></h2>
+ <ol>
+  <li><span class="pin">1</span><span><b>Typing keeps the findings.</b> Edited lines are marked, cards on those lines show “Text changed” and can’t be accepted, and a bar offers <b>Re-run review</b>. Try Edit and type, or the “After typing” control.</span></li>
+  <li><span class="pin">2</span><span><b>The change editor opens in the card.</b> Draft choices, the replacement, and the result stay next to the finding. <b>Approve and apply</b> stays visible at the bottom of the editor. Try the table introduction on line 7.</span></li>
+  <li><span class="pin">3</span><span><b>Severity without color alone.</b> Major is a thick underline and a square “!”, Minor a thin underline and a dot, Suggestion a dashed underline and a diamond.</span></li>
+  <li><span class="pin">4</span><span><b>A shorter header.</b> Count, progress, and Accept all share one row. Cards start collapsed, so about twice as many fit on screen.</span></li>
+  <li><span class="pin">5</span><span><b>One set of filters.</b> Severity, source, and origin chips combine with search. “Clear filters” appears when any is on. The rule count moved to a “What was checked” link to Coverage.</span></li>
+  <li><span class="pin">6</span><span><b>Plain change lines.</b> “Remove the period after migration”, “Use one space after the period”. The suggestion appears once.</span></li>
+  <li><span class="pin">7</span><span><b>Plain rule line</b> with the title, ID, source, and a <b>Guidance</b> link. Ignore rule moved to More and asks first, with the count.</span></li>
+  <li><span class="pin">8</span><span><b>Labeled document tools.</b> Open groups file, paste, and sample. Clear and Rewrite selection move to More.</span></li>
+  <li><span class="pin">9</span><span><b>What’s next when done.</b> With no open findings, the panel lists what is left: items to check yourself and the export.</span></li>
+ </ol>
+</aside>
+<button class="btn notes-toggle" id="notesToggle" hidden>Design notes</button>
+<div class="toast" id="toast" role="status" hidden></div>
+
+<script>
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const ORIGINAL=`# Configure a multi-cloud migration.
+
+In order to start, open the web site.  Select **Save**.
+In the Region list, select **West**.
+Select the text to copy it.
+
+The following table lists the migration statuses:
+
+| Status… | Action |
+| --- | --- |
+| Ready | Click on **Start**. |
+| Pending | — |
+
+Use AWS EC2 and VMWare for this example.
+Enable real time monitoring for the on-premise server.
+The request will timeout after 60 seconds.
+
+\`\`\`sh
+echo "AWS EC2 and multi-cloud"
+\`\`\`
+
+Keep \`SAAS\` and [this link](https://example.org/SAAS) intact.
+`;
+// [line,col,sev,auth,id,title,before,replacement|null,plain change html,suggestion,why]
+const F=[
+ [1,15,'Minor','Microsoft','MSWSG-WORD-0117','multicloud','multi-cloud','multicloud',null,'Use “multicloud”.','For generic technical content, prefer “multicloud” over “multi-cloud”.'],
+ [1,36,'Minor','Microsoft','MSWSG-RULE-0017','Heading periods','.','','Remove the period after <b>migration</b>','Headings don’t end with a period.','Check for an abbreviation or literal name first.'],
+ [3,1,'Suggestion','Microsoft','MSWSG-RULE-0008','Concise wording','In order to','To',null,'Use “To”.','Remove words that add no meaning.'],
+ [3,29,'Minor','Microsoft','MSWSG-WORD-0142','website','web site','website',null,'Use “website”.','Use “website” in ordinary web terminology.'],
+ [3,38,'Minor','Microsoft','MSWSG-RULE-0016','Period spacing','  ',' ','Use one space after the period','Use one space.','Use one space after a sentence-ending period.'],
+ [3,40,'Suggestion','Team','ORG-001','Click a control','Select','Click',null,'Use “Click” for a single control.','Assume a mouse for ordinary activation. Use click without on.'],
+ [4,21,'Suggestion','Team','ORG-002','Choose one option','select','choose',null,'Use “choose” when the reader picks one option.','When picking one alternative, choose takes precedence over click.'],
+ [7,1,'Major','Team','ORG-005','List and table introductions','The following table lists the migration statuses:',null,'Say how readers use the table','Explain how readers can use this information.','Check the heading and context first. Keep the introduction if it already explains the purpose.'],
+ [7,49,'Minor','Microsoft','MSWSG-RULE-0029','Table introduction punctuation',':','.','Replace the colon with a period','End the introductory sentence with a period.','End the introductory sentence with a period.'],
+ [9,9,'Minor','Microsoft','MSWSG-RULE-0052','Header punctuation','…','','Remove the ellipsis after <b>Status</b>','Table headers don’t end with an ellipsis.','Remove trailing ellipses from headers.'],
+ [11,11,'Suggestion','Team','ORG-001','Click a control','Click on','Click',null,'Use “Click” without “on”.','Assume a mouse for ordinary activation. Use click without on.'],
+ [12,1,'Minor','Microsoft','MSWSG-RULE-0043','Missing values','| Pending | — |',null,'Fill in the empty cell','Confirm whether the cell needs “None” or “Not applicable.”','Don’t invent a missing value.'],
+ [14,5,'Minor','Team','ORG-007','Amazon Web Services (AWS) terminology','AWS EC2','Amazon EC2',null,'Use “Amazon EC2”.','Verify the intended service. Keep exact labels and identifiers.'],
+ [14,17,'Minor','Team','ORG-010','VMware terminology','VMWare','VMware',null,'Use “VMware”.','Verify the intended service. Keep exact labels and identifiers.'],
+ [15,8,'Minor','Microsoft','MSWSG-WORD-0161','real-time monitoring','real time monitoring','real-time monitoring',null,'Use “real-time monitoring”.','Use “real-time” when it modifies a noun.'],
+ [15,37,'Minor','Microsoft','MSWSG-WORD-0119','on-premises','on-premise','on-premises',null,'Use “on-premises”.','For a deployment location, prefer “on-premises”.'],
+ [16,13,'Minor','Microsoft','MSWSG-WORD-0163','will time out','will timeout','will time out',null,'Use “will time out”.','Use “time out” as a verb phrase.']
+].map((a,i)=>({i,line:a[0],col:a[1],sev:a[2],auth:a[3],id:a[4],title:a[5],before:a[6],rep:a[7],plain:a[8],sugg:a[9],why:a[10],state:'open'}));
+const DRAFTS=['Use the following table to find the action for each migration status:','Use the following table to choose the right action for each migration status:'];
+let lines=ORIGINAL.split('\n'),active=-1,editing=-1,filters=new Set(),changed=new Set(),confirmRule=-1,undo=null,mode='review';
+const open=()=>F.filter(f=>f.state==='open');
+const quick=f=>f.rep!==null;
+function matchF(f){
+ const q=$('q').value.trim().toLowerCase();
+ const sev=['Major','Minor','Suggestion'].filter(s=>filters.has(s)),src=['Microsoft','Team'].filter(s=>filters.has(s));
+ return (!sev.length||sev.includes(f.sev))&&(!src.length||src.includes(f.auth))&&(!q||[f.title,f.id,f.before,f.sugg].some(v=>v.toLowerCase().includes(q)));
+}
+const visible=()=>F.filter(f=>f.state!=='accepted'&&f.state!=='gone'&&matchF(f));
+function swap(f){
+ if(f.plain)return f.plain;
+ return '<del>'+esc(f.before)+'</del> → <ins>'+esc(f.rep)+'</ins>';
+}
+function renderDoc(){
+ const by={};for(const f of F){(by[f.line]??=[]).push(f)}
+ $('paper').innerHTML=lines.map((t,n)=>{
+  const no=n+1,hatch=no>=18&&no<=20;let html='',at=0;
+  const marks=(by[no]||[]).filter(f=>f.state!=='gone'&&(f.state!=='accepted'||f.applied!==undefined)).sort((a,b)=>a.col-b.col);
+  for(const f of marks){const s=f.col-1;if(s<at)continue;const text=f.state==='accepted'?f.applied:f.before;html+=esc(t.slice(at,s));
+   html+=f.state==='accepted'?'<mark class=done>'+esc(text)+'</mark>':'<mark class="'+f.sev+(f.state==='ignored'?' ign':'')+(f.i===active?' on':'')+'" data-f="'+f.i+'" title="'+esc(f.sev+': '+f.title)+'">'+esc(text)+'</mark>';at=s+text.length}
+  html+=esc(t.slice(at));
+  return '<div class="ln'+(hatch?' hatch':'')+(changed.has(no)?' changed':'')+'"><i>'+no+(hatch?' ⊘':'')+'</i><span>'+(html||' ')+'</span></div>'}).join('');
+}
+function renderHead(){
+ const o=open().length,acc=F.filter(f=>f.state==='accepted').length,ign=F.filter(f=>f.state==='ignored').length,q=open().filter(f=>quick(f)&&!changed.has(f.line)&&matchF(f)).length;
+ $('count').textContent=o?o+' open':'All done';
+ $('progText').textContent=acc+' approved · '+ign+' ignored';$('progBar').style.width=(100*(acc+ign)/F.length)+'%';
+ $('acceptAll').textContent='Accept all ('+q+')';$('acceptAll').disabled=!q;
+ const c=s=>open().filter(f=>f.sev===s||f.auth===s).length;
+ $('chips').innerHTML=['Major','Minor','Suggestion'].map(s=>'<button class=chip data-k="'+s+'" aria-pressed="'+filters.has(s)+'"><span class="sev '+s+'"></span>'+s+' <b>'+c(s)+'</b></button>').join('')+'<span class=chip-sep></span>'+['Microsoft','Team'].map(s=>'<button class=chip data-k="'+s+'" aria-pressed="'+filters.has(s)+'">'+s+' <b>'+c(s)+'</b></button>').join('');
+ $('clearF').hidden=!filters.size&&!$('q').value;
+ $('shown').textContent=visible().length+' shown';
+ $('stale').hidden=!changed.size;$('staleLines').textContent=[...changed].join(', ');
+}
+function cardHtml(f){
+ const on=f.i===active,stale=changed.has(f.line);
+ let h='<article class="card-f'+(on?' on':'')+(f.state==='ignored'?' ign':'')+'" data-f="'+f.i+'">'+
+  '<div class=c-line><span class="sev '+f.sev+'" role=img aria-label="'+f.sev+'"></span><span class=c-what>'+swap(f)+'</span><span class=c-ln>Ln '+f.line+'</span></div>'+
+  '<div class=c-sub><span class="tag '+(f.auth==='Team'?'t-team':'t-ms')+'">'+(f.auth==='Team'?'Team':'Microsoft')+'</span>'+esc(f.title)+(stale?' <span class="tag t-stale">Text changed</span>':'')+(f.state==='ignored'?' · Ignored':'')+'</div>';
+ if(on){
+  const t=lines[f.line-1]||'',k=f.col-1;
+  h+='<div class=c-body>'+(f.i===1?'<span class="pin" style="justify-self:start">6</span>':'')+
+   '<div class=ctx>'+esc(t.slice(0,k))+'<mark>'+esc(f.before)+'</mark>'+esc(t.slice(k+f.before.length))+'</div>'+
+   (f.plain||!quick(f)?'<p><b>Suggestion:</b> '+esc(f.sugg)+'</p>':'')+'<p class=why>'+esc(f.why)+'</p>'+
+   '<p class=rule>'+esc(f.title)+' · '+f.id+' · '+(f.auth==='Team'?'Team convention':'Microsoft Writing Style Guide')+' · <a href="#" data-toast="Mockup: opens the guidance">Guidance ↗</a></p>';
+  if(editing===f.i)h+=editorHtml(f);
+  else if(confirmRule===f.i){const n=F.filter(x=>x.id===f.id&&x.state==='open').length;
+   h+='<div class=confirm><span>Ignore all <b>'+n+'</b> finding'+(n>1?'s':'')+' for '+esc(f.title)+' in this session?</span><div class=acts><button class="btn small" data-act=ignrule>Ignore '+n+'</button><button class="btn small" data-act=cancel>Cancel</button></div></div>'}
+  else if(f.state==='ignored')h+='<div class=acts><button class=btn data-act=restore>Restore</button></div>';
+  else h+='<div class=acts>'+(quick(f)?'<button class="btn primary" data-act=accept'+(stale?' disabled title="The text changed. Re-run the review first."':'')+'>Accept</button><button class=btn data-act=edit>Edit…</button>':'<button class="btn primary" data-act=edit>'+(f.id==='ORG-005'?'Review draft…':'Write a fix…')+'</button>')+
+   '<button class=btn data-act=ignore>Ignore</button><span class=grow></span><span class=menu-wrap><button class="btn" data-act=more aria-haspopup=menu aria-label="More actions">⋯</button><span class="menu right" hidden role=menu><button role=menuitem data-act=askrule>Ignore rule…<small>Every finding for '+esc(f.title)+'</small></button><button role=menuitem data-act=copyid>Copy rule ID</button></span></span>'+(f.i===1?'<span class=pin>7</span>':'')+'</div>'+
+   '<details class=exc><summary>Exceptions</summary><p>Confirm the intended action and preserve literal labels.</p></details>';
+  h+='</div>';
+ }
+ return h+'</article>';
+}
+function editorHtml(f){
+ const drafts=f.id==='ORG-005'?DRAFTS:[],val=f.draft??(drafts[0]||f.rep||f.before);
+ return '<div class=editor><div class=ed-body>'+(f.id==='ORG-005'?'<span class=pin style="justify-self:start">2</span>':'')+
+  (drafts.length?'<span class=small-label>Suggested drafts · from the table headings</span>'+drafts.map((d,i)=>'<label class=opt><input type=radio name=dr value="'+i+'"'+(val===d?' checked':'')+'> '+esc(d)+'</label>').join('')+'<label class=opt><input type=radio name=dr value="orig"'+(val===f.before?' checked':'')+'> Start from the original text</label>':'')+
+  '<span class=small-label>Replacement text</span><textarea id=repl aria-label="Replacement text">'+esc(val)+'</textarea>'+
+  '<span class=small-label>Result</span><div class=after id=after>'+afterHtml(f,val)+'</div></div>'+
+  '<div class=ed-acts><button class="btn primary" data-act=apply>Approve and apply</button><button class=btn data-act=cancel>Cancel</button></div></div>';
+}
+function afterHtml(f,val){return '<del>'+esc(f.before)+'</del> <ins>'+esc(val)+'</ins>'}
+function renderCards(){
+ if(!open().length){$('cards').innerHTML='<div class=done-panel><h3><span class=pin>9</span>All findings handled</h3><p>'+F.filter(f=>f.state==='accepted').length+' approved · '+F.filter(f=>f.state==='ignored').length+' ignored. Before you publish:</p><ol><li><button class=link data-toast="Mockup: opens Coverage, Check these yourself">Check 4 items yourself</button> in Coverage, such as table layout.</li><li><button class=link data-toast="Mockup: opens Compare">Compare</button> to see every change.</li><li><button class=link data-toast="Mockup: exports the review copy">Export the review copy</button>.</li></ol></div>';return}
+ const v=visible();
+ $('cards').innerHTML=v.map(cardHtml).join('')||'<p class="done-panel muted">No findings match these filters. <button class=link id=clr2>Clear filters</button></p>';
+}
+function render(){renderDoc();renderHead();renderCards()}
+function select(i,{scroll=true}={}){active=i;editing=-1;confirmRule=-1;render();if(scroll){document.querySelector('#paper mark[data-f="'+i+'"]')?.scrollIntoView({block:'center',behavior:'smooth'});document.querySelector('#cards [data-f="'+i+'"]')?.scrollIntoView({block:'nearest'})}}
+function nextOpen(from){const v=visible().filter(f=>f.state==='open');return (v.find(f=>f.i>from)||v[0]||{i:-1}).i}
+function applyText(f,text){
+ const t=lines[f.line-1],k=f.col-1,endCol=f.col+f.before.length;lines[f.line-1]=t.slice(0,k)+text+t.slice(k+f.before.length);
+ // Findings inside the replaced passage are settled by this change; later ones on the line move with the text.
+ for(const g of F)if(g!==f&&g.line===f.line&&g.state==='open'&&g.col>=f.col&&g.col<endCol)g.state='gone';
+ const delta=text.length-f.before.length;for(const g of F)if(g!==f&&g.line===f.line&&g.col>=endCol)g.col+=delta;
+ f.state='accepted';f.applied=text;
+}
+function accept(f,text){
+ if(changed.has(f.line))return toast('The text on this line changed. Re-run the review first.');
+ const snapshot={lines:[...lines],F:F.map(g=>({...g}))};applyText(f,text);undo=snapshot;
+ const n=nextOpen(f.i);active=n;editing=-1;render();toast('Applied: '+(f.plain?f.plain.replace(/<[^>]+>/g,''):f.before+' → '+text),true);
+}
+function toast(t,withUndo){$('toast').innerHTML=esc(t)+(withUndo?' <button class=link id=undoBtn style="color:#5fd3bd;margin-left:8px">Undo</button>':'');$('toast').hidden=false;clearTimeout(toast.t);toast.t=setTimeout(()=>$('toast').hidden=true,withUndo?6000:2400)}
+document.addEventListener('click',e=>{
+ if(e.target.id==='undoBtn'&&undo){lines=undo.lines;undo.F.forEach((g,i)=>Object.assign(F[i],g));undo=null;$('toast').hidden=true;render();return}
+ const tt=e.target.closest('[data-toast]');if(tt){e.preventDefault();toast(tt.dataset.toast);return}
+ if(!e.target.closest('.menu-wrap'))document.querySelectorAll('.menu').forEach(m=>m.hidden=true);
+});
+$('openBtn').onclick=()=>{$('openMenu').hidden=!$('openMenu').hidden};
+$('moreBtn').onclick=()=>{$('moreMenu').hidden=!$('moreMenu').hidden};
+$('paper').onclick=e=>{const m=e.target.closest('mark[data-f]');if(m)select(+m.dataset.f,{scroll:false}),document.querySelector('#cards [data-f="'+m.dataset.f+'"]')?.scrollIntoView({block:'nearest'})};
+$('chips').onclick=e=>{const b=e.target.closest('[data-k]');if(!b)return;const k=b.dataset.k;filters.has(k)?filters.delete(k):filters.add(k);render()};
+$('q').oninput=render;
+$('clearF').onclick=()=>{filters.clear();$('q').value='';render()};
+$('cards').onclick=e=>{
+ if(e.target.id==='clr2'){$('clearF').onclick();return}
+ const card=e.target.closest('[data-f]');if(!card)return;const f=F[+card.dataset.f],act=e.target.closest('[data-act]')?.dataset.act;
+ if(!act){if(f.i!==active&&!e.target.closest('a,button,textarea,input,label,details'))select(f.i);return}
+ if(act==='accept')accept(f,f.rep);
+ else if(act==='edit'){editing=f.i;confirmRule=-1;render();document.querySelector('.ed-acts')?.scrollIntoView({block:'nearest'});$('repl')?.focus({preventScroll:true})}
+ else if(act==='cancel'){editing=-1;confirmRule=-1;render()}
+ else if(act==='apply'){const v=$('repl').value;if(v===f.before){toast('The replacement is the same as the original.');return}accept(f,v)}
+ else if(act==='ignore'){f.state='ignored';active=nextOpen(f.i);render();toast('Ignored. Select Undo or Restore to bring it back.',false)}
+ else if(act==='restore'){f.state='open';render()}
+ else if(act==='more'){const m=e.target.closest('.menu-wrap').querySelector('.menu');m.hidden=!m.hidden}
+ else if(act==='askrule'){confirmRule=f.i;render()}
+ else if(act==='ignrule'){F.filter(x=>x.id===f.id&&x.state==='open').forEach(x=>x.state='ignored');confirmRule=-1;active=nextOpen(f.i);render()}
+ else if(act==='copyid')toast('Copied '+f.id);
+};
+$('cards').oninput=e=>{if(e.target.id==='repl'){const f=F[editing];f.draft=e.target.value;$('after').innerHTML=afterHtml(f,e.target.value);document.querySelectorAll('[name=dr]').forEach(r=>r.checked=false)}};
+$('cards').onchange=e=>{if(e.target.name==='dr'){const f=F[editing];f.draft=e.target.value==='orig'?f.before:DRAFTS[+e.target.value];$('repl').value=f.draft;$('after').innerHTML=afterHtml(f,f.draft)}};
+$('acceptAll').onclick=()=>{const list=open().filter(f=>quick(f)&&!changed.has(f.line)&&matchF(f));if(!list.length)return;const snapshot={lines:[...lines],F:F.map(g=>({...g}))};list.sort((a,b)=>b.line-a.line||b.col-a.col).forEach(f=>applyText(f,f.rep));undo=snapshot;active=nextOpen(-1);render();toast('Applied '+list.length+' changes. (The app shows its review list first.)',true)};
+function setMode(m){mode=m;$('mReview').setAttribute('aria-pressed',m==='review');$('mEdit').setAttribute('aria-pressed',m==='edit');$('paper').hidden=m!=='review';$('src').hidden=m!=='edit';if(m==='edit'){$('src').value=lines.join('\n');$('src').focus()}else render()}
+$('mReview').onclick=()=>setMode('review');$('mEdit').onclick=()=>setMode('edit');
+$('src').oninput=()=>{const now=$('src').value.split('\n');now.forEach((t,n)=>{if(t!==lines[n])changed.add(n+1)});lines=now;renderHead();renderCards()};
+function rerun(){changed.clear();render();toast('Review updated. Findings on changed lines were checked again.')}
+$('rerun').onclick=rerun;$('runBtn').onclick=rerun;
+document.addEventListener('keydown',e=>{
+ if(e.target.matches('input,textarea,select')){if((e.metaKey||e.ctrlKey)&&e.key==='Enter'){e.preventDefault();rerun()}return}
+ if(e.metaKey||e.ctrlKey||e.altKey)return;
+ const v=visible();const at=v.findIndex(f=>f.i===active);
+ if(e.key==='j'||e.key==='k'){e.preventDefault();const n=v[Math.max(0,Math.min(v.length-1,at+(e.key==='j'?1:-1)))];if(n)select(n.i)}
+ else if(e.key==='a'&&active>=0&&quick(F[active])&&F[active].state==='open')accept(F[active],F[active].rep);
+ else if(e.key==='i'&&active>=0&&F[active].state==='open'){F[active].state='ignored';active=nextOpen(active);render()}
+});
+function reset(){lines=ORIGINAL.split('\n');F.forEach(f=>{f.state='open';delete f.applied;delete f.draft});
+ // restore columns
+ const cols=[15,36,1,29,38,40,21,1,49,9,11,1,5,17,8,37,13];F.forEach((f,i)=>f.col=cols[i]);changed.clear();active=-1;editing=-1;confirmRule=-1;filters.clear();$('q').value=''}
+function mock(state){reset();setMode('review');$('toast').hidden=true;
+ if(state==='typed'){lines[14]='Enable real time monitoring for the on-premise servers.';changed.add(15);active=14}
+ if(state==='done'){F.forEach(f=>{if(quick(f))applyText(f,f.rep);else f.state='ignored'})}
+ for(const [id,s] of [['mFresh','fresh'],['mTyped','typed'],['mDone','done']])$(id).setAttribute('aria-pressed',s===state);render()}
+$('mFresh').onclick=()=>mock('fresh');$('mTyped').onclick=()=>mock('typed');$('mDone').onclick=()=>mock('done');
+$('theme').onclick=()=>document.documentElement.dataset.theme=document.documentElement.dataset.theme==='dark'?'light':'dark';
+$('notesClose').onclick=()=>{$('notes').hidden=true;$('notesToggle').hidden=false};
+$('notesToggle').onclick=()=>{$('notes').hidden=false;$('notesToggle').hidden=true};
+mock('fresh');
+</script>
+</body>
+</html>

@@ -1,0 +1,7705 @@
+[
+  {
+    "id": "MSWSG-RULE-0001",
+    "kind": "flag",
+    "text": "- Open Settings.\n- Click Save.",
+    "options": {},
+    "actual": "Requires verification",
+    "pass": true
+  },
+  {
+    "id": "MSWSG-RULE-0001",
+    "kind": "accept",
+    "text": "1. Open Settings.\n2. Click Save.",
+    "options": {},
+    "actual": "Passed",
+    "pass": true
+  },
+  {
+    "id": "MSWSG-RULE-0001",
+    "kind": "exception",
+    "text": "- Linux\n- Windows",
+    "options": {},
+    "actual": "Passed",
+    "pass": true
+  },
+  {
+    "id": "MSWSG-RULE-0002",
+    "kind": "flag",
+    "text": "1. Create a project, open a console, and verify the deployment.",
+    "options": {},
+    "actual": "Requires verification",
+    "pass": true
+  },
+  {
+    "id": "MSWSG-RULE-0002",
+    "kind": "accept",
+    "text": "1. Create a project.\n2. Open a console.\n3. Verify the deployment.",
+    "options": {},
+    "actual": "Passed",
+    "pass": true
+  },
+  {
+    "id": "MSWSG-RULE-0002",
+    "kind": "exception",
+    "text": "1. Select a device and click Save.",
+    "options": {},
+    "actual": "Passed",
+    "pass": true
+  },
+  {
+    "id": "MSWSG-RULE-0003",
+    "kind": "flag",
+    "text": "## Create a job\n## Deleting a job",
+    "options": {},
+    "actual": "Requires verification",
+    "pass": true
+  },
+  {
+    "id": "MSWSG-RULE-0003",
+    "kind": "accept",
+    "text": "## Create a job\n## Delete a job",
+    "options": {},
+    "actual": "Passed",
+    "pass": true
+  },
+  {
+    "id": "MSWSG-RULE-0003",
+    "kind": "exception",
+    "text": "## Install\n### Configuring plugins",
+    "options": {},
+    "actual": "Passed",
+    "pass": true
+  },
+  {
+    "id": "MSWSG-RULE-0004",
+    "kind": "flag",
+    "text": "# Create a project\nTo create a project, follow these steps.",
+    "options": {},
+    "actual": "Requires verification",
+    "pass": true
+  },
+  {
+    "id": "MSWSG-RULE-0004",
+    "kind": "accept",
+    "text": "# Create a project\nYou need an account.",
+    "options": {},
+    "actual": "Passed",
+    "pass": true
+  },
+  {
+    "id": "MSWSG-RULE-0004",
+    "kind": "exception",
+    "text": "# Create a job\nYou need permission before you create a job.",
+    "options": {},
+    "actual": "Passed",
+    "pass": true
+  },
+  {
+    "id": "MSWSG-RULE-0005",
+    "kind": "flag",
+    "text": "# Configure Project Settings",
+    "options": {},
+    "actual": "Requires verification",
+    "pass": true
+  },
+  {
+    "id": "MSWSG-RULE-0005",
+    "kind": "accept",
+    "text": "# Configure project settings",
+    "options": {},
+    "actual": "Passed",
+    "pass": true
+  },
+  {
+    "id": "MSWSG-RULE-0005",
+    "kind": "exception",
+    "text": "# Amazon EC2 Settings",
+    "options": {},
+    "actual": "Passed",
+    "pass": true
+  },
+  {
+    "id": "MSWSG-RULE-0006",
+    "kind": "flag",
+    "text": "Enter the licence number.",
+    "options": {
+      "team": true,
+      "audience": "technical"
+    },
+    "actual": "Requires verification",
+    "pass": true
+  },
+  {
+    "id": "MSWSG-RULE-0006",
+    "kind": "accept",
+    "text": "Enter the license number.",
+    "options": {
+      "team": true,
+      "audience": "technical"
+    },
+    "actual": "Passed",
+    "pass": true
+  },
+  {
+    "id": "MSWSG-RULE-0006",
+    "kind": "exception",
+    "text": "Use **Colour**.",
+    "options": {
+      "team": true,
+      "audience": "technical"
+    },
+    "actual": "Passed",
+    "pass": true
+  },
+  {
+    "id": "MSWSG-RULE-0007",
+    "kind": "flag",
+    "text": "Click Save.",
+    "options": {
+      "team": false,
+      "audience": "technical"
+    },
+    "actual": "Requires verification",
+    "pass": true
+  },
+  {
+    "id": "MSWSG-RULE-0007",
+    "kind": "accept",
+    "text": "Select Save.",
+    "options": {
+      "team": false,
+      "audience": "technical"
+    },
+    "actual": "Passed",
+    "pass": true
+  },
+  {
+    "id": "MSWSG-RULE-0007",
+    "kind": "exception",
+    "text": "~~~\nClick Save.\n~~~",
+    "options": {
+      "team": false,
+      "audience": "technical"
+    },
+    "actual": "Not evaluated",
+    "pass": true
+  },
+  {
+    "id": "MSWSG-RULE-0008",
+    "kind": "flag",
+    "text": "In order to retry, reopen the app.",
+    "options": {
+      "team": true,
+      "audience": "technical"
+    },
+    "actual": "Requires verification",
+    "pass": true
+  },
+  {
+    "id": "MSWSG-RULE-0008",
+    "kind": "accept",
+    "text": "To retry, reopen the app.",
+    "options": {
+      "team": true,
+      "audience": "technical"
+    },
+    "actual": "Passed",
+    "pass": true
+  },
+  {
+    "id": "MSWSG-RULE-0008",
+    "kind": "exception",
+    "text": "~~~\nIn order to retry, reopen the app.\n~~~",
+    "options": {
+      "team": true,
+      "audience": "technical"
+    },
+    "actual": "Not evaluated",
+    "pass": true
+  },
+  {
+    "id": "MSWSG-RULE-0009",
+    "kind": "flag",
+    "text": "1. Click Add.",
+    "options": {},
+    "actual": "Requires verification",
+    "pass": true
+  },
+  {
+    "id": "MSWSG-RULE-0009",
+    "kind": "accept",
+    "text": "1. In the Users pane, click Add.",
+    "options": {},
+    "actual": "Passed",
+    "pass": true
+  },
+  {
+    "id": "MSWSG-RULE-0009",
+    "kind": "exception",
+    "text": "In the Users pane, click Add.\n1. Click Add.",
+    "options": {},
+    "actual": "Passed",
+    "pass": true
+  },
+  {
+    "id": "MSWSG-RULE-0010",
+    "kind": "flag",
+    "text": "1. Edit the name.",
+    "options": {},
+    "actual": "Requires verification",
+    "pass": true
+  },
+  {
+    "id": "MSWSG-RULE-0010",
+    "kind": "accept",
+    "text": "1. Edit the name, and then click Save.",
+    "options": {},
+    "actual": "Passed",
+    "pass": true
+  },
+  {
+    "id": "MSWSG-RULE-0010",
+    "kind": "exception",
+    "text": "1. Edit the name. Changes save automatically.",
+    "options": {},
+    "actual": "Passed",
+    "pass": true
+  },
+  {
+    "id": "MSWSG-RULE-0011",
+    "kind": "flag",
+    "text": "1. Restart the service.",
+    "options": {},
+    "actual": "Requires verification",
+    "pass": true
+  },
+  {
+    "id": "MSWSG-RULE-0011",
+    "kind": "accept",
+    "text": "- Restart the service.",
+    "options": {},
+    "actual": "Passed",
+    "pass": true
+  },
+  {
+    "id": "MSWSG-RULE-0011",
+    "kind": "exception",
+    "text": "1. Open the editor.\n2. Save.",
+    "options": {},
+    "actual": "Passed",
+    "pass": true
+  },
+  {
+    "id": "MSWSG-RULE-0012",
+    "kind": "flag",
+    "text": "Click Save.",
+    "options": {
+      "team": true,
+      "audience": "technical"
+    },
+    "actual": "Requires verification",
+    "pass": true
+  },
+  {
+    "id": "MSWSG-RULE-0012",
+    "kind": "accept",
+    "text": "Click **Save**.",
+    "options": {
+      "team": true,
+      "audience": "technical"
+    },
+    "actual": "Passed",
+    "pass": true
+  },
+  {
+    "id": "MSWSG-RULE-0012",
+    "kind": "exception",
+    "text": "Click **Save**.",
+    "options": {
+      "team": true,
+      "audience": "technical"
+    },
+    "actual": "Passed",
+    "pass": true
+  },
+  {
+    "id": "MSWSG-RULE-0013",
+    "kind": "flag",
+    "text": "Click the Save button.",
+    "options": {
+      "team": true,
+      "audience": "technical"
+    },
+    "actual": "Requires verification",
+    "pass": true
+  },
+  {
+    "id": "MSWSG-RULE-0013",
+    "kind": "accept",
+    "text": "Click Save.",
+    "options": {
+      "team": true,
+      "audience": "technical"
+    },
+    "actual": "Passed",
+    "pass": true
+  },
+  {
+    "id": "MSWSG-RULE-0013",
+    "kind": "exception",
+    "text": "Click the round button.",
+    "options": {
+      "team": true,
+      "audience": "technical"
+    },
+    "actual": "Passed",
+    "pass": true
+  },
+  {
+    "id": "MSWSG-RULE-0014",
+    "kind": "flag",
+    "text": "Click **Export…**.",
+    "options": {
+      "team": true,
+      "audience": "technical"
+    },
+    "actual": "Requires verification",
+    "pass": true
+  },
+  {
+    "id": "MSWSG-RULE-0014",
+    "kind": "accept",
+    "text": "Click **Export**.",
+    "options": {
+      "team": true,
+      "audience": "technical"
+    },
+    "actual": "Passed",
+    "pass": true
+  },
+  {
+    "id": "MSWSG-RULE-0014",
+    "kind": "exception",
+    "text": "The label is **Save…**.",
+    "options": {
+      "team": true,
+      "audience": "technical"
+    },
+    "actual": "Passed",
+    "pass": true
+  },
+  {
+    "id": "MSWSG-RULE-0015",
+    "kind": "flag",
+    "text": "Review logs, events and alerts.",
+    "options": {
+      "team": true,
+      "audience": "technical"
+    },
+    "actual": "Requires verification",
+    "pass": true
+  },
+  {
+    "id": "MSWSG-RULE-0015",
+    "kind": "accept",
+    "text": "Review logs, events, and alerts.",
+    "options": {
+      "team": true,
+      "audience": "technical"
+    },
+    "actual": "Passed",
+    "pass": true
+  },
+  {
+    "id": "MSWSG-RULE-0015",
+    "kind": "exception",
+    "text": "Choose either JSON, CSV or both.",
+    "options": {
+      "team": true,
+      "audience": "technical"
+    },
+    "actual": "Passed",
+    "pass": true
+  },
+  {
+    "id": "MSWSG-RULE-0016",
+    "kind": "flag",
+    "text": "Stop.  Wait.",
+    "options": {
+      "team": true,
+      "audience": "technical"
+    },
+    "actual": "Failed",
+    "pass": true
+  },
+  {
+    "id": "MSWSG-RULE-0016",
+    "kind": "accept",
+    "text": "Stop. Wait.",
+    "options": {
+      "team": true,
+      "audience": "technical"
+    },
+    "actual": "Passed",
+    "pass": true
+  },
+  {
+    "id": "MSWSG-RULE-0016",
+    "kind": "exception",
+    "text": "~~~\nStop.  Wait.\n~~~",
+    "options": {
+      "team": true,
+      "audience": "technical"
+    },
+    "actual": "Not evaluated",
+    "pass": true
+  },
+  {
+    "id": "MSWSG-RULE-0017",
+    "kind": "flag",
+    "text": "# Create a backup.",
+    "options": {},
+    "actual": "Requires verification",
+    "pass": true
+  },
+  {
+    "id": "MSWSG-RULE-0017",
+    "kind": "accept",
+    "text": "# Create a backup",
+    "options": {},
+    "actual": "Passed",
+    "pass": true
+  },
+  {
+    "id": "MSWSG-RULE-0017",
+    "kind": "exception",
+    "text": "~~~\n# Create a backup.\n~~~",
+    "options": {},
+    "actual": "Not evaluated",
+    "pass": true
+  },
+  {
+    "id": "MSWSG-RULE-0018",
+    "kind": "flag",
+    "text": "The job ended",
+    "options": {
+      "team": true,
+      "audience": "technical"
+    },
+    "actual": "Requires verification",
+    "pass": true
+  },
+  {
+    "id": "MSWSG-RULE-0018",
+    "kind": "accept",
+    "text": "The job ended.",
+    "options": {
+      "team": true,
+      "audience": "technical"
+    },
+    "actual": "Passed",
+    "pass": true
+  },
+  {
+    "id": "MSWSG-RULE-0018",
+    "kind": "exception",
+    "text": "# The job ended",
+    "options": {
+      "team": true,
+      "audience": "technical"
+    },
+    "actual": "Passed",
+    "pass": true
+  },
+  {
+    "id": "MSWSG-RULE-0019",
+    "kind": "flag",
+    "text": "- Adding users\n- Remove users",
+    "options": {},
+    "actual": "Requires verification",
+    "pass": true
+  },
+  {
+    "id": "MSWSG-RULE-0019",
+    "kind": "accept",
+    "text": "- Add users\n- Remove users",
+    "options": {},
+    "actual": "Passed",
+    "pass": true
+  },
+  {
+    "id": "MSWSG-RULE-0019",
+    "kind": "exception",
+    "text": "- Active\n- Pending",
+    "options": {},
+    "actual": "Passed",
+    "pass": true
+  },
+  {
+    "id": "MSWSG-RULE-0020",
+    "kind": "flag",
+    "text": "- Item 0\n- Item 1\n- Item 2\n- Item 3\n- Item 4\n- Item 5\n- Item 6\n- Item 7",
+    "options": {},
+    "actual": "Requires verification",
+    "pass": true
+  },
+  {
+    "id": "MSWSG-RULE-0020",
+    "kind": "accept",
+    "text": "- Item 1\n- Item 2",
+    "options": {},
+    "actual": "Passed",
+    "pass": true
+  },
+  {
+    "id": "MSWSG-RULE-0020",
+    "kind": "exception",
+    "text": "~~~\n- Item 0\n- Item 1\n- Item 2\n- Item 3\n- Item 4\n- Item 5\n- Item 6\n- Item 7\n~~~",
+    "options": {},
+    "actual": "Not evaluated",
+    "pass": true
+  },
+  {
+    "id": "MSWSG-RULE-0021",
+    "kind": "flag",
+    "text": "1. Save.\n   - Note: This takes time.",
+    "options": {},
+    "actual": "Requires verification",
+    "pass": true
+  },
+  {
+    "id": "MSWSG-RULE-0021",
+    "kind": "accept",
+    "text": "1. Save.\n   Note: This takes time.",
+    "options": {},
+    "actual": "Passed",
+    "pass": true
+  },
+  {
+    "id": "MSWSG-RULE-0021",
+    "kind": "exception",
+    "text": "- Tasks\n  - Review\n  - Test",
+    "options": {},
+    "actual": "Passed",
+    "pass": true
+  },
+  {
+    "id": "MSWSG-RULE-0022",
+    "kind": "flag",
+    "text": "- A\n  - B\n    - C\n      - D",
+    "options": {},
+    "actual": "Requires verification",
+    "pass": true
+  },
+  {
+    "id": "MSWSG-RULE-0022",
+    "kind": "accept",
+    "text": "- A\n  - B\n    - C",
+    "options": {},
+    "actual": "Passed",
+    "pass": true
+  },
+  {
+    "id": "MSWSG-RULE-0022",
+    "kind": "exception",
+    "text": "- Root\n  - Branch\n    - Leaf",
+    "options": {},
+    "actual": "Passed",
+    "pass": true
+  },
+  {
+    "id": "MSWSG-RULE-0023",
+    "kind": "flag",
+    "text": "![](state.png)",
+    "options": {},
+    "actual": "Requires verification",
+    "pass": true
+  },
+  {
+    "id": "MSWSG-RULE-0023",
+    "kind": "accept",
+    "text": "![Ready](state.png)",
+    "options": {},
+    "actual": "Passed",
+    "pass": true
+  },
+  {
+    "id": "MSWSG-RULE-0023",
+    "kind": "exception",
+    "text": "~~~\n![](state.png)\n~~~",
+    "options": {},
+    "actual": "Not evaluated",
+    "pass": true
+  },
+  {
+    "id": "MSWSG-RULE-0024",
+    "kind": "flag",
+    "text": "Review logs, alerts, etc.",
+    "options": {
+      "team": true,
+      "audience": "technical"
+    },
+    "actual": "Requires verification",
+    "pass": true
+  },
+  {
+    "id": "MSWSG-RULE-0024",
+    "kind": "accept",
+    "text": "Review logs, alerts, and similar records.",
+    "options": {
+      "team": true,
+      "audience": "technical"
+    },
+    "actual": "Passed",
+    "pass": true
+  },
+  {
+    "id": "MSWSG-RULE-0024",
+    "kind": "exception",
+    "text": "~~~\nReview logs, alerts, etc.\n~~~",
+    "options": {
+      "team": true,
+      "audience": "technical"
+    },
+    "actual": "Not evaluated",
+    "pass": true
+  },
+  {
+    "id": "MSWSG-RULE-0025",
+    "kind": "flag",
+    "text": "Bucketize the records.",
+    "options": {
+      "team": true,
+      "audience": "technical"
+    },
+    "actual": "Requires verification",
+    "pass": true
+  },
+  {
+    "id": "MSWSG-RULE-0025",
+    "kind": "accept",
+    "text": "Group the records.",
+    "options": {
+      "team": true,
+      "audience": "technical"
+    },
+    "actual": "Passed",
+    "pass": true
+  },
+  {
+    "id": "MSWSG-RULE-0025",
+    "kind": "exception",
+    "text": "~~~\nBucketize the records.\n~~~",
+    "options": {
+      "team": true,
+      "audience": "technical"
+    },
+    "actual": "Not evaluated",
+    "pass": true
+  },
+  {
+    "id": "MSWSG-RULE-0026",
+    "kind": "flag",
+    "text": "Send files to the graveyard.",
+    "options": {
+      "team": true,
+      "audience": "technical"
+    },
+    "actual": "Requires verification",
+    "pass": true
+  },
+  {
+    "id": "MSWSG-RULE-0026",
+    "kind": "accept",
+    "text": "Archive the files.",
+    "options": {
+      "team": true,
+      "audience": "technical"
+    },
+    "actual": "Passed",
+    "pass": true
+  },
+  {
+    "id": "MSWSG-RULE-0026",
+    "kind": "exception",
+    "text": "Use the **Graveyard** label.",
+    "options": {
+      "team": true,
+      "audience": "technical"
+    },
+    "actual": "Passed",
+    "pass": true
+  },
+  {
+    "id": "MSWSG-RULE-0027",
+    "kind": "flag",
+    "text": "- Linux\n- Windows",
+    "options": {},
+    "actual": "Requires verification",
+    "pass": true
+  },
+  {
+    "id": "MSWSG-RULE-0027",
+    "kind": "accept",
+    "text": "## Platforms\n\n- Linux\n- Windows",
+    "options": {},
+    "actual": "Passed",
+    "pass": true
+  },
+  {
+    "id": "MSWSG-RULE-0027",
+    "kind": "exception",
+    "text": "~~~\n- Linux\n- Windows\n~~~",
+    "options": {},
+    "actual": "Not evaluated",
+    "pass": true
+  },
+  {
+    "id": "MSWSG-RULE-0028",
+    "kind": "flag",
+    "text": "The following formats are supported,\n\n- Linux\n- Windows",
+    "options": {},
+    "actual": "Requires verification",
+    "pass": true
+  },
+  {
+    "id": "MSWSG-RULE-0028",
+    "kind": "accept",
+    "text": "The following formats are supported:\n\n- Linux\n- Windows",
+    "options": {},
+    "actual": "Passed",
+    "pass": true
+  },
+  {
+    "id": "MSWSG-RULE-0028",
+    "kind": "exception",
+    "text": "~~~\nThe following formats are supported,\n\n- Linux\n- Windows\n~~~",
+    "options": {},
+    "actual": "Not evaluated",
+    "pass": true
+  },
+  {
+    "id": "MSWSG-RULE-0029",
+    "kind": "flag",
+    "text": "Use the table to choose a mode:\n| Status | Action |\n| --- | --- |\n| Ready | Start |\n| Failed | Retry |",
+    "options": {},
+    "actual": "Failed",
+    "pass": true
+  },
+  {
+    "id": "MSWSG-RULE-0029",
+    "kind": "accept",
+    "text": "Use the table to choose a mode.\n| Status | Action |\n| --- | --- |\n| Ready | Start |\n| Failed | Retry |",
+    "options": {},
+    "actual": "Passed",
+    "pass": true
+  },
+  {
+    "id": "MSWSG-RULE-0029",
+    "kind": "exception",
+    "text": "~~~\nUse the table to choose a mode:\n| Status | Action |\n| --- | --- |\n| Ready | Start |\n| Failed | Retry |\n~~~",
+    "options": {},
+    "actual": "Not evaluated",
+    "pass": true
+  },
+  {
+    "id": "MSWSG-RULE-0030",
+    "kind": "flag",
+    "text": "1. CSV\n2. JSON",
+    "options": {},
+    "actual": "Requires verification",
+    "pass": true
+  },
+  {
+    "id": "MSWSG-RULE-0030",
+    "kind": "accept",
+    "text": "- CSV\n- JSON",
+    "options": {},
+    "actual": "Passed",
+    "pass": true
+  },
+  {
+    "id": "MSWSG-RULE-0030",
+    "kind": "exception",
+    "text": "1. Open the file.\n2. Save the file.",
+    "options": {},
+    "actual": "Passed",
+    "pass": true
+  },
+  {
+    "id": "MSWSG-RULE-0031",
+    "kind": "flag",
+    "text": "- Highest priority\n- Second priority",
+    "options": {},
+    "actual": "Requires verification",
+    "pass": true
+  },
+  {
+    "id": "MSWSG-RULE-0031",
+    "kind": "accept",
+    "text": "1. Highest priority\n2. Second priority",
+    "options": {},
+    "actual": "Passed",
+    "pass": true
+  },
+  {
+    "id": "MSWSG-RULE-0031",
+    "kind": "exception",
+    "text": "1. First priority\n2. Second priority",
+    "options": {},
+    "actual": "Passed",
+    "pass": true
+  },
+  {
+    "id": "MSWSG-RULE-0032",
+    "kind": "flag",
+    "text": "- A\n  - B",
+    "options": {},
+    "actual": "Requires verification",
+    "pass": true
+  },
+  {
+    "id": "MSWSG-RULE-0032",
+    "kind": "accept",
+    "text": "- A\n  - B\n  - C",
+    "options": {},
+    "actual": "Passed",
+    "pass": true
+  },
+  {
+    "id": "MSWSG-RULE-0032",
+    "kind": "exception",
+    "text": "- Tasks\n  - Add\n  - Edit",
+    "options": {},
+    "actual": "Passed",
+    "pass": true
+  },
+  {
+    "id": "MSWSG-RULE-0033",
+    "kind": "flag",
+    "text": "1. A\n - B",
+    "options": {},
+    "actual": "Requires verification",
+    "pass": true
+  },
+  {
+    "id": "MSWSG-RULE-0033",
+    "kind": "accept",
+    "text": "1. A\n   - B",
+    "options": {},
+    "actual": "Passed",
+    "pass": true
+  },
+  {
+    "id": "MSWSG-RULE-0033",
+    "kind": "exception",
+    "text": "10. Parent\n    - Child",
+    "options": {},
+    "actual": "Passed",
+    "pass": true
+  },
+  {
+    "id": "MSWSG-RULE-0034",
+    "kind": "flag",
+    "text": "1. Save.\nNote: Wait.\n2. Close.",
+    "options": {},
+    "actual": "Requires verification",
+    "pass": true
+  },
+  {
+    "id": "MSWSG-RULE-0034",
+    "kind": "accept",
+    "text": "1. Save.\n   Note: Wait.\n2. Close.",
+    "options": {},
+    "actual": "Passed",
+    "pass": true
+  },
+  {
+    "id": "MSWSG-RULE-0034",
+    "kind": "exception",
+    "text": "1. Add\n   Note: Wait.\n2. Finish",
+    "options": {},
+    "actual": "Passed",
+    "pass": true
+  },
+  {
+    "id": "MSWSG-RULE-0035",
+    "kind": "flag",
+    "text": "1. **Log**. Events.\n2. **Job**. Task.",
+    "options": {},
+    "actual": "Requires verification",
+    "pass": true
+  },
+  {
+    "id": "MSWSG-RULE-0035",
+    "kind": "accept",
+    "text": "- **Log**. Events.\n- **Job**. Task.",
+    "options": {},
+    "actual": "Passed",
+    "pass": true
+  },
+  {
+    "id": "MSWSG-RULE-0035",
+    "kind": "exception",
+    "text": "1. Create a group.\n2. Add users.",
+    "options": {},
+    "actual": "Passed",
+    "pass": true
+  },
+  {
+    "id": "MSWSG-RULE-0036",
+    "kind": "flag",
+    "text": "- **Job Status**. State of a job.",
+    "options": {},
+    "actual": "Requires verification",
+    "pass": true
+  },
+  {
+    "id": "MSWSG-RULE-0036",
+    "kind": "accept",
+    "text": "- **Job status**. State of a job.",
+    "options": {},
+    "actual": "Passed",
+    "pass": true
+  },
+  {
+    "id": "MSWSG-RULE-0036",
+    "kind": "exception",
+    "text": "- [Job Status](doc). State.",
+    "options": {},
+    "actual": "Passed",
+    "pass": true
+  },
+  {
+    "id": "MSWSG-RULE-0037",
+    "kind": "flag",
+    "text": "- **[Cache](ref)**. Temporary storage.",
+    "options": {},
+    "actual": "Requires verification",
+    "pass": true
+  },
+  {
+    "id": "MSWSG-RULE-0037",
+    "kind": "accept",
+    "text": "- [Cache](ref). Temporary storage.",
+    "options": {},
+    "actual": "Passed",
+    "pass": true
+  },
+  {
+    "id": "MSWSG-RULE-0037",
+    "kind": "exception",
+    "text": "- [Job](doc). State.",
+    "options": {},
+    "actual": "Passed",
+    "pass": true
+  },
+  {
+    "id": "MSWSG-RULE-0038",
+    "kind": "flag",
+    "text": "- **Log.** Event history.",
+    "options": {},
+    "actual": "Requires verification",
+    "pass": true
+  },
+  {
+    "id": "MSWSG-RULE-0038",
+    "kind": "accept",
+    "text": "- **Log**. Event history.",
+    "options": {},
+    "actual": "Passed",
+    "pass": true
+  },
+  {
+    "id": "MSWSG-RULE-0038",
+    "kind": "exception",
+    "text": "- **Job**. State.",
+    "options": {},
+    "actual": "Passed",
+    "pass": true
+  },
+  {
+    "id": "MSWSG-RULE-0039",
+    "kind": "flag",
+    "text": "- **Log**. event history",
+    "options": {},
+    "actual": "Requires verification",
+    "pass": true
+  },
+  {
+    "id": "MSWSG-RULE-0039",
+    "kind": "accept",
+    "text": "- **Log**. Event history.",
+    "options": {},
+    "actual": "Passed",
+    "pass": true
+  },
+  {
+    "id": "MSWSG-RULE-0039",
+    "kind": "exception",
+    "text": "- **Job**. State.",
+    "options": {},
+    "actual": "Passed",
+    "pass": true
+  },
+  {
+    "id": "MSWSG-RULE-0040",
+    "kind": "flag",
+    "text": "|State|\n|---|\n|Open|",
+    "options": {},
+    "actual": "Requires verification",
+    "pass": true
+  },
+  {
+    "id": "MSWSG-RULE-0040",
+    "kind": "accept",
+    "text": "| Status | Action |\n| --- | --- |\n| Ready | Start |\n| Failed | Retry |",
+    "options": {},
+    "actual": "Passed",
+    "pass": true
+  },
+  {
+    "id": "MSWSG-RULE-0040",
+    "kind": "exception",
+    "text": "~~~\n|State|\n|---|\n|Open|\n~~~",
+    "options": {},
+    "actual": "Not evaluated",
+    "pass": true
+  },
+  {
+    "id": "MSWSG-RULE-0041",
+    "kind": "flag",
+    "text": "| Description | Command |\n| --- | --- |\n| Save | Run |",
+    "options": {},
+    "actual": "Requires verification",
+    "pass": true
+  },
+  {
+    "id": "MSWSG-RULE-0041",
+    "kind": "accept",
+    "text": "| Command | Description |\n| --- | --- |\n| Run | Save |",
+    "options": {},
+    "actual": "Passed",
+    "pass": true
+  },
+  {
+    "id": "MSWSG-RULE-0041",
+    "kind": "exception",
+    "text": "| ID | Description |\n|---|---|",
+    "options": {},
+    "actual": "Passed",
+    "pass": true
+  },
+  {
+    "id": "MSWSG-RULE-0042",
+    "kind": "flag",
+    "text": "| Task | ID |\n| --- | --- |\n| Create jobs | 1 |\n| Deleting jobs | 2 |",
+    "options": {},
+    "actual": "Requires verification",
+    "pass": true
+  },
+  {
+    "id": "MSWSG-RULE-0042",
+    "kind": "accept",
+    "text": "| Task | ID |\n| --- | --- |\n| Create jobs | 1 |\n| Delete jobs | 2 |",
+    "options": {},
+    "actual": "Passed",
+    "pass": true
+  },
+  {
+    "id": "MSWSG-RULE-0042",
+    "kind": "exception",
+    "text": "| Type | ID |\n|---|---|\n| Active | A |\n| Waiting | B |",
+    "options": {},
+    "actual": "Passed",
+    "pass": true
+  },
+  {
+    "id": "MSWSG-RULE-0043",
+    "kind": "flag",
+    "text": "| Status | Action |\n| --- | --- |\n| Ready | — |\n| Failed | Retry |",
+    "options": {},
+    "actual": "Requires verification",
+    "pass": true
+  },
+  {
+    "id": "MSWSG-RULE-0043",
+    "kind": "accept",
+    "text": "| Status | Action |\n| --- | --- |\n| Ready | Start |\n| Failed | Retry |",
+    "options": {},
+    "actual": "Passed",
+    "pass": true
+  },
+  {
+    "id": "MSWSG-RULE-0043",
+    "kind": "exception",
+    "text": "~~~\n| Status | Action |\n| --- | --- |\n| Ready | — |\n| Failed | Retry |\n~~~",
+    "options": {},
+    "actual": "Not evaluated",
+    "pass": true
+  },
+  {
+    "id": "MSWSG-RULE-0044",
+    "kind": "flag",
+    "text": "| Action | ID |\n| --- | --- |\n| Details Details Details Details Details Details Details Details Details Details Details Details Details Details Details Details Details Details Details Details Details  | 2 |",
+    "options": {},
+    "actual": "Requires verification",
+    "pass": true
+  },
+  {
+    "id": "MSWSG-RULE-0044",
+    "kind": "accept",
+    "text": "| Status | Action |\n| --- | --- |\n| Ready | Start |\n| Failed | Retry |",
+    "options": {},
+    "actual": "Passed",
+    "pass": true
+  },
+  {
+    "id": "MSWSG-RULE-0044",
+    "kind": "exception",
+    "text": "| ID | URL |\n|---|---|\n| A | https://example.org/xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx |",
+    "options": {},
+    "actual": "Passed",
+    "pass": true
+  },
+  {
+    "id": "MSWSG-RULE-0045",
+    "kind": "flag",
+    "text": "| Status | Action |\n| --- | --- |\n| Ready | Start |\n| Failed | Retry |",
+    "options": {
+      "layout": {
+        "1": {
+          "balancedWidths": false
+        }
+      }
+    },
+    "actual": "Failed",
+    "pass": true
+  },
+  {
+    "id": "MSWSG-RULE-0045",
+    "kind": "accept",
+    "text": "| Status | Action |\n| --- | --- |\n| Ready | Start |\n| Failed | Retry |",
+    "options": {
+      "layout": {
+        "1": {
+          "balancedWidths": true
+        }
+      }
+    },
+    "actual": "Passed",
+    "pass": true
+  },
+  {
+    "id": "MSWSG-RULE-0045",
+    "kind": "exception",
+    "text": "| Status | Action |\n| --- | --- |\n| Ready | Start |\n| Failed | Retry |",
+    "options": {},
+    "actual": "Not evaluated",
+    "pass": true
+  },
+  {
+    "id": "MSWSG-RULE-0046",
+    "kind": "flag",
+    "text": "| Status | Action |\n| --- | --- |\n| Ready | Start |\n| Failed | Retry |",
+    "options": {
+      "layout": {
+        "1": {
+          "distinctHeader": false
+        }
+      }
+    },
+    "actual": "Failed",
+    "pass": true
+  },
+  {
+    "id": "MSWSG-RULE-0046",
+    "kind": "accept",
+    "text": "| Status | Action |\n| --- | --- |\n| Ready | Start |\n| Failed | Retry |",
+    "options": {
+      "layout": {
+        "1": {
+          "distinctHeader": true
+        }
+      }
+    },
+    "actual": "Passed",
+    "pass": true
+  },
+  {
+    "id": "MSWSG-RULE-0046",
+    "kind": "exception",
+    "text": "| Status | Action |\n| --- | --- |\n| Ready | Start |\n| Failed | Retry |",
+    "options": {},
+    "actual": "Not evaluated",
+    "pass": true
+  },
+  {
+    "id": "MSWSG-RULE-0047",
+    "kind": "flag",
+    "text": "| Name | Action |\n| --- | --- |\n| Ready | Start |\n| Failed | Retry |",
+    "options": {},
+    "actual": "Requires verification",
+    "pass": true
+  },
+  {
+    "id": "MSWSG-RULE-0047",
+    "kind": "accept",
+    "text": "| Resource group name | Action |\n| --- | --- |\n| Ready | Start |\n| Failed | Retry |",
+    "options": {},
+    "actual": "Passed",
+    "pass": true
+  },
+  {
+    "id": "MSWSG-RULE-0047",
+    "kind": "exception",
+    "text": "| Resource name | Status |\n|---|---|",
+    "options": {},
+    "actual": "Passed",
+    "pass": true
+  },
+  {
+    "id": "MSWSG-RULE-0048",
+    "kind": "flag",
+    "text": "| The job is … | Action |\n| --- | --- |\n| Ready | Start |\n| Failed | Retry |",
+    "options": {},
+    "actual": "Requires verification",
+    "pass": true
+  },
+  {
+    "id": "MSWSG-RULE-0048",
+    "kind": "accept",
+    "text": "| Status | Action |\n| --- | --- |\n| Ready | Start |\n| Failed | Retry |",
+    "options": {},
+    "actual": "Passed",
+    "pass": true
+  },
+  {
+    "id": "MSWSG-RULE-0048",
+    "kind": "exception",
+    "text": "| Status | Value |\n|---|---|",
+    "options": {},
+    "actual": "Passed",
+    "pass": true
+  },
+  {
+    "id": "MSWSG-RULE-0049",
+    "kind": "flag",
+    "text": "| Status | Action |\n| --- | --- |\n| Ready | Start |\n| Failed | Retry |",
+    "options": {
+      "layout": {
+        "1": {
+          "persistentHeader": false
+        }
+      }
+    },
+    "actual": "Failed",
+    "pass": true
+  },
+  {
+    "id": "MSWSG-RULE-0049",
+    "kind": "accept",
+    "text": "| Status | Action |\n| --- | --- |\n| Ready | Start |\n| Failed | Retry |",
+    "options": {
+      "layout": {
+        "1": {
+          "persistentHeader": true
+        }
+      }
+    },
+    "actual": "Passed",
+    "pass": true
+  },
+  {
+    "id": "MSWSG-RULE-0049",
+    "kind": "exception",
+    "text": "| Status | Action |\n| --- | --- |\n| Ready | Start |\n| Failed | Retry |",
+    "options": {},
+    "actual": "Not evaluated",
+    "pass": true
+  },
+  {
+    "id": "MSWSG-RULE-0050",
+    "kind": "flag",
+    "text": "| Migration Job Status | Action |\n| --- | --- |\n| Ready | Start |\n| Failed | Retry |",
+    "options": {},
+    "actual": "Requires verification",
+    "pass": true
+  },
+  {
+    "id": "MSWSG-RULE-0050",
+    "kind": "accept",
+    "text": "| Status | Action |\n| --- | --- |\n| Ready | Start |\n| Failed | Retry |",
+    "options": {},
+    "actual": "Passed",
+    "pass": true
+  },
+  {
+    "id": "MSWSG-RULE-0050",
+    "kind": "exception",
+    "text": "| Google Cloud Storage | Value |\n|---|---|",
+    "options": {},
+    "actual": "Passed",
+    "pass": true
+  },
+  {
+    "id": "MSWSG-RULE-0051",
+    "kind": "flag",
+    "text": "| Status | Action |\n| --- | --- |\n| Pending Approval | Start |\n| Failed | Retry |",
+    "options": {},
+    "actual": "Requires verification",
+    "pass": true
+  },
+  {
+    "id": "MSWSG-RULE-0051",
+    "kind": "accept",
+    "text": "| Status | Action |\n| --- | --- |\n| Pending approval | Start |\n| Failed | Retry |",
+    "options": {},
+    "actual": "Passed",
+    "pass": true
+  },
+  {
+    "id": "MSWSG-RULE-0051",
+    "kind": "exception",
+    "text": "| ID | Value |\n|---|---|\n| A | `Pending Approval` |",
+    "options": {},
+    "actual": "Passed",
+    "pass": true
+  },
+  {
+    "id": "MSWSG-RULE-0052",
+    "kind": "flag",
+    "text": "| Status… | Action |\n| --- | --- |\n| Ready | Start |\n| Failed | Retry |",
+    "options": {},
+    "actual": "Requires verification",
+    "pass": true
+  },
+  {
+    "id": "MSWSG-RULE-0052",
+    "kind": "accept",
+    "text": "| Status | Action |\n| --- | --- |\n| Ready | Start |\n| Failed | Retry |",
+    "options": {},
+    "actual": "Passed",
+    "pass": true
+  },
+  {
+    "id": "MSWSG-RULE-0052",
+    "kind": "exception",
+    "text": "~~~\n| Status… | Action |\n| --- | --- |\n| Ready | Start |\n| Failed | Retry |\n~~~",
+    "options": {},
+    "actual": "Not evaluated",
+    "pass": true
+  },
+  {
+    "id": "MSWSG-RULE-0053",
+    "kind": "flag",
+    "text": "| State | ID |\n| --- | --- |\n| Pending approval. | 1 |",
+    "options": {},
+    "actual": "Requires verification",
+    "pass": true
+  },
+  {
+    "id": "MSWSG-RULE-0053",
+    "kind": "accept",
+    "text": "| State | ID |\n| --- | --- |\n| Pending approval | 1 |",
+    "options": {},
+    "actual": "Passed",
+    "pass": true
+  },
+  {
+    "id": "MSWSG-RULE-0053",
+    "kind": "exception",
+    "text": "| ID | Value |\n|---|---|\n| A | The job is active. |",
+    "options": {},
+    "actual": "Passed",
+    "pass": true
+  },
+  {
+    "id": "MSWSG-RULE-0054",
+    "kind": "flag",
+    "text": "iOS supports this feature.",
+    "options": {
+      "team": true,
+      "audience": "technical"
+    },
+    "actual": "Requires verification",
+    "pass": true
+  },
+  {
+    "id": "MSWSG-RULE-0054",
+    "kind": "accept",
+    "text": "This feature works on iOS.",
+    "options": {
+      "team": true,
+      "audience": "technical"
+    },
+    "actual": "Passed",
+    "pass": true
+  },
+  {
+    "id": "MSWSG-RULE-0054",
+    "kind": "exception",
+    "text": "On iOS, open Settings.",
+    "options": {
+      "team": true,
+      "audience": "technical"
+    },
+    "actual": "Passed",
+    "pass": true
+  },
+  {
+    "id": "MSWSG-RULE-0055",
+    "kind": "flag",
+    "text": "Save changes NOW.",
+    "options": {
+      "team": true,
+      "audience": "technical"
+    },
+    "actual": "Requires verification",
+    "pass": true
+  },
+  {
+    "id": "MSWSG-RULE-0055",
+    "kind": "accept",
+    "text": "Save changes now.",
+    "options": {
+      "team": true,
+      "audience": "technical"
+    },
+    "actual": "Passed",
+    "pass": true
+  },
+  {
+    "id": "MSWSG-RULE-0055",
+    "kind": "exception",
+    "text": "~~~\nSave changes NOW.\n~~~",
+    "options": {
+      "team": true,
+      "audience": "technical"
+    },
+    "actual": "Not evaluated",
+    "pass": true
+  },
+  {
+    "id": "MSWSG-RULE-0056",
+    "kind": "flag",
+    "text": "AutoScale the cluster.",
+    "options": {
+      "team": true,
+      "audience": "technical"
+    },
+    "actual": "Requires verification",
+    "pass": true
+  },
+  {
+    "id": "MSWSG-RULE-0056",
+    "kind": "accept",
+    "text": "Scale the cluster automatically.",
+    "options": {
+      "team": true,
+      "audience": "technical"
+    },
+    "actual": "Passed",
+    "pass": true
+  },
+  {
+    "id": "MSWSG-RULE-0056",
+    "kind": "exception",
+    "text": "~~~\nAutoScale the cluster.\n~~~",
+    "options": {
+      "team": true,
+      "audience": "technical"
+    },
+    "actual": "Not evaluated",
+    "pass": true
+  },
+  {
+    "id": "MSWSG-RULE-0057",
+    "kind": "flag",
+    "text": "Create a Virtual Machine (VM).",
+    "options": {},
+    "actual": "Requires verification",
+    "pass": true
+  },
+  {
+    "id": "MSWSG-RULE-0057",
+    "kind": "accept",
+    "text": "Create a virtual machine (VM).",
+    "options": {},
+    "actual": "Passed",
+    "pass": true
+  },
+  {
+    "id": "MSWSG-RULE-0057",
+    "kind": "exception",
+    "text": "~~~\nCreate a Virtual Machine (VM).\n~~~",
+    "options": {},
+    "actual": "Not evaluated",
+    "pass": true
+  },
+  {
+    "id": "MSWSG-RULE-0058",
+    "kind": "flag",
+    "text": "The page will show the status.",
+    "options": {
+      "team": true,
+      "audience": "technical"
+    },
+    "actual": "Requires verification",
+    "pass": true
+  },
+  {
+    "id": "MSWSG-RULE-0058",
+    "kind": "accept",
+    "text": "The page shows the status.",
+    "options": {
+      "team": true,
+      "audience": "technical"
+    },
+    "actual": "Passed",
+    "pass": true
+  },
+  {
+    "id": "MSWSG-RULE-0058",
+    "kind": "exception",
+    "text": "Tomorrow the dashboard will display the report.",
+    "options": {
+      "team": true,
+      "audience": "technical"
+    },
+    "actual": "Passed",
+    "pass": true
+  },
+  {
+    "id": "MSWSG-RULE-0059",
+    "kind": "flag",
+    "text": "The user should open Settings.",
+    "options": {
+      "team": true,
+      "audience": "technical"
+    },
+    "actual": "Requires verification",
+    "pass": true
+  },
+  {
+    "id": "MSWSG-RULE-0059",
+    "kind": "accept",
+    "text": "Open Settings.",
+    "options": {
+      "team": true,
+      "audience": "technical"
+    },
+    "actual": "Passed",
+    "pass": true
+  },
+  {
+    "id": "MSWSG-RULE-0059",
+    "kind": "exception",
+    "text": "~~~\nThe user should open Settings.\n~~~",
+    "options": {
+      "team": true,
+      "audience": "technical"
+    },
+    "actual": "Not evaluated",
+    "pass": true
+  },
+  {
+    "id": "MSWSG-RULE-0060",
+    "kind": "flag",
+    "text": "Users can change their settings.",
+    "options": {
+      "team": true,
+      "audience": "technical"
+    },
+    "actual": "Requires verification",
+    "pass": true
+  },
+  {
+    "id": "MSWSG-RULE-0060",
+    "kind": "accept",
+    "text": "You can change your settings.",
+    "options": {
+      "team": true,
+      "audience": "technical"
+    },
+    "actual": "Passed",
+    "pass": true
+  },
+  {
+    "id": "MSWSG-RULE-0060",
+    "kind": "exception",
+    "text": "Other users can sign in.",
+    "options": {
+      "team": true,
+      "audience": "technical"
+    },
+    "actual": "Passed",
+    "pass": true
+  },
+  {
+    "id": "MSWSG-RULE-0061",
+    "kind": "flag",
+    "text": "After signing in, the dashboard appears.",
+    "options": {
+      "team": true,
+      "audience": "technical"
+    },
+    "actual": "Requires verification",
+    "pass": true
+  },
+  {
+    "id": "MSWSG-RULE-0061",
+    "kind": "accept",
+    "text": "After you sign in, the dashboard appears.",
+    "options": {
+      "team": true,
+      "audience": "technical"
+    },
+    "actual": "Passed",
+    "pass": true
+  },
+  {
+    "id": "MSWSG-RULE-0061",
+    "kind": "exception",
+    "text": "After signing in, you can view reports.",
+    "options": {
+      "team": true,
+      "audience": "technical"
+    },
+    "actual": "Passed",
+    "pass": true
+  },
+  {
+    "id": "MSWSG-RULE-0062",
+    "kind": "flag",
+    "text": "the process’ status",
+    "options": {
+      "team": true,
+      "audience": "technical"
+    },
+    "actual": "Requires verification",
+    "pass": true
+  },
+  {
+    "id": "MSWSG-RULE-0062",
+    "kind": "accept",
+    "text": "the process’s status",
+    "options": {
+      "team": true,
+      "audience": "technical"
+    },
+    "actual": "Passed",
+    "pass": true
+  },
+  {
+    "id": "MSWSG-RULE-0062",
+    "kind": "exception",
+    "text": "The users’ accounts",
+    "options": {
+      "team": true,
+      "audience": "technical"
+    },
+    "actual": "Passed",
+    "pass": true
+  },
+  {
+    "id": "MSWSG-RULE-0063",
+    "kind": "flag",
+    "text": "the users’s passwords",
+    "options": {
+      "team": true,
+      "audience": "technical"
+    },
+    "actual": "Requires verification",
+    "pass": true
+  },
+  {
+    "id": "MSWSG-RULE-0063",
+    "kind": "accept",
+    "text": "the users’ passwords",
+    "options": {
+      "team": true,
+      "audience": "technical"
+    },
+    "actual": "Passed",
+    "pass": true
+  },
+  {
+    "id": "MSWSG-RULE-0063",
+    "kind": "exception",
+    "text": "The user’s settings",
+    "options": {
+      "team": true,
+      "audience": "technical"
+    },
+    "actual": "Passed",
+    "pass": true
+  },
+  {
+    "id": "MSWSG-RULE-0064",
+    "kind": "flag",
+    "text": "it’s value",
+    "options": {
+      "team": true,
+      "audience": "technical"
+    },
+    "actual": "Requires verification",
+    "pass": true
+  },
+  {
+    "id": "MSWSG-RULE-0064",
+    "kind": "accept",
+    "text": "its value",
+    "options": {
+      "team": true,
+      "audience": "technical"
+    },
+    "actual": "Passed",
+    "pass": true
+  },
+  {
+    "id": "MSWSG-RULE-0064",
+    "kind": "exception",
+    "text": "~~~\nit’s value\n~~~",
+    "options": {
+      "team": true,
+      "audience": "technical"
+    },
+    "actual": "Not evaluated",
+    "pass": true
+  },
+  {
+    "id": "MSWSG-RULE-0065",
+    "kind": "flag",
+    "text": "three VM’s",
+    "options": {
+      "team": true,
+      "audience": "technical"
+    },
+    "actual": "Requires verification",
+    "pass": true
+  },
+  {
+    "id": "MSWSG-RULE-0065",
+    "kind": "accept",
+    "text": "three VMs",
+    "options": {
+      "team": true,
+      "audience": "technical"
+    },
+    "actual": "Passed",
+    "pass": true
+  },
+  {
+    "id": "MSWSG-RULE-0065",
+    "kind": "exception",
+    "text": "~~~\nthree VM’s\n~~~",
+    "options": {
+      "team": true,
+      "audience": "technical"
+    },
+    "actual": "Not evaluated",
+    "pass": true
+  },
+  {
+    "id": "MSWSG-RULE-0066",
+    "kind": "flag",
+    "text": "After setup restart the app.",
+    "options": {
+      "team": true,
+      "audience": "technical"
+    },
+    "actual": "Requires verification",
+    "pass": true
+  },
+  {
+    "id": "MSWSG-RULE-0066",
+    "kind": "accept",
+    "text": "After setup, restart the app.",
+    "options": {
+      "team": true,
+      "audience": "technical"
+    },
+    "actual": "Passed",
+    "pass": true
+  },
+  {
+    "id": "MSWSG-RULE-0066",
+    "kind": "exception",
+    "text": "~~~\nAfter setup restart the app.\n~~~",
+    "options": {
+      "team": true,
+      "audience": "technical"
+    },
+    "actual": "Not evaluated",
+    "pass": true
+  },
+  {
+    "id": "MSWSG-RULE-0067",
+    "kind": "flag",
+    "text": "The job ended but the log remained.",
+    "options": {
+      "team": true,
+      "audience": "technical"
+    },
+    "actual": "Requires verification",
+    "pass": true
+  },
+  {
+    "id": "MSWSG-RULE-0067",
+    "kind": "accept",
+    "text": "The job ended, but the log remained.",
+    "options": {
+      "team": true,
+      "audience": "technical"
+    },
+    "actual": "Passed",
+    "pass": true
+  },
+  {
+    "id": "MSWSG-RULE-0067",
+    "kind": "exception",
+    "text": "The job ended and restarted.",
+    "options": {
+      "team": true,
+      "audience": "technical"
+    },
+    "actual": "Passed",
+    "pass": true
+  },
+  {
+    "id": "MSWSG-RULE-0068",
+    "kind": "flag",
+    "text": "“Done”.",
+    "options": {
+      "team": true,
+      "audience": "technical"
+    },
+    "actual": "Requires verification",
+    "pass": true
+  },
+  {
+    "id": "MSWSG-RULE-0068",
+    "kind": "accept",
+    "text": "“Done.”",
+    "options": {
+      "team": true,
+      "audience": "technical"
+    },
+    "actual": "Passed",
+    "pass": true
+  },
+  {
+    "id": "MSWSG-RULE-0068",
+    "kind": "exception",
+    "text": "Type “Done”.",
+    "options": {
+      "team": true,
+      "audience": "technical"
+    },
+    "actual": "Passed",
+    "pass": true
+  },
+  {
+    "id": "MSWSG-RULE-0069",
+    "kind": "flag",
+    "text": "Save the file; then close it.",
+    "options": {
+      "team": true,
+      "audience": "technical"
+    },
+    "actual": "Requires verification",
+    "pass": true
+  },
+  {
+    "id": "MSWSG-RULE-0069",
+    "kind": "accept",
+    "text": "Save the file. Then close it.",
+    "options": {
+      "team": true,
+      "audience": "technical"
+    },
+    "actual": "Passed",
+    "pass": true
+  },
+  {
+    "id": "MSWSG-RULE-0069",
+    "kind": "exception",
+    "text": "~~~\nSave the file; then close it.\n~~~",
+    "options": {
+      "team": true,
+      "audience": "technical"
+    },
+    "actual": "Not evaluated",
+    "pass": true
+  },
+  {
+    "id": "MSWSG-RULE-0070",
+    "kind": "flag",
+    "text": "Toggle Notifications.",
+    "options": {
+      "team": true,
+      "audience": "technical"
+    },
+    "actual": "Requires verification",
+    "pass": true
+  },
+  {
+    "id": "MSWSG-RULE-0070",
+    "kind": "accept",
+    "text": "Select Notifications.",
+    "options": {
+      "team": true,
+      "audience": "technical"
+    },
+    "actual": "Passed",
+    "pass": true
+  },
+  {
+    "id": "MSWSG-RULE-0070",
+    "kind": "exception",
+    "text": "Toggle notifications off.",
+    "options": {
+      "team": true,
+      "audience": "technical"
+    },
+    "actual": "Passed",
+    "pass": true
+  },
+  {
+    "id": "MSWSG-RULE-0071",
+    "kind": "flag",
+    "text": "Toggle Notifications off.",
+    "options": {},
+    "actual": "Requires verification",
+    "pass": true
+  },
+  {
+    "id": "MSWSG-RULE-0071",
+    "kind": "accept",
+    "text": "Clear Notifications.",
+    "options": {},
+    "actual": "Passed",
+    "pass": true
+  },
+  {
+    "id": "MSWSG-RULE-0071",
+    "kind": "exception",
+    "text": "Toggle notifications on.",
+    "options": {},
+    "actual": "Passed",
+    "pass": true
+  },
+  {
+    "id": "MSWSG-RULE-0072",
+    "kind": "flag",
+    "text": "Concierto migrate",
+    "options": {
+      "team": true,
+      "audience": "technical"
+    },
+    "actual": "Requires verification",
+    "pass": true
+  },
+  {
+    "id": "MSWSG-RULE-0072",
+    "kind": "accept",
+    "text": "Concierto Migrate",
+    "options": {
+      "team": true,
+      "audience": "technical"
+    },
+    "actual": "Passed",
+    "pass": true
+  },
+  {
+    "id": "MSWSG-RULE-0072",
+    "kind": "exception",
+    "text": "~~~\nConcierto migrate\n~~~",
+    "options": {
+      "team": true,
+      "audience": "technical"
+    },
+    "actual": "Not evaluated",
+    "pass": true
+  },
+  {
+    "id": "MSWSG-WORD-0001",
+    "kind": "flag",
+    "text": "Click Next on any device.",
+    "options": {
+      "team": true,
+      "audience": "technical"
+    },
+    "actual": "Requires verification",
+    "pass": true
+  },
+  {
+    "id": "MSWSG-WORD-0001",
+    "kind": "accept",
+    "text": "Select Next on any device.",
+    "options": {
+      "team": true,
+      "audience": "technical"
+    },
+    "actual": "Passed",
+    "pass": true
+  },
+  {
+    "id": "MSWSG-WORD-0001",
+    "kind": "exception",
+    "text": "Use the mouse to click Next on any device.",
+    "options": {
+      "team": true,
+      "audience": "technical"
+    },
+    "actual": "Passed",
+    "pass": true
+  },
+  {
+    "id": "MSWSG-WORD-0002",
+    "kind": "flag",
+    "text": "Choose Save to activate the button.",
+    "options": {
+      "team": false,
+      "audience": "technical"
+    },
+    "actual": "Requires verification",
+    "pass": true
+  },
+  {
+    "id": "MSWSG-WORD-0002",
+    "kind": "accept",
+    "text": "Select Save to activate the button.",
+    "options": {
+      "team": false,
+      "audience": "technical"
+    },
+    "actual": "Passed",
+    "pass": true
+  },
+  {
+    "id": "MSWSG-WORD-0002",
+    "kind": "exception",
+    "text": "Choose a color.",
+    "options": {
+      "team": false,
+      "audience": "technical"
+    },
+    "actual": "Passed",
+    "pass": true
+  },
+  {
+    "id": "MSWSG-WORD-0003",
+    "kind": "flag",
+    "text": "Highlight the text to copy it.",
+    "options": {
+      "team": true,
+      "audience": "technical"
+    },
+    "actual": "Requires verification",
+    "pass": true
+  },
+  {
+    "id": "MSWSG-WORD-0003",
+    "kind": "accept",
+    "text": "Select the text to copy it.",
+    "options": {
+      "team": true,
+      "audience": "technical"
+    },
+    "actual": "Passed",
+    "pass": true
+  },
+  {
+    "id": "MSWSG-WORD-0003",
+    "kind": "exception",
+    "text": "~~~\nHighlight the text to copy it.\n~~~",
+    "options": {
+      "team": true,
+      "audience": "technical"
+    },
+    "actual": "Not evaluated",
+    "pass": true
+  },
+  {
+    "id": "MSWSG-WORD-0004",
+    "kind": "flag",
+    "text": "Please open Settings.",
+    "options": {
+      "team": true,
+      "audience": "technical"
+    },
+    "actual": "Requires verification",
+    "pass": true
+  },
+  {
+    "id": "MSWSG-WORD-0004",
+    "kind": "accept",
+    "text": "Open Settings.",
+    "options": {
+      "team": true,
+      "audience": "technical"
+    },
+    "actual": "Passed",
+    "pass": true
+  },
+  {
+    "id": "MSWSG-WORD-0004",
+    "kind": "exception",
+    "text": "~~~\nPlease open Settings.\n~~~",
+    "options": {
+      "team": true,
+      "audience": "technical"
+    },
+    "actual": "Not evaluated",
+    "pass": true
+  },
+  {
+    "id": "MSWSG-WORD-0005",
+    "kind": "flag",
+    "text": "Signin to the console.",
+    "options": {
+      "team": true,
+      "audience": "technical"
+    },
+    "actual": "Requires verification",
+    "pass": true
+  },
+  {
+    "id": "MSWSG-WORD-0005",
+    "kind": "accept",
+    "text": "Sign in to the console.",
+    "options": {
+      "team": true,
+      "audience": "technical"
+    },
+    "actual": "Passed",
+    "pass": true
+  },
+  {
+    "id": "MSWSG-WORD-0005",
+    "kind": "exception",
+    "text": "~~~\nSignin to the console.\n~~~",
+    "options": {
+      "team": true,
+      "audience": "technical"
+    },
+    "actual": "Not evaluated",
+    "pass": true
+  },
+  {
+    "id": "MSWSG-WORD-0006",
+    "kind": "flag",
+    "text": "Enter the URL.",
+    "options": {
+      "team": true,
+      "audience": "general"
+    },
+    "actual": "Requires verification",
+    "pass": true
+  },
+  {
+    "id": "MSWSG-WORD-0006",
+    "kind": "accept",
+    "text": "Enter the address.",
+    "options": {
+      "team": true,
+      "audience": "general"
+    },
+    "actual": "Passed",
+    "pass": true
+  },
+  {
+    "id": "MSWSG-WORD-0006",
+    "kind": "exception",
+    "text": "Enter the URL.",
+    "options": {
+      "audience": "technical"
+    },
+    "actual": "Not applicable",
+    "pass": true
+  },
+  {
+    "id": "MSWSG-WORD-0007",
+    "kind": "flag",
+    "text": "You can open Settings to continue.",
+    "options": {
+      "team": true,
+      "audience": "technical"
+    },
+    "actual": "Requires verification",
+    "pass": true
+  },
+  {
+    "id": "MSWSG-WORD-0007",
+    "kind": "accept",
+    "text": "Open Settings to continue.",
+    "options": {
+      "team": true,
+      "audience": "technical"
+    },
+    "actual": "Passed",
+    "pass": true
+  },
+  {
+    "id": "MSWSG-WORD-0007",
+    "kind": "exception",
+    "text": "You can use this feature.",
+    "options": {
+      "team": true,
+      "audience": "technical"
+    },
+    "actual": "Passed",
+    "pass": true
+  },
+  {
+    "id": "MSWSG-WORD-0008",
+    "kind": "flag",
+    "text": "Send an e-mail.",
+    "options": {
+      "team": true,
+      "audience": "technical"
+    },
+    "actual": "Requires verification",
+    "pass": true
+  },
+  {
+    "id": "MSWSG-WORD-0008",
+    "kind": "accept",
+    "text": "Send an email.",
+    "options": {
+      "team": true,
+      "audience": "technical"
+    },
+    "actual": "Passed",
+    "pass": true
+  },
+  {
+    "id": "MSWSG-WORD-0008",
+    "kind": "exception",
+    "text": "~~~\nSend an e-mail.\n~~~",
+    "options": {
+      "team": true,
+      "audience": "technical"
+    },
+    "actual": "Not evaluated",
+    "pass": true
+  },
+  {
+    "id": "MSWSG-WORD-0009",
+    "kind": "flag",
+    "text": "Choose red and/or blue.",
+    "options": {
+      "team": true,
+      "audience": "technical"
+    },
+    "actual": "Requires verification",
+    "pass": true
+  },
+  {
+    "id": "MSWSG-WORD-0009",
+    "kind": "accept",
+    "text": "Choose red, blue, or both.",
+    "options": {
+      "team": true,
+      "audience": "technical"
+    },
+    "actual": "Passed",
+    "pass": true
+  },
+  {
+    "id": "MSWSG-WORD-0009",
+    "kind": "exception",
+    "text": "~~~\nChoose red and/or blue.\n~~~",
+    "options": {
+      "team": true,
+      "audience": "technical"
+    },
+    "actual": "Not evaluated",
+    "pass": true
+  },
+  {
+    "id": "MSWSG-WORD-0010",
+    "kind": "flag",
+    "text": "Backup the database.",
+    "options": {
+      "team": true,
+      "audience": "technical"
+    },
+    "actual": "Requires verification",
+    "pass": true
+  },
+  {
+    "id": "MSWSG-WORD-0010",
+    "kind": "accept",
+    "text": "Back up the database.",
+    "options": {
+      "team": true,
+      "audience": "technical"
+    },
+    "actual": "Passed",
+    "pass": true
+  },
+  {
+    "id": "MSWSG-WORD-0010",
+    "kind": "exception",
+    "text": "~~~\nBackup the database.\n~~~",
+    "options": {
+      "team": true,
+      "audience": "technical"
+    },
+    "actual": "Not evaluated",
+    "pass": true
+  },
+  {
+    "id": "MSWSG-WORD-0011",
+    "kind": "flag",
+    "text": "Schedule a back up.",
+    "options": {
+      "team": true,
+      "audience": "technical"
+    },
+    "actual": "Requires verification",
+    "pass": true
+  },
+  {
+    "id": "MSWSG-WORD-0011",
+    "kind": "accept",
+    "text": "Schedule a backup.",
+    "options": {
+      "team": true,
+      "audience": "technical"
+    },
+    "actual": "Passed",
+    "pass": true
+  },
+  {
+    "id": "MSWSG-WORD-0011",
+    "kind": "exception",
+    "text": "~~~\nSchedule a back up.\n~~~",
+    "options": {
+      "team": true,
+      "audience": "technical"
+    },
+    "actual": "Not evaluated",
+    "pass": true
+  },
+  {
+    "id": "MSWSG-WORD-0012",
+    "kind": "flag",
+    "text": "The job may fail.",
+    "options": {
+      "team": true,
+      "audience": "technical"
+    },
+    "actual": "Requires verification",
+    "pass": true
+  },
+  {
+    "id": "MSWSG-WORD-0012",
+    "kind": "accept",
+    "text": "The job might fail.",
+    "options": {
+      "team": true,
+      "audience": "technical"
+    },
+    "actual": "Passed",
+    "pass": true
+  },
+  {
+    "id": "MSWSG-WORD-0012",
+    "kind": "exception",
+    "text": "You may enter the room.",
+    "options": {
+      "team": true,
+      "audience": "technical"
+    },
+    "actual": "Passed",
+    "pass": true
+  },
+  {
+    "id": "MSWSG-WORD-0013",
+    "kind": "flag",
+    "text": "The app could export CSV files now.",
+    "options": {
+      "team": true,
+      "audience": "technical"
+    },
+    "actual": "Requires verification",
+    "pass": true
+  },
+  {
+    "id": "MSWSG-WORD-0013",
+    "kind": "accept",
+    "text": "The app can export CSV files now.",
+    "options": {
+      "team": true,
+      "audience": "technical"
+    },
+    "actual": "Passed",
+    "pass": true
+  },
+  {
+    "id": "MSWSG-WORD-0013",
+    "kind": "exception",
+    "text": "The previous version could export CSV files.",
+    "options": {
+      "team": true,
+      "audience": "technical"
+    },
+    "actual": "Passed",
+    "pass": true
+  },
+  {
+    "id": "MSWSG-WORD-0014",
+    "kind": "flag",
+    "text": "Install the archive to your Downloads folder.",
+    "options": {
+      "team": true,
+      "audience": "technical"
+    },
+    "actual": "Requires verification",
+    "pass": true
+  },
+  {
+    "id": "MSWSG-WORD-0014",
+    "kind": "accept",
+    "text": "Download the archive to your Downloads folder.",
+    "options": {
+      "team": true,
+      "audience": "technical"
+    },
+    "actual": "Passed",
+    "pass": true
+  },
+  {
+    "id": "MSWSG-WORD-0014",
+    "kind": "exception",
+    "text": "Install the application.",
+    "options": {
+      "team": true,
+      "audience": "technical"
+    },
+    "actual": "Passed",
+    "pass": true
+  },
+  {
+    "id": "MSWSG-WORD-0015",
+    "kind": "flag",
+    "text": "Enter a filename.",
+    "options": {
+      "team": true,
+      "audience": "technical"
+    },
+    "actual": "Requires verification",
+    "pass": true
+  },
+  {
+    "id": "MSWSG-WORD-0015",
+    "kind": "accept",
+    "text": "Enter a file name.",
+    "options": {
+      "team": true,
+      "audience": "technical"
+    },
+    "actual": "Passed",
+    "pass": true
+  },
+  {
+    "id": "MSWSG-WORD-0015",
+    "kind": "exception",
+    "text": "~~~\nEnter a filename.\n~~~",
+    "options": {
+      "team": true,
+      "audience": "technical"
+    },
+    "actual": "Not evaluated",
+    "pass": true
+  },
+  {
+    "id": "MSWSG-WORD-0016",
+    "kind": "flag",
+    "text": "Download the driver to register it with the system.",
+    "options": {
+      "team": true,
+      "audience": "technical"
+    },
+    "actual": "Requires verification",
+    "pass": true
+  },
+  {
+    "id": "MSWSG-WORD-0016",
+    "kind": "accept",
+    "text": "Install the driver to register it with the system.",
+    "options": {
+      "team": true,
+      "audience": "technical"
+    },
+    "actual": "Passed",
+    "pass": true
+  },
+  {
+    "id": "MSWSG-WORD-0016",
+    "kind": "exception",
+    "text": "Download the installer.",
+    "options": {
+      "team": true,
+      "audience": "technical"
+    },
+    "actual": "Passed",
+    "pass": true
+  },
+  {
+    "id": "MSWSG-WORD-0017",
+    "kind": "flag",
+    "text": "Deinstall the app.",
+    "options": {
+      "team": true,
+      "audience": "technical"
+    },
+    "actual": "Requires verification",
+    "pass": true
+  },
+  {
+    "id": "MSWSG-WORD-0017",
+    "kind": "accept",
+    "text": "Uninstall the app.",
+    "options": {
+      "team": true,
+      "audience": "technical"
+    },
+    "actual": "Passed",
+    "pass": true
+  },
+  {
+    "id": "MSWSG-WORD-0017",
+    "kind": "exception",
+    "text": "~~~\nDeinstall the app.\n~~~",
+    "options": {
+      "team": true,
+      "audience": "technical"
+    },
+    "actual": "Not evaluated",
+    "pass": true
+  },
+  {
+    "id": "MSWSG-WORD-0018",
+    "kind": "flag",
+    "text": "Log in to the portal.",
+    "options": {
+      "team": true,
+      "audience": "technical"
+    },
+    "actual": "Requires verification",
+    "pass": true
+  },
+  {
+    "id": "MSWSG-WORD-0018",
+    "kind": "accept",
+    "text": "Sign in to the portal.",
+    "options": {
+      "team": true,
+      "audience": "technical"
+    },
+    "actual": "Passed",
+    "pass": true
+  },
+  {
+    "id": "MSWSG-WORD-0018",
+    "kind": "exception",
+    "text": "~~~\nLog in to the portal.\n~~~",
+    "options": {
+      "team": true,
+      "audience": "technical"
+    },
+    "actual": "Not evaluated",
+    "pass": true
+  },
+  {
+    "id": "MSWSG-WORD-0019",
+    "kind": "flag",
+    "text": "Click Okay.",
+    "options": {
+      "team": true,
+      "audience": "technical"
+    },
+    "actual": "Requires verification",
+    "pass": true
+  },
+  {
+    "id": "MSWSG-WORD-0019",
+    "kind": "accept",
+    "text": "Click OK.",
+    "options": {
+      "team": true,
+      "audience": "technical"
+    },
+    "actual": "Passed",
+    "pass": true
+  },
+  {
+    "id": "MSWSG-WORD-0019",
+    "kind": "exception",
+    "text": "~~~\nClick Okay.\n~~~",
+    "options": {
+      "team": true,
+      "audience": "technical"
+    },
+    "actual": "Not evaluated",
+    "pass": true
+  },
+  {
+    "id": "MSWSG-WORD-0020",
+    "kind": "flag",
+    "text": "Right click the file.",
+    "options": {
+      "team": true,
+      "audience": "technical"
+    },
+    "actual": "Requires verification",
+    "pass": true
+  },
+  {
+    "id": "MSWSG-WORD-0020",
+    "kind": "accept",
+    "text": "Right-click the file.",
+    "options": {
+      "team": true,
+      "audience": "technical"
+    },
+    "actual": "Passed",
+    "pass": true
+  },
+  {
+    "id": "MSWSG-WORD-0020",
+    "kind": "exception",
+    "text": "~~~\nRight click the file.\n~~~",
+    "options": {
+      "team": true,
+      "audience": "technical"
+    },
+    "actual": "Not evaluated",
+    "pass": true
+  },
+  {
+    "id": "MSWSG-WORD-0021",
+    "kind": "flag",
+    "text": "Signoff from the portal.",
+    "options": {
+      "team": true,
+      "audience": "technical"
+    },
+    "actual": "Requires verification",
+    "pass": true
+  },
+  {
+    "id": "MSWSG-WORD-0021",
+    "kind": "accept",
+    "text": "Sign out of the portal.",
+    "options": {
+      "team": true,
+      "audience": "technical"
+    },
+    "actual": "Passed",
+    "pass": true
+  },
+  {
+    "id": "MSWSG-WORD-0021",
+    "kind": "exception",
+    "text": "~~~\nSignoff from the portal.\n~~~",
+    "options": {
+      "team": true,
+      "audience": "technical"
+    },
+    "actual": "Not evaluated",
+    "pass": true
+  },
+  {
+    "id": "MSWSG-WORD-0022",
+    "kind": "flag",
+    "text": "Copy the uniform resource locator (URL).",
+    "options": {
+      "team": true,
+      "audience": "technical"
+    },
+    "actual": "Requires verification",
+    "pass": true
+  },
+  {
+    "id": "MSWSG-WORD-0022",
+    "kind": "accept",
+    "text": "Copy the URL.",
+    "options": {
+      "team": true,
+      "audience": "technical"
+    },
+    "actual": "Passed",
+    "pass": true
+  },
+  {
+    "id": "MSWSG-WORD-0022",
+    "kind": "exception",
+    "text": "Copy the uniform resource locator (URL).",
+    "options": {
+      "audience": "general"
+    },
+    "actual": "Not applicable",
+    "pass": true
+  },
+  {
+    "id": "MSWSG-WORD-0023",
+    "kind": "flag",
+    "text": "Administrate users.",
+    "options": {
+      "team": true,
+      "audience": "technical"
+    },
+    "actual": "Requires verification",
+    "pass": true
+  },
+  {
+    "id": "MSWSG-WORD-0023",
+    "kind": "accept",
+    "text": "Administer users.",
+    "options": {
+      "team": true,
+      "audience": "technical"
+    },
+    "actual": "Passed",
+    "pass": true
+  },
+  {
+    "id": "MSWSG-WORD-0023",
+    "kind": "exception",
+    "text": "~~~\nAdministrate users.\n~~~",
+    "options": {
+      "team": true,
+      "audience": "technical"
+    },
+    "actual": "Not evaluated",
+    "pass": true
+  },
+  {
+    "id": "MSWSG-WORD-0024",
+    "kind": "flag",
+    "text": "Restart afterwards.",
+    "options": {
+      "team": true,
+      "audience": "technical"
+    },
+    "actual": "Requires verification",
+    "pass": true
+  },
+  {
+    "id": "MSWSG-WORD-0024",
+    "kind": "accept",
+    "text": "Restart afterward.",
+    "options": {
+      "team": true,
+      "audience": "technical"
+    },
+    "actual": "Passed",
+    "pass": true
+  },
+  {
+    "id": "MSWSG-WORD-0024",
+    "kind": "exception",
+    "text": "~~~\nRestart afterwards.\n~~~",
+    "options": {
+      "team": true,
+      "audience": "technical"
+    },
+    "actual": "Not evaluated",
+    "pass": true
+  },
+  {
+    "id": "MSWSG-WORD-0025",
+    "kind": "flag",
+    "text": "Use alphabetic order.",
+    "options": {
+      "team": true,
+      "audience": "technical"
+    },
+    "actual": "Requires verification",
+    "pass": true
+  },
+  {
+    "id": "MSWSG-WORD-0025",
+    "kind": "accept",
+    "text": "Use alphabetical order.",
+    "options": {
+      "team": true,
+      "audience": "technical"
+    },
+    "actual": "Passed",
+    "pass": true
+  },
+  {
+    "id": "MSWSG-WORD-0025",
+    "kind": "exception",
+    "text": "~~~\nUse alphabetic order.\n~~~",
+    "options": {
+      "team": true,
+      "audience": "technical"
+    },
+    "actual": "Not evaluated",
+    "pass": true
+  },
+  {
+    "id": "MSWSG-WORD-0026",
+    "kind": "flag",
+    "text": "Open the catalogue.",
+    "options": {
+      "team": true,
+      "audience": "technical"
+    },
+    "actual": "Requires verification",
+    "pass": true
+  },
+  {
+    "id": "MSWSG-WORD-0026",
+    "kind": "accept",
+    "text": "Open the catalog.",
+    "options": {
+      "team": true,
+      "audience": "technical"
+    },
+    "actual": "Passed",
+    "pass": true
+  },
+  {
+    "id": "MSWSG-WORD-0026",
+    "kind": "exception",
+    "text": "~~~\nOpen the catalogue.\n~~~",
+    "options": {
+      "team": true,
+      "audience": "technical"
+    },
+    "actual": "Not evaluated",
+    "pass": true
+  },
+  {
+    "id": "MSWSG-WORD-0027",
+    "kind": "flag",
+    "text": "The examples center around costs.",
+    "options": {
+      "team": true,
+      "audience": "technical"
+    },
+    "actual": "Requires verification",
+    "pass": true
+  },
+  {
+    "id": "MSWSG-WORD-0027",
+    "kind": "accept",
+    "text": "The examples center on costs.",
+    "options": {
+      "team": true,
+      "audience": "technical"
+    },
+    "actual": "Passed",
+    "pass": true
+  },
+  {
+    "id": "MSWSG-WORD-0027",
+    "kind": "exception",
+    "text": "~~~\nThe examples center around costs.\n~~~",
+    "options": {
+      "team": true,
+      "audience": "technical"
+    },
+    "actual": "Not evaluated",
+    "pass": true
+  },
+  {
+    "id": "MSWSG-WORD-0028",
+    "kind": "flag",
+    "text": "Imbed a chart.",
+    "options": {
+      "team": true,
+      "audience": "technical"
+    },
+    "actual": "Requires verification",
+    "pass": true
+  },
+  {
+    "id": "MSWSG-WORD-0028",
+    "kind": "accept",
+    "text": "Embed a chart.",
+    "options": {
+      "team": true,
+      "audience": "technical"
+    },
+    "actual": "Passed",
+    "pass": true
+  },
+  {
+    "id": "MSWSG-WORD-0028",
+    "kind": "exception",
+    "text": "~~~\nImbed a chart.\n~~~",
+    "options": {
+      "team": true,
+      "audience": "technical"
+    },
+    "actual": "Not evaluated",
+    "pass": true
+  },
+  {
+    "id": "MSWSG-WORD-0029",
+    "kind": "flag",
+    "text": "Look inside of the folder.",
+    "options": {
+      "team": true,
+      "audience": "technical"
+    },
+    "actual": "Requires verification",
+    "pass": true
+  },
+  {
+    "id": "MSWSG-WORD-0029",
+    "kind": "accept",
+    "text": "Look inside the folder.",
+    "options": {
+      "team": true,
+      "audience": "technical"
+    },
+    "actual": "Passed",
+    "pass": true
+  },
+  {
+    "id": "MSWSG-WORD-0029",
+    "kind": "exception",
+    "text": "~~~\nLook inside of the folder.\n~~~",
+    "options": {
+      "team": true,
+      "audience": "technical"
+    },
+    "actual": "Not evaluated",
+    "pass": true
+  },
+  {
+    "id": "MSWSG-WORD-0030",
+    "kind": "flag",
+    "text": "Use a mathematic expression.",
+    "options": {
+      "team": true,
+      "audience": "technical"
+    },
+    "actual": "Requires verification",
+    "pass": true
+  },
+  {
+    "id": "MSWSG-WORD-0030",
+    "kind": "accept",
+    "text": "Use a mathematical expression.",
+    "options": {
+      "team": true,
+      "audience": "technical"
+    },
+    "actual": "Passed",
+    "pass": true
+  },
+  {
+    "id": "MSWSG-WORD-0030",
+    "kind": "exception",
+    "text": "~~~\nUse a mathematic expression.\n~~~",
+    "options": {
+      "team": true,
+      "audience": "technical"
+    },
+    "actual": "Not evaluated",
+    "pass": true
+  },
+  {
+    "id": "MSWSG-WORD-0031",
+    "kind": "flag",
+    "text": "A multithread app",
+    "options": {
+      "team": true,
+      "audience": "technical"
+    },
+    "actual": "Requires verification",
+    "pass": true
+  },
+  {
+    "id": "MSWSG-WORD-0031",
+    "kind": "accept",
+    "text": "A multithreaded app",
+    "options": {
+      "team": true,
+      "audience": "technical"
+    },
+    "actual": "Passed",
+    "pass": true
+  },
+  {
+    "id": "MSWSG-WORD-0031",
+    "kind": "exception",
+    "text": "~~~\nA multithread app\n~~~",
+    "options": {
+      "team": true,
+      "audience": "technical"
+    },
+    "actual": "Not evaluated",
+    "pass": true
+  },
+  {
+    "id": "MSWSG-WORD-0032",
+    "kind": "flag",
+    "text": "Check the local area network connection.",
+    "options": {
+      "team": true,
+      "audience": "technical"
+    },
+    "actual": "Requires verification",
+    "pass": true
+  },
+  {
+    "id": "MSWSG-WORD-0032",
+    "kind": "accept",
+    "text": "Check the network connection.",
+    "options": {
+      "team": true,
+      "audience": "technical"
+    },
+    "actual": "Passed",
+    "pass": true
+  },
+  {
+    "id": "MSWSG-WORD-0032",
+    "kind": "exception",
+    "text": "Use a LAN connection.",
+    "options": {
+      "team": true,
+      "audience": "technical"
+    },
+    "actual": "Passed",
+    "pass": true
+  },
+  {
+    "id": "MSWSG-WORD-0033",
+    "kind": "flag",
+    "text": "Map a remote drive.",
+    "options": {
+      "team": true,
+      "audience": "technical"
+    },
+    "actual": "Requires verification",
+    "pass": true
+  },
+  {
+    "id": "MSWSG-WORD-0033",
+    "kind": "accept",
+    "text": "Map a network drive.",
+    "options": {
+      "team": true,
+      "audience": "technical"
+    },
+    "actual": "Passed",
+    "pass": true
+  },
+  {
+    "id": "MSWSG-WORD-0033",
+    "kind": "exception",
+    "text": "Map a network drive.",
+    "options": {
+      "team": true,
+      "audience": "technical"
+    },
+    "actual": "Passed",
+    "pass": true
+  },
+  {
+    "id": "MSWSG-WORD-0034",
+    "kind": "flag",
+    "text": "Enter a numerical value.",
+    "options": {
+      "team": true,
+      "audience": "technical"
+    },
+    "actual": "Requires verification",
+    "pass": true
+  },
+  {
+    "id": "MSWSG-WORD-0034",
+    "kind": "accept",
+    "text": "Enter a numeric value.",
+    "options": {
+      "team": true,
+      "audience": "technical"
+    },
+    "actual": "Passed",
+    "pass": true
+  },
+  {
+    "id": "MSWSG-WORD-0034",
+    "kind": "exception",
+    "text": "~~~\nEnter a numerical value.\n~~~",
+    "options": {
+      "team": true,
+      "audience": "technical"
+    },
+    "actual": "Not evaluated",
+    "pass": true
+  },
+  {
+    "id": "MSWSG-WORD-0035",
+    "kind": "flag",
+    "text": "Use the numeric keyboard.",
+    "options": {
+      "team": true,
+      "audience": "technical"
+    },
+    "actual": "Requires verification",
+    "pass": true
+  },
+  {
+    "id": "MSWSG-WORD-0035",
+    "kind": "accept",
+    "text": "Use the numeric keypad.",
+    "options": {
+      "team": true,
+      "audience": "technical"
+    },
+    "actual": "Passed",
+    "pass": true
+  },
+  {
+    "id": "MSWSG-WORD-0035",
+    "kind": "exception",
+    "text": "~~~\nUse the numeric keyboard.\n~~~",
+    "options": {
+      "team": true,
+      "audience": "technical"
+    },
+    "actual": "Not evaluated",
+    "pass": true
+  },
+  {
+    "id": "MSWSG-WORD-0036",
+    "kind": "flag",
+    "text": "Click outside of the box.",
+    "options": {
+      "team": true,
+      "audience": "technical"
+    },
+    "actual": "Requires verification",
+    "pass": true
+  },
+  {
+    "id": "MSWSG-WORD-0036",
+    "kind": "accept",
+    "text": "Click outside the box.",
+    "options": {
+      "team": true,
+      "audience": "technical"
+    },
+    "actual": "Passed",
+    "pass": true
+  },
+  {
+    "id": "MSWSG-WORD-0036",
+    "kind": "exception",
+    "text": "~~~\nClick outside of the box.\n~~~",
+    "options": {
+      "team": true,
+      "audience": "technical"
+    },
+    "actual": "Not evaluated",
+    "pass": true
+  },
+  {
+    "id": "MSWSG-WORD-0037",
+    "kind": "flag",
+    "text": "Connect the power cable.",
+    "options": {
+      "team": true,
+      "audience": "technical"
+    },
+    "actual": "Requires verification",
+    "pass": true
+  },
+  {
+    "id": "MSWSG-WORD-0037",
+    "kind": "accept",
+    "text": "Connect the power cord.",
+    "options": {
+      "team": true,
+      "audience": "technical"
+    },
+    "actual": "Passed",
+    "pass": true
+  },
+  {
+    "id": "MSWSG-WORD-0037",
+    "kind": "exception",
+    "text": "~~~\nConnect the power cable.\n~~~",
+    "options": {
+      "team": true,
+      "audience": "technical"
+    },
+    "actual": "Not evaluated",
+    "pass": true
+  },
+  {
+    "id": "MSWSG-WORD-0038",
+    "kind": "flag",
+    "text": "Use protect mode.",
+    "options": {
+      "team": true,
+      "audience": "technical"
+    },
+    "actual": "Requires verification",
+    "pass": true
+  },
+  {
+    "id": "MSWSG-WORD-0038",
+    "kind": "accept",
+    "text": "Use protected mode.",
+    "options": {
+      "team": true,
+      "audience": "technical"
+    },
+    "actual": "Passed",
+    "pass": true
+  },
+  {
+    "id": "MSWSG-WORD-0038",
+    "kind": "exception",
+    "text": "~~~\nUse protect mode.\n~~~",
+    "options": {
+      "team": true,
+      "audience": "technical"
+    },
+    "actual": "Not evaluated",
+    "pass": true
+  },
+  {
+    "id": "MSWSG-WORD-0039",
+    "kind": "flag",
+    "text": "Drag towards the edge.",
+    "options": {
+      "team": true,
+      "audience": "technical"
+    },
+    "actual": "Requires verification",
+    "pass": true
+  },
+  {
+    "id": "MSWSG-WORD-0039",
+    "kind": "accept",
+    "text": "Drag toward the edge.",
+    "options": {
+      "team": true,
+      "audience": "technical"
+    },
+    "actual": "Passed",
+    "pass": true
+  },
+  {
+    "id": "MSWSG-WORD-0039",
+    "kind": "exception",
+    "text": "~~~\nDrag towards the edge.\n~~~",
+    "options": {
+      "team": true,
+      "audience": "technical"
+    },
+    "actual": "Not evaluated",
+    "pass": true
+  },
+  {
+    "id": "MSWSG-WORD-0040",
+    "kind": "flag",
+    "text": "Move upwards.",
+    "options": {
+      "team": true,
+      "audience": "technical"
+    },
+    "actual": "Requires verification",
+    "pass": true
+  },
+  {
+    "id": "MSWSG-WORD-0040",
+    "kind": "accept",
+    "text": "Move upward.",
+    "options": {
+      "team": true,
+      "audience": "technical"
+    },
+    "actual": "Passed",
+    "pass": true
+  },
+  {
+    "id": "MSWSG-WORD-0040",
+    "kind": "exception",
+    "text": "~~~\nMove upwards.\n~~~",
+    "options": {
+      "team": true,
+      "audience": "technical"
+    },
+    "actual": "Not evaluated",
+    "pass": true
+  },
+  {
+    "id": "MSWSG-WORD-0041",
+    "kind": "flag",
+    "text": "The volume is useable.",
+    "options": {
+      "team": true,
+      "audience": "technical"
+    },
+    "actual": "Requires verification",
+    "pass": true
+  },
+  {
+    "id": "MSWSG-WORD-0041",
+    "kind": "accept",
+    "text": "The volume is usable.",
+    "options": {
+      "team": true,
+      "audience": "technical"
+    },
+    "actual": "Passed",
+    "pass": true
+  },
+  {
+    "id": "MSWSG-WORD-0041",
+    "kind": "exception",
+    "text": "~~~\nThe volume is useable.\n~~~",
+    "options": {
+      "team": true,
+      "audience": "technical"
+    },
+    "actual": "Not evaluated",
+    "pass": true
+  },
+  {
+    "id": "MSWSG-WORD-0042",
+    "kind": "flag",
+    "text": "audio book",
+    "options": {
+      "team": true,
+      "audience": "technical"
+    },
+    "actual": "Requires verification",
+    "pass": true
+  },
+  {
+    "id": "MSWSG-WORD-0042",
+    "kind": "accept",
+    "text": "audiobook",
+    "options": {
+      "team": true,
+      "audience": "technical"
+    },
+    "actual": "Passed",
+    "pass": true
+  },
+  {
+    "id": "MSWSG-WORD-0042",
+    "kind": "exception",
+    "text": "~~~\naudio book\n~~~",
+    "options": {
+      "team": true,
+      "audience": "technical"
+    },
+    "actual": "Not evaluated",
+    "pass": true
+  },
+  {
+    "id": "MSWSG-WORD-0043",
+    "kind": "flag",
+    "text": "back light",
+    "options": {
+      "team": true,
+      "audience": "technical"
+    },
+    "actual": "Requires verification",
+    "pass": true
+  },
+  {
+    "id": "MSWSG-WORD-0043",
+    "kind": "accept",
+    "text": "backlight",
+    "options": {
+      "team": true,
+      "audience": "technical"
+    },
+    "actual": "Passed",
+    "pass": true
+  },
+  {
+    "id": "MSWSG-WORD-0043",
+    "kind": "exception",
+    "text": "~~~\nback light\n~~~",
+    "options": {
+      "team": true,
+      "audience": "technical"
+    },
+    "actual": "Not evaluated",
+    "pass": true
+  },
+  {
+    "id": "MSWSG-WORD-0044",
+    "kind": "flag",
+    "text": "break point",
+    "options": {
+      "team": true,
+      "audience": "technical"
+    },
+    "actual": "Requires verification",
+    "pass": true
+  },
+  {
+    "id": "MSWSG-WORD-0044",
+    "kind": "accept",
+    "text": "breakpoint",
+    "options": {
+      "team": true,
+      "audience": "technical"
+    },
+    "actual": "Passed",
+    "pass": true
+  },
+  {
+    "id": "MSWSG-WORD-0044",
+    "kind": "exception",
+    "text": "~~~\nbreak point\n~~~",
+    "options": {
+      "team": true,
+      "audience": "technical"
+    },
+    "actual": "Not evaluated",
+    "pass": true
+  },
+  {
+    "id": "MSWSG-WORD-0045",
+    "kind": "flag",
+    "text": "codepoint",
+    "options": {
+      "team": true,
+      "audience": "technical"
+    },
+    "actual": "Requires verification",
+    "pass": true
+  },
+  {
+    "id": "MSWSG-WORD-0045",
+    "kind": "accept",
+    "text": "code point",
+    "options": {
+      "team": true,
+      "audience": "technical"
+    },
+    "actual": "Passed",
+    "pass": true
+  },
+  {
+    "id": "MSWSG-WORD-0045",
+    "kind": "exception",
+    "text": "~~~\ncodepoint\n~~~",
+    "options": {
+      "team": true,
+      "audience": "technical"
+    },
+    "actual": "Not evaluated",
+    "pass": true
+  },
+  {
+    "id": "MSWSG-WORD-0046",
+    "kind": "flag",
+    "text": "context sensitive",
+    "options": {
+      "team": true,
+      "audience": "technical"
+    },
+    "actual": "Requires verification",
+    "pass": true
+  },
+  {
+    "id": "MSWSG-WORD-0046",
+    "kind": "accept",
+    "text": "context-sensitive",
+    "options": {
+      "team": true,
+      "audience": "technical"
+    },
+    "actual": "Passed",
+    "pass": true
+  },
+  {
+    "id": "MSWSG-WORD-0046",
+    "kind": "exception",
+    "text": "~~~\ncontext sensitive\n~~~",
+    "options": {
+      "team": true,
+      "audience": "technical"
+    },
+    "actual": "Not evaluated",
+    "pass": true
+  },
+  {
+    "id": "MSWSG-WORD-0047",
+    "kind": "flag",
+    "text": "databinding",
+    "options": {
+      "team": true,
+      "audience": "technical"
+    },
+    "actual": "Requires verification",
+    "pass": true
+  },
+  {
+    "id": "MSWSG-WORD-0047",
+    "kind": "accept",
+    "text": "data binding",
+    "options": {
+      "team": true,
+      "audience": "technical"
+    },
+    "actual": "Passed",
+    "pass": true
+  },
+  {
+    "id": "MSWSG-WORD-0047",
+    "kind": "exception",
+    "text": "~~~\ndatabinding\n~~~",
+    "options": {
+      "team": true,
+      "audience": "technical"
+    },
+    "actual": "Not evaluated",
+    "pass": true
+  },
+  {
+    "id": "MSWSG-WORD-0048",
+    "kind": "flag",
+    "text": "data base",
+    "options": {
+      "team": true,
+      "audience": "technical"
+    },
+    "actual": "Requires verification",
+    "pass": true
+  },
+  {
+    "id": "MSWSG-WORD-0048",
+    "kind": "accept",
+    "text": "database",
+    "options": {
+      "team": true,
+      "audience": "technical"
+    },
+    "actual": "Passed",
+    "pass": true
+  },
+  {
+    "id": "MSWSG-WORD-0048",
+    "kind": "exception",
+    "text": "~~~\ndata base\n~~~",
+    "options": {
+      "team": true,
+      "audience": "technical"
+    },
+    "actual": "Not evaluated",
+    "pass": true
+  },
+  {
+    "id": "MSWSG-WORD-0049",
+    "kind": "flag",
+    "text": "data center",
+    "options": {
+      "team": true,
+      "audience": "technical"
+    },
+    "actual": "Requires verification",
+    "pass": true
+  },
+  {
+    "id": "MSWSG-WORD-0049",
+    "kind": "accept",
+    "text": "datacenter",
+    "options": {
+      "team": true,
+      "audience": "technical"
+    },
+    "actual": "Passed",
+    "pass": true
+  },
+  {
+    "id": "MSWSG-WORD-0049",
+    "kind": "exception",
+    "text": "~~~\ndata center\n~~~",
+    "options": {
+      "team": true,
+      "audience": "technical"
+    },
+    "actual": "Not evaluated",
+    "pass": true
+  },
+  {
+    "id": "MSWSG-WORD-0050",
+    "kind": "flag",
+    "text": "data gram",
+    "options": {
+      "team": true,
+      "audience": "technical"
+    },
+    "actual": "Requires verification",
+    "pass": true
+  },
+  {
+    "id": "MSWSG-WORD-0050",
+    "kind": "accept",
+    "text": "datagram",
+    "options": {
+      "team": true,
+      "audience": "technical"
+    },
+    "actual": "Passed",
+    "pass": true
+  },
+  {
+    "id": "MSWSG-WORD-0050",
+    "kind": "exception",
+    "text": "~~~\ndata gram\n~~~",
+    "options": {
+      "team": true,
+      "audience": "technical"
+    },
+    "actual": "Not evaluated",
+    "pass": true
+  },
+  {
+    "id": "MSWSG-WORD-0051",
+    "kind": "flag",
+    "text": "data sheet",
+    "options": {
+      "team": true,
+      "audience": "technical"
+    },
+    "actual": "Requires verification",
+    "pass": true
+  },
+  {
+    "id": "MSWSG-WORD-0051",
+    "kind": "accept",
+    "text": "datasheet",
+    "options": {
+      "team": true,
+      "audience": "technical"
+    },
+    "actual": "Passed",
+    "pass": true
+  },
+  {
+    "id": "MSWSG-WORD-0051",
+    "kind": "exception",
+    "text": "~~~\ndata sheet\n~~~",
+    "options": {
+      "team": true,
+      "audience": "technical"
+    },
+    "actual": "Not evaluated",
+    "pass": true
+  },
+  {
+    "id": "MSWSG-WORD-0052",
+    "kind": "flag",
+    "text": "end line",
+    "options": {
+      "team": true,
+      "audience": "technical"
+    },
+    "actual": "Requires verification",
+    "pass": true
+  },
+  {
+    "id": "MSWSG-WORD-0052",
+    "kind": "accept",
+    "text": "endline",
+    "options": {
+      "team": true,
+      "audience": "technical"
+    },
+    "actual": "Passed",
+    "pass": true
+  },
+  {
+    "id": "MSWSG-WORD-0052",
+    "kind": "exception",
+    "text": "~~~\nend line\n~~~",
+    "options": {
+      "team": true,
+      "audience": "technical"
+    },
+    "actual": "Not evaluated",
+    "pass": true
+  },
+  {
+    "id": "MSWSG-WORD-0053",
+    "kind": "flag",
+    "text": "end point",
+    "options": {
+      "team": true,
+      "audience": "technical"
+    },
+    "actual": "Requires verification",
+    "pass": true
+  },
+  {
+    "id": "MSWSG-WORD-0053",
+    "kind": "accept",
+    "text": "endpoint",
+    "options": {
+      "team": true,
+      "audience": "technical"
+    },
+    "actual": "Passed",
+    "pass": true
+  },
+  {
+    "id": "MSWSG-WORD-0053",
+    "kind": "exception",
+    "text": "~~~\nend point\n~~~",
+    "options": {
+      "team": true,
+      "audience": "technical"
+    },
+    "actual": "Not evaluated",
+    "pass": true
+  },
+  {
+    "id": "MSWSG-WORD-0054",
+    "kind": "flag",
+    "text": "gamepad",
+    "options": {
+      "team": true,
+      "audience": "technical"
+    },
+    "actual": "Requires verification",
+    "pass": true
+  },
+  {
+    "id": "MSWSG-WORD-0054",
+    "kind": "accept",
+    "text": "game pad",
+    "options": {
+      "team": true,
+      "audience": "technical"
+    },
+    "actual": "Passed",
+    "pass": true
+  },
+  {
+    "id": "MSWSG-WORD-0054",
+    "kind": "exception",
+    "text": "~~~\ngamepad\n~~~",
+    "options": {
+      "team": true,
+      "audience": "technical"
+    },
+    "actual": "Not evaluated",
+    "pass": true
+  },
+  {
+    "id": "MSWSG-WORD-0055",
+    "kind": "flag",
+    "text": "grid line",
+    "options": {
+      "team": true,
+      "audience": "technical"
+    },
+    "actual": "Requires verification",
+    "pass": true
+  },
+  {
+    "id": "MSWSG-WORD-0055",
+    "kind": "accept",
+    "text": "gridline",
+    "options": {
+      "team": true,
+      "audience": "technical"
+    },
+    "actual": "Passed",
+    "pass": true
+  },
+  {
+    "id": "MSWSG-WORD-0055",
+    "kind": "exception",
+    "text": "~~~\ngrid line\n~~~",
+    "options": {
+      "team": true,
+      "audience": "technical"
+    },
+    "actual": "Not evaluated",
+    "pass": true
+  },
+  {
+    "id": "MSWSG-WORD-0056",
+    "kind": "flag",
+    "text": "meta file",
+    "options": {
+      "team": true,
+      "audience": "technical"
+    },
+    "actual": "Requires verification",
+    "pass": true
+  },
+  {
+    "id": "MSWSG-WORD-0056",
+    "kind": "accept",
+    "text": "metafile",
+    "options": {
+      "team": true,
+      "audience": "technical"
+    },
+    "actual": "Passed",
+    "pass": true
+  },
+  {
+    "id": "MSWSG-WORD-0056",
+    "kind": "exception",
+    "text": "~~~\nmeta file\n~~~",
+    "options": {
+      "team": true,
+      "audience": "technical"
+    },
+    "actual": "Not evaluated",
+    "pass": true
+  },
+  {
+    "id": "MSWSG-WORD-0057",
+    "kind": "flag",
+    "text": "mono space",
+    "options": {
+      "team": true,
+      "audience": "technical"
+    },
+    "actual": "Requires verification",
+    "pass": true
+  },
+  {
+    "id": "MSWSG-WORD-0057",
+    "kind": "accept",
+    "text": "monospace",
+    "options": {
+      "team": true,
+      "audience": "technical"
+    },
+    "actual": "Passed",
+    "pass": true
+  },
+  {
+    "id": "MSWSG-WORD-0057",
+    "kind": "exception",
+    "text": "~~~\nmono space\n~~~",
+    "options": {
+      "team": true,
+      "audience": "technical"
+    },
+    "actual": "Not evaluated",
+    "pass": true
+  },
+  {
+    "id": "MSWSG-WORD-0058",
+    "kind": "flag",
+    "text": "name space",
+    "options": {
+      "team": true,
+      "audience": "technical"
+    },
+    "actual": "Requires verification",
+    "pass": true
+  },
+  {
+    "id": "MSWSG-WORD-0058",
+    "kind": "accept",
+    "text": "namespace",
+    "options": {
+      "team": true,
+      "audience": "technical"
+    },
+    "actual": "Passed",
+    "pass": true
+  },
+  {
+    "id": "MSWSG-WORD-0058",
+    "kind": "exception",
+    "text": "~~~\nname space\n~~~",
+    "options": {
+      "team": true,
+      "audience": "technical"
+    },
+    "actual": "Not evaluated",
+    "pass": true
+  },
+  {
+    "id": "MSWSG-WORD-0059",
+    "kind": "flag",
+    "text": "news reader",
+    "options": {
+      "team": true,
+      "audience": "technical"
+    },
+    "actual": "Requires verification",
+    "pass": true
+  },
+  {
+    "id": "MSWSG-WORD-0059",
+    "kind": "accept",
+    "text": "newsreader",
+    "options": {
+      "team": true,
+      "audience": "technical"
+    },
+    "actual": "Passed",
+    "pass": true
+  },
+  {
+    "id": "MSWSG-WORD-0059",
+    "kind": "exception",
+    "text": "~~~\nnews reader\n~~~",
+    "options": {
+      "team": true,
+      "audience": "technical"
+    },
+    "actual": "Not evaluated",
+    "pass": true
+  },
+  {
+    "id": "MSWSG-WORD-0060",
+    "kind": "flag",
+    "text": "screen shot",
+    "options": {
+      "team": true,
+      "audience": "technical"
+    },
+    "actual": "Requires verification",
+    "pass": true
+  },
+  {
+    "id": "MSWSG-WORD-0060",
+    "kind": "accept",
+    "text": "screenshot",
+    "options": {
+      "team": true,
+      "audience": "technical"
+    },
+    "actual": "Passed",
+    "pass": true
+  },
+  {
+    "id": "MSWSG-WORD-0060",
+    "kind": "exception",
+    "text": "~~~\nscreen shot\n~~~",
+    "options": {
+      "team": true,
+      "audience": "technical"
+    },
+    "actual": "Not evaluated",
+    "pass": true
+  },
+  {
+    "id": "MSWSG-WORD-0061",
+    "kind": "flag",
+    "text": "sitemap",
+    "options": {
+      "team": true,
+      "audience": "technical"
+    },
+    "actual": "Requires verification",
+    "pass": true
+  },
+  {
+    "id": "MSWSG-WORD-0061",
+    "kind": "accept",
+    "text": "site map",
+    "options": {
+      "team": true,
+      "audience": "technical"
+    },
+    "actual": "Passed",
+    "pass": true
+  },
+  {
+    "id": "MSWSG-WORD-0061",
+    "kind": "exception",
+    "text": "~~~\nsitemap\n~~~",
+    "options": {
+      "team": true,
+      "audience": "technical"
+    },
+    "actual": "Not evaluated",
+    "pass": true
+  },
+  {
+    "id": "MSWSG-WORD-0062",
+    "kind": "flag",
+    "text": "task bar",
+    "options": {
+      "team": true,
+      "audience": "technical"
+    },
+    "actual": "Requires verification",
+    "pass": true
+  },
+  {
+    "id": "MSWSG-WORD-0062",
+    "kind": "accept",
+    "text": "taskbar",
+    "options": {
+      "team": true,
+      "audience": "technical"
+    },
+    "actual": "Passed",
+    "pass": true
+  },
+  {
+    "id": "MSWSG-WORD-0062",
+    "kind": "exception",
+    "text": "~~~\ntask bar\n~~~",
+    "options": {
+      "team": true,
+      "audience": "technical"
+    },
+    "actual": "Not evaluated",
+    "pass": true
+  },
+  {
+    "id": "MSWSG-WORD-0063",
+    "kind": "flag",
+    "text": "timestamp",
+    "options": {
+      "team": true,
+      "audience": "technical"
+    },
+    "actual": "Requires verification",
+    "pass": true
+  },
+  {
+    "id": "MSWSG-WORD-0063",
+    "kind": "accept",
+    "text": "time stamp",
+    "options": {
+      "team": true,
+      "audience": "technical"
+    },
+    "actual": "Passed",
+    "pass": true
+  },
+  {
+    "id": "MSWSG-WORD-0063",
+    "kind": "exception",
+    "text": "~~~\ntimestamp\n~~~",
+    "options": {
+      "team": true,
+      "audience": "technical"
+    },
+    "actual": "Not evaluated",
+    "pass": true
+  },
+  {
+    "id": "MSWSG-WORD-0064",
+    "kind": "flag",
+    "text": "tool kit",
+    "options": {
+      "team": true,
+      "audience": "technical"
+    },
+    "actual": "Requires verification",
+    "pass": true
+  },
+  {
+    "id": "MSWSG-WORD-0064",
+    "kind": "accept",
+    "text": "toolkit",
+    "options": {
+      "team": true,
+      "audience": "technical"
+    },
+    "actual": "Passed",
+    "pass": true
+  },
+  {
+    "id": "MSWSG-WORD-0064",
+    "kind": "exception",
+    "text": "~~~\ntool kit\n~~~",
+    "options": {
+      "team": true,
+      "audience": "technical"
+    },
+    "actual": "Not evaluated",
+    "pass": true
+  },
+  {
+    "id": "MSWSG-WORD-0065",
+    "kind": "flag",
+    "text": "touch sensitive",
+    "options": {
+      "team": true,
+      "audience": "technical"
+    },
+    "actual": "Requires verification",
+    "pass": true
+  },
+  {
+    "id": "MSWSG-WORD-0065",
+    "kind": "accept",
+    "text": "touch-sensitive",
+    "options": {
+      "team": true,
+      "audience": "technical"
+    },
+    "actual": "Passed",
+    "pass": true
+  },
+  {
+    "id": "MSWSG-WORD-0065",
+    "kind": "exception",
+    "text": "~~~\ntouch sensitive\n~~~",
+    "options": {
+      "team": true,
+      "audience": "technical"
+    },
+    "actual": "Not evaluated",
+    "pass": true
+  },
+  {
+    "id": "MSWSG-WORD-0066",
+    "kind": "flag",
+    "text": "turn key",
+    "options": {
+      "team": true,
+      "audience": "technical"
+    },
+    "actual": "Requires verification",
+    "pass": true
+  },
+  {
+    "id": "MSWSG-WORD-0066",
+    "kind": "accept",
+    "text": "turnkey",
+    "options": {
+      "team": true,
+      "audience": "technical"
+    },
+    "actual": "Passed",
+    "pass": true
+  },
+  {
+    "id": "MSWSG-WORD-0066",
+    "kind": "exception",
+    "text": "~~~\nturn key\n~~~",
+    "options": {
+      "team": true,
+      "audience": "technical"
+    },
+    "actual": "Not evaluated",
+    "pass": true
+  },
+  {
+    "id": "MSWSG-WORD-0067",
+    "kind": "flag",
+    "text": "whitespace",
+    "options": {
+      "team": true,
+      "audience": "technical"
+    },
+    "actual": "Requires verification",
+    "pass": true
+  },
+  {
+    "id": "MSWSG-WORD-0067",
+    "kind": "accept",
+    "text": "white space",
+    "options": {
+      "team": true,
+      "audience": "technical"
+    },
+    "actual": "Passed",
+    "pass": true
+  },
+  {
+    "id": "MSWSG-WORD-0067",
+    "kind": "exception",
+    "text": "~~~\nwhitespace\n~~~",
+    "options": {
+      "team": true,
+      "audience": "technical"
+    },
+    "actual": "Not evaluated",
+    "pass": true
+  },
+  {
+    "id": "MSWSG-WORD-0068",
+    "kind": "flag",
+    "text": "wire frame",
+    "options": {
+      "team": true,
+      "audience": "technical"
+    },
+    "actual": "Requires verification",
+    "pass": true
+  },
+  {
+    "id": "MSWSG-WORD-0068",
+    "kind": "accept",
+    "text": "wireframe",
+    "options": {
+      "team": true,
+      "audience": "technical"
+    },
+    "actual": "Passed",
+    "pass": true
+  },
+  {
+    "id": "MSWSG-WORD-0068",
+    "kind": "exception",
+    "text": "~~~\nwire frame\n~~~",
+    "options": {
+      "team": true,
+      "audience": "technical"
+    },
+    "actual": "Not evaluated",
+    "pass": true
+  },
+  {
+    "id": "MSWSG-WORD-0069",
+    "kind": "flag",
+    "text": "workstyle",
+    "options": {
+      "team": true,
+      "audience": "technical"
+    },
+    "actual": "Requires verification",
+    "pass": true
+  },
+  {
+    "id": "MSWSG-WORD-0069",
+    "kind": "accept",
+    "text": "work style",
+    "options": {
+      "team": true,
+      "audience": "technical"
+    },
+    "actual": "Passed",
+    "pass": true
+  },
+  {
+    "id": "MSWSG-WORD-0069",
+    "kind": "exception",
+    "text": "~~~\nworkstyle\n~~~",
+    "options": {
+      "team": true,
+      "audience": "technical"
+    },
+    "actual": "Not evaluated",
+    "pass": true
+  },
+  {
+    "id": "MSWSG-WORD-0070",
+    "kind": "flag",
+    "text": "work group",
+    "options": {
+      "team": true,
+      "audience": "technical"
+    },
+    "actual": "Requires verification",
+    "pass": true
+  },
+  {
+    "id": "MSWSG-WORD-0070",
+    "kind": "accept",
+    "text": "workgroup",
+    "options": {
+      "team": true,
+      "audience": "technical"
+    },
+    "actual": "Passed",
+    "pass": true
+  },
+  {
+    "id": "MSWSG-WORD-0070",
+    "kind": "exception",
+    "text": "~~~\nwork group\n~~~",
+    "options": {
+      "team": true,
+      "audience": "technical"
+    },
+    "actual": "Not evaluated",
+    "pass": true
+  },
+  {
+    "id": "MSWSG-WORD-0071",
+    "kind": "flag",
+    "text": "alias",
+    "options": {
+      "team": true,
+      "audience": "technical"
+    },
+    "actual": "Requires verification",
+    "pass": true
+  },
+  {
+    "id": "MSWSG-WORD-0071",
+    "kind": "accept",
+    "text": "email address",
+    "options": {
+      "team": true,
+      "audience": "technical"
+    },
+    "actual": "Passed",
+    "pass": true
+  },
+  {
+    "id": "MSWSG-WORD-0071",
+    "kind": "exception",
+    "text": "Create a shell alias.",
+    "options": {
+      "team": true,
+      "audience": "technical"
+    },
+    "actual": "Passed",
+    "pass": true
+  },
+  {
+    "id": "MSWSG-WORD-0072",
+    "kind": "flag",
+    "text": "app file",
+    "options": {
+      "team": true,
+      "audience": "technical"
+    },
+    "actual": "Requires verification",
+    "pass": true
+  },
+  {
+    "id": "MSWSG-WORD-0072",
+    "kind": "accept",
+    "text": "program file",
+    "options": {
+      "team": true,
+      "audience": "technical"
+    },
+    "actual": "Passed",
+    "pass": true
+  },
+  {
+    "id": "MSWSG-WORD-0072",
+    "kind": "exception",
+    "text": "Open **App File**.",
+    "options": {
+      "team": true,
+      "audience": "technical"
+    },
+    "actual": "Passed",
+    "pass": true
+  },
+  {
+    "id": "MSWSG-WORD-0073",
+    "kind": "flag",
+    "text": "A as well as B",
+    "options": {
+      "team": true,
+      "audience": "technical"
+    },
+    "actual": "Requires verification",
+    "pass": true
+  },
+  {
+    "id": "MSWSG-WORD-0073",
+    "kind": "accept",
+    "text": "A and B",
+    "options": {
+      "team": true,
+      "audience": "technical"
+    },
+    "actual": "Passed",
+    "pass": true
+  },
+  {
+    "id": "MSWSG-WORD-0073",
+    "kind": "exception",
+    "text": "It works as well as expected.",
+    "options": {
+      "team": true,
+      "audience": "technical"
+    },
+    "actual": "Passed",
+    "pass": true
+  },
+  {
+    "id": "MSWSG-WORD-0074",
+    "kind": "flag",
+    "text": "Press Backtab.",
+    "options": {
+      "team": true,
+      "audience": "technical"
+    },
+    "actual": "Requires verification",
+    "pass": true
+  },
+  {
+    "id": "MSWSG-WORD-0074",
+    "kind": "accept",
+    "text": "Press Shift+Tab.",
+    "options": {
+      "team": true,
+      "audience": "technical"
+    },
+    "actual": "Passed",
+    "pass": true
+  },
+  {
+    "id": "MSWSG-WORD-0074",
+    "kind": "exception",
+    "text": "~~~\nPress Backtab.\n~~~",
+    "options": {
+      "team": true,
+      "audience": "technical"
+    },
+    "actual": "Not evaluated",
+    "pass": true
+  },
+  {
+    "id": "MSWSG-WORD-0075",
+    "kind": "flag",
+    "text": "Blank the cell.",
+    "options": {
+      "team": true,
+      "audience": "technical"
+    },
+    "actual": "Requires verification",
+    "pass": true
+  },
+  {
+    "id": "MSWSG-WORD-0075",
+    "kind": "accept",
+    "text": "Clear the cell.",
+    "options": {
+      "team": true,
+      "audience": "technical"
+    },
+    "actual": "Passed",
+    "pass": true
+  },
+  {
+    "id": "MSWSG-WORD-0075",
+    "kind": "exception",
+    "text": "~~~\nBlank the cell.\n~~~",
+    "options": {
+      "team": true,
+      "audience": "technical"
+    },
+    "actual": "Not evaluated",
+    "pass": true
+  },
+  {
+    "id": "MSWSG-WORD-0076",
+    "kind": "flag",
+    "text": "bug fix",
+    "options": {
+      "team": true,
+      "audience": "technical"
+    },
+    "actual": "Requires verification",
+    "pass": true
+  },
+  {
+    "id": "MSWSG-WORD-0076",
+    "kind": "accept",
+    "text": "software update",
+    "options": {
+      "team": true,
+      "audience": "technical"
+    },
+    "actual": "Passed",
+    "pass": true
+  },
+  {
+    "id": "MSWSG-WORD-0076",
+    "kind": "exception",
+    "text": "Release notes for bug fix 102.",
+    "options": {
+      "team": true,
+      "audience": "technical"
+    },
+    "actual": "Passed",
+    "pass": true
+  },
+  {
+    "id": "MSWSG-WORD-0077",
+    "kind": "flag",
+    "text": "Calendar the meeting.",
+    "options": {
+      "team": true,
+      "audience": "technical"
+    },
+    "actual": "Requires verification",
+    "pass": true
+  },
+  {
+    "id": "MSWSG-WORD-0077",
+    "kind": "accept",
+    "text": "Schedule the meeting.",
+    "options": {
+      "team": true,
+      "audience": "technical"
+    },
+    "actual": "Passed",
+    "pass": true
+  },
+  {
+    "id": "MSWSG-WORD-0077",
+    "kind": "exception",
+    "text": "Open the calendar.",
+    "options": {
+      "team": true,
+      "audience": "technical"
+    },
+    "actual": "Passed",
+    "pass": true
+  },
+  {
+    "id": "MSWSG-WORD-0078",
+    "kind": "flag",
+    "text": "child folder",
+    "options": {
+      "team": true,
+      "audience": "technical"
+    },
+    "actual": "Requires verification",
+    "pass": true
+  },
+  {
+    "id": "MSWSG-WORD-0078",
+    "kind": "accept",
+    "text": "subfolder",
+    "options": {
+      "team": true,
+      "audience": "technical"
+    },
+    "actual": "Passed",
+    "pass": true
+  },
+  {
+    "id": "MSWSG-WORD-0078",
+    "kind": "exception",
+    "text": "~~~\nchild folder\n~~~",
+    "options": {
+      "team": true,
+      "audience": "technical"
+    },
+    "actual": "Not evaluated",
+    "pass": true
+  },
+  {
+    "id": "MSWSG-WORD-0079",
+    "kind": "flag",
+    "text": "data record",
+    "options": {
+      "team": true,
+      "audience": "technical"
+    },
+    "actual": "Requires verification",
+    "pass": true
+  },
+  {
+    "id": "MSWSG-WORD-0079",
+    "kind": "accept",
+    "text": "record",
+    "options": {
+      "team": true,
+      "audience": "technical"
+    },
+    "actual": "Passed",
+    "pass": true
+  },
+  {
+    "id": "MSWSG-WORD-0079",
+    "kind": "exception",
+    "text": "~~~\ndata record\n~~~",
+    "options": {
+      "team": true,
+      "audience": "technical"
+    },
+    "actual": "Not evaluated",
+    "pass": true
+  },
+  {
+    "id": "MSWSG-WORD-0080",
+    "kind": "flag",
+    "text": "display adapter",
+    "options": {
+      "team": true,
+      "audience": "technical"
+    },
+    "actual": "Requires verification",
+    "pass": true
+  },
+  {
+    "id": "MSWSG-WORD-0080",
+    "kind": "accept",
+    "text": "video card",
+    "options": {
+      "team": true,
+      "audience": "technical"
+    },
+    "actual": "Passed",
+    "pass": true
+  },
+  {
+    "id": "MSWSG-WORD-0080",
+    "kind": "exception",
+    "text": "~~~\ndisplay adapter\n~~~",
+    "options": {
+      "team": true,
+      "audience": "technical"
+    },
+    "actual": "Not evaluated",
+    "pass": true
+  },
+  {
+    "id": "MSWSG-WORD-0081",
+    "kind": "flag",
+    "text": "display driver",
+    "options": {
+      "team": true,
+      "audience": "technical"
+    },
+    "actual": "Requires verification",
+    "pass": true
+  },
+  {
+    "id": "MSWSG-WORD-0081",
+    "kind": "accept",
+    "text": "video driver",
+    "options": {
+      "team": true,
+      "audience": "technical"
+    },
+    "actual": "Passed",
+    "pass": true
+  },
+  {
+    "id": "MSWSG-WORD-0081",
+    "kind": "exception",
+    "text": "~~~\ndisplay driver\n~~~",
+    "options": {
+      "team": true,
+      "audience": "technical"
+    },
+    "actual": "Not evaluated",
+    "pass": true
+  },
+  {
+    "id": "MSWSG-WORD-0082",
+    "kind": "flag",
+    "text": "e-form",
+    "options": {
+      "team": true,
+      "audience": "technical"
+    },
+    "actual": "Requires verification",
+    "pass": true
+  },
+  {
+    "id": "MSWSG-WORD-0082",
+    "kind": "accept",
+    "text": "form",
+    "options": {
+      "team": true,
+      "audience": "technical"
+    },
+    "actual": "Passed",
+    "pass": true
+  },
+  {
+    "id": "MSWSG-WORD-0082",
+    "kind": "exception",
+    "text": "~~~\ne-form\n~~~",
+    "options": {
+      "team": true,
+      "audience": "technical"
+    },
+    "actual": "Not evaluated",
+    "pass": true
+  },
+  {
+    "id": "MSWSG-WORD-0083",
+    "kind": "flag",
+    "text": "either/or",
+    "options": {
+      "team": true,
+      "audience": "technical"
+    },
+    "actual": "Requires verification",
+    "pass": true
+  },
+  {
+    "id": "MSWSG-WORD-0083",
+    "kind": "accept",
+    "text": "either retry or cancel",
+    "options": {
+      "team": true,
+      "audience": "technical"
+    },
+    "actual": "Passed",
+    "pass": true
+  },
+  {
+    "id": "MSWSG-WORD-0083",
+    "kind": "exception",
+    "text": "Either retry or cancel.",
+    "options": {
+      "team": true,
+      "audience": "technical"
+    },
+    "actual": "Passed",
+    "pass": true
+  },
+  {
+    "id": "MSWSG-WORD-0084",
+    "kind": "flag",
+    "text": "Lee et al.",
+    "options": {
+      "team": true,
+      "audience": "technical"
+    },
+    "actual": "Requires verification",
+    "pass": true
+  },
+  {
+    "id": "MSWSG-WORD-0084",
+    "kind": "accept",
+    "text": "Lee and others",
+    "options": {
+      "team": true,
+      "audience": "technical"
+    },
+    "actual": "Passed",
+    "pass": true
+  },
+  {
+    "id": "MSWSG-WORD-0084",
+    "kind": "exception",
+    "text": "Lee et al. (2024)",
+    "options": {
+      "team": true,
+      "audience": "technical"
+    },
+    "actual": "Passed",
+    "pass": true
+  },
+  {
+    "id": "MSWSG-WORD-0085",
+    "kind": "flag",
+    "text": "Far East",
+    "options": {
+      "team": true,
+      "audience": "technical"
+    },
+    "actual": "Requires verification",
+    "pass": true
+  },
+  {
+    "id": "MSWSG-WORD-0085",
+    "kind": "accept",
+    "text": "East Asia",
+    "options": {
+      "team": true,
+      "audience": "technical"
+    },
+    "actual": "Passed",
+    "pass": true
+  },
+  {
+    "id": "MSWSG-WORD-0085",
+    "kind": "exception",
+    "text": "The **Far East** region ID",
+    "options": {
+      "team": true,
+      "audience": "technical"
+    },
+    "actual": "Passed",
+    "pass": true
+  },
+  {
+    "id": "MSWSG-WORD-0086",
+    "kind": "flag",
+    "text": "Finalize setup.",
+    "options": {
+      "team": true,
+      "audience": "technical"
+    },
+    "actual": "Requires verification",
+    "pass": true
+  },
+  {
+    "id": "MSWSG-WORD-0086",
+    "kind": "accept",
+    "text": "Complete setup.",
+    "options": {
+      "team": true,
+      "audience": "technical"
+    },
+    "actual": "Passed",
+    "pass": true
+  },
+  {
+    "id": "MSWSG-WORD-0086",
+    "kind": "exception",
+    "text": "~~~\nFinalize setup.\n~~~",
+    "options": {
+      "team": true,
+      "audience": "technical"
+    },
+    "actual": "Not evaluated",
+    "pass": true
+  },
+  {
+    "id": "MSWSG-WORD-0087",
+    "kind": "flag",
+    "text": "graphics adapter",
+    "options": {
+      "team": true,
+      "audience": "technical"
+    },
+    "actual": "Requires verification",
+    "pass": true
+  },
+  {
+    "id": "MSWSG-WORD-0087",
+    "kind": "accept",
+    "text": "video card",
+    "options": {
+      "team": true,
+      "audience": "technical"
+    },
+    "actual": "Passed",
+    "pass": true
+  },
+  {
+    "id": "MSWSG-WORD-0087",
+    "kind": "exception",
+    "text": "~~~\ngraphics adapter\n~~~",
+    "options": {
+      "team": true,
+      "audience": "technical"
+    },
+    "actual": "Not evaluated",
+    "pass": true
+  },
+  {
+    "id": "MSWSG-WORD-0088",
+    "kind": "flag",
+    "text": "Hint",
+    "options": {
+      "team": true,
+      "audience": "technical"
+    },
+    "actual": "Requires verification",
+    "pass": true
+  },
+  {
+    "id": "MSWSG-WORD-0088",
+    "kind": "accept",
+    "text": "Tip",
+    "options": {
+      "team": true,
+      "audience": "technical"
+    },
+    "actual": "Passed",
+    "pass": true
+  },
+  {
+    "id": "MSWSG-WORD-0088",
+    "kind": "exception",
+    "text": "Show a hint.",
+    "options": {
+      "team": true,
+      "audience": "technical"
+    },
+    "actual": "Passed",
+    "pass": true
+  },
+  {
+    "id": "MSWSG-WORD-0089",
+    "kind": "flag",
+    "text": "Iconize the window.",
+    "options": {
+      "team": true,
+      "audience": "technical"
+    },
+    "actual": "Requires verification",
+    "pass": true
+  },
+  {
+    "id": "MSWSG-WORD-0089",
+    "kind": "accept",
+    "text": "Minimize the window.",
+    "options": {
+      "team": true,
+      "audience": "technical"
+    },
+    "actual": "Passed",
+    "pass": true
+  },
+  {
+    "id": "MSWSG-WORD-0089",
+    "kind": "exception",
+    "text": "~~~\nIconize the window.\n~~~",
+    "options": {
+      "team": true,
+      "audience": "technical"
+    },
+    "actual": "Not evaluated",
+    "pass": true
+  },
+  {
+    "id": "MSWSG-WORD-0090",
+    "kind": "flag",
+    "text": "i.e.",
+    "options": {
+      "team": true,
+      "audience": "technical"
+    },
+    "actual": "Requires verification",
+    "pass": true
+  },
+  {
+    "id": "MSWSG-WORD-0090",
+    "kind": "accept",
+    "text": "that is",
+    "options": {
+      "team": true,
+      "audience": "technical"
+    },
+    "actual": "Passed",
+    "pass": true
+  },
+  {
+    "id": "MSWSG-WORD-0090",
+    "kind": "exception",
+    "text": "~~~\ni.e.\n~~~",
+    "options": {
+      "team": true,
+      "audience": "technical"
+    },
+    "actual": "Not evaluated",
+    "pass": true
+  },
+  {
+    "id": "MSWSG-WORD-0091",
+    "kind": "flag",
+    "text": "an insecure connection",
+    "options": {
+      "team": true,
+      "audience": "technical"
+    },
+    "actual": "Requires verification",
+    "pass": true
+  },
+  {
+    "id": "MSWSG-WORD-0091",
+    "kind": "accept",
+    "text": "a connection that is not secure",
+    "options": {
+      "team": true,
+      "audience": "technical"
+    },
+    "actual": "Passed",
+    "pass": true
+  },
+  {
+    "id": "MSWSG-WORD-0091",
+    "kind": "exception",
+    "text": "The developer feels insecure.",
+    "options": {
+      "team": true,
+      "audience": "technical"
+    },
+    "actual": "Passed",
+    "pass": true
+  },
+  {
+    "id": "MSWSG-WORD-0092",
+    "kind": "flag",
+    "text": "Microsoft product line",
+    "options": {
+      "team": true,
+      "audience": "technical"
+    },
+    "actual": "Requires verification",
+    "pass": true
+  },
+  {
+    "id": "MSWSG-WORD-0092",
+    "kind": "accept",
+    "text": "Microsoft product family",
+    "options": {
+      "team": true,
+      "audience": "technical"
+    },
+    "actual": "Passed",
+    "pass": true
+  },
+  {
+    "id": "MSWSG-WORD-0092",
+    "kind": "exception",
+    "text": "Microsoft product family",
+    "options": {
+      "team": true,
+      "audience": "technical"
+    },
+    "actual": "Passed",
+    "pass": true
+  },
+  {
+    "id": "MSWSG-WORD-0093",
+    "kind": "flag",
+    "text": "member function",
+    "options": {
+      "team": true,
+      "audience": "technical"
+    },
+    "actual": "Requires verification",
+    "pass": true
+  },
+  {
+    "id": "MSWSG-WORD-0093",
+    "kind": "accept",
+    "text": "method",
+    "options": {
+      "team": true,
+      "audience": "technical"
+    },
+    "actual": "Passed",
+    "pass": true
+  },
+  {
+    "id": "MSWSG-WORD-0093",
+    "kind": "exception",
+    "text": "Use the `member function` identifier.",
+    "options": {
+      "team": true,
+      "audience": "technical"
+    },
+    "actual": "Passed",
+    "pass": true
+  },
+  {
+    "id": "MSWSG-WORD-0094",
+    "kind": "flag",
+    "text": "This obsoletes the API.",
+    "options": {
+      "team": true,
+      "audience": "technical"
+    },
+    "actual": "Requires verification",
+    "pass": true
+  },
+  {
+    "id": "MSWSG-WORD-0094",
+    "kind": "accept",
+    "text": "This makes the API obsolete.",
+    "options": {
+      "team": true,
+      "audience": "technical"
+    },
+    "actual": "Passed",
+    "pass": true
+  },
+  {
+    "id": "MSWSG-WORD-0094",
+    "kind": "exception",
+    "text": "This feature is obsolete.",
+    "options": {
+      "team": true,
+      "audience": "technical"
+    },
+    "actual": "Passed",
+    "pass": true
+  },
+  {
+    "id": "MSWSG-WORD-0095",
+    "kind": "flag",
+    "text": "Prop the changes.",
+    "options": {
+      "team": true,
+      "audience": "technical"
+    },
+    "actual": "Requires verification",
+    "pass": true
+  },
+  {
+    "id": "MSWSG-WORD-0095",
+    "kind": "accept",
+    "text": "Propagate the changes.",
+    "options": {
+      "team": true,
+      "audience": "technical"
+    },
+    "actual": "Passed",
+    "pass": true
+  },
+  {
+    "id": "MSWSG-WORD-0095",
+    "kind": "exception",
+    "text": "The prop is optional.",
+    "options": {
+      "team": true,
+      "audience": "technical"
+    },
+    "actual": "Passed",
+    "pass": true
+  },
+  {
+    "id": "MSWSG-WORD-0096",
+    "kind": "flag",
+    "text": "property page",
+    "options": {
+      "team": true,
+      "audience": "general"
+    },
+    "actual": "Requires verification",
+    "pass": true
+  },
+  {
+    "id": "MSWSG-WORD-0096",
+    "kind": "accept",
+    "text": "tab",
+    "options": {
+      "team": true,
+      "audience": "general"
+    },
+    "actual": "Passed",
+    "pass": true
+  },
+  {
+    "id": "MSWSG-WORD-0096",
+    "kind": "exception",
+    "text": "property page",
+    "options": {
+      "audience": "technical"
+    },
+    "actual": "Not applicable",
+    "pass": true
+  },
+  {
+    "id": "MSWSG-WORD-0097",
+    "kind": "flag",
+    "text": "Roman font",
+    "options": {
+      "team": true,
+      "audience": "technical"
+    },
+    "actual": "Requires verification",
+    "pass": true
+  },
+  {
+    "id": "MSWSG-WORD-0097",
+    "kind": "accept",
+    "text": "regular font",
+    "options": {
+      "team": true,
+      "audience": "technical"
+    },
+    "actual": "Passed",
+    "pass": true
+  },
+  {
+    "id": "MSWSG-WORD-0097",
+    "kind": "exception",
+    "text": "Times New Roman",
+    "options": {
+      "team": true,
+      "audience": "technical"
+    },
+    "actual": "Passed",
+    "pass": true
+  },
+  {
+    "id": "MSWSG-WORD-0098",
+    "kind": "flag",
+    "text": "soft copy",
+    "options": {
+      "team": true,
+      "audience": "technical"
+    },
+    "actual": "Requires verification",
+    "pass": true
+  },
+  {
+    "id": "MSWSG-WORD-0098",
+    "kind": "accept",
+    "text": "electronic document",
+    "options": {
+      "team": true,
+      "audience": "technical"
+    },
+    "actual": "Passed",
+    "pass": true
+  },
+  {
+    "id": "MSWSG-WORD-0098",
+    "kind": "exception",
+    "text": "~~~\nsoft copy\n~~~",
+    "options": {
+      "team": true,
+      "audience": "technical"
+    },
+    "actual": "Not evaluated",
+    "pass": true
+  },
+  {
+    "id": "MSWSG-WORD-0099",
+    "kind": "flag",
+    "text": "Subclass the type.",
+    "options": {
+      "team": true,
+      "audience": "technical"
+    },
+    "actual": "Requires verification",
+    "pass": true
+  },
+  {
+    "id": "MSWSG-WORD-0099",
+    "kind": "accept",
+    "text": "Create a subclass of the type.",
+    "options": {
+      "team": true,
+      "audience": "technical"
+    },
+    "actual": "Passed",
+    "pass": true
+  },
+  {
+    "id": "MSWSG-WORD-0099",
+    "kind": "exception",
+    "text": "Define a subclass.",
+    "options": {
+      "team": true,
+      "audience": "technical"
+    },
+    "actual": "Passed",
+    "pass": true
+  },
+  {
+    "id": "MSWSG-WORD-0100",
+    "kind": "flag",
+    "text": "Uncheck Notifications.",
+    "options": {
+      "team": true,
+      "audience": "technical"
+    },
+    "actual": "Requires verification",
+    "pass": true
+  },
+  {
+    "id": "MSWSG-WORD-0100",
+    "kind": "accept",
+    "text": "Clear Notifications.",
+    "options": {
+      "team": true,
+      "audience": "technical"
+    },
+    "actual": "Passed",
+    "pass": true
+  },
+  {
+    "id": "MSWSG-WORD-0100",
+    "kind": "exception",
+    "text": "~~~\nUncheck Notifications.\n~~~",
+    "options": {
+      "team": true,
+      "audience": "technical"
+    },
+    "actual": "Not evaluated",
+    "pass": true
+  },
+  {
+    "id": "MSWSG-WORD-0101",
+    "kind": "flag",
+    "text": "Unregister the device.",
+    "options": {
+      "team": true,
+      "audience": "general"
+    },
+    "actual": "Requires verification",
+    "pass": true
+  },
+  {
+    "id": "MSWSG-WORD-0101",
+    "kind": "accept",
+    "text": "Remove the device registration.",
+    "options": {
+      "team": true,
+      "audience": "general"
+    },
+    "actual": "Passed",
+    "pass": true
+  },
+  {
+    "id": "MSWSG-WORD-0101",
+    "kind": "exception",
+    "text": "Unregister the device.",
+    "options": {
+      "audience": "technical"
+    },
+    "actual": "Not applicable",
+    "pass": true
+  },
+  {
+    "id": "MSWSG-WORD-0102",
+    "kind": "flag",
+    "text": "Upsize the cluster.",
+    "options": {
+      "team": true,
+      "audience": "technical"
+    },
+    "actual": "Requires verification",
+    "pass": true
+  },
+  {
+    "id": "MSWSG-WORD-0102",
+    "kind": "accept",
+    "text": "Scale up the cluster.",
+    "options": {
+      "team": true,
+      "audience": "technical"
+    },
+    "actual": "Passed",
+    "pass": true
+  },
+  {
+    "id": "MSWSG-WORD-0102",
+    "kind": "exception",
+    "text": "~~~\nUpsize the cluster.\n~~~",
+    "options": {
+      "team": true,
+      "audience": "technical"
+    },
+    "actual": "Not evaluated",
+    "pass": true
+  },
+  {
+    "id": "MSWSG-WORD-0103",
+    "kind": "flag",
+    "text": "working memory",
+    "options": {
+      "team": true,
+      "audience": "technical"
+    },
+    "actual": "Requires verification",
+    "pass": true
+  },
+  {
+    "id": "MSWSG-WORD-0103",
+    "kind": "accept",
+    "text": "available memory",
+    "options": {
+      "team": true,
+      "audience": "technical"
+    },
+    "actual": "Passed",
+    "pass": true
+  },
+  {
+    "id": "MSWSG-WORD-0103",
+    "kind": "exception",
+    "text": "~~~\nworking memory\n~~~",
+    "options": {
+      "team": true,
+      "audience": "technical"
+    },
+    "actual": "Not evaluated",
+    "pass": true
+  },
+  {
+    "id": "MSWSG-WORD-0104",
+    "kind": "flag",
+    "text": "Domain Name Server (DNS)",
+    "options": {
+      "team": true,
+      "audience": "technical"
+    },
+    "actual": "Requires verification",
+    "pass": true
+  },
+  {
+    "id": "MSWSG-WORD-0104",
+    "kind": "accept",
+    "text": "Domain Name System (DNS)",
+    "options": {
+      "team": true,
+      "audience": "technical"
+    },
+    "actual": "Passed",
+    "pass": true
+  },
+  {
+    "id": "MSWSG-WORD-0104",
+    "kind": "exception",
+    "text": "~~~\nDomain Name Server (DNS)\n~~~",
+    "options": {
+      "team": true,
+      "audience": "technical"
+    },
+    "actual": "Not evaluated",
+    "pass": true
+  },
+  {
+    "id": "MSWSG-WORD-0105",
+    "kind": "flag",
+    "text": "Domain Name System feature",
+    "options": {
+      "team": true,
+      "audience": "technical"
+    },
+    "actual": "Requires verification",
+    "pass": true
+  },
+  {
+    "id": "MSWSG-WORD-0105",
+    "kind": "accept",
+    "text": "DNS feature",
+    "options": {
+      "team": true,
+      "audience": "technical"
+    },
+    "actual": "Passed",
+    "pass": true
+  },
+  {
+    "id": "MSWSG-WORD-0105",
+    "kind": "exception",
+    "text": "Domain Name System (DNS)",
+    "options": {
+      "team": true,
+      "audience": "technical"
+    },
+    "actual": "Passed",
+    "pass": true
+  },
+  {
+    "id": "MSWSG-WORD-0106",
+    "kind": "flag",
+    "text": "Quit the app.",
+    "options": {
+      "team": true,
+      "audience": "technical"
+    },
+    "actual": "Requires verification",
+    "pass": true
+  },
+  {
+    "id": "MSWSG-WORD-0106",
+    "kind": "accept",
+    "text": "Close the app.",
+    "options": {
+      "team": true,
+      "audience": "technical"
+    },
+    "actual": "Passed",
+    "pass": true
+  },
+  {
+    "id": "MSWSG-WORD-0106",
+    "kind": "exception",
+    "text": "~~~\nQuit the app.\n~~~",
+    "options": {
+      "team": true,
+      "audience": "technical"
+    },
+    "actual": "Not evaluated",
+    "pass": true
+  },
+  {
+    "id": "MSWSG-WORD-0107",
+    "kind": "flag",
+    "text": "Quit the session.",
+    "options": {
+      "team": true,
+      "audience": "technical"
+    },
+    "actual": "Requires verification",
+    "pass": true
+  },
+  {
+    "id": "MSWSG-WORD-0107",
+    "kind": "accept",
+    "text": "Sign out.",
+    "options": {
+      "team": true,
+      "audience": "technical"
+    },
+    "actual": "Passed",
+    "pass": true
+  },
+  {
+    "id": "MSWSG-WORD-0107",
+    "kind": "exception",
+    "text": "~~~\nQuit the session.\n~~~",
+    "options": {
+      "team": true,
+      "audience": "technical"
+    },
+    "actual": "Not evaluated",
+    "pass": true
+  },
+  {
+    "id": "MSWSG-WORD-0108",
+    "kind": "flag",
+    "text": "Quit the connection.",
+    "options": {
+      "team": true,
+      "audience": "technical"
+    },
+    "actual": "Requires verification",
+    "pass": true
+  },
+  {
+    "id": "MSWSG-WORD-0108",
+    "kind": "accept",
+    "text": "End the connection.",
+    "options": {
+      "team": true,
+      "audience": "technical"
+    },
+    "actual": "Passed",
+    "pass": true
+  },
+  {
+    "id": "MSWSG-WORD-0108",
+    "kind": "exception",
+    "text": "~~~\nQuit the connection.\n~~~",
+    "options": {
+      "team": true,
+      "audience": "technical"
+    },
+    "actual": "Not evaluated",
+    "pass": true
+  },
+  {
+    "id": "MSWSG-WORD-0109",
+    "kind": "flag",
+    "text": "a Cloud service",
+    "options": {
+      "team": true,
+      "audience": "technical"
+    },
+    "actual": "Requires verification",
+    "pass": true
+  },
+  {
+    "id": "MSWSG-WORD-0109",
+    "kind": "accept",
+    "text": "a cloud service",
+    "options": {
+      "team": true,
+      "audience": "technical"
+    },
+    "actual": "Passed",
+    "pass": true
+  },
+  {
+    "id": "MSWSG-WORD-0109",
+    "kind": "exception",
+    "text": "Google Cloud services",
+    "options": {
+      "team": true,
+      "audience": "technical"
+    },
+    "actual": "Passed",
+    "pass": true
+  },
+  {
+    "id": "MSWSG-WORD-0110",
+    "kind": "flag",
+    "text": "cloud bursting configuration",
+    "options": {
+      "team": true,
+      "audience": "technical"
+    },
+    "actual": "Requires verification",
+    "pass": true
+  },
+  {
+    "id": "MSWSG-WORD-0110",
+    "kind": "accept",
+    "text": "cloud-bursting configuration",
+    "options": {
+      "team": true,
+      "audience": "technical"
+    },
+    "actual": "Passed",
+    "pass": true
+  },
+  {
+    "id": "MSWSG-WORD-0110",
+    "kind": "exception",
+    "text": "~~~\ncloud bursting configuration\n~~~",
+    "options": {
+      "team": true,
+      "audience": "technical"
+    },
+    "actual": "Not evaluated",
+    "pass": true
+  },
+  {
+    "id": "MSWSG-WORD-0111",
+    "kind": "flag",
+    "text": "cloud native app",
+    "options": {
+      "team": true,
+      "audience": "technical"
+    },
+    "actual": "Requires verification",
+    "pass": true
+  },
+  {
+    "id": "MSWSG-WORD-0111",
+    "kind": "accept",
+    "text": "cloud-native app",
+    "options": {
+      "team": true,
+      "audience": "technical"
+    },
+    "actual": "Passed",
+    "pass": true
+  },
+  {
+    "id": "MSWSG-WORD-0111",
+    "kind": "exception",
+    "text": "~~~\ncloud native app\n~~~",
+    "options": {
+      "team": true,
+      "audience": "technical"
+    },
+    "actual": "Not evaluated",
+    "pass": true
+  },
+  {
+    "id": "MSWSG-WORD-0112",
+    "kind": "flag",
+    "text": "cloud-born application",
+    "options": {
+      "team": true,
+      "audience": "technical"
+    },
+    "actual": "Requires verification",
+    "pass": true
+  },
+  {
+    "id": "MSWSG-WORD-0112",
+    "kind": "accept",
+    "text": "cloud-native application",
+    "options": {
+      "team": true,
+      "audience": "technical"
+    },
+    "actual": "Passed",
+    "pass": true
+  },
+  {
+    "id": "MSWSG-WORD-0112",
+    "kind": "exception",
+    "text": "~~~\ncloud-born application\n~~~",
+    "options": {
+      "team": true,
+      "audience": "technical"
+    },
+    "actual": "Not evaluated",
+    "pass": true
+  },
+  {
+    "id": "MSWSG-WORD-0113",
+    "kind": "flag",
+    "text": "CDN",
+    "options": {
+      "team": true,
+      "audience": "technical"
+    },
+    "actual": "Requires verification",
+    "pass": true
+  },
+  {
+    "id": "MSWSG-WORD-0113",
+    "kind": "accept",
+    "text": "content delivery network",
+    "options": {
+      "team": true,
+      "audience": "technical"
+    },
+    "actual": "Passed",
+    "pass": true
+  },
+  {
+    "id": "MSWSG-WORD-0113",
+    "kind": "exception",
+    "text": "Cloud CDN",
+    "options": {
+      "team": true,
+      "audience": "technical"
+    },
+    "actual": "Passed",
+    "pass": true
+  },
+  {
+    "id": "MSWSG-WORD-0114",
+    "kind": "flag",
+    "text": "cross tenant",
+    "options": {
+      "team": true,
+      "audience": "technical"
+    },
+    "actual": "Requires verification",
+    "pass": true
+  },
+  {
+    "id": "MSWSG-WORD-0114",
+    "kind": "accept",
+    "text": "cross-tenant",
+    "options": {
+      "team": true,
+      "audience": "technical"
+    },
+    "actual": "Passed",
+    "pass": true
+  },
+  {
+    "id": "MSWSG-WORD-0114",
+    "kind": "exception",
+    "text": "~~~\ncross tenant\n~~~",
+    "options": {
+      "team": true,
+      "audience": "technical"
+    },
+    "actual": "Not evaluated",
+    "pass": true
+  },
+  {
+    "id": "MSWSG-WORD-0115",
+    "kind": "flag",
+    "text": "Process data on the edge.",
+    "options": {},
+    "actual": "Requires verification",
+    "pass": true
+  },
+  {
+    "id": "MSWSG-WORD-0115",
+    "kind": "accept",
+    "text": "Process data at the edge.",
+    "options": {},
+    "actual": "Passed",
+    "pass": true
+  },
+  {
+    "id": "MSWSG-WORD-0115",
+    "kind": "exception",
+    "text": "Stand on the edge.",
+    "options": {},
+    "actual": "Passed",
+    "pass": true
+  },
+  {
+    "id": "MSWSG-WORD-0116",
+    "kind": "flag",
+    "text": "hoster",
+    "options": {
+      "team": true,
+      "audience": "technical"
+    },
+    "actual": "Requires verification",
+    "pass": true
+  },
+  {
+    "id": "MSWSG-WORD-0116",
+    "kind": "accept",
+    "text": "hosting provider",
+    "options": {
+      "team": true,
+      "audience": "technical"
+    },
+    "actual": "Passed",
+    "pass": true
+  },
+  {
+    "id": "MSWSG-WORD-0116",
+    "kind": "exception",
+    "text": "~~~\nhoster\n~~~",
+    "options": {
+      "team": true,
+      "audience": "technical"
+    },
+    "actual": "Not evaluated",
+    "pass": true
+  },
+  {
+    "id": "MSWSG-WORD-0117",
+    "kind": "flag",
+    "text": "multi-cloud",
+    "options": {
+      "team": true,
+      "audience": "technical"
+    },
+    "actual": "Requires verification",
+    "pass": true
+  },
+  {
+    "id": "MSWSG-WORD-0117",
+    "kind": "accept",
+    "text": "multicloud",
+    "options": {
+      "team": true,
+      "audience": "technical"
+    },
+    "actual": "Passed",
+    "pass": true
+  },
+  {
+    "id": "MSWSG-WORD-0117",
+    "kind": "exception",
+    "text": "~~~\nmulti-cloud\n~~~",
+    "options": {
+      "team": true,
+      "audience": "technical"
+    },
+    "actual": "Not evaluated",
+    "pass": true
+  },
+  {
+    "id": "MSWSG-WORD-0118",
+    "kind": "flag",
+    "text": "multi-tenant",
+    "options": {
+      "team": true,
+      "audience": "technical"
+    },
+    "actual": "Requires verification",
+    "pass": true
+  },
+  {
+    "id": "MSWSG-WORD-0118",
+    "kind": "accept",
+    "text": "multitenant",
+    "options": {
+      "team": true,
+      "audience": "technical"
+    },
+    "actual": "Passed",
+    "pass": true
+  },
+  {
+    "id": "MSWSG-WORD-0118",
+    "kind": "exception",
+    "text": "~~~\nmulti-tenant\n~~~",
+    "options": {
+      "team": true,
+      "audience": "technical"
+    },
+    "actual": "Not evaluated",
+    "pass": true
+  },
+  {
+    "id": "MSWSG-WORD-0119",
+    "kind": "flag",
+    "text": "on-premise",
+    "options": {
+      "team": true,
+      "audience": "technical"
+    },
+    "actual": "Requires verification",
+    "pass": true
+  },
+  {
+    "id": "MSWSG-WORD-0119",
+    "kind": "accept",
+    "text": "on-premises",
+    "options": {
+      "team": true,
+      "audience": "technical"
+    },
+    "actual": "Passed",
+    "pass": true
+  },
+  {
+    "id": "MSWSG-WORD-0119",
+    "kind": "exception",
+    "text": "~~~\non-premise\n~~~",
+    "options": {
+      "team": true,
+      "audience": "technical"
+    },
+    "actual": "Not evaluated",
+    "pass": true
+  },
+  {
+    "id": "MSWSG-WORD-0120",
+    "kind": "flag",
+    "text": "off-premise",
+    "options": {
+      "team": true,
+      "audience": "technical"
+    },
+    "actual": "Requires verification",
+    "pass": true
+  },
+  {
+    "id": "MSWSG-WORD-0120",
+    "kind": "accept",
+    "text": "off-premises",
+    "options": {
+      "team": true,
+      "audience": "technical"
+    },
+    "actual": "Passed",
+    "pass": true
+  },
+  {
+    "id": "MSWSG-WORD-0120",
+    "kind": "exception",
+    "text": "~~~\noff-premise\n~~~",
+    "options": {
+      "team": true,
+      "audience": "technical"
+    },
+    "actual": "Not evaluated",
+    "pass": true
+  },
+  {
+    "id": "MSWSG-WORD-0121",
+    "kind": "flag",
+    "text": "server-less",
+    "options": {
+      "team": true,
+      "audience": "technical"
+    },
+    "actual": "Requires verification",
+    "pass": true
+  },
+  {
+    "id": "MSWSG-WORD-0121",
+    "kind": "accept",
+    "text": "serverless",
+    "options": {
+      "team": true,
+      "audience": "technical"
+    },
+    "actual": "Passed",
+    "pass": true
+  },
+  {
+    "id": "MSWSG-WORD-0121",
+    "kind": "exception",
+    "text": "~~~\nserver-less\n~~~",
+    "options": {
+      "team": true,
+      "audience": "technical"
+    },
+    "actual": "Not evaluated",
+    "pass": true
+  },
+  {
+    "id": "MSWSG-WORD-0122",
+    "kind": "flag",
+    "text": "IAAS",
+    "options": {
+      "team": true,
+      "audience": "technical"
+    },
+    "actual": "Requires verification",
+    "pass": true
+  },
+  {
+    "id": "MSWSG-WORD-0122",
+    "kind": "accept",
+    "text": "IaaS",
+    "options": {
+      "team": true,
+      "audience": "technical"
+    },
+    "actual": "Passed",
+    "pass": true
+  },
+  {
+    "id": "MSWSG-WORD-0122",
+    "kind": "exception",
+    "text": "~~~\nIAAS\n~~~",
+    "options": {
+      "team": true,
+      "audience": "technical"
+    },
+    "actual": "Not evaluated",
+    "pass": true
+  },
+  {
+    "id": "MSWSG-WORD-0123",
+    "kind": "flag",
+    "text": "infrastructure-as-a-service model",
+    "options": {
+      "team": true,
+      "audience": "technical"
+    },
+    "actual": "Requires verification",
+    "pass": true
+  },
+  {
+    "id": "MSWSG-WORD-0123",
+    "kind": "accept",
+    "text": "infrastructure as a service model",
+    "options": {
+      "team": true,
+      "audience": "technical"
+    },
+    "actual": "Passed",
+    "pass": true
+  },
+  {
+    "id": "MSWSG-WORD-0123",
+    "kind": "exception",
+    "text": "~~~\ninfrastructure-as-a-service model\n~~~",
+    "options": {
+      "team": true,
+      "audience": "technical"
+    },
+    "actual": "Not evaluated",
+    "pass": true
+  },
+  {
+    "id": "MSWSG-WORD-0124",
+    "kind": "flag",
+    "text": "ITAAS",
+    "options": {
+      "team": true,
+      "audience": "technical"
+    },
+    "actual": "Requires verification",
+    "pass": true
+  },
+  {
+    "id": "MSWSG-WORD-0124",
+    "kind": "accept",
+    "text": "ITaaS",
+    "options": {
+      "team": true,
+      "audience": "technical"
+    },
+    "actual": "Passed",
+    "pass": true
+  },
+  {
+    "id": "MSWSG-WORD-0124",
+    "kind": "exception",
+    "text": "~~~\nITAAS\n~~~",
+    "options": {
+      "team": true,
+      "audience": "technical"
+    },
+    "actual": "Not evaluated",
+    "pass": true
+  },
+  {
+    "id": "MSWSG-WORD-0125",
+    "kind": "flag",
+    "text": "IT-as-a-service model",
+    "options": {
+      "team": true,
+      "audience": "technical"
+    },
+    "actual": "Requires verification",
+    "pass": true
+  },
+  {
+    "id": "MSWSG-WORD-0125",
+    "kind": "accept",
+    "text": "IT as a service model",
+    "options": {
+      "team": true,
+      "audience": "technical"
+    },
+    "actual": "Passed",
+    "pass": true
+  },
+  {
+    "id": "MSWSG-WORD-0125",
+    "kind": "exception",
+    "text": "~~~\nIT-as-a-service model\n~~~",
+    "options": {
+      "team": true,
+      "audience": "technical"
+    },
+    "actual": "Not evaluated",
+    "pass": true
+  },
+  {
+    "id": "MSWSG-WORD-0126",
+    "kind": "flag",
+    "text": "PAAS",
+    "options": {
+      "team": true,
+      "audience": "technical"
+    },
+    "actual": "Requires verification",
+    "pass": true
+  },
+  {
+    "id": "MSWSG-WORD-0126",
+    "kind": "accept",
+    "text": "PaaS",
+    "options": {
+      "team": true,
+      "audience": "technical"
+    },
+    "actual": "Passed",
+    "pass": true
+  },
+  {
+    "id": "MSWSG-WORD-0126",
+    "kind": "exception",
+    "text": "~~~\nPAAS\n~~~",
+    "options": {
+      "team": true,
+      "audience": "technical"
+    },
+    "actual": "Not evaluated",
+    "pass": true
+  },
+  {
+    "id": "MSWSG-WORD-0127",
+    "kind": "flag",
+    "text": "platform-as-a-service model",
+    "options": {
+      "team": true,
+      "audience": "technical"
+    },
+    "actual": "Requires verification",
+    "pass": true
+  },
+  {
+    "id": "MSWSG-WORD-0127",
+    "kind": "accept",
+    "text": "platform as a service model",
+    "options": {
+      "team": true,
+      "audience": "technical"
+    },
+    "actual": "Passed",
+    "pass": true
+  },
+  {
+    "id": "MSWSG-WORD-0127",
+    "kind": "exception",
+    "text": "~~~\nplatform-as-a-service model\n~~~",
+    "options": {
+      "team": true,
+      "audience": "technical"
+    },
+    "actual": "Not evaluated",
+    "pass": true
+  },
+  {
+    "id": "MSWSG-WORD-0128",
+    "kind": "flag",
+    "text": "SAAS",
+    "options": {
+      "team": true,
+      "audience": "technical"
+    },
+    "actual": "Requires verification",
+    "pass": true
+  },
+  {
+    "id": "MSWSG-WORD-0128",
+    "kind": "accept",
+    "text": "SaaS",
+    "options": {
+      "team": true,
+      "audience": "technical"
+    },
+    "actual": "Passed",
+    "pass": true
+  },
+  {
+    "id": "MSWSG-WORD-0128",
+    "kind": "exception",
+    "text": "~~~\nSAAS\n~~~",
+    "options": {
+      "team": true,
+      "audience": "technical"
+    },
+    "actual": "Not evaluated",
+    "pass": true
+  },
+  {
+    "id": "MSWSG-WORD-0129",
+    "kind": "flag",
+    "text": "software-as-a-service model",
+    "options": {
+      "team": true,
+      "audience": "technical"
+    },
+    "actual": "Requires verification",
+    "pass": true
+  },
+  {
+    "id": "MSWSG-WORD-0129",
+    "kind": "accept",
+    "text": "software as a service model",
+    "options": {
+      "team": true,
+      "audience": "technical"
+    },
+    "actual": "Passed",
+    "pass": true
+  },
+  {
+    "id": "MSWSG-WORD-0129",
+    "kind": "exception",
+    "text": "~~~\nsoftware-as-a-service model\n~~~",
+    "options": {
+      "team": true,
+      "audience": "technical"
+    },
+    "actual": "Not evaluated",
+    "pass": true
+  },
+  {
+    "id": "MSWSG-WORD-0130",
+    "kind": "flag",
+    "text": "ebook",
+    "options": {
+      "team": true,
+      "audience": "technical"
+    },
+    "actual": "Requires verification",
+    "pass": true
+  },
+  {
+    "id": "MSWSG-WORD-0130",
+    "kind": "accept",
+    "text": "e-book",
+    "options": {
+      "team": true,
+      "audience": "technical"
+    },
+    "actual": "Passed",
+    "pass": true
+  },
+  {
+    "id": "MSWSG-WORD-0130",
+    "kind": "exception",
+    "text": "~~~\nebook\n~~~",
+    "options": {
+      "team": true,
+      "audience": "technical"
+    },
+    "actual": "Not evaluated",
+    "pass": true
+  },
+  {
+    "id": "MSWSG-WORD-0131",
+    "kind": "flag",
+    "text": "off-line",
+    "options": {
+      "team": true,
+      "audience": "technical"
+    },
+    "actual": "Requires verification",
+    "pass": true
+  },
+  {
+    "id": "MSWSG-WORD-0131",
+    "kind": "accept",
+    "text": "offline",
+    "options": {
+      "team": true,
+      "audience": "technical"
+    },
+    "actual": "Passed",
+    "pass": true
+  },
+  {
+    "id": "MSWSG-WORD-0131",
+    "kind": "exception",
+    "text": "~~~\noff-line\n~~~",
+    "options": {
+      "team": true,
+      "audience": "technical"
+    },
+    "actual": "Not evaluated",
+    "pass": true
+  },
+  {
+    "id": "MSWSG-WORD-0132",
+    "kind": "flag",
+    "text": "on-line",
+    "options": {
+      "team": true,
+      "audience": "technical"
+    },
+    "actual": "Requires verification",
+    "pass": true
+  },
+  {
+    "id": "MSWSG-WORD-0132",
+    "kind": "accept",
+    "text": "online",
+    "options": {
+      "team": true,
+      "audience": "technical"
+    },
+    "actual": "Passed",
+    "pass": true
+  },
+  {
+    "id": "MSWSG-WORD-0132",
+    "kind": "exception",
+    "text": "~~~\non-line\n~~~",
+    "options": {
+      "team": true,
+      "audience": "technical"
+    },
+    "actual": "Not evaluated",
+    "pass": true
+  },
+  {
+    "id": "MSWSG-WORD-0133",
+    "kind": "flag",
+    "text": "read only",
+    "options": {
+      "team": true,
+      "audience": "technical"
+    },
+    "actual": "Requires verification",
+    "pass": true
+  },
+  {
+    "id": "MSWSG-WORD-0133",
+    "kind": "accept",
+    "text": "read-only",
+    "options": {
+      "team": true,
+      "audience": "technical"
+    },
+    "actual": "Passed",
+    "pass": true
+  },
+  {
+    "id": "MSWSG-WORD-0133",
+    "kind": "exception",
+    "text": "~~~\nread only\n~~~",
+    "options": {
+      "team": true,
+      "audience": "technical"
+    },
+    "actual": "Not evaluated",
+    "pass": true
+  },
+  {
+    "id": "MSWSG-WORD-0134",
+    "kind": "flag",
+    "text": "read-write",
+    "options": {
+      "team": true,
+      "audience": "technical"
+    },
+    "actual": "Requires verification",
+    "pass": true
+  },
+  {
+    "id": "MSWSG-WORD-0134",
+    "kind": "accept",
+    "text": "read/write",
+    "options": {
+      "team": true,
+      "audience": "technical"
+    },
+    "actual": "Passed",
+    "pass": true
+  },
+  {
+    "id": "MSWSG-WORD-0134",
+    "kind": "exception",
+    "text": "~~~\nread-write\n~~~",
+    "options": {
+      "team": true,
+      "audience": "technical"
+    },
+    "actual": "Not evaluated",
+    "pass": true
+  },
+  {
+    "id": "MSWSG-WORD-0135",
+    "kind": "flag",
+    "text": "write only",
+    "options": {
+      "team": true,
+      "audience": "technical"
+    },
+    "actual": "Requires verification",
+    "pass": true
+  },
+  {
+    "id": "MSWSG-WORD-0135",
+    "kind": "accept",
+    "text": "write-only",
+    "options": {
+      "team": true,
+      "audience": "technical"
+    },
+    "actual": "Passed",
+    "pass": true
+  },
+  {
+    "id": "MSWSG-WORD-0135",
+    "kind": "exception",
+    "text": "~~~\nwrite only\n~~~",
+    "options": {
+      "team": true,
+      "audience": "technical"
+    },
+    "actual": "Not evaluated",
+    "pass": true
+  },
+  {
+    "id": "MSWSG-WORD-0136",
+    "kind": "flag",
+    "text": "World Wide Web",
+    "options": {
+      "team": true,
+      "audience": "technical"
+    },
+    "actual": "Requires verification",
+    "pass": true
+  },
+  {
+    "id": "MSWSG-WORD-0136",
+    "kind": "accept",
+    "text": "web",
+    "options": {
+      "team": true,
+      "audience": "technical"
+    },
+    "actual": "Passed",
+    "pass": true
+  },
+  {
+    "id": "MSWSG-WORD-0136",
+    "kind": "exception",
+    "text": "~~~\nWorld Wide Web\n~~~",
+    "options": {
+      "team": true,
+      "audience": "technical"
+    },
+    "actual": "Not evaluated",
+    "pass": true
+  },
+  {
+    "id": "MSWSG-WORD-0137",
+    "kind": "flag",
+    "text": "synch",
+    "options": {
+      "team": true,
+      "audience": "technical"
+    },
+    "actual": "Requires verification",
+    "pass": true
+  },
+  {
+    "id": "MSWSG-WORD-0137",
+    "kind": "accept",
+    "text": "sync",
+    "options": {
+      "team": true,
+      "audience": "technical"
+    },
+    "actual": "Passed",
+    "pass": true
+  },
+  {
+    "id": "MSWSG-WORD-0137",
+    "kind": "exception",
+    "text": "~~~\nsynch\n~~~",
+    "options": {
+      "team": true,
+      "audience": "technical"
+    },
+    "actual": "Not evaluated",
+    "pass": true
+  },
+  {
+    "id": "MSWSG-WORD-0138",
+    "kind": "flag",
+    "text": "synchs",
+    "options": {
+      "team": true,
+      "audience": "technical"
+    },
+    "actual": "Requires verification",
+    "pass": true
+  },
+  {
+    "id": "MSWSG-WORD-0138",
+    "kind": "accept",
+    "text": "syncs",
+    "options": {
+      "team": true,
+      "audience": "technical"
+    },
+    "actual": "Passed",
+    "pass": true
+  },
+  {
+    "id": "MSWSG-WORD-0138",
+    "kind": "exception",
+    "text": "~~~\nsynchs\n~~~",
+    "options": {
+      "team": true,
+      "audience": "technical"
+    },
+    "actual": "Not evaluated",
+    "pass": true
+  },
+  {
+    "id": "MSWSG-WORD-0139",
+    "kind": "flag",
+    "text": "synched",
+    "options": {
+      "team": true,
+      "audience": "technical"
+    },
+    "actual": "Requires verification",
+    "pass": true
+  },
+  {
+    "id": "MSWSG-WORD-0139",
+    "kind": "accept",
+    "text": "synced",
+    "options": {
+      "team": true,
+      "audience": "technical"
+    },
+    "actual": "Passed",
+    "pass": true
+  },
+  {
+    "id": "MSWSG-WORD-0139",
+    "kind": "exception",
+    "text": "~~~\nsynched\n~~~",
+    "options": {
+      "team": true,
+      "audience": "technical"
+    },
+    "actual": "Not evaluated",
+    "pass": true
+  },
+  {
+    "id": "MSWSG-WORD-0140",
+    "kind": "flag",
+    "text": "synching",
+    "options": {
+      "team": true,
+      "audience": "technical"
+    },
+    "actual": "Requires verification",
+    "pass": true
+  },
+  {
+    "id": "MSWSG-WORD-0140",
+    "kind": "accept",
+    "text": "syncing",
+    "options": {
+      "team": true,
+      "audience": "technical"
+    },
+    "actual": "Passed",
+    "pass": true
+  },
+  {
+    "id": "MSWSG-WORD-0140",
+    "kind": "exception",
+    "text": "~~~\nsynching\n~~~",
+    "options": {
+      "team": true,
+      "audience": "technical"
+    },
+    "actual": "Not evaluated",
+    "pass": true
+  },
+  {
+    "id": "MSWSG-WORD-0141",
+    "kind": "flag",
+    "text": "web page",
+    "options": {
+      "team": true,
+      "audience": "technical"
+    },
+    "actual": "Requires verification",
+    "pass": true
+  },
+  {
+    "id": "MSWSG-WORD-0141",
+    "kind": "accept",
+    "text": "webpage",
+    "options": {
+      "team": true,
+      "audience": "technical"
+    },
+    "actual": "Passed",
+    "pass": true
+  },
+  {
+    "id": "MSWSG-WORD-0141",
+    "kind": "exception",
+    "text": "~~~\nweb page\n~~~",
+    "options": {
+      "team": true,
+      "audience": "technical"
+    },
+    "actual": "Not evaluated",
+    "pass": true
+  },
+  {
+    "id": "MSWSG-WORD-0142",
+    "kind": "flag",
+    "text": "web site",
+    "options": {
+      "team": true,
+      "audience": "technical"
+    },
+    "actual": "Requires verification",
+    "pass": true
+  },
+  {
+    "id": "MSWSG-WORD-0142",
+    "kind": "accept",
+    "text": "website",
+    "options": {
+      "team": true,
+      "audience": "technical"
+    },
+    "actual": "Passed",
+    "pass": true
+  },
+  {
+    "id": "MSWSG-WORD-0142",
+    "kind": "exception",
+    "text": "~~~\nweb site\n~~~",
+    "options": {
+      "team": true,
+      "audience": "technical"
+    },
+    "actual": "Not evaluated",
+    "pass": true
+  },
+  {
+    "id": "MSWSG-WORD-0143",
+    "kind": "flag",
+    "text": "web cam",
+    "options": {
+      "team": true,
+      "audience": "technical"
+    },
+    "actual": "Requires verification",
+    "pass": true
+  },
+  {
+    "id": "MSWSG-WORD-0143",
+    "kind": "accept",
+    "text": "webcam",
+    "options": {
+      "team": true,
+      "audience": "technical"
+    },
+    "actual": "Passed",
+    "pass": true
+  },
+  {
+    "id": "MSWSG-WORD-0143",
+    "kind": "exception",
+    "text": "~~~\nweb cam\n~~~",
+    "options": {
+      "team": true,
+      "audience": "technical"
+    },
+    "actual": "Not evaluated",
+    "pass": true
+  },
+  {
+    "id": "MSWSG-WORD-0144",
+    "kind": "flag",
+    "text": "web cast",
+    "options": {
+      "team": true,
+      "audience": "technical"
+    },
+    "actual": "Requires verification",
+    "pass": true
+  },
+  {
+    "id": "MSWSG-WORD-0144",
+    "kind": "accept",
+    "text": "webcast",
+    "options": {
+      "team": true,
+      "audience": "technical"
+    },
+    "actual": "Passed",
+    "pass": true
+  },
+  {
+    "id": "MSWSG-WORD-0144",
+    "kind": "exception",
+    "text": "~~~\nweb cast\n~~~",
+    "options": {
+      "team": true,
+      "audience": "technical"
+    },
+    "actual": "Not evaluated",
+    "pass": true
+  },
+  {
+    "id": "MSWSG-WORD-0145",
+    "kind": "flag",
+    "text": "web master",
+    "options": {
+      "team": true,
+      "audience": "technical"
+    },
+    "actual": "Requires verification",
+    "pass": true
+  },
+  {
+    "id": "MSWSG-WORD-0145",
+    "kind": "accept",
+    "text": "webmaster",
+    "options": {
+      "team": true,
+      "audience": "technical"
+    },
+    "actual": "Passed",
+    "pass": true
+  },
+  {
+    "id": "MSWSG-WORD-0145",
+    "kind": "exception",
+    "text": "~~~\nweb master\n~~~",
+    "options": {
+      "team": true,
+      "audience": "technical"
+    },
+    "actual": "Not evaluated",
+    "pass": true
+  },
+  {
+    "id": "MSWSG-WORD-0146",
+    "kind": "flag",
+    "text": "web zine",
+    "options": {
+      "team": true,
+      "audience": "technical"
+    },
+    "actual": "Requires verification",
+    "pass": true
+  },
+  {
+    "id": "MSWSG-WORD-0146",
+    "kind": "accept",
+    "text": "webzine",
+    "options": {
+      "team": true,
+      "audience": "technical"
+    },
+    "actual": "Passed",
+    "pass": true
+  },
+  {
+    "id": "MSWSG-WORD-0146",
+    "kind": "exception",
+    "text": "~~~\nweb zine\n~~~",
+    "options": {
+      "team": true,
+      "audience": "technical"
+    },
+    "actual": "Not evaluated",
+    "pass": true
+  },
+  {
+    "id": "MSWSG-WORD-0147",
+    "kind": "flag",
+    "text": "web centric",
+    "options": {
+      "team": true,
+      "audience": "technical"
+    },
+    "actual": "Requires verification",
+    "pass": true
+  },
+  {
+    "id": "MSWSG-WORD-0147",
+    "kind": "accept",
+    "text": "web-centric",
+    "options": {
+      "team": true,
+      "audience": "technical"
+    },
+    "actual": "Passed",
+    "pass": true
+  },
+  {
+    "id": "MSWSG-WORD-0147",
+    "kind": "exception",
+    "text": "~~~\nweb centric\n~~~",
+    "options": {
+      "team": true,
+      "audience": "technical"
+    },
+    "actual": "Not evaluated",
+    "pass": true
+  },
+  {
+    "id": "MSWSG-WORD-0148",
+    "kind": "flag",
+    "text": "web based",
+    "options": {
+      "team": true,
+      "audience": "technical"
+    },
+    "actual": "Requires verification",
+    "pass": true
+  },
+  {
+    "id": "MSWSG-WORD-0148",
+    "kind": "accept",
+    "text": "web-based",
+    "options": {
+      "team": true,
+      "audience": "technical"
+    },
+    "actual": "Passed",
+    "pass": true
+  },
+  {
+    "id": "MSWSG-WORD-0148",
+    "kind": "exception",
+    "text": "~~~\nweb based\n~~~",
+    "options": {
+      "team": true,
+      "audience": "technical"
+    },
+    "actual": "Not evaluated",
+    "pass": true
+  },
+  {
+    "id": "MSWSG-WORD-0149",
+    "kind": "flag",
+    "text": "web enabled",
+    "options": {
+      "team": true,
+      "audience": "technical"
+    },
+    "actual": "Requires verification",
+    "pass": true
+  },
+  {
+    "id": "MSWSG-WORD-0149",
+    "kind": "accept",
+    "text": "web-enabled",
+    "options": {
+      "team": true,
+      "audience": "technical"
+    },
+    "actual": "Passed",
+    "pass": true
+  },
+  {
+    "id": "MSWSG-WORD-0149",
+    "kind": "exception",
+    "text": "~~~\nweb enabled\n~~~",
+    "options": {
+      "team": true,
+      "audience": "technical"
+    },
+    "actual": "Not evaluated",
+    "pass": true
+  },
+  {
+    "id": "MSWSG-WORD-0150",
+    "kind": "flag",
+    "text": "webaddress",
+    "options": {
+      "team": true,
+      "audience": "technical"
+    },
+    "actual": "Requires verification",
+    "pass": true
+  },
+  {
+    "id": "MSWSG-WORD-0150",
+    "kind": "accept",
+    "text": "web address",
+    "options": {
+      "team": true,
+      "audience": "technical"
+    },
+    "actual": "Passed",
+    "pass": true
+  },
+  {
+    "id": "MSWSG-WORD-0150",
+    "kind": "exception",
+    "text": "~~~\nwebaddress\n~~~",
+    "options": {
+      "team": true,
+      "audience": "technical"
+    },
+    "actual": "Not evaluated",
+    "pass": true
+  },
+  {
+    "id": "MSWSG-WORD-0151",
+    "kind": "flag",
+    "text": "webapp",
+    "options": {
+      "team": true,
+      "audience": "technical"
+    },
+    "actual": "Requires verification",
+    "pass": true
+  },
+  {
+    "id": "MSWSG-WORD-0151",
+    "kind": "accept",
+    "text": "web app",
+    "options": {
+      "team": true,
+      "audience": "technical"
+    },
+    "actual": "Passed",
+    "pass": true
+  },
+  {
+    "id": "MSWSG-WORD-0151",
+    "kind": "exception",
+    "text": "~~~\nwebapp\n~~~",
+    "options": {
+      "team": true,
+      "audience": "technical"
+    },
+    "actual": "Not evaluated",
+    "pass": true
+  },
+  {
+    "id": "MSWSG-WORD-0152",
+    "kind": "flag",
+    "text": "webbrowser",
+    "options": {
+      "team": true,
+      "audience": "technical"
+    },
+    "actual": "Requires verification",
+    "pass": true
+  },
+  {
+    "id": "MSWSG-WORD-0152",
+    "kind": "accept",
+    "text": "web browser",
+    "options": {
+      "team": true,
+      "audience": "technical"
+    },
+    "actual": "Passed",
+    "pass": true
+  },
+  {
+    "id": "MSWSG-WORD-0152",
+    "kind": "exception",
+    "text": "~~~\nwebbrowser\n~~~",
+    "options": {
+      "team": true,
+      "audience": "technical"
+    },
+    "actual": "Not evaluated",
+    "pass": true
+  },
+  {
+    "id": "MSWSG-WORD-0153",
+    "kind": "flag",
+    "text": "webcontent",
+    "options": {
+      "team": true,
+      "audience": "technical"
+    },
+    "actual": "Requires verification",
+    "pass": true
+  },
+  {
+    "id": "MSWSG-WORD-0153",
+    "kind": "accept",
+    "text": "web content",
+    "options": {
+      "team": true,
+      "audience": "technical"
+    },
+    "actual": "Passed",
+    "pass": true
+  },
+  {
+    "id": "MSWSG-WORD-0153",
+    "kind": "exception",
+    "text": "~~~\nwebcontent\n~~~",
+    "options": {
+      "team": true,
+      "audience": "technical"
+    },
+    "actual": "Not evaluated",
+    "pass": true
+  },
+  {
+    "id": "MSWSG-WORD-0154",
+    "kind": "flag",
+    "text": "webcrawler",
+    "options": {
+      "team": true,
+      "audience": "technical"
+    },
+    "actual": "Requires verification",
+    "pass": true
+  },
+  {
+    "id": "MSWSG-WORD-0154",
+    "kind": "accept",
+    "text": "web crawler",
+    "options": {
+      "team": true,
+      "audience": "technical"
+    },
+    "actual": "Passed",
+    "pass": true
+  },
+  {
+    "id": "MSWSG-WORD-0154",
+    "kind": "exception",
+    "text": "~~~\nwebcrawler\n~~~",
+    "options": {
+      "team": true,
+      "audience": "technical"
+    },
+    "actual": "Not evaluated",
+    "pass": true
+  },
+  {
+    "id": "MSWSG-WORD-0155",
+    "kind": "flag",
+    "text": "webdocument",
+    "options": {
+      "team": true,
+      "audience": "technical"
+    },
+    "actual": "Requires verification",
+    "pass": true
+  },
+  {
+    "id": "MSWSG-WORD-0155",
+    "kind": "accept",
+    "text": "web document",
+    "options": {
+      "team": true,
+      "audience": "technical"
+    },
+    "actual": "Passed",
+    "pass": true
+  },
+  {
+    "id": "MSWSG-WORD-0155",
+    "kind": "exception",
+    "text": "~~~\nwebdocument\n~~~",
+    "options": {
+      "team": true,
+      "audience": "technical"
+    },
+    "actual": "Not evaluated",
+    "pass": true
+  },
+  {
+    "id": "MSWSG-WORD-0156",
+    "kind": "flag",
+    "text": "webfolder",
+    "options": {
+      "team": true,
+      "audience": "technical"
+    },
+    "actual": "Requires verification",
+    "pass": true
+  },
+  {
+    "id": "MSWSG-WORD-0156",
+    "kind": "accept",
+    "text": "web folder",
+    "options": {
+      "team": true,
+      "audience": "technical"
+    },
+    "actual": "Passed",
+    "pass": true
+  },
+  {
+    "id": "MSWSG-WORD-0156",
+    "kind": "exception",
+    "text": "~~~\nwebfolder\n~~~",
+    "options": {
+      "team": true,
+      "audience": "technical"
+    },
+    "actual": "Not evaluated",
+    "pass": true
+  },
+  {
+    "id": "MSWSG-WORD-0157",
+    "kind": "flag",
+    "text": "webpart",
+    "options": {
+      "team": true,
+      "audience": "technical"
+    },
+    "actual": "Requires verification",
+    "pass": true
+  },
+  {
+    "id": "MSWSG-WORD-0157",
+    "kind": "accept",
+    "text": "web part",
+    "options": {
+      "team": true,
+      "audience": "technical"
+    },
+    "actual": "Passed",
+    "pass": true
+  },
+  {
+    "id": "MSWSG-WORD-0157",
+    "kind": "exception",
+    "text": "~~~\nwebpart\n~~~",
+    "options": {
+      "team": true,
+      "audience": "technical"
+    },
+    "actual": "Not evaluated",
+    "pass": true
+  },
+  {
+    "id": "MSWSG-WORD-0158",
+    "kind": "flag",
+    "text": "command line tool",
+    "options": {
+      "team": true,
+      "audience": "technical"
+    },
+    "actual": "Requires verification",
+    "pass": true
+  },
+  {
+    "id": "MSWSG-WORD-0158",
+    "kind": "accept",
+    "text": "command-line tool",
+    "options": {
+      "team": true,
+      "audience": "technical"
+    },
+    "actual": "Passed",
+    "pass": true
+  },
+  {
+    "id": "MSWSG-WORD-0158",
+    "kind": "exception",
+    "text": "~~~\ncommand line tool\n~~~",
+    "options": {
+      "team": true,
+      "audience": "technical"
+    },
+    "actual": "Not evaluated",
+    "pass": true
+  },
+  {
+    "id": "MSWSG-WORD-0159",
+    "kind": "flag",
+    "text": "command line parameter",
+    "options": {
+      "team": true,
+      "audience": "technical"
+    },
+    "actual": "Requires verification",
+    "pass": true
+  },
+  {
+    "id": "MSWSG-WORD-0159",
+    "kind": "accept",
+    "text": "command-line parameter",
+    "options": {
+      "team": true,
+      "audience": "technical"
+    },
+    "actual": "Passed",
+    "pass": true
+  },
+  {
+    "id": "MSWSG-WORD-0159",
+    "kind": "exception",
+    "text": "~~~\ncommand line parameter\n~~~",
+    "options": {
+      "team": true,
+      "audience": "technical"
+    },
+    "actual": "Not evaluated",
+    "pass": true
+  },
+  {
+    "id": "MSWSG-WORD-0160",
+    "kind": "flag",
+    "text": "in real-time",
+    "options": {
+      "team": true,
+      "audience": "technical"
+    },
+    "actual": "Requires verification",
+    "pass": true
+  },
+  {
+    "id": "MSWSG-WORD-0160",
+    "kind": "accept",
+    "text": "in real time",
+    "options": {
+      "team": true,
+      "audience": "technical"
+    },
+    "actual": "Passed",
+    "pass": true
+  },
+  {
+    "id": "MSWSG-WORD-0160",
+    "kind": "exception",
+    "text": "~~~\nin real-time\n~~~",
+    "options": {
+      "team": true,
+      "audience": "technical"
+    },
+    "actual": "Not evaluated",
+    "pass": true
+  },
+  {
+    "id": "MSWSG-WORD-0161",
+    "kind": "flag",
+    "text": "real time monitoring",
+    "options": {
+      "team": true,
+      "audience": "technical"
+    },
+    "actual": "Requires verification",
+    "pass": true
+  },
+  {
+    "id": "MSWSG-WORD-0161",
+    "kind": "accept",
+    "text": "real-time monitoring",
+    "options": {
+      "team": true,
+      "audience": "technical"
+    },
+    "actual": "Passed",
+    "pass": true
+  },
+  {
+    "id": "MSWSG-WORD-0161",
+    "kind": "exception",
+    "text": "~~~\nreal time monitoring\n~~~",
+    "options": {
+      "team": true,
+      "audience": "technical"
+    },
+    "actual": "Not evaluated",
+    "pass": true
+  },
+  {
+    "id": "MSWSG-WORD-0162",
+    "kind": "flag",
+    "text": "time out error",
+    "options": {
+      "team": true,
+      "audience": "technical"
+    },
+    "actual": "Requires verification",
+    "pass": true
+  },
+  {
+    "id": "MSWSG-WORD-0162",
+    "kind": "accept",
+    "text": "timeout error",
+    "options": {
+      "team": true,
+      "audience": "technical"
+    },
+    "actual": "Passed",
+    "pass": true
+  },
+  {
+    "id": "MSWSG-WORD-0162",
+    "kind": "exception",
+    "text": "~~~\ntime out error\n~~~",
+    "options": {
+      "team": true,
+      "audience": "technical"
+    },
+    "actual": "Not evaluated",
+    "pass": true
+  },
+  {
+    "id": "MSWSG-WORD-0163",
+    "kind": "flag",
+    "text": "will timeout",
+    "options": {
+      "team": true,
+      "audience": "technical"
+    },
+    "actual": "Requires verification",
+    "pass": true
+  },
+  {
+    "id": "MSWSG-WORD-0163",
+    "kind": "accept",
+    "text": "will time out",
+    "options": {
+      "team": true,
+      "audience": "technical"
+    },
+    "actual": "Passed",
+    "pass": true
+  },
+  {
+    "id": "MSWSG-WORD-0163",
+    "kind": "exception",
+    "text": "~~~\nwill timeout\n~~~",
+    "options": {
+      "team": true,
+      "audience": "technical"
+    },
+    "actual": "Not evaluated",
+    "pass": true
+  },
+  {
+    "id": "ORG-001",
+    "kind": "flag",
+    "text": "Select Save.",
+    "options": {
+      "team": true,
+      "audience": "technical"
+    },
+    "actual": "Requires verification",
+    "pass": true
+  },
+  {
+    "id": "ORG-001",
+    "kind": "accept",
+    "text": "Click Save.",
+    "options": {
+      "team": true,
+      "audience": "technical"
+    },
+    "actual": "Passed",
+    "pass": true
+  },
+  {
+    "id": "ORG-001",
+    "kind": "exception",
+    "text": "Select the text to copy it.",
+    "options": {
+      "team": true,
+      "audience": "technical"
+    },
+    "actual": "Passed",
+    "pass": true
+  },
+  {
+    "id": "ORG-002",
+    "kind": "flag",
+    "text": "In the Region list, click West.",
+    "options": {
+      "team": true,
+      "audience": "technical"
+    },
+    "actual": "Requires verification",
+    "pass": true
+  },
+  {
+    "id": "ORG-002",
+    "kind": "accept",
+    "text": "In the Region list, choose West.",
+    "options": {
+      "team": true,
+      "audience": "technical"
+    },
+    "actual": "Passed",
+    "pass": true
+  },
+  {
+    "id": "ORG-002",
+    "kind": "exception",
+    "text": "Click the Region list to open it.",
+    "options": {
+      "team": true,
+      "audience": "technical"
+    },
+    "actual": "Passed",
+    "pass": true
+  },
+  {
+    "id": "ORG-003",
+    "kind": "flag",
+    "text": "Click the file to open its context menu.",
+    "options": {
+      "team": true,
+      "audience": "technical"
+    },
+    "actual": "Requires verification",
+    "pass": true
+  },
+  {
+    "id": "ORG-003",
+    "kind": "accept",
+    "text": "Right-click the file.",
+    "options": {
+      "team": true,
+      "audience": "technical"
+    },
+    "actual": "Passed",
+    "pass": true
+  },
+  {
+    "id": "ORG-003",
+    "kind": "exception",
+    "text": "Right-click the file to open its context menu.",
+    "options": {
+      "team": true,
+      "audience": "technical"
+    },
+    "actual": "Passed",
+    "pass": true
+  },
+  {
+    "id": "ORG-004",
+    "kind": "flag",
+    "text": "Click all.",
+    "options": {
+      "team": true,
+      "audience": "technical"
+    },
+    "actual": "Requires verification",
+    "pass": true
+  },
+  {
+    "id": "ORG-004",
+    "kind": "accept",
+    "text": "Click Select all.",
+    "options": {
+      "team": true,
+      "audience": "technical"
+    },
+    "actual": "Passed",
+    "pass": true
+  },
+  {
+    "id": "ORG-004",
+    "kind": "exception",
+    "text": "Click **Select all**.",
+    "options": {
+      "team": true,
+      "audience": "technical"
+    },
+    "actual": "Passed",
+    "pass": true
+  },
+  {
+    "id": "ORG-005",
+    "kind": "flag",
+    "text": "The table shows migration statuses.\n| Status | Action |\n| --- | --- |\n| Ready | Start |\n| Failed | Retry |",
+    "options": {},
+    "actual": "Requires verification",
+    "pass": true
+  },
+  {
+    "id": "ORG-005",
+    "kind": "accept",
+    "text": "Use the table to check readiness.\n| Status | Action |\n| --- | --- |\n| Ready | Start |\n| Failed | Retry |",
+    "options": {},
+    "actual": "Passed",
+    "pass": true
+  },
+  {
+    "id": "ORG-005",
+    "kind": "exception",
+    "text": "## Available regions\n- East\n- West",
+    "options": {},
+    "actual": "Passed",
+    "pass": true
+  },
+  {
+    "id": "ORG-006",
+    "kind": "flag",
+    "text": "## Migration prerequisites\nThe following list shows the migration prerequisites.\n\n- Linux\n- Windows",
+    "options": {},
+    "actual": "Requires verification",
+    "pass": true
+  },
+  {
+    "id": "ORG-006",
+    "kind": "accept",
+    "text": "## Migration prerequisites\n\n- Linux\n- Windows",
+    "options": {},
+    "actual": "Passed",
+    "pass": true
+  },
+  {
+    "id": "ORG-006",
+    "kind": "exception",
+    "text": "## Options\n- East\n- West",
+    "options": {},
+    "actual": "Passed",
+    "pass": true
+  },
+  {
+    "id": "ORG-007",
+    "kind": "flag",
+    "text": "AWS EC2",
+    "options": {
+      "team": true,
+      "audience": "technical"
+    },
+    "actual": "Requires verification",
+    "pass": true
+  },
+  {
+    "id": "ORG-007",
+    "kind": "accept",
+    "text": "Amazon EC2",
+    "options": {
+      "team": true,
+      "audience": "technical"
+    },
+    "actual": "Passed",
+    "pass": true
+  },
+  {
+    "id": "ORG-007",
+    "kind": "exception",
+    "text": "The AWS MGN Migration feature",
+    "options": {
+      "team": true,
+      "audience": "technical"
+    },
+    "actual": "Passed",
+    "pass": true
+  },
+  {
+    "id": "ORG-008",
+    "kind": "flag",
+    "text": "Azure VirtualMachines",
+    "options": {
+      "team": true,
+      "audience": "technical"
+    },
+    "actual": "Requires verification",
+    "pass": true
+  },
+  {
+    "id": "ORG-008",
+    "kind": "accept",
+    "text": "Azure Virtual Machines",
+    "options": {
+      "team": true,
+      "audience": "technical"
+    },
+    "actual": "Passed",
+    "pass": true
+  },
+  {
+    "id": "ORG-008",
+    "kind": "exception",
+    "text": "Formerly Azure Migrate.",
+    "options": {
+      "team": true,
+      "audience": "technical"
+    },
+    "actual": "Passed",
+    "pass": true
+  },
+  {
+    "id": "ORG-009",
+    "kind": "flag",
+    "text": "Google EC2",
+    "options": {
+      "team": true,
+      "audience": "technical"
+    },
+    "actual": "Requires verification",
+    "pass": true
+  },
+  {
+    "id": "ORG-009",
+    "kind": "accept",
+    "text": "Compute Engine",
+    "options": {
+      "team": true,
+      "audience": "technical"
+    },
+    "actual": "Passed",
+    "pass": true
+  },
+  {
+    "id": "ORG-009",
+    "kind": "exception",
+    "text": "Cloud Functions in a general example.",
+    "options": {
+      "team": true,
+      "audience": "technical"
+    },
+    "actual": "Passed",
+    "pass": true
+  },
+  {
+    "id": "ORG-010",
+    "kind": "flag",
+    "text": "VMware VSphere",
+    "options": {
+      "team": true,
+      "audience": "technical"
+    },
+    "actual": "Requires verification",
+    "pass": true
+  },
+  {
+    "id": "ORG-010",
+    "kind": "accept",
+    "text": "VMware vSphere",
+    "options": {
+      "team": true,
+      "audience": "technical"
+    },
+    "actual": "Passed",
+    "pass": true
+  },
+  {
+    "id": "ORG-010",
+    "kind": "exception",
+    "text": "**VMWare**",
+    "options": {
+      "team": true,
+      "audience": "technical"
+    },
+    "actual": "Not evaluated",
+    "pass": true
+  }
+]

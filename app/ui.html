@@ -1,0 +1,318 @@
+<!doctype html><html lang=en><head><meta charset=utf-8><meta http-equiv=Content-Security-Policy content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src 'self' data: blob:; font-src data:; connect-src 'none'; media-src 'none'; object-src 'none'; frame-src 'none'; worker-src 'self'; manifest-src 'self'; base-uri 'none'; form-action 'none'"><meta name=viewport content="width=device-width,initial-scale=1"><meta name=color-scheme content="light dark"><title>Document review · Doc Style Lens</title>SITE_HEAD
+<style>STYLES_CODE</style></head><body>
+<a class=skip-link href="#cards">Skip to findings</a>
+<nav class=rail aria-label="Workspace">
+<a class=brand href="#review" aria-label="Doc Style Lens home"><span class=brand-mark aria-hidden=true><svg viewBox="0 0 24 24" width=22 height=22 fill=none stroke=currentColor stroke-width=2.4 stroke-linecap=round><circle cx=10.5 cy=10.5 r=6 /><path d="M15 15l5 5"/></svg><span>✓</span></span></a>
+<button id=navWorkspace class=nav-current aria-current=page data-route=review title="Document review"><svg viewBox="0 0 24 24" aria-hidden=true><path d="M6 3h9l4 4v14H6z"/><path d="M9 12h7M9 16h7M9 8h3"/></svg><span>Review</span></button>
+<button id=navWord data-route=export title="Export reports, review copy, and Word copy"><svg viewBox="0 0 24 24" aria-hidden=true><path d="M12 3v12M7 10l5 5 5-5M5 21h14"/></svg><span>Export</span></button>
+<button id=navAI data-route=ai title="AI assistance · Optional"><svg viewBox="0 0 24 24" aria-hidden=true><path d="M12 3l2 5 5 2-5 2-2 5-2-5-5-2 5-2z"/><path d="M19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8z"/></svg><span>AI</span></button>
+<span class=rail-spacer></span>
+<button id=navCoverage data-route=coverage title="Rule coverage"><svg viewBox="0 0 24 24" aria-hidden=true><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg><span>Coverage</span></button>
+<button id=navRules data-route=rules title="Rule library"><svg viewBox="0 0 24 24" aria-hidden=true><path d="M5 4.5A1.5 1.5 0 0 1 6.5 3H19v15H6.5A1.5 1.5 0 0 0 5 19.5z"/><path d="M5 19.5A1.5 1.5 0 0 0 6.5 21H19M9 7h6M9 11h4"/></svg><span>Rules</span></button>
+<button id=navSettings data-route=settings title="Settings and organization profiles"><svg viewBox="0 0 24 24" aria-hidden=true><circle cx=12 cy=12 r=3 /><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M5 19l2-2M17 7l2-2"/></svg><span>Settings</span></button>
+</nav>
+<div class=app-main>
+<header class=toolbar>
+<a class=product href="#review" title="Doc Style Lens · Microsoft Writing Style Guide review"><svg class=product-icon aria-hidden=true viewBox="0 0 24 24" width=18 height=18 fill=none stroke=currentColor stroke-width=2.4 stroke-linecap=round><circle cx=10.5 cy=10.5 r=6 /><path d="M15 15l5 5"/></svg><span>Doc Style <em>Lens</em></span></a>
+<span class=toolbar-grow></span>
+<div class=menu-wrap>
+<button id=settingsButton class=bar-button aria-expanded=false aria-controls=settingsPanel title="Review settings: profile, audience, and cloud provider"><svg aria-hidden=true viewBox="0 0 24 24" width=16 height=16 fill=none stroke=currentColor stroke-width=2 stroke-linecap=round stroke-linejoin=round><path d="M4 6h10M18 6h2M4 12h4M12 12h8M4 18h12M20 18h0"/><circle cx=16 cy=6 r=2 /><circle cx=10 cy=12 r=2 /><circle cx=18 cy=18 r=2 /></svg><span class=settings-summary><span class=visually-hidden>Review settings: </span><span id=settingsSummary>Software documentation · Technical · All clouds</span></span><svg aria-hidden=true viewBox="0 0 24 24" width=14 height=14 fill=none stroke=currentColor stroke-width=2 stroke-linecap=round stroke-linejoin=round><path d="M6 9l6 6 6-6"/></svg></button>
+<div id=settingsPanel class=popover hidden role=group aria-labelledby=settingsPanelTitle>
+<p class=popover-title id=settingsPanelTitle>Review settings</p>
+<label class=field-label for=profile>Profile</label><select id=profile><option>Software documentation</option><option>Microsoft only</option></select>
+<p class=field-help>Software documentation adds your team conventions. Microsoft only checks the style guide alone.</p>
+<label class=field-label for=audience>Audience</label><select id=audience><option value="technical">Technical</option><option value="general">General</option></select>
+<label class=field-label for=vendor>Cloud provider</label><select id=vendor><option>All</option><option>AWS</option><option>Azure</option><option>Google Cloud</option><option>VMware</option></select>
+<p class=field-help>Changing a setting marks the review for refresh. For more options, go to <a href="#settings" id=settingsLink>Settings</a>.</p>
+</div></div>
+<span class=privacy-badge title="Reviews run in your browser. Your documents are never sent to a service."><span class=online-dot aria-hidden=true></span>Private</span>
+<button id=themeToggle class="icon-button quiet" aria-label="Switch between light and dark themes" title="Switch theme">◐</button>
+</header>
+<main id=workspace tabindex=-1>
+
+<section id=viewReview class=view data-mode=edit data-tab=document aria-label="Document review">
+<div class=review-tabs role=tablist aria-label="Review panes"><button id=tabDocument role=tab aria-selected=true>Document</button><button id=tabFindings role=tab aria-selected=false>Findings</button></div>
+<div class=review-grid>
+<section class=doc-column id=documentPanel tabindex=-1 aria-label="Document">
+<div class=doc-head>
+<div class=segmented role=group aria-label="Document mode"><button id=modeReview aria-pressed=false title="See findings in the document (E)">Review</button><button id=modeEdit aria-pressed=true title="Edit the text (E)">Edit</button><button id=modeCompare aria-pressed=false title="Compare with the original text (C)">Compare<span id=compareCount class=mode-count hidden></span></button></div><button id=previewToggle class=preview-toggle aria-pressed=false title="Show formatted Markdown in Review, Edit, or Compare (P)"><svg aria-hidden=true viewBox="0 0 24 24" width=16 height=16 fill=none stroke=currentColor stroke-width=2 stroke-linecap=round stroke-linejoin=round><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg><span class=button-label>Preview</span></button>
+<span class=toolbar-grow></span>
+<input type=file id=file accept=".docx,.mdx,.txt,.md,.markdown" hidden>
+<span class=doc-tools role=group aria-label="Document actions"><span class=menu-wrap><button id=openMenuButton class="quiet doc-tool" aria-haspopup=menu aria-expanded=false aria-controls=openMenu title="Open a file, paste text, or load the sample"><svg aria-hidden=true viewBox="0 0 24 24" width=18 height=18 fill=none stroke=currentColor stroke-width=2 stroke-linecap=round stroke-linejoin=round><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v1"/><path d="M3 7v11a2 2 0 0 0 2 2h13l3-8H7l-4 8"/></svg><span class=button-label>Open</span><svg class=caret aria-hidden=true viewBox="0 0 24 24" width=12 height=12 fill=none stroke=currentColor stroke-width=2.5 stroke-linecap=round stroke-linejoin=round><path d="M6 9l6 6 6-6"/></svg></button><div id=openMenu class="export-menu doc-menu" role=menu aria-label=Open hidden><button id=openFile role=menuitem><b>Open file…</b><small>Word, Markdown, MDX, or text</small></button><button id=docPaste role=menuitem><b>Paste text</b><small>Replaces the document and reviews it</small></button><button id=sample role=menuitem><b>Load sample document</b></button></div></span><button id=docCopy class="quiet doc-tool" title="Copy text, including approved changes"><svg aria-hidden=true viewBox="0 0 24 24" width=18 height=18 fill=none stroke=currentColor stroke-width=2 stroke-linecap=round stroke-linejoin=round><rect x=9 y=9 width=12 height=12 rx=2 /><path d="M5 15H4a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v1"/></svg><span class=button-label>Copy</span></button><span class=menu-wrap><button id=exportShortcut class="quiet doc-tool" aria-haspopup=menu aria-expanded=false aria-controls=exportMenu title="Export (⌘ or Ctrl+S exports the main copy)"><svg aria-hidden=true viewBox="0 0 24 24" width=18 height=18 fill=none stroke=currentColor stroke-width=2 stroke-linecap=round stroke-linejoin=round><path d="M12 3v12"/><path d="M7 10l5 5 5-5"/><path d="M5 21h14"/></svg><span class=button-label>Export</span><svg class=caret aria-hidden=true viewBox="0 0 24 24" width=12 height=12 fill=none stroke=currentColor stroke-width=2.5 stroke-linecap=round stroke-linejoin=round><path d="M6 9l6 6 6-6"/></svg></button><div id=exportMenu class=export-menu role=menu aria-label=Export hidden><button id=exportMenuWord role=menuitem hidden><b>Export Word copy</b><kbd id=exportMenuWordKey>⌘S</kbd><small id=exportMenuWordName></small></button><button id=exportMenuCopy role=menuitem><b>Export review copy</b><kbd id=exportMenuCopyKey>⌘S</kbd><small id=exportMenuCopyName></small></button><button id=exportMenuText role=menuitem><b>Copy text</b><small>Paste the revised text into another editor</small></button><hr><button id=exportMenuMore role=menuitem><b>Reports and options…</b><small>CSV, JSON, and Word options · opens Export</small></button></div></span><span class=menu-wrap><button id=moreMenuButton class="quiet doc-tool icon-tool" aria-label="More document actions" aria-haspopup=menu aria-expanded=false aria-controls=moreMenu title="More document actions"><svg aria-hidden=true viewBox="0 0 24 24" width=18 height=18 fill=currentColor><circle cx=5 cy=12 r=1.8 /><circle cx=12 cy=12 r=1.8 /><circle cx=19 cy=12 r=1.8 /></svg></button><div id=moreMenu class="export-menu doc-menu is-right" role=menu aria-label="More document actions" hidden><button id=rewriteSelection role=menuitem><b>Rewrite selection…</b><small>Select text in Review or Edit first</small></button><button id=docClear role=menuitem class=danger><b>Clear document…</b><small>Removes the text and its approved changes</small></button></div></span></span>
+<button class=primary id=run title="Review the current text (⌘ or Ctrl+Enter)">Review content</button>
+</div>
+<div id="boot" role="status" style="padding:12px 16px;background:#d8f3eb;color:#103f39;border-radius:8px;margin-bottom:14px">If the controls are inactive, download or extract this HTML file and open it in Chrome or Safari with JavaScript enabled. File previews may show only the sample. If this message remains in the browser, startup did not complete.</div>
+<div id=docState role=status></div>
+<div class=paper id=documentPaper>
+<div id=annotated class=annotated role=region aria-label="Annotated review copy. Select an underlined passage to open its finding." hidden></div>
+<div id=preview class=preview role=region aria-label="Formatted preview of the review copy" hidden></div>
+<div id=compare class=compare hidden>
+<div class=compare-bar><span id=compareSummary role=status aria-live=polite>No changes yet.</span><span class=toolbar-grow></span><span class=mini-seg role=group aria-label="Comparison layout"><button id=compareInline aria-pressed=true>Inline</button><button id=compareSide aria-pressed=false>Side by side</button></span><label class=check><input id=compareOnly type=checkbox>Changed lines only</label><span class=compare-nav><button id=comparePrev class="quiet icon-tool" aria-label="Previous change" title="Previous change (Shift+N)">↑</button><button id=compareNext class="quiet icon-tool" aria-label="Next change" title="Next change (N)">↓</button><span id=comparePos></span></span></div>
+<div id=compareBody class=compare-body role=region aria-label="Comparison with the original text. Select a change for details and Undo."></div>
+</div>
+<textarea id=source aria-label="Text or Markdown" spellcheck=false placeholder="Paste text or Markdown here, or open a DOCX, Markdown, MDX, or text file.">SAMPLE_HTML</textarea>
+</div>
+<div class=editor-footer><span class=doc-id title="Current document"><b id=documentLabel>Sample document</b><small id=stats></small></span><span class=legend aria-label="Legend"><span><i class=sev-Major></i>Major</span><span><i class=sev-Minor></i>Minor</span><span><i class=sev-Suggestion></i>Suggestion</span><span><ins>approved</ins></span><span><i class=hatch></i>protected</span></span><span class=compare-legend aria-label="Compare legend"><span><ins>inserted</ins> <del>deleted</del> approved</span><span class=cmp-typed><ins>inserted</ins> <del>deleted</del> typed</span></span><small><kbd>⌘</kbd>/<kbd>Ctrl</kbd>+<kbd>Enter</kbd> to review</small><small class=footer-note>Working copy only. Your original file stays unchanged. Hatched lines are protected and not reviewed.</small></div>
+<p id=error role=alert></p>
+</section>
+
+<aside class=findings-column id=findingsPanel aria-label="Findings">
+<section id=changeEditor class=change-editor hidden aria-labelledby=changeEditorTitle>
+<h2 id=changeEditorTitle>Review change</h2>
+<p class=field-label>Before</p><pre id=changeBefore>Select a finding or a passage to prepare a change.</pre>
+<div id=draftPanel class=draft-panel hidden><p class=draft-title id=draftTitle>Suggested draft</p><p id=draftNote class=draft-note></p><div id=draftOptions class=draft-options></div></div>
+<label for=replacement class=field-label>Replacement text</label><textarea id=replacement aria-label="Replacement text" placeholder="Edit the replacement here."></textarea>
+<button id=previewChange disabled>Preview change</button>
+<p class=field-label>After approval</p><pre id=changeAfter></pre>
+<div class=tools><button id=applyChange class=primary disabled>Approve and apply</button><button id=cancelChange class=quiet>Cancel change</button></div>
+<p id=writerMessage role=status aria-live=polite></p>
+</section>
+<div class=findings-head>
+<div class=findings-title><h2 id=heading aria-live=polite>Findings</h2><span class=findings-progress><span id=progressText></span><progress id=progressBar max=1 value=0 aria-label="Findings resolved in this session"></progress></span><button id=bulkAccept class=primary disabled title="Review and apply every suggested replacement shown in this list">Accept all</button></div>
+<div id=findingFilters class=chips role=group aria-label="Filter findings"></div>
+<div class=finding-search><input id=findingSearch type=search aria-label="Search findings" placeholder="Search findings"><button id=clearSearch class=link-button hidden>Clear filters</button></div>
+<p class=findings-meta><span id=notice role=status></span> · <button id=whatChecked class=link-button>What was checked</button></p>
+</div>
+<div id=reviewStale class=review-stale role=status hidden><span id=reviewStaleText></span><button id=rerunFromReview class=primary>Re-run review</button></div>
+<div id=cards class=finding-list tabindex=-1><h3>Sample review</h3><p>For a single button, use “Click Save.” When the reader picks one of several options, use “Choose a region.”</p></div>
+<div class=shortcut-bar><span><kbd>J</kbd><kbd>K</kbd> move</span><span><kbd>A</kbd> accept</span><span><kbd>I</kbd> ignore</span><span><kbd>⌘Z</kbd> undo</span><button id=showShortcuts class=link-button><kbd>?</kbd> All shortcuts</button></div>
+</aside>
+</div>
+</section>
+
+<section id=viewExport class=view hidden tabindex=-1 aria-labelledby=exportTitle data-source=text>
+<div class=view-head><p class=eyebrow>Take your work with you</p><h1 id=exportTitle>Export</h1><p>Doc Style Lens keeps no records. Export before you close the page, open another file, or clear the document. Exports are made in this browser and can include source text, so treat them as confidential.</p></div>
+<div class=export-stack>
+<div id=exportWordCard class="export-card is-main" hidden>
+<div class=export-head><span class=file-badge aria-hidden=true>DOCX</span><div class=export-body><h2>Word copy with tracked changes and comments</h2><p>A new copy of your Word file for reviewers: your changes as tracked changes they can accept or reject, and open findings as comments. Your original file is never changed.</p><p id=wordFileName class=file-name></p></div></div>
+<div class=export-options>
+<fieldset><legend>Include</legend>
+<label class=check><input id=wordTracked type=checkbox checked><span>Your changes as tracked changes<small id=wordTrackedHint></small></span></label>
+<label class=check><input id=wordComments type=checkbox checked><span>Open findings as comments<small id=wordCommentsHint></small></span></label></fieldset>
+<fieldset><legend>If Word can’t track a change</legend>
+<label class=check><input id=wordFallbackComment name=wordFallback type=radio checked><span>Add it as a comment instead<small>Recommended. The summary lists each one.</small></span></label>
+<label class=check><input id=wordFallbackStop name=wordFallback type=radio><span>Don’t export; let me fix it first</span></label>
+<label for=wordAuthor class=field-label>Reviewer name in Word</label><input id=wordAuthor autocomplete=off value="Doc Style Lens" maxlength=80></fieldset>
+</div>
+<div class=export-actions><button id=exportWord class=primary disabled>Export Word copy</button><span id=wordState class=muted role=status></span></div>
+<div id=wordReport class=word-result role=status aria-live=polite hidden></div>
+<p class="muted export-fine">Comments are placed on body paragraphs and single-paragraph table cells. Header and note findings are left out and counted in the summary.</p>
+</div>
+<div id=copyCard class="export-card is-main">
+<div class=export-head><span class=file-badge aria-hidden=true>MD</span><div class=export-body><h2 id=copyTitle>Review copy</h2><p id=copyDescription>Your revised text with every approved change and your typing. To see what changed, use Compare in the Review view.</p><p id=copyFileName class=file-name></p></div>
+<div class=export-actions><button id=saveCopy class=primary>Export review copy</button><button id=exportCopyText>Copy text</button></div></div>
+</div>
+<div id=exportWordSlim class="export-card is-slim">
+<div class=export-head><span class=file-badge aria-hidden=true>DOCX</span><div class=export-body><h2>Word comments and tracked changes</h2><p>Open a Word file to export a copy with tracked changes and comments.</p></div><div class=export-actions><button id=openWordFile>Open Word file</button></div></div>
+</div>
+</div>
+<h2 class=export-section>Reports</h2>
+<p class=set-note id=reportState role=status aria-live=polite></p>
+<div class=export-reports>
+<div class=view-card><h3>Findings for a spreadsheet</h3><p>One row per finding with its location, rule ID, Microsoft or organization source, severity, suggestion, and reference. Useful for a lead who assigns or tracks fixes.</p><div class=tools><button id=csv>Export CSV</button></div></div>
+<div class=view-card><h3>Full review for tools</h3><p>Every finding, rule result, and setting, in the same JSON format as the command-line tool.</p><div class=tools><button id=json>Export JSON</button></div></div>
+</div>
+<label class="check report-ignored"><input id=reportIgnored type=checkbox><span>Include ignored findings (<span id=ignoredCount>0</span>)<small id=reportScope></small></span></label>
+<p class=muted>Looking for <b>Export rule status</b>? It is in Coverage, beside the rule results it exports.</p>
+</section>
+
+<section id=viewAI class=view hidden tabindex=-1 aria-labelledby=aiTitle>
+<div class=view-head><p class=eyebrow>Optional · nothing is sent automatically</p><h1 id=aiTitle>Ask AI for a second opinion</h1><p>AI can find issues that rules can’t. Your rules and context checks already ran. Doc Style Lens never connects to an AI service: you copy a request into an AI chat that your organization approves, and paste its reply here. Every suggestion still needs your approval.</p>
+<p class=ai-adds aria-label="What AI looks for"><span>Unclear references</span><span>Wordy passages</span><span>Unclear outcomes</span><span>Inconsistent steps</span></p></div>
+<p id=aiEmpty class="view-card empty">Click <b>Review content</b> first. The request uses the current review.</p>
+<div id=aiFlow hidden>
+<div id=aiSections class=ai-sections role=group aria-label=Sections></div>
+<ol class=ai-steps aria-label=Steps><li id=aiStep1 class=is-on><i>1</i>Check what will be sent</li><li id=aiStep2><i>2</i>Copy the request</li><li id=aiStep3><i>3</i>Paste the reply</li></ol>
+<div class="view-card ai-card">
+<h2>Check what will be sent</h2>
+<div id=aiFocusChips class=ai-focus role=group aria-label="Review focus"><span class=muted>Focus</span><button data-focus="" aria-pressed=true>Suggested</button><button data-focus="theme:clarity" aria-pressed=false>Clarity</button><button data-focus="theme:procedures" aria-pressed=false>Procedures</button><button data-focus="theme:lists" aria-pressed=false>Lists and tables</button><button data-focus="theme:headings" aria-pressed=false>Headings</button><button id=aiOneRule data-focus=rule aria-pressed=false>One rule…</button><input id=aiRuleSearch list=aiRuleList placeholder="Search rules, such as concise" aria-label="Search rules" hidden><datalist id=aiRuleList></datalist></div>
+<p id=aiFocusNote class=ai-note></p>
+<div class=ai-split>
+<div><div id=aiPreview class=ai-preview aria-label="Text that will be sent"></div>
+<details class=ai-raw><summary>Show the raw request (JSON)</summary><textarea readonly id=request aria-label="AI request"></textarea></details></div>
+<div class=ai-side>
+<div id=aiRisk class=ai-box></div>
+<div id=aiProtected class=ai-box hidden></div>
+<dl id=aiCounts class="ai-box ai-counts" aria-label="Request contents"></dl>
+</div>
+</div>
+<div class=ai-actions><button id=copy class=primary>Copy request</button><span id=aiCopyStatus class=muted role=status>Copies the instructions and this section as one message.</span></div>
+</div>
+<div class="view-card ai-card">
+<h2>Paste the reply</h2>
+<p class=muted>Paste the AI chat’s whole reply. Text around the JSON is ignored.</p>
+<textarea id=reply aria-label="AI reply" placeholder="Paste the reply here"></textarea>
+<div class=ai-actions><button id=merge class=primary>Add suggestions</button><span role=status id=message></span></div>
+<div id=aiResults class=ai-results hidden></div>
+</div>
+</div>
+</section>
+
+<section id=viewCoverage class=view hidden tabindex=-1 aria-labelledby=coverageTitle>
+<div class=view-head><p class=eyebrow>What this review covered</p><h1 id=coverageTitle>Coverage</h1><p>What Doc Style Lens checked in this document, what it couldn’t check, and what to check yourself. A review with no issues doesn’t certify compliance with the style guide.</p></div>
+<p id=coverageEmpty class="view-card empty">Click <b>Review content</b> to see what the review covered.</p>
+<div id=summary class="view-card cov-answer" aria-live=polite hidden></div>
+<div id=selfCard class=view-card hidden><h2>Check these yourself <span id=selfCount class="cov-tag is-self"></span></h2><p class=muted>No pattern can confirm these, because they depend on meaning, the published page, or how the product behaves. Only items that apply to this document are listed.</p>
+<div id=layoutInputs class=cov-checks></div><ul id=selfChecks class=cov-checks></ul><p id=notShown class=cov-note></p></div>
+<div id=rulesCard class=view-card hidden><div class=cov-head><h2>Rules</h2><button id=audit disabled>Export rule status</button></div><p class=muted>Every rule and its result. Export rule status downloads this table as CSV for an audit or a lead.</p>
+<div id=ruleChips class=cov-chips role=group aria-label="Filter rules by result"></div><input id=ruleSearch type=search placeholder="Search rules, such as heading" aria-label="Search rules">
+<div id=ruleTable class=cov-table></div></div>
+<div class=cov-split>
+<div id=contextCard class=view-card><h2>Context checks</h2><p class=muted>They compare related lines, such as an introduction and its heading, and run with every review. To turn them off, go to Settings.</p>
+<ul id=contextChecks class=cov-rows></ul><p id=contextStatus role=status aria-live=polite></p>
+<div class=tools><button id=runContext class=primary hidden disabled>Run context checks</button><button id=showContextFindings disabled>Show context findings</button></div></div>
+<div id=skippedCard class=view-card hidden><h2>Not reviewed</h2><p class=muted>Content the review skips or reads only in part.</p><ul id=skippedList class=cov-rows></ul></div>
+</div>
+<details class="view-card cov-limits"><summary>Limits of this review</summary><ul>
+<li>Each rule pattern finds only some forms of the guidance it names. Complex Markdown, multiline lists, code, and product names can cause missed or incorrect findings.</li>
+<li>Bold text is treated as a UI label and isn’t changed. Inline code, fenced code, link targets, and some identifiers aren’t reviewed. Indented code, HTML, and reference lines can be skipped.</li>
+<li>Cloud checks use a limited set of names and former names. Check vendor changes against your edition. The full catalog of 753 entries is in the package for lookup.</li>
+<li>Word files are reviewed as Markdown text. Page layout, headers, footers, notes, and existing comments aren’t reviewed. Paragraph numbers count body paragraphs, including those in table cells. Editing the review copy removes its Word locations; reopen the Word file to restore them.</li>
+<li>The Microsoft only profile turns off team and vendor conventions.</li>
+<li>AI suggestions are optional, come from a chat you choose, and need your approval.</li>
+</ul></details>
+</section>
+
+<section id=viewRules class=view hidden tabindex=-1 aria-labelledby=rulesTitle>
+<div class="view-head lib-head"><div><p class=eyebrow>What Doc Style Lens checks</p><h1 id=rulesTitle>Rule library</h1><p>Every rule Doc Style Lens can check, from each style guide and from your team, with what it asks for, an example, and when it doesn’t apply. Each guide’s rules stay separate and keep their own IDs and evidence.</p><p id=libStats class=lib-stats></p><p id=libProfile class=lib-profile></p></div>
+<span class=menu-wrap><button id=libDownload class=lib-download aria-haspopup=menu aria-expanded=false aria-controls=libDownloadMenu><svg viewBox="0 0 24 24" aria-hidden=true><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>Download rule catalog <span class=caret aria-hidden=true>▾</span></button><div id=libDownloadMenu class="export-menu doc-menu is-right" role=menu aria-label="Download rule catalog" hidden><button id=libCsv role=menuitem><b>CSV</b><small>Every rule, for a spreadsheet</small></button><button id=libJson role=menuitem><b>JSON</b><small>Every rule, with its style guide and evidence</small></button></div></span></div>
+<div class=lib-tabs role=tablist aria-label="Rule library"><button role=tab data-libtab=rules aria-selected=true aria-controls=libRules>Rules <b id=libCountRules></b></button><button role=tab data-libtab=guides aria-selected=false aria-controls=libGuides>Style guides <b id=libCountGuides></b></button><button role=tab data-libtab=compare aria-selected=false aria-controls=libCompare>Compare guides</button><button role=tab data-libtab=names aria-selected=false aria-controls=libNames>Product names <b id=libCountNames></b></button><button role=tab data-libtab=other aria-selected=false aria-controls=libOther>Other checks</button></div>
+<div id=libRules class=lib-grid role=tabpanel aria-label=Rules>
+<nav class="view-card lib-side" aria-label="Style guides and topics"><h2>Style guides</h2><div id=libGuideFilter></div><h2>Topics</h2><div id=libTopics></div></nav>
+<div class="view-card lib-list"><div class=lib-tools><input id=libSearch type=search placeholder="Search title, ID, guidance, or example, such as website or 0029" aria-label="Search rules"><div id=libChips class=chips role=group aria-label="Filter rules"></div><p class=lib-meta><span id=libShown role=status></span><button id=libClear class=link-button hidden>Clear filters</button></p></div><div id=libAz class=lib-az role=group aria-label="Word list by first letter" hidden></div><ul id=libRows class=lib-rows aria-label=Rules></ul></div>
+<aside id=libDetail class="view-card lib-detail" aria-label="Rule details" aria-live=polite></aside></div>
+<div id=libGuides role=tabpanel aria-label="Style guides" hidden></div>
+<div id=libCompare class=view-card role=tabpanel aria-label="Compare guides" hidden></div>
+<div id=libNames class=view-card role=tabpanel aria-label="Product names" hidden><p class=muted>Product and service names that the naming conventions check against, such as AWS EC2 → Amazon EC2, grouped by domain and vendor. Today the list covers cloud services. A cloud service name is checked only when its provider, or All clouds, is selected in Review settings.</p><input id=libNameSearch type=search placeholder="Search product names or vendors" aria-label="Search product names"><div id=libNameChips class=chips role=group aria-label="Filter by domain and vendor"></div><div class=lib-table><table><thead><tr><th>Product name</th><th>Vendor</th><th>Domain</th><th>Checked by</th></tr></thead><tbody id=libNameRows></tbody></table></div><p id=libNameMore class=muted></p></div>
+<div id=libOther class=lib-other role=tabpanel aria-label="Other checks" hidden><div class=view-card><h2>Context checks</h2><p class=muted>They compare related lines rather than a single passage, so they aren’t single rules and don’t belong to one style guide. They run with every review unless they’re turned off in Settings.</p><ul><li>Procedure introductions</li><li>Repeated adjacent actions</li><li>Sibling list phrasing</li><li>Actions across UI locations</li></ul><button id=libGoCoverage class=link-button>See their results in Coverage</button></div><div class=view-card><h2>Ask AI for a second opinion</h2><p class=muted>Optional. AI reviews a section against rules you choose and returns suggestions for you to approve. Your text isn’t sent anywhere unless you copy the request yourself.</p><button id=libGoAI class=link-button>Open Ask AI</button></div></div>
+</section>
+<section id=viewSettings class=view hidden tabindex=-1 aria-labelledby=settingsTitle>
+<div class=view-head><p class=eyebrow>How Doc Style Lens reviews</p><h1 id=settingsTitle>Settings</h1><p>Choose what to check and which names to leave alone. Export a team profile to share it with your team.</p></div>
+<p class=set-who id=settingsWho></p>
+<div class=set-stale id=settingsStale role=status hidden><svg viewBox="0 0 24 24" aria-hidden=true><path d="M12 3l10 18H2z"/><path d="M12 10v5M12 18v.5"/></svg><span id=settingsStaleText></span><button id=rerunReview class=primary>Re-run review</button></div>
+<div class=view-card><h2>Review profile</h2><p class=set-sub>The same controls as <b>Review settings</b> in the top bar. Change them in either place.</p>
+<div class=set-row3>
+<fieldset class=set-field><legend>Profile</legend><div class=set-seg><label><input type=radio name=setProfile id=setProfileSoftware checked><span>Software documentation</span></label><label><input type=radio name=setProfile id=setProfileMicrosoft><span>Microsoft only</span></label></div><small id=setProfileHelp>Microsoft Writing Style Guide plus your team conventions.</small></fieldset>
+<label class=set-field for=setAudience><span>Audience</span><select id=setAudience><option value="technical">Technical</option><option value="general">General</option></select><small>General readers get extra checks for jargon and abbreviations.</small></label>
+<label class=set-field for=setVendor><span>Cloud provider</span><select id=setVendor><option>All</option><option>AWS</option><option>Azure</option><option>Google Cloud</option><option>VMware</option></select><small id=setVendorHelp>Limits cloud terminology checks to one provider.</small></label>
+</div></div>
+<div class=view-card><h2>Protected names</h2><p class=set-sub>Product names, UI labels, and other exact text that the review never flags or changes. Case-sensitive.</p>
+<div class=set-chips id=termChips><span class=set-chiplist id=termList></span><input id=termInput autocomplete=off maxlength=1200 placeholder="Type a name and press Enter, or paste a list" aria-label="Add a protected name" aria-describedby=termHelp><button id=addTerm class=quiet>Add</button></div>
+<div class=set-addrow><span id=termScopeLabel>Add to:</span><label><input type=radio name=termScope id=termScopeSession checked> This session only</label><label><input type=radio name=termScope id=termScopeTeam> Team profile</label><span class=grow></span><span id=termCount></span></div>
+<p class=set-note id=termHelp>Separate several names with commas or line breaks. Protected names are literal text, not replacement rules. They can hide findings, and Microsoft guidance and rule severity stay unchanged.</p><p class=set-note id=termState role=status aria-live=polite></p></div>
+<div class=view-card id=teamCard><h2>Team conventions <span class="cov-tag set-team">Team</span></h2><p class=set-sub>Your organization’s rules, kept separate from Microsoft guidance. Turning one off doesn’t change Microsoft rules or severity.</p>
+<p class=set-why id=teamOff hidden>Team conventions are off because the profile is <b>Microsoft only</b>. <button class=link id=useSoftware>Switch to Software documentation</button> to use them.</p>
+<div class=set-convhead><label class=set-field for=organization><span>Team profile</span><select id=organization></select></label><span class=grow></span><span class=muted id=conventionCount></span></div>
+<ul class=set-conv id=conventionList aria-label="Team conventions"></ul></div>
+<div class=view-card><h2>Review options</h2>
+<label class=set-opt><span class=set-switch><input id=historyMode type=checkbox aria-describedby=historyHelp><i></i></span><b>Don’t flag former product names</b><small id=historyHelp>For release notes and history pages, where an old name such as Azure Active Directory is correct.</small></label>
+<label class=set-opt><span class=set-switch><input id=contextAuto type=checkbox checked aria-describedby=contextAutoHelp><i></i></span><b>Context checks</b><small id=contextAutoHelp>Repeated introductions and steps, mixed list items, and steps that span screens.</small></label></div>
+<div class=view-card><h2>Importing Word files</h2>
+<label class=set-opt><span class=set-switch><input id=extras type=checkbox aria-describedby=extrasHelp><i></i></span><b>Include headers, footers, footnotes, and endnotes</b><small id=extrasHelp>Applies the next time you import a file. The current document isn’t affected.</small></label></div>
+<div class=view-card id=deviceCard><h2>Saved on this device</h2>
+<label class=set-opt><span class=set-switch><input id=rememberSettings type=checkbox checked aria-describedby=rememberHelp><i></i></span><b>Remember settings on this device</b><small id=rememberHelp>Keeps the review profile, review options, theme, and saved team profiles in this browser when you close the page. Document text, findings, and names added for this session only are never saved. Turn this off on a shared computer; turning it off removes the saved settings.</small></label>
+<p class=set-note id=rememberState role=status></p>
+<p class=set-install><button id=installApp hidden>Install as an app</button></p></div>
+<div class="view-card set-about" id=aboutCard><h2>About Doc Style Lens</h2>
+<p>Doc Style Lens is an independent tool. It isn’t affiliated with, sponsored by, or endorsed by Microsoft or by any other style guide publisher.</p>
+<p>The rules summarize the Microsoft Writing Style Guide in this tool’s own words and link to the published guide, which remains the authoritative source. The tool doesn’t include a copy of the guide.</p>
+<p class=set-note>Microsoft, Azure, and other Microsoft product names are trademarks of the Microsoft group of companies. AWS, Google Cloud, VMware, and other product and company names are trademarks of their respective owners. They appear only to identify the guides and the products that the checks recognize.</p></div>
+<div class=set-savebar role=region aria-label="Team profile"><span class=set-dot id=organizationDot></span><span id=organizationState role=status aria-live=polite></span>
+<span class=set-name id=organizationNameForm hidden><label for=organizationName>Profile name</label><input id=organizationName autocomplete=off maxlength=80 placeholder="Example: Product documentation"><button id=confirmSaveOrganization class=primary>Save</button><button id=cancelSaveOrganization>Cancel</button></span>
+<button id=discardOrganization hidden>Discard changes</button><button id=removeOrganization hidden>Remove profile</button><button id=saveOrganization class=primary>Save as profile…</button><button id=exportOrganization>Export</button><button id=importOrganization>Import</button><input id=organizationFile type=file accept=".json,application/json" hidden></div>
+</section>
+</main></div>
+<dialog id=bulkDialog aria-labelledby=bulkTitle><h2 id=bulkTitle>Accept all suggested wording</h2>
+<p id=bulkSummary></p>
+<div class=tools><button id=bulkSelectAll class=link-button>Select all</button><button id=bulkSelectNone class=link-button>Clear all</button></div>
+<div id=bulkList class=bulk-list></div>
+<p class=muted>Each change applies only to its exact occurrence in the review copy. Changes that are out of date, touch protected text, or overlap another change are skipped and reported. You can undo the whole set in one step.</p>
+<div class=tools><button id=bulkApply class=primary>Apply changes</button><button id=bulkCancel>Cancel</button></div></dialog>
+<div id=toast class=toast role=status aria-live=polite hidden><span id=toastMessage></span><button id=toastUndo class=link-button>Undo</button></div>
+<div id=comparePopover class=compare-popover hidden role=dialog aria-labelledby=compareCardTitle>
+<h3 id=compareCardTitle>Change</h3><p id=compareCardMeta class=muted></p><div id=compareCardSwap class=compare-swap></div><p id=compareCardWhy></p><p id=compareCardNote class=muted></p>
+<div class=tools><button id=compareUndo class=primary>Undo this change</button><button id=compareClose class=quiet>Close</button></div></div>
+<dialog id=shortcutHelp aria-labelledby=shortcutTitle><h2 id=shortcutTitle>Keyboard shortcuts</h2><table>
+<tr><td>Next or previous finding</td><td><kbd>J</kbd> <kbd>K</kbd></td></tr>
+<tr><td>Accept the suggested wording</td><td><kbd>A</kbd></td></tr>
+<tr><td>Ignore the finding in this session</td><td><kbd>I</kbd></td></tr>
+<tr><td>Edit the change before approving it</td><td><kbd>Enter</kbd></td></tr>
+<tr><td>Review and accept all suggested wording</td><td><kbd>Shift</kbd> <kbd>A</kbd></td></tr>
+<tr><td>Undo the last accept or ignore</td><td><kbd>⌘</kbd>/<kbd>Ctrl</kbd> <kbd>Z</kbd></td></tr>
+<tr><td>Search findings</td><td><kbd>/</kbd></td></tr>
+<tr><td>Switch between Review and Edit</td><td><kbd>E</kbd></td></tr>
+<tr><td>Turn the formatted preview on or off in Review, Edit, or Compare</td><td><kbd>P</kbd></td></tr>
+<tr><td>Compare with the original text</td><td><kbd>C</kbd></td></tr>
+<tr><td>Next or previous change in Compare</td><td><kbd>N</kbd> <kbd>Shift</kbd> <kbd>N</kbd></td></tr>
+<tr><td>Review content</td><td><kbd>⌘</kbd>/<kbd>Ctrl</kbd> <kbd>Enter</kbd></td></tr>
+<tr><td>Export the main copy for the open file</td><td><kbd>⌘</kbd>/<kbd>Ctrl</kbd> <kbd>S</kbd></td></tr>
+</table><div class=tools><button id=closeShortcuts>Close</button></div></dialog>
+<script>
+const db=INVENTORY,example=SAMPLE_TEXT;
+ENGINE_CODE
+COMPARE_CODE
+PROFILES_CODE
+CONTEXT_CODE
+EDITORIAL_CODE
+CHANGES_CODE
+PREVIEW_CODE
+DRAFTS_CODE
+WORD_EXPORT_CODE
+const $=id=>document.getElementById(id),src=$('source'),esc=v=>String(v).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');
+let result=null,imported=null,filename='',reviewRevision=0,settingsStale='';
+function showDocument(){
+ const info=$('docState');
+ $('documentLabel').textContent=filename|| (src.value===example?'Sample document':'Pasted text');if(!imported){info.textContent='';return}
+ const d=imported;
+ info.innerHTML='<b>'+esc(filename)+'</b> · '+esc(d.format)+(d.format==='DOCX'?' · '+d.tables.length+' tables · '+d.images.length+' images<p>Review copy only. Editing this view removes Word locations.</p>':'')+(d.warnings.length?'<details><summary>Import notes ('+d.warnings.length+')</summary>'+d.warnings.map(x=>'<p>'+esc(x)+'</p>').join('')+'</details>':'')
+}
+function stats(){ if(!filename)$('documentLabel').textContent=src.value===example?'Sample document':'Pasted text';$('docCopy').disabled=$('docClear').disabled=!src.value;settingsSummary();const w=src.value.trim()?src.value.trim().split(/\s+/).length:0,l=src.value.split('\n').length;$('stats').textContent=w+(w===1?' word · ':' words · ')+l+(l===1?' line':' lines') }
+function reset(){syncComparison();reviewRevision++;clearEditorial();invalidateWriter();invalidateWordExport();if(imported&&src.value!==imported.text){imported=null;$('docState').textContent='Edited copy. Findings use source lines only.'}if(sourceKey!==src.value){sourceKey=src.value;evidence={}}$('audit').disabled=true;$('summary').innerHTML='';coverageClear();clearAI();stats();result=null;$('csv').disabled=$('json').disabled=true;$('cards').innerHTML='<p class=empty>Your review needs refreshing. Click Review content to see current findings.</p>';$('error').textContent='';$('heading').textContent='Findings';$('notice').textContent='Review the current text to see findings.';settingsStale='';clearTextChanges();settingsPanel();wordStatus();staleWorkspace()}
+function render(){
+ if(!result)return;wordStatus();if(imported)attachLocations(result,imported);statusPanel();
+ let query=$('findingSearch').value.trim().toLowerCase(),matched=result.findings.filter(filterMatch).filter(f=>!query||[db.rules[f.id].title,f.id,f.before,f.change,f.why,f.origin].some(v=>String(v).toLowerCase().includes(query))),a=visibleFindings(matched);$('clearSearch').hidden=!query&&!findingFilter.size;
+ $('heading').textContent=result.findings.length+(result.findings.length===1?' finding':' findings');
+ $('notice').textContent=a.length+' shown';
+ renderFindings(a,matched);
+ $('cards').onclick=e=>{const t=e.target.closest?.('[data-i],[data-change],[data-related],[data-accept],[data-ignore],[data-ignorerule],[data-askrule],[data-cancelrule],[data-copyid],[data-openrule],[data-next],[data-restore],[data-pick]')||e.target,d=t.dataset||{};
+  if(d.next!==undefined){nextStep(d.next);return}
+  if(d.askrule!==undefined){askRuleKey=findingKey(a[Number(d.askrule)]);render();document.querySelector?.('#cards [data-ignorerule]')?.focus?.();return}
+  if(d.cancelrule!==undefined){askRuleKey='';render();return}
+  if(d.openrule!==undefined){openRule(d.openrule);return}if(d.copyid!==undefined){const id=a[Number(d.copyid)].id;navigator.clipboard?.writeText?.(id)?.catch?.(()=>{});toast('Copied '+id+'.');return}
+  if(d.related!==undefined){const f=a[Number(d.related)],lines=src.value.split('\n'),start=Math.min(...f.relatedLines)-1,end=Math.max(...f.relatedLines)-1;showRelated(f.relatedLines);if(docMode==='edit')src.focus();src.setSelectionRange(lines.slice(0,start).reduce((n,s)=>n+s.length+1,0),lines.slice(0,end+1).join('\n').length);return}
+  if(d.change!==undefined){selectFinding(a[Number(d.change)]);proposeFinding(a[Number(d.change)]);return}
+  if(d.accept!==undefined){acceptFinding(a[Number(d.accept)]);return}
+  if(d.ignore!==undefined){ignoreFindings([a[Number(d.ignore)]]);return}
+  if(d.ignorerule!==undefined){const id=a[Number(d.ignorerule)].id;askRuleKey='';ignoreFindings(result.findings.filter(x=>x.id===id));return}
+  if(d.restore!==undefined){restoreFindings([a[Number(d.restore)]]);return}
+  if(d.pick!==undefined){selectFinding(a[Number(d.pick)],{scrollDocument:true});return}
+  if(d.i===undefined)return;let f=a[d.i];if(docMode==='compare')setDocMode('review');selectFinding(f,{scrollDocument:true});if(docMode==='review')return;let pos=src.value.split('\n').slice(0,f.line-1).reduce((n,s)=>n+s.length+1,0)+f.column-1;src.focus();src.setSelectionRange(pos,pos+f.before.length);src.scrollTop=Math.max(0,(f.line-4)*24)}
+}
+function run(){reset();if(!src.value.trim()){$('error').textContent='Enter content first.';return}if(!comparison)comparison=Compare.create(src.value);result=OrganizationProfiles.run(src.value,db,{organizationProfile:organizationActive(),documentInfo:imported,layout:evidence,audience:$('audience').value||"technical",team:!$('profile').selectedIndex,provider:$('vendor').value,history:$('historyMode').checked,protectedTerms:sessionTerms});autoContext();pruneFindingFilter();rememberReviewBase();render();$('csv').disabled=$('json').disabled=false;
+ aiReady();$('audit').disabled=false;layoutForm();statusPanel();wordStatus();editorialControls();editorialPanel();settingsPanel()}
+// Reports leave out ignored findings unless the writer includes them; included ones are marked as ignored.
+function exportFile(json){if(!result||reviewOutdated())return;const withIgnored=$('reportIgnored').checked,findings=result.findings.filter(f=>withIgnored||!isIgnored(f)).map(f=>withIgnored&&isIgnored(f)?{...f,ignored:true}:f);const keys=['location','line','column','origin','id','authority','severity','confidence','before','change','why','reference','context','editorialCheck','relatedLines','organizationProfile','organizationProfileApplied',...(withIgnored?['ignored']:[])];const cell=s=>'"'+String(s??"").replace(/^([\s]*[=+@-])/,"'$1").replaceAll('"','""')+'"';let text=json?JSON.stringify({...result,findings,ignoredFindings:withIgnored?'included':'excluded'},null,2):'\ufeff'+[keys,...findings.map(f=>keys.map(k=>k==='organizationProfile'?result.organizationProfile?.name:k==='organizationProfileApplied'?result.organizationProfile?.applied:f[k]))].map(r=>r.map(cell).join(',')).join('\r\n');let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([text],{type:json?'application/json':'text/csv;charset=utf-8'}));a.download='docstylelens-report.'+(json?'json':'csv');a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000)}
+$('openFile').onclick=()=>$('file').click();
+function replaceText(t,doc=null,name=''){if((changeEvents.length||src.value!==example&&src.value.trim())&&!confirm('Replace the current review copy? Its approved changes and comparison with the original are cleared. Copy or export the text first if you need it.'))return false;wordSession=null;changeHistory=[];changeEvents=[];changeSequence=0;clearIgnored();src.value=t;comparison=Compare.create(t);imported=doc;filename=name;sourceKey='';showDocument();run();setDocMode('review');return true}
+$('file').onchange=async e=>{let f=e.target.files[0];if(!f)return;e.target.value='';$('openFile').disabled=true;$('error').textContent='Reading file…';
+try{if(f.size>33554432)throw Error('Choose a file smaller than 32 MiB.');const bytes=await f.arrayBuffer();let doc=await importFile(f.name,bytes,{extras:$('extras').checked});$('error').textContent='';if(replaceText(doc.text,doc,f.name)&&doc.format==='DOCX'){wordSession={bytes:new Uint8Array(bytes).slice(),doc};wordStatus()}}
+catch(err){$('error').textContent='Could not review this file. '+err.message}finally{$('openFile').disabled=false}};
+$('sample').onclick=()=>{closePopovers();return replaceText(example)};$('run').onclick=()=>{run();if(result)setDocMode('review')};src.oninput=textEdited;src.onkeydown=e=>{if(e.key==='Enter'&&(e.ctrlKey||e.metaKey)){e.preventDefault();$('run').onclick()}};
+AI_UI_CODE
+DASHBOARD_CODE
+WRITER_UI_CODE
+WORD_UI_CODE
+EDITORIAL_UI_CODE
+PROFILES_UI_CODE
+COMPARE_UI_CODE
+RULES_UI_CODE
+WORKSPACE_UI_CODE
+DEVICE_UI_CODE
+$('json').onclick=()=>exportFile(true);$('csv').onclick=()=>exportFile(false);reset();
+if(!src.value)src.value=example;
+run();
+setDocMode('review');
+startRouting();
+$('boot').className='ready-status';
+$('boot').textContent='Ready.';
+</script></body></html>

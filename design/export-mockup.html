@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Doc Style Lens · Export mockup</title>
+<style>
+:root{color-scheme:light;--ink:#1c3046;--muted:#627087;--faint:#8a97a8;--teal:#087c70;--teal-soft:#e6f4f1;--bar:#102c43;--rail:#0d2436;--line:#e0e7ec;--canvas:#f5f7fa;--card:#fff;--raised:#f8fafc;--focus:#2679ce;
+--ins:#0f7a4f;--ins-bg:#dcf3e6;--del:#b42318;--del-bg:#fde8e6;--typed:#6d3fc0;--typed-bg:#efe8fb;--pin:#7c3aed;--warn:#a16207;--warn-bg:#fdf3d7}
+[data-theme=dark]{color-scheme:dark;--ink:#e3eaf2;--muted:#94a3b8;--faint:#6f8297;--teal:#2bb5a3;--teal-soft:#123b38;--bar:#1d3c58;--rail:#0b1824;--line:#24384b;--canvas:#0f1d2a;--card:#14263a;--raised:#172c40;
+--ins:#4ade80;--ins-bg:#0f3324;--del:#f87171;--del-bg:#3b1a1a;--typed:#c4b0f5;--typed-bg:#2c2148;--pin:#a78bfa;--warn:#facc15;--warn-bg:#3a2f0b}
+*{box-sizing:border-box}
+body{margin:0;font:14px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;color:var(--ink);background:var(--canvas);height:100vh;display:grid;grid-template-rows:auto 1fr;overflow:hidden}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:2px solid var(--focus);outline-offset:2px}
+svg{width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.top{display:flex;align-items:center;gap:14px;padding:8px 16px;background:var(--bar);color:#fff}
+.product{font-weight:700;font-size:16px}.product em{font-style:normal;color:#5fd3bd}
+.doc-id{border-left:1px solid #ffffff33;padding-left:14px;line-height:1.2}.doc-id small{display:block;color:#b9c8d6;font-size:12px}
+.grow{flex:1}
+.bar-button{border:1px solid #ffffff40;background:#ffffff14;border-radius:8px;padding:5px 12px;color:#fff;font-size:13px}
+.offline{font-size:12px;color:#c8f2e7}.offline:before{content:"● ";color:#34c38f}
+.main{display:grid;grid-template-columns:72px 1fr;min-height:0}
+.rail{background:var(--rail);display:flex;flex-direction:column;align-items:center;padding:12px 0;gap:6px}
+.rail button{width:60px;border:0;border-radius:10px;background:none;color:#9fb3c6;padding:7px 0;font-size:11px;display:flex;flex-direction:column;align-items:center;gap:2px}
+.rail button[aria-current=page]{background:#ffffff1f;color:#fff;box-shadow:inset 3px 0 0 #5fd3bd}
+.rail .spacer{flex:1}
+.btn{border:1px solid var(--line);background:var(--card);border-radius:8px;padding:6px 13px;font-weight:600;font-size:13px}
+.btn.primary{background:var(--teal);border-color:var(--teal);color:#fff}
+.btn.small{padding:3px 9px;font-size:12px}
+.btn.link{border:0;background:none;color:var(--teal);padding:0;text-decoration:underline;font-weight:600}
+.muted{color:var(--muted)}
+.pin{display:inline-grid;place-items:center;width:20px;height:20px;border-radius:50%;background:var(--pin);color:#fff;font-size:11px;font-weight:700;flex:none;vertical-align:middle;border:0;padding:0;font-style:normal}
+/* Mockup controls */
+.mock{position:fixed;max-width:calc(100vw - 16px);flex-wrap:wrap;justify-content:center;left:50%;top:60px;transform:translateX(-50%);z-index:50;display:flex;gap:10px;align-items:center;background:var(--pin);color:#fff;border-radius:999px;padding:5px 8px 5px 14px;font-size:12px;box-shadow:0 6px 20px #0003}
+.mock .seg{display:flex;background:#ffffff26;border-radius:999px;padding:2px}
+.mock .seg button{border:0;background:none;color:#fff;border-radius:999px;padding:3px 10px;font-size:12px;font-weight:600}
+.mock .seg button[aria-pressed=true]{background:#fff;color:var(--pin)}
+/* Export view */
+.view{overflow:auto;padding:84px 32px 40px}
+.view[hidden]{display:none}
+.view-inner{max-width:980px}
+.eyebrow{margin:0;font-size:11px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+h1{margin:2px 0 4px;font-size:26px}
+.lede{margin:0 0 18px;color:var(--muted);max-width:720px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px 20px;margin-bottom:14px}
+.card h2{margin:0;font-size:17px;display:flex;align-items:center;gap:8px}
+.card p{margin:4px 0 0}
+.hero{border:2px solid var(--teal);box-shadow:0 6px 24px #087c7014}
+.hero-head{display:flex;align-items:flex-start;gap:14px}
+.file-icon{width:42px;height:42px;border-radius:10px;display:grid;place-items:center;background:var(--teal-soft);color:var(--teal);flex:none;font-weight:800;font-size:11px}
+.file-name{font-family:ui-monospace,Menlo,monospace;font-size:13px;color:var(--muted)}
+.hero-actions{display:flex;gap:10px;align-items:center;margin-top:14px;flex-wrap:wrap}
+.options{display:grid;grid-template-columns:1fr 1fr;gap:14px 24px;margin-top:14px;padding-top:14px;border-top:1px solid var(--line)}
+.opt-title{font-weight:700;font-size:13px;margin-bottom:6px}
+.check{display:flex;gap:8px;align-items:flex-start;margin:5px 0;font-size:13.5px}
+.check input{margin-top:3px}
+.check small{display:block;color:var(--muted);font-size:12px}
+.field{width:100%;max-width:280px;border:1px solid var(--line);border-radius:8px;background:var(--card);padding:6px 10px;color:inherit;font:inherit}
+.result{margin-top:14px;border-radius:10px;background:var(--raised);border:1px solid var(--line);padding:12px 14px;font-size:13.5px}
+.result[hidden]{display:none}
+.result b.ok{color:var(--ins)}
+.stats{display:flex;gap:18px;margin:6px 0 2px;flex-wrap:wrap}
+.stats span strong{font-size:18px;display:block;line-height:1.1}
+.fallback{margin-top:10px;border-top:1px solid var(--line);padding-top:8px}
+.fallback li{margin:4px 0}
+.fallback del{background:var(--del-bg);color:var(--del)}.fallback ins{background:var(--ins-bg);color:var(--ins);text-decoration:none}
+.warn{background:var(--warn-bg);color:var(--warn);border-radius:6px;padding:1px 6px;font-size:12px;font-weight:600}
+.typed-chip{background:var(--typed-bg);color:var(--typed);border-radius:6px;padding:1px 6px;font-size:12px;font-weight:600}
+.slim{display:flex;align-items:center;gap:12px;padding:12px 18px}
+.slim .grow{flex:1}
+.section-title{display:flex;align-items:center;gap:8px;margin:22px 0 8px;font-size:13px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.08em}
+.reports{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.reports .card{margin:0}
+.reports .card h3{margin:0;font-size:15px}
+.reports .row{display:flex;gap:8px;align-items:center;margin-top:10px;flex-wrap:wrap}
+.moved{font-size:12.5px;color:var(--muted);margin-top:10px}
+/* Review view with the Export menu */
+.workspace{display:grid;grid-template-columns:minmax(0,1fr) 400px;min-height:0}
+.workspace[hidden]{display:none}
+.doc-column{display:flex;flex-direction:column;min-height:0;padding:84px 18px 14px;gap:10px}
+.doc-head{display:flex;gap:8px;align-items:center;position:relative}
+.mseg{display:flex;border:1px solid var(--line);border-radius:8px;overflow:hidden;background:var(--card)}
+.mseg button{border:0;background:none;padding:5px 13px;font-weight:600;font-size:13px;color:var(--muted)}
+.mseg button[aria-pressed=true]{background:var(--teal-soft);color:var(--teal)}
+.ptoggle{border:1px solid var(--line);background:var(--card);border-radius:10px;padding:5px 12px;font-weight:600;font-size:13px;color:var(--muted)}
+.icons{display:flex;gap:2px;color:var(--muted)}
+.icons button{width:32px;height:32px;display:grid;place-items:center;border:0;background:none;border-radius:8px}
+.icons button[aria-expanded=true]{background:var(--teal-soft);color:var(--teal)}
+.menu{position:absolute;top:40px;right:120px;z-index:20;width:350px;background:var(--card);border:1px solid var(--line);border-radius:12px;box-shadow:0 14px 40px #0003;padding:6px}
+.menu[hidden]{display:none}
+.menu button{display:grid;grid-template-columns:28px 1fr auto;gap:2px 8px;align-items:center;width:100%;text-align:left;border:0;background:none;border-radius:8px;padding:8px 10px}
+.menu button:hover,.menu button:focus-visible{background:var(--raised)}
+.menu button svg{grid-row:span 2;color:var(--teal)}
+.menu b{font-size:13.5px}
+.menu small{grid-column:2;color:var(--muted);font-size:12px}
+.menu kbd{grid-row:span 2;font:11px ui-monospace,Menlo,monospace;border:1px solid var(--line);border-radius:5px;padding:1px 5px;color:var(--muted)}
+.menu hr{border:0;border-top:1px solid var(--line);margin:4px 6px}
+.menu .main-item b{color:var(--teal)}
+.paper{flex:1;min-height:0;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px 22px;font:13.5px/2 ui-monospace,SFMono-Regular,Menlo,monospace;color:var(--muted);overflow:hidden}
+.panel{border-left:1px solid var(--line);background:var(--card);padding:84px 18px 14px}
+.panel h2{margin:0;font-size:18px}
+.toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);background:var(--ink);color:var(--card);border-radius:10px;padding:8px 14px;font-size:13px;z-index:60}
+.toast[hidden]{display:none}
+/* Notes */
+.notes{position:fixed;right:16px;bottom:16px;width:440px;max-height:72vh;overflow:auto;background:var(--card);border:1px solid var(--line);border-radius:12px;box-shadow:0 12px 40px #0003;padding:14px 16px;z-index:40;font-size:13px}
+.notes[hidden]{display:none}
+.notes h2{margin:0 0 6px;font-size:15px;display:flex;justify-content:space-between;align-items:center}
+.notes ol{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:8px}
+.notes li{display:flex;gap:8px}
+.notes-toggle{position:fixed;right:16px;bottom:16px;z-index:39;border:0;background:var(--pin);color:#fff;border-radius:999px;padding:8px 14px;font-weight:600}
+@media(max-width:900px){.options,.reports{grid-template-columns:1fr}.workspace{grid-template-columns:1fr}.panel{display:none}.notes{width:calc(100vw - 32px)}}
+</style>
+</head>
+<body>
+<header class="top">
+ <span class="product">Doc Style <em>Lens</em></span>
+ <span class="doc-id"><span id="docName">fixture.docx</span><small id="docMeta">47 words · 13 lines</small></span>
+ <span class="grow"></span>
+ <button class="bar-button">Software documentation · Technical · All clouds ▾</button>
+ <span class="offline">Offline</span>
+ <button class="bar-button" id="theme" aria-label="Switch theme">◐</button>
+</header>
+
+<div class="mock" role="group" aria-label="Mockup controls">
+ <span>Mockup</span>
+ <span class="seg"><button id="sDocx" aria-pressed="true">Word file open</button><button id="sMd" aria-pressed="false">Markdown or pasted text</button></span>
+ <span class="seg"><button id="vExport" aria-pressed="true">Export view</button><button id="vMenu" aria-pressed="false">Export menu in Review</button></span>
+</div>
+
+<div class="main">
+ <nav class="rail" aria-label="Views">
+  <button id="railReview"><svg viewBox="0 0 24 24"><path d="M6 3h9l4 4v14H6z"/><path d="M9 12h7M9 16h7"/></svg>Review</button>
+  <button id="railExport" aria-current="page"><svg viewBox="0 0 24 24"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>Export</button>
+  <button><svg viewBox="0 0 24 24"><path d="M12 3l2 5 5 2-5 2-2 5-2-5-5-2 5-2z"/></svg>AI</button>
+  <span class="spacer"></span>
+  <button><svg viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-8M22 20H2"/></svg>Coverage</button>
+  <button><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M5 19l2-2M17 7l2-2"/></svg>Settings</button>
+ </nav>
+
+ <!-- Export view -->
+ <section class="view" id="exportView" aria-labelledby="exportTitle">
+  <div class="view-inner">
+   <p class="eyebrow">Take your work with you</p>
+   <h1 id="exportTitle">Export</h1>
+   <p class="lede">Doc Style Lens keeps no records. Export before you close the page, open another file, or clear the document. Exports are made in this browser and can include source text, so treat them as confidential.</p>
+
+   <!-- Word file open: Word copy first -->
+   <div id="docxBlock">
+    <div class="card hero">
+     <div class="hero-head">
+      <span class="file-icon">DOCX</span>
+      <div class="grow">
+       <h2>Word copy with tracked changes and comments <span class="pin">1</span></h2>
+       <p>A new copy of your Word file for reviewers: your changes as tracked changes they can accept or reject, and open findings as comments. Your original file is never changed.</p>
+       <p class="file-name">fixture-reviewed.docx</p>
+      </div>
+     </div>
+     <div class="options">
+      <div>
+       <div class="opt-title">Include</div>
+       <label class="check"><input type="checkbox" id="optTracked" checked><span>Your changes as tracked changes<small>4 approved changes and 1 typed edit <span class="pin">4</span></small></span></label>
+       <label class="check"><input type="checkbox" id="optComments" checked><span>Open findings as comments<small>10 findings, each on its paragraph</small></span></label>
+      </div>
+      <div>
+       <div class="opt-title">If Word can’t track a change <span class="pin">3</span></div>
+       <label class="check"><input type="radio" name="fb" id="fbComment" checked><span>Add it as a comment instead<small>Recommended. The summary lists each one.</small></span></label>
+       <label class="check"><input type="radio" name="fb" id="fbStop"><span>Don’t export; let me fix it first</span></label>
+       <div class="opt-title" style="margin-top:10px">Reviewer name in Word</div>
+       <input class="field" id="author" value="Doc Style Lens" aria-label="Reviewer name in Word">
+      </div>
+     </div>
+     <div class="hero-actions">
+      <button class="btn primary" id="exportWord">Export Word copy</button>
+      <span class="pin">2</span>
+      <span class="muted" style="font-size:12.5px">One click: checks, builds, and downloads.</span>
+     </div>
+     <div class="result" id="wordResult" hidden role="status"></div>
+    </div>
+    <div class="card slim">
+     <span class="file-icon" style="width:34px;height:34px">MD</span>
+     <div class="grow"><b>Markdown review copy</b><div class="muted" style="font-size:12.5px">The revised text without Word formatting · fixture-reviewed.md</div></div>
+     <button class="btn" data-toast="Downloaded fixture-reviewed.md">Export review copy</button>
+    </div>
+   </div>
+
+   <!-- Markdown or pasted text: review copy first -->
+   <div id="mdBlock" hidden>
+    <div class="card hero">
+     <div class="hero-head">
+      <span class="file-icon">MD</span>
+      <div class="grow">
+       <h2>Review copy <span class="pin">1</span></h2>
+       <p>Your revised text with every approved change and your typing. To see what changed, use <b>Compare</b> in the Review view.</p>
+       <p class="file-name">docstylelens-reviewed.md</p>
+      </div>
+     </div>
+     <div class="hero-actions">
+      <button class="btn primary" data-toast="Downloaded docstylelens-reviewed.md">Export review copy</button>
+      <button class="btn" data-toast="Copied the review copy to the clipboard">Copy text</button>
+     </div>
+    </div>
+    <div class="card slim">
+     <span class="file-icon" style="width:34px;height:34px">DOCX</span>
+     <div class="grow"><b>Word comments and tracked changes</b><div class="muted" style="font-size:12.5px">Open a Word file to export a copy with tracked changes and comments.</div></div>
+     <button class="btn" data-toast="Opens the file picker">Open Word file</button>
+    </div>
+   </div>
+
+   <div class="section-title">Reports <span class="pin">5</span></div>
+   <div class="reports">
+    <div class="card">
+     <h3>Findings for a spreadsheet</h3>
+     <p class="muted" style="font-size:13px">One row per finding with its location, rule ID, Microsoft or organization source, severity, suggestion, and reference. Useful for a lead who assigns or tracks fixes.</p>
+     <div class="row"><button class="btn" data-toast="Downloaded docstylelens-report.csv">Export CSV</button></div>
+    </div>
+    <div class="card">
+     <h3>Full review for tools</h3>
+     <p class="muted" style="font-size:13px">Every finding, rule result, and setting, in the same JSON format as the command-line tool.</p>
+     <div class="row"><button class="btn" data-toast="Downloaded docstylelens-report.json">Export JSON</button></div>
+    </div>
+   </div>
+   <label class="check" style="margin-top:10px"><input type="checkbox" id="optIgnored"><span>Include ignored findings (<span id="ignoredCount">2</span>)<small id="ignoredNote">Reports contain the 15 findings you haven’t ignored.</small></span></label>
+   <p class="moved">Looking for <b>Export rule status</b>? It moved to <b>Coverage</b>, beside the rule results it exports.</p>
+  </div>
+ </section>
+
+ <!-- Review view with the Export menu -->
+ <div class="workspace" id="reviewView" hidden>
+  <section class="doc-column" aria-label="Document">
+   <div class="doc-head">
+    <div class="mseg"><button aria-pressed="true">Review</button><button>Edit</button><button>Compare <b style="background:var(--teal);color:#fff;border-radius:999px;padding:0 6px;font-size:11px">5</b></button></div>
+    <button class="ptoggle">◉ Preview</button>
+    <span class="grow"></span>
+    <span class="icons">
+     <button title="Rewrite selection">✎</button><button title="Open file">▤</button><button title="Load sample">▣</button><button title="Paste">⎘</button><button title="Copy text">⧉</button>
+     <button id="menuButton" title="Export" aria-haspopup="menu" aria-expanded="true"><svg viewBox="0 0 24 24"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg></button><button title="Clear">🗑</button>
+    </span>
+    <span class="pin">6</span>
+    <button class="btn">Review content</button>
+    <div class="menu" id="menu" role="menu" aria-label="Export">
+     <div id="menuDocx">
+      <button role="menuitem" class="main-item" data-toast="Exported fixture-reviewed.docx: 4 tracked changes, 10 comments, 1 change added as a comment instead"><svg viewBox="0 0 24 24"><path d="M6 3h9l4 4v14H6z"/></svg><b>Export Word copy</b><kbd>⌘S</kbd><small>Tracked changes and comments · fixture-reviewed.docx</small></button>
+      <button role="menuitem" data-toast="Downloaded fixture-reviewed.md"><svg viewBox="0 0 24 24"><path d="M6 3h9l4 4v14H6z"/><path d="M9 13h6"/></svg><b>Export review copy</b><span></span><small>Markdown · fixture-reviewed.md</small></button>
+     </div>
+     <div id="menuMd" hidden>
+      <button role="menuitem" class="main-item" data-toast="Downloaded docstylelens-reviewed.md"><svg viewBox="0 0 24 24"><path d="M6 3h9l4 4v14H6z"/><path d="M9 13h6"/></svg><b>Export review copy</b><kbd>⌘S</kbd><small>Markdown · docstylelens-reviewed.md</small></button>
+     </div>
+     <button role="menuitem" data-toast="Copied the review copy to the clipboard"><svg viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M4 16V4h12"/></svg><b>Copy text</b><span></span><small>Paste the revised text into another editor</small></button>
+     <hr>
+     <button role="menuitem" id="toExport"><svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h10"/></svg><b>Reports and options…</b><span></span><small>CSV, JSON, Word options · opens Export</small></button>
+    </div>
+   </div>
+   <div class="paper"># Configure a multicloud migration<br>To start, open the website. Click **Save**.<br>…</div>
+  </section>
+  <aside class="panel"><h2>10 findings</h2><p class="muted">4 approved · 0 ignored · 10 open</p></aside>
+ </div>
+</div>
+
+<div class="toast" id="toast" hidden></div>
+<button class="notes-toggle" id="notesToggle" hidden>Design notes</button>
+<aside class="notes" id="notes" aria-label="Design notes">
+ <h2>Design notes <button class="btn small" id="notesClose">Hide</button></h2>
+ <ol>
+  <li><span class="pin">1</span><span><b>Export follows the open file.</b> With a Word file open, the Word copy comes first and the Markdown copy is one line below it. With Markdown or pasted text, the review copy comes first and the Word card is one line that offers <b>Open Word file</b>. Switch <i>Word file open</i> and <i>Markdown or pasted text</i> above to compare.</span></li>
+  <li><span class="pin">2</span><span><b>One click for Word.</b> <b>Export Word copy</b> checks, builds, and downloads. Prepare and Download are no longer separate. The summary uses plain words: tracked changes, comments, and anything that needed a fallback, with the reason and line.</span></li>
+  <li><span class="pin">3</span><span><b>Track what Word can, comment the rest.</b> When a change crosses different formatting in Word, it becomes a comment with the before and after text instead of blocking every tracked change. Nothing is dropped silently: the summary lists each fallback. <b>Don’t export</b> keeps today’s all-or-nothing behavior.</span></li>
+  <li><span class="pin">4</span><span><b>Typed edits become tracked changes.</b> Compare already knows where you typed, so typed edits are tracked like approved changes, labeled as edits by the reviewer name, instead of blocking Word export.</span></li>
+  <li><span class="pin">5</span><span><b>Reports are secondary.</b> CSV and JSON stay, with plain descriptions of who they are for. <b>Include ignored findings</b> is off by default, so a report matches what you see. <b>Export rule status</b> moves to Coverage.</span></li>
+  <li><span class="pin">6</span><span><b>Export menu in Review.</b> The Export icon in the document header opens a menu instead of switching views: the main export for the open file, the other copy, Copy text, and <b>Reports and options…</b>. Command+S or Ctrl+S runs the main export. Try <i>Export menu in Review</i> above.</span></li>
+ </ol>
+</aside>
+
+<script>
+// Mockup behavior only.
+const $=id=>document.getElementById(id);
+let docx=true;
+function toast(text){const t=$('toast');t.textContent=text;t.hidden=false;clearTimeout(toast.timer);toast.timer=setTimeout(()=>t.hidden=true,2600)}
+function scenario(isDocx){
+ docx=isDocx;$('sDocx').setAttribute('aria-pressed',isDocx);$('sMd').setAttribute('aria-pressed',!isDocx);
+ $('docxBlock').hidden=!isDocx;$('mdBlock').hidden=isDocx;$('menuDocx').hidden=!isDocx;$('menuMd').hidden=isDocx;
+ $('docName').textContent=isDocx?'fixture.docx':'Pasted text';$('docMeta').textContent=isDocx?'47 words · 13 lines':'92 words · 23 lines';
+}
+function screen(isExport){
+ $('vExport').setAttribute('aria-pressed',isExport);$('vMenu').setAttribute('aria-pressed',!isExport);
+ $('exportView').hidden=!isExport;$('reviewView').hidden=isExport;
+ $('railExport').toggleAttribute('aria-current',isExport);$('railReview').toggleAttribute('aria-current',!isExport);
+ if(isExport)$('railExport').setAttribute('aria-current','page');else $('railReview').setAttribute('aria-current','page');
+ $('menu').hidden=false;$('menuButton').setAttribute('aria-expanded','true');
+}
+$('sDocx').onclick=()=>scenario(true);$('sMd').onclick=()=>scenario(false);
+$('vExport').onclick=()=>screen(true);$('vMenu').onclick=()=>screen(false);
+$('railExport').onclick=()=>screen(true);$('railReview').onclick=()=>screen(false);
+$('toExport').onclick=()=>screen(true);
+$('menuButton').onclick=()=>{const open=$('menu').hidden;$('menu').hidden=!open;$('menuButton').setAttribute('aria-expanded',open)};
+document.addEventListener('click',e=>{const b=e.target.closest('[data-toast]');if(b)toast(b.dataset.toast)});
+$('exportWord').onclick=()=>{
+ const tracked=$('optTracked').checked,comments=$('optComments').checked,fallback=$('fbComment').checked;
+ if(tracked&&!fallback){
+  $('wordResult').innerHTML='<b>Word copy not exported.</b> 1 change can’t be tracked in Word:<ul class=fallback><li>Line 1 · <del>multi-cloud</del> → <ins>multicloud</ins> · <span class=warn>the text mixes bold and regular formatting in Word</span></li></ul><span class=muted>Choose <b>Add it as a comment instead</b>, or undo the change in Compare.</span>';
+  $('wordResult').hidden=false;return;
+ }
+ $('wordResult').innerHTML='<b class=ok>Exported fixture-reviewed.docx</b> <span class=muted>· reviewer “'+($('author').value||'Doc Style Lens').replace(/[<&"]/g,'')+'”</span><div class=stats>'+
+  (tracked?'<span><strong>3</strong>approved changes tracked</span><span><strong>1</strong>typed edit tracked <span class=typed-chip>typed</span></span>':'')+
+  (comments?'<span><strong>10</strong>comments</span>':'')+'</div>'+
+  (tracked?'<div class=fallback><b>Added as a comment instead (1)</b><ul><li>Line 1 · <del>multi-cloud</del> → <ins>multicloud</ins> · <span class=warn>the text mixes bold and regular formatting in Word</span></li></ul></div>':'')+
+  '<div class=muted style="margin-top:6px;font-size:12.5px">All findings were placed on their paragraphs. Your original file is unchanged.</div>';
+ $('wordResult').hidden=false;toast('Downloaded fixture-reviewed.docx');
+};
+for(const id of ['optTracked','optComments','fbComment','fbStop','author'])$(id).oninput=$(id).onchange=()=>$('wordResult').hidden=true;
+$('optIgnored').onchange=e=>$('ignoredNote').textContent=e.target.checked?'Reports contain all 17 findings, including 2 you ignored, marked as ignored.':'Reports contain the 15 findings you haven’t ignored.';
+$('theme').onclick=()=>document.documentElement.dataset.theme=document.documentElement.dataset.theme==='dark'?'light':'dark';
+$('notesClose').onclick=()=>{$('notes').hidden=true;$('notesToggle').hidden=false};
+$('notesToggle').onclick=()=>{$('notes').hidden=false;$('notesToggle').hidden=true};
+</script>
+</body>
+</html>

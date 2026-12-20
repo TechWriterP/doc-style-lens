@@ -1,0 +1,98 @@
+'use strict';
+const assert=require('node:assert/strict'),fs=require('node:fs'),vm=require('node:vm');
+const html=fs.readFileSync(process.argv[2]||'docstylelens.html','utf8'),elements={},downloads=[],blobs=new Map();
+const ids=new Set([...html.split('<script>')[0].matchAll(/\bid=(?:"([^"]+)"|'([^']+)'|([^\s>]+))/g)].map(m=>m[1]||m[2]||m[3]));
+global.document={getElementById:k=>ids.has(k)?elements[k]??={value:k==='vendor'?'All':'',dataset:{},selectedIndex:0,checked:false,selectionStart:0,selectionEnd:0,focus(){},setSelectionRange(start,end){this.selectionStart=start;this.selectionEnd=end}}:null,createElement:()=>({click(){downloads.push({name:this.download,blob:blobs.get(this.href)})}})};
+global.confirm=()=>true;URL.createObjectURL=blob=>{const id='blob:'+blobs.size;blobs.set(id,blob);return id};URL.revokeObjectURL=()=>{};
+vm.runInThisContext(html.split('<script>')[1].split('</script>')[0]);
+const e=elements,input=text=>{e.source.value=text;e.source.oninput();e.run.onclick()},select=i=>{e.organization.selectedIndex=i;e.organization.onchange()},report=async()=>{e.json.onclick();return JSON.parse(await downloads.findLast(x=>x.name==='docstylelens-report.json').blob.text())};
+const importProfile=async value=>e.organizationFile.onchange({target:{files:[{size:JSON.stringify(value).length,text:async()=>JSON.stringify(value)}]}});
+const toggle=(id,checked)=>e.conventionList.onchange({target:{dataset:{org:id},checked}});
+for(const id of ['termScopeSession','termScopeTeam','setProfileMicrosoft','setProfileSoftware'])document.getElementById(id);
+const addTerm=(text,team=false)=>{e.termScopeTeam.checked=team;e.termScopeSession.checked=!team;e.termInput.value=text;e.termInput.onkeydown({key:'Enter',preventDefault(){}})};
+const stale=()=>e.settingsStale.hidden===false;
+(async()=>{
+ // Positive: the page summarizes the settings and lists every convention in plain words with its ID.
+ assert.equal(e.heading.textContent,'17 findings');assert.match(e.settingsWho.innerHTML,/Software documentation.*Technical audience.*All clouds.*10 of 10 team conventions.*0 protected names.*Context checks on/);
+ assert.equal((e.conventionList.innerHTML.match(/data-org=/g)||[]).length,10);assert.equal((e.conventionList.innerHTML.match(/ checked/g)||[]).length,10);
+ assert.match(e.conventionList.innerHTML,/Click a control <span class="cov-tag set-team">ORG-001<\/span>/);assert.match(e.conventionList.innerHTML,/<code>Click Save\.<\/code>/);assert.match(e.conventionList.innerHTML,/Cloud terminology/);
+ assert.match(e.organization.innerHTML,/Approved software conventions \(built-in\)/);assert.equal(e.removeOrganization.hidden,true);assert.equal(e.discardOrganization.hidden,true);assert.match(e.organizationState.innerHTML,/Profiles reset when you close this page/);
+ assert.equal(e.settingsStale.hidden,true);assert.equal(e.setProfileSoftware.checked,true);
+
+ // Positive: a convention change keeps the findings, marks them out of date, and holds reports until the rerun.
+ input('Select **Save**. In order to test.');assert(e.cards.innerHTML.includes('ORG-001'));assert.match(e.conventionList.innerHTML,/data-rule="ORG-001"/);
+ e.cards.onclick({target:{dataset:{change:'0'}}});e.previewChange.onclick();assert(!e.applyChange.disabled);showPacket(0);assert(e.request.value);
+ toggle('ORG-001',false);
+ assert(e.cards.innerHTML.includes('ORG-001'),'findings stay visible');assert(stale());assert.match(e.settingsStaleText.innerHTML,/Click a control turned off/);
+ assert(e.csv.disabled&&e.json.disabled&&e.audit.disabled);assert.match(e.reportState.textContent,/Settings changed/);assert.match(e.reviewStaleText.innerHTML,/Settings changed/);assert.equal(e.reviewStale.hidden,false);assert.equal(e.run.className,'primary');
+ assert(e.applyChange.disabled,'a prepared change waits for the new settings');assert.equal(e.request.value,'');
+ assert.match(e.organizationState.innerHTML,/Unsaved changes to the built-in conventions/);assert.equal(e.discardOrganization.hidden,false);assert.match(e.settingsWho.innerHTML,/9 of 10 team conventions/);
+ // Negative: reports cannot be exported from out-of-date findings.
+ const count=downloads.length;e.json.onclick();assert.equal(downloads.length,count);
+ e.rerunReview.onclick();assert(!stale());assert(!e.cards.innerHTML.includes('ORG-001'));assert(!e.csv.disabled);
+ let r=await report();assert.equal(r.organizationProfile.name,'Approved software conventions (edited)');assert(!r.organizationProfile.enabledRules.includes('ORG-001'));
+
+ // Positive: protected names apply when added, carry their scope, and reach the report.
+ e.termInput.value='In order';assert(!stale(),'typing alone changes nothing');
+ addTerm('In order to',true);assert(stale());assert.match(e.termList.innerHTML,/<code>In order to<\/code><span class="set-scope is-team">Team profile/);assert.match(e.termCount.textContent,/0 this session · 1 in team profile/);
+ e.termInput.value='';e.termScopeTeam.checked=false;e.termScopeSession.checked=true;e.termInput.onpaste({clipboardData:{getData:()=>'Migration Plan, Execute Migration\nMigration Plan'},preventDefault(){}});
+ assert.match(e.termList.innerHTML,/Migration Plan<\/code><span class="set-scope">This session/);assert.match(e.termCount.textContent,/^2 this session/);assert.match(e.settingsStaleText.innerHTML,/2 protected names added/);
+ // Negative: duplicates, blank text, and overlong names are not added.
+ addTerm('Migration Plan');addTerm('  ,  ');assert.match(e.termCount.textContent,/^2 this session/);
+ addTerm('x'.repeat(121));assert.match(e.termState.textContent,/120 characters/);assert.match(e.termCount.textContent,/^2 this session/);
+ e.run.onclick();assert.equal(e.heading.textContent,'0 findings');r=await report();assert.deepEqual(r.organizationProfile.protectedTerms,['In order to']);
+ // Removing a chip marks the review out of date.
+ e.termList.onclick({target:{dataset:{term:'1',scope:'session'}}});assert.match(e.termCount.textContent,/^1 this session/);assert.match(e.settingsStaleText.innerHTML,/Execute Migration/);e.run.onclick();
+
+ // Positive: Save as profile names the session's conventions; the name form validates.
+ e.saveOrganization.onclick();assert.equal(e.organizationNameForm.hidden,false);assert.equal(e.saveOrganization.hidden,true);
+ e.cancelSaveOrganization.onclick();assert.equal(e.organizationNameForm.hidden,true);
+ e.saveOrganization.onclick();e.organizationName.value='Approved software conventions';e.confirmSaveOrganization.onclick();assert.match(e.organizationState.innerHTML,/read-only/);
+ e.organizationName.value='Controls optional';e.organizationName.onkeydown({key:'Enter',preventDefault(){}});
+ assert(e.organization.innerHTML.includes('Controls optional'));assert.match(e.organizationState.innerHTML,/Profile saved/);assert.equal(e.removeOrganization.hidden,false);assert.equal(e.discardOrganization.hidden,true);assert(stale());
+ e.run.onclick();r=await report();assert.equal(r.organizationProfile.name,'Controls optional');assert.deepEqual(r.organizationProfile.protectedTerms,['In order to']);
+ e.csv.onclick();assert((await downloads.at(-1).blob.text()).includes('organizationProfileApplied'));
+
+ // Exception: switching profiles with unsaved changes asks first; declining keeps the edits.
+ toggle('ORG-002',false);assert.match(e.organizationState.innerHTML,/Unsaved changes to Controls optional/);
+ global.confirm=()=>false;select(0);assert.equal(e.organization.selectedIndex,1);assert.match(e.settingsWho.innerHTML,/8 of 10/);global.confirm=()=>true;
+ e.discardOrganization.onclick();assert.match(e.settingsWho.innerHTML,/9 of 10/);assert.equal(e.discardOrganization.hidden,true);
+ select(0);e.run.onclick();assert(e.cards.innerHTML.includes('ORG-001'));assert.match(e.termCount.textContent,/0 in team profile/);
+ select(1);e.run.onclick();assert.equal(e.heading.textContent,'0 findings');e.exportOrganization.onclick();const saved=JSON.parse(await downloads.at(-1).blob.text());assert.equal(saved.name,'Controls optional');assert(!saved.enabledRules.includes('ORG-001'));
+
+ // Positive: a findings count opens Review filtered to that convention.
+ select(0);e.run.onclick();e.conventionList.onclick({target:{dataset:{rule:'ORG-001'}}});assert.equal(e.findingSearch.value,'ORG-001');e.findingSearch.value='';render();
+
+ // Exception: Microsoft only turns team settings off and says why; the page and top-bar controls stay in step.
+ e.setProfileMicrosoft.onchange();assert.equal(e.profile.selectedIndex,1);assert.equal(e.teamOff.hidden,false);assert(e.organization.disabled&&e.saveOrganization.disabled&&e.setVendor.disabled&&e.historyMode.disabled);
+ assert.match(e.conventionList.innerHTML,/disabled/);assert.match(e.setProfileHelp.textContent,/Team conventions, cloud provider, and former names are off/);assert.match(e.organizationState.innerHTML,/not used/);
+ e.run.onclick();r=await report();assert.equal(r.organizationProfile.applied,false);assert(r.findings.some(x=>x.id==='MSWSG-RULE-0008'));assert(!r.findings.some(x=>x.id.startsWith('ORG-')));
+ e.useSoftware.onclick();assert.equal(e.profile.selectedIndex,0);assert.equal(e.setProfileSoftware.checked,true);assert(!e.organization.disabled);e.run.onclick();
+ // Positive: a cloud provider limits cloud terminology checks and the list says which were not checked.
+ e.setVendor.value='AWS';e.setVendor.onchange();assert.equal(e.vendor.value,'AWS');assert.match(e.settingsSummary.textContent,/AWS/);e.run.onclick();
+ assert.match(e.conventionList.innerHTML,/Not checked because the cloud provider is AWS/);e.vendor.value='All';e.vendor.onchange();e.run.onclick();
+ e.setAudience.value='general';e.setAudience.onchange();assert.equal(e.audience.value,'general');assert.match(e.settingsStaleText.innerHTML,/Audience changed to General/);e.audience.value='technical';e.audience.onchange();e.run.onclick();
+ // Negative: the Word import option never marks the review out of date.
+ e.extras.checked=true;e.extras.onchange();assert(!stale());assert.match(e.toastMessage.textContent,/next time you import/);e.extras.checked=false;
+
+ // Imports: names are escaped, invalid files change nothing, and limits hold.
+ await importProfile({...saved,name:'<Team & review>',enabledRules:['ORG-001'],protectedTerms:[]});assert(e.organization.innerHTML.includes('&lt;Team &amp; review&gt;'));assert(!e.organization.innerHTML.includes('<Team'));assert.match(e.organizationState.innerHTML,/imported/);
+ e.run.onclick();assert(e.cards.innerHTML.includes('ORG-001'));
+ const before=await report();await importProfile({...saved,enabledRules:['MSWSG-RULE-0008']});assert.match(e.organizationState.innerHTML,/not imported/);assert.deepEqual(await report(),before);
+ e.removeOrganization.onclick();assert.equal(e.organization.selectedIndex,0);assert.equal(e.removeOrganization.hidden,true);assert.match(e.organizationState.innerHTML,/removed/);
+ await importProfile(saved);e.run.onclick();assert.equal(e.heading.textContent,'0 findings');
+ const P=require('./profiles'),db=require('./inventory');await importProfile(P.defaults(db));assert.equal(e.organization.selectedIndex,0);e.run.onclick();assert(e.cards.innerHTML.includes('ORG-001'));
+
+ // Word export waits for a rerun after a settings change and keeps the text.
+ const bytes=fs.readFileSync('fixture.docx');await e.file.onchange({target:{files:[{name:'fixture.docx',size:bytes.length,arrayBuffer:async()=>bytes.buffer.slice(bytes.byteOffset,bytes.byteOffset+bytes.length)}]}});
+ e.wordTracked.checked=true;e.wordComments.checked=true;assert.equal(await e.exportWord.onclick(),true,e.wordReport.innerHTML);const source=e.source.value;
+ select(1);assert.equal(e.wordReport.hidden,true);assert.equal(e.source.value,source);assert(e.exportWord.disabled);assert.match(e.wordState.textContent,/Settings changed/);assert.equal(await e.exportWord.onclick(),false);
+ e.run.onclick();assert(!e.exportWord.disabled);assert(e.cards.innerHTML.includes('Table 1'));
+ // Approval provenance names the profile in effect.
+ select(0);input('Select **Save**.');e.cards.onclick({target:{dataset:{change:'0'}}});e.previewChange.onclick();e.applyChange.onclick();const log={changes:vm.runInThisContext('changeEvents')};assert.equal(log.changes[0].organizationProfile.name,P.defaultName);assert(log.changes[0].organizationProfile.applied);
+ select(1);undoLastChange();assert.equal(e.source.value,'Select **Save**.');e.run.onclick();
+ for(let n=0;n<19;n++)await importProfile({...saved,name:'Team '+n});
+ e.run.onclick();const full=await report();await importProfile({...saved,name:'Overflow'});assert.match(e.organizationState.innerHTML,/at most 20/);assert.deepEqual(await report(),full);
+ await e.organizationFile.onchange({target:{files:[{size:32769,text:async()=>{throw Error('Should not read oversized file')}}]}});assert.match(e.organizationState.innerHTML,/32 KiB/);
+ console.log('Settings summary, out-of-date findings, protected names, convention switches, Save as profile, Microsoft isolation, cloud provider, imports, Word invalidation, approval provenance, and session limits checks passed');
+})().catch(err=>{console.error(err);process.exitCode=1});

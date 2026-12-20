@@ -1,0 +1,357 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>MSWSG Reviewer · Annotated review mockup</title>
+<!-- Design mockup only. Static data from the CLI review of app/sample.md (17 findings). Not wired to the engine. -->
+<style>
+:root{color-scheme:light;--ink:#1c3046;--muted:#627087;--teal:#087c70;--teal-soft:#e6f4f1;--navy:#102c43;--line:#e0e7ec;--canvas:#f5f7fa;--card:#fff;--focus:#2679ce;
+--major:#c2410c;--major-bg:#fff1e8;--minor:#b7791f;--minor-bg:#fff7e0;--sugg:#2563eb;--sugg-bg:#eaf1ff;--ins:#0f7a4f;--ins-bg:#e3f6ec;--del:#b42318;}
+[data-theme=dark]{color-scheme:dark;--ink:#e3eaf2;--muted:#94a3b8;--teal:#2bb5a3;--teal-soft:#123b38;--navy:#0b1824;--line:#24384b;--canvas:#0f1d2a;--card:#14263a;
+--major:#fb923c;--major-bg:#3a2112;--minor:#facc15;--minor-bg:#332a10;--sugg:#7aa7ff;--sugg-bg:#162a4a;--ins:#4ade80;--ins-bg:#0f3324;--del:#f87171;}
+*{box-sizing:border-box}
+body{margin:0;font:14px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;color:var(--ink);background:var(--canvas);height:100vh;display:grid;grid-template-columns:64px 1fr;overflow:hidden}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:2px solid var(--focus);outline-offset:2px}
+.skip{position:absolute;left:-999px}.skip:focus{left:72px;top:8px;z-index:9;background:var(--card);padding:6px 10px}
+
+/* Rail */
+.rail{background:var(--navy);display:flex;flex-direction:column;align-items:center;padding:12px 0;gap:4px}
+.logo{width:36px;height:36px;border-radius:9px;background:#d9f2ec;color:var(--navy);font-weight:800;display:grid;place-items:center;margin-bottom:14px}
+.rail button{width:48px;height:48px;border:0;border-radius:10px;background:none;color:#9fb3c6;display:grid;place-items:center;position:relative}
+.rail button:hover{background:#ffffff14;color:#fff}
+.rail button[aria-current=page]{background:#ffffff1f;color:#fff;box-shadow:inset 3px 0 0 #5fd3bd}
+.rail button span{position:absolute;left:56px;background:#0b1824;color:#fff;padding:4px 8px;border-radius:6px;font-size:12px;white-space:nowrap;opacity:0;pointer-events:none;transition:.15s;z-index:5}
+.rail button:hover span,.rail button:focus-visible span{opacity:1}
+.rail .spacer{flex:1}
+.rail svg{width:20px;height:20px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+
+/* Shell */
+.shell{display:grid;grid-template-rows:auto 1fr;min-width:0;height:100vh}
+.toolbar{display:flex;align-items:center;gap:10px;padding:10px 18px;background:var(--card);border-bottom:1px solid var(--line)}
+.file{display:flex;flex-direction:column;line-height:1.2;margin-right:8px}
+.file b{font-size:15px}.file small{color:var(--muted)}
+.chip{border:1px solid var(--line);background:var(--canvas);border-radius:999px;padding:5px 12px;font-size:13px;display:flex;gap:6px;align-items:center}
+.chip em{font-style:normal;color:var(--muted)}
+.toolbar .grow{flex:1}
+.offline{color:var(--teal);font-size:12px;display:flex;gap:6px;align-items:center}
+.offline:before{content:"";width:7px;height:7px;border-radius:50%;background:#34c38f}
+.btn{border:1px solid var(--line);background:var(--card);border-radius:8px;padding:6px 12px;font-weight:600;font-size:13px}
+.btn.primary{background:var(--teal);border-color:var(--teal);color:#fff}
+.btn.ghost{border-color:transparent;background:none}
+.btn:hover{filter:brightness(.97)}
+
+.workspace{display:grid;grid-template-columns:minmax(0,1fr) 440px;min-height:0}
+
+/* Document */
+.doc{overflow:auto;padding:22px 28px 80px;min-width:0}
+.dochead{display:flex;align-items:center;justify-content:space-between;margin:0 auto 12px;max-width:820px}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:8px;overflow:hidden;background:var(--card)}
+.seg button{border:0;background:none;padding:5px 12px;font-size:13px}
+.seg button[aria-pressed=true]{background:var(--teal-soft);color:var(--teal);font-weight:600}
+.legend{display:flex;gap:14px;font-size:12px;color:var(--muted)}
+.legend i{display:inline-block;width:16px;height:0;border-bottom:3px solid;margin-right:5px;vertical-align:middle}
+.paper{max-width:820px;margin:0 auto;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:20px 0;box-shadow:0 1px 2px #0000000a}
+.ln{display:grid;grid-template-columns:52px 1fr;font:14.5px/1.9 ui-monospace,"SF Mono",Menlo,Consolas,monospace;white-space:pre-wrap;word-break:break-word}
+.ln .n{color:#9aa8b8;text-align:right;padding-right:16px;user-select:none;font-size:12px}
+.ln .t{padding-right:24px}
+.ln.has .n{color:var(--ink);font-weight:600}
+.ln.skipped .t{color:var(--muted);background:repeating-linear-gradient(135deg,transparent 0 8px,#8881 8px 9px)}
+.ln.skipped .n:after{content:"⊘";margin-left:3px;color:var(--muted)}
+mark{background:none;color:inherit;border-bottom:2.5px solid;cursor:pointer;border-radius:2px;padding:1px 0}
+mark.Major{border-color:var(--major)}mark.Minor{border-color:var(--minor)}mark.Suggestion{border-color:var(--sugg);border-bottom-style:dashed}
+mark:hover{background:#8881}
+mark.active{background:var(--minor-bg);outline:2px solid var(--minor);outline-offset:1px}
+mark.Major.active{background:var(--major-bg);outline-color:var(--major)}
+mark.Suggestion.active{background:var(--sugg-bg);outline-color:var(--sugg)}
+mark.ignored{border-bottom:1px dotted var(--muted)}
+del{color:var(--del);text-decoration:line-through}
+ins{color:var(--ins);background:var(--ins-bg);text-decoration:none;border-radius:3px;padding:0 2px}
+.editor{display:none;width:100%;min-height:560px;border:0;padding:0 24px;font:14.5px/1.9 ui-monospace,Menlo,monospace;background:none;color:inherit;resize:vertical}
+.paper.editing .ln{display:none}.paper.editing .editor{display:block}
+.note{max-width:820px;margin:10px auto 0;color:var(--muted);font-size:12px}
+
+/* Findings */
+.panel{border-left:1px solid var(--line);background:var(--card);display:grid;grid-template-rows:auto auto auto 1fr auto;min-height:0}
+.ph{padding:16px 18px 8px}
+.ph h2{margin:0;font-size:18px;display:flex;align-items:baseline;gap:8px}
+.ph h2 small{font-size:13px;color:var(--muted);font-weight:500}
+.progress{height:6px;border-radius:9px;background:var(--line);margin:10px 0 4px;overflow:hidden}
+.progress div{height:100%;background:var(--teal);transition:width .3s}
+.ptext{font-size:12px;color:var(--muted)}
+.filters{display:flex;flex-wrap:wrap;gap:6px;padding:4px 18px 10px}
+.f{border:1px solid var(--line);background:var(--card);border-radius:999px;padding:3px 10px;font-size:12px;display:flex;gap:6px;align-items:center}
+.f b{font-weight:700}
+.f[aria-pressed=true]{background:var(--ink);color:var(--card);border-color:var(--ink)}
+.dot{width:8px;height:8px;border-radius:50%;display:inline-block;flex:none}
+.dot.Major{background:var(--major)}.dot.Minor{background:var(--minor)}.dot.Suggestion{background:var(--sugg)}
+.search{padding:0 18px 10px;position:relative}
+.search input{width:100%;padding:8px 10px 8px 32px;border:1px solid var(--line);border-radius:8px;background:var(--canvas);color:inherit;font:inherit}
+.search svg{position:absolute;left:28px;top:10px;width:15px;height:15px;stroke:var(--muted);fill:none;stroke-width:2}
+.search kbd{position:absolute;right:28px;top:8px}
+kbd{font:11px ui-monospace,monospace;border:1px solid var(--line);border-bottom-width:2px;border-radius:4px;padding:0 5px;color:var(--muted);background:var(--card)}
+.list{overflow:auto;border-top:1px solid var(--line)}
+.row{border-bottom:1px solid var(--line);padding:10px 18px;cursor:pointer;position:relative}
+.row:hover{background:var(--canvas)}
+.row.active{background:var(--canvas);box-shadow:inset 3px 0 0 var(--teal)}
+.row.done{opacity:.55}
+.r1{display:flex;gap:9px;align-items:center}
+.swap{flex:1;min-width:0;font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.swap .from{color:var(--del);text-decoration:line-through;font-weight:500}
+.swap .arrow{color:var(--muted);margin:0 5px;font-weight:400}
+.swap .to{color:var(--ins)}
+.swap .advice{font-weight:600}
+.loc{font-size:11px;color:var(--muted);white-space:nowrap}
+.r2{display:flex;gap:6px;align-items:center;font-size:12px;color:var(--muted);margin:2px 0 0 17px}
+.auth{font-size:10.5px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;padding:0 6px;border-radius:4px}
+.auth.Microsoft{background:#e8eef6;color:#33507a}.auth.Team{background:#efe9fb;color:#5b3da8}
+[data-theme=dark] .auth.Microsoft{background:#1d3350;color:#9cc0ef}[data-theme=dark] .auth.Team{background:#2c2148;color:#c4b0f5}
+.status{font-size:11px;font-weight:600;margin-left:auto}
+.status.accepted{color:var(--ins)}.status.ignored{color:var(--muted)}
+.detail{display:none;margin:10px 0 2px 17px}
+.row.active .detail{display:block}
+.ctx{font:12.5px/1.6 ui-monospace,Menlo,monospace;background:var(--canvas);border:1px solid var(--line);border-radius:8px;padding:8px 10px;white-space:pre-wrap;word-break:break-word}
+.why{margin:8px 0;font-size:13px}
+.meta{font-size:12px;color:var(--muted);display:flex;gap:10px;flex-wrap:wrap}
+.meta a{color:var(--teal)}
+.actions{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px;align-items:center}.actions .btn{white-space:nowrap}
+.actions .hint{margin-left:auto;font-size:11px;color:var(--muted)}
+.foot{border-top:1px solid var(--line);padding:8px 18px;font-size:11.5px;color:var(--muted);display:flex;gap:12px;flex-wrap:wrap}
+
+/* Toast, help */
+.toast{position:fixed;left:50%;bottom:22px;transform:translate(-50%,40px);opacity:0;background:var(--ink);color:var(--card);padding:9px 14px;border-radius:10px;display:flex;gap:14px;align-items:center;transition:.2s;font-size:13px;z-index:20}
+.toast.show{transform:translate(-50%,0);opacity:1}
+.toast button{background:none;border:0;color:#7ee0cf;font-weight:700}
+dialog{border:1px solid var(--line);border-radius:14px;padding:20px 24px;background:var(--card);color:var(--ink);width:360px}
+dialog::backdrop{background:#0b182466}
+dialog table{width:100%;border-collapse:collapse;font-size:13px}
+dialog td{padding:5px 0;border-bottom:1px solid var(--line)}
+dialog td:last-child{text-align:right}
+
+.banner{position:fixed;left:80px;bottom:14px;background:#fff3cd;color:#664d03;border:1px solid #ffe08a;border-radius:8px;padding:5px 10px;font-size:11.5px;z-index:4}
+
+/* Responsive: tabs on narrow screens */
+.tabs{display:none}
+@media(max-width:900px){
+ body{grid-template-columns:1fr;grid-template-rows:1fr auto}
+ .rail{flex-direction:row;justify-content:space-around;order:2;padding:4px}
+ .rail .logo,.rail .spacer,.rail button span{display:none}
+ .toolbar{flex-wrap:wrap}.toolbar .chip.opt{display:none}
+ .workspace{grid-template-columns:1fr}
+ .tabs{display:flex;border-bottom:1px solid var(--line);background:var(--card)}
+ .tabs button{flex:1;border:0;background:none;padding:10px;font-weight:600;border-bottom:2px solid transparent}
+ .tabs button[aria-selected=true]{border-color:var(--teal);color:var(--teal)}
+ .shell{grid-template-rows:auto auto 1fr}
+ .workspace[data-tab=doc] .panel,.workspace[data-tab=findings] .doc{display:none}
+ .panel{border-left:0}
+ .doc{padding:14px}.legend{display:none}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<a class="skip" href="#list">Skip to findings</a>
+
+<nav class="rail" aria-label="Workspace">
+ <div class="logo" aria-hidden="true">M</div>
+ <button aria-current="page"><svg viewBox="0 0 24 24"><path d="M6 3h9l4 4v14H6z"/><path d="M9 12h7M9 16h7M9 8h3"/></svg><span>Review</span></button>
+ <button><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3"/></svg><span>Context review</span></button>
+ <button><svg viewBox="0 0 24 24"><path d="M4 20h4L19 9l-4-4L4 16z"/></svg><span>Approved changes</span></button>
+ <button><svg viewBox="0 0 24 24"><path d="M12 3v12M7 10l5 5 5-5M5 21h14"/></svg><span>Export</span></button>
+ <button><svg viewBox="0 0 24 24"><path d="M12 3l2 5 5 2-5 2-2 5-2-5-5-2 5-2z"/></svg><span>AI assistance · Optional</span></button>
+ <div class="spacer"></div>
+ <button><svg viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg><span>Rule coverage</span></button>
+ <button><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M5 19l2-2M17 7l2-2"/></svg><span>Settings</span></button>
+</nav>
+
+<div class="shell">
+ <header class="toolbar">
+  <div class="file"><b>sample.md</b><small>Markdown · 22 lines · 92 words</small></div>
+  <button class="chip" title="Change profile"><em>Profile</em> Software documentation ▾</button>
+  <button class="chip opt"><em>Audience</em> Technical ▾</button>
+  <button class="chip opt"><em>Cloud</em> All ▾</button>
+  <div class="grow"></div>
+  <span class="offline">Offline · nothing leaves this device</span>
+  <button class="btn ghost" id="theme" aria-label="Toggle dark mode">◐</button>
+  <button class="btn">Open file</button>
+  <button class="btn primary">Export ▾</button>
+ </header>
+
+ <div class="tabs" role="tablist"><button role="tab" aria-selected="true" data-tab="doc">Document</button><button role="tab" aria-selected="false" data-tab="findings">Findings <span id="tabCount"></span></button></div>
+
+ <main class="workspace" data-tab="doc">
+  <section class="doc" aria-label="Document">
+   <div class="dochead">
+    <div class="seg" role="group" aria-label="Document mode"><button aria-pressed="true" id="modeView">Review</button><button aria-pressed="false" id="modeEdit">Edit</button></div>
+    <div class="legend"><span><i style="border-color:var(--major)"></i>Major</span><span><i style="border-color:var(--minor)"></i>Minor</span><span><i style="border-color:var(--sugg);border-bottom-style:dashed"></i>Suggestion</span><span><ins>new</ins> approved</span></div>
+   </div>
+   <div class="paper" id="paper"><div id="lines"></div><textarea class="editor" id="editor" aria-label="Edit source"></textarea></div>
+   <p class="note">Code blocks, inline code, and links are protected and are not reviewed (hatched lines). Your original file stays unchanged; approved edits apply to the review copy.</p>
+  </section>
+
+  <aside class="panel" aria-label="Findings">
+   <div class="ph">
+    <h2><span id="openCount">17</span> open <small id="totalLine">of 17 findings</small></h2>
+    <div class="progress"><div id="bar" style="width:0"></div></div>
+    <div class="ptext" id="ptext">0 resolved · 215 of 245 rules assessed</div>
+   </div>
+   <div class="filters" id="filters" role="group" aria-label="Filter findings"></div>
+   <div class="search"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg><input id="q" placeholder="Search wording, rule, or suggestion" aria-label="Search findings"><kbd>/</kbd></div>
+   <div class="list" id="list" tabindex="-1" role="listbox" aria-label="Findings list"></div>
+   <div class="foot"><span><kbd>J</kbd><kbd>K</kbd> move</span><span><kbd>A</kbd> accept</span><span><kbd>I</kbd> ignore</span><span><kbd>⌘Z</kbd> undo</span><span><kbd>?</kbd> all shortcuts</span></div>
+  </aside>
+ </main>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"><span id="toastMsg"></span><button id="undoBtn">Undo</button></div>
+<dialog id="help"><h3 style="margin-top:0">Keyboard shortcuts</h3><table>
+<tr><td>Next / previous finding</td><td><kbd>J</kbd> <kbd>K</kbd></td></tr>
+<tr><td>Accept suggestion</td><td><kbd>A</kbd></td></tr>
+<tr><td>Ignore finding</td><td><kbd>I</kbd></td></tr>
+<tr><td>Open full review (edit before approving)</td><td><kbd>Enter</kbd></td></tr>
+<tr><td>Undo last action</td><td><kbd>⌘/Ctrl Z</kbd></td></tr>
+<tr><td>Search findings</td><td><kbd>/</kbd></td></tr>
+<tr><td>Toggle Review / Edit</td><td><kbd>E</kbd></td></tr>
+</table><p style="text-align:right;margin-bottom:0"><button class="btn" onclick="help.close()">Close</button></p></dialog>
+<div class="banner">Design mockup · static sample data</div>
+
+<script>
+const SRC=`# Configure a multi-cloud migration.
+
+In order to start, open the web site.  Select **Save**.
+In the Region list, select **West**.
+Select the text to copy it.
+
+The following table lists the migration statuses:
+
+| Status… | Action |
+| --- | --- |
+| Ready | Click on **Start**. |
+| Pending | — |
+
+Use AWS EC2 and VMWare for this example.
+Enable real time monitoring for the on-premise server.
+The request will timeout after 60 seconds.
+
+\`\`\`sh
+echo "AWS EC2 and multi-cloud"
+\`\`\`
+
+Keep \`SAAS\` and [this link](https://example.org/SAAS) intact.`;
+const SKIP=new Set([18,19,20]);
+// [line, column, id, authority, severity, title, before, change, why, literal]
+const RAW=[
+[1,15,'MSWSG-WORD-0117','Microsoft','Minor','multicloud','multi-cloud','multicloud','For generic technical content, prefer “multicloud” over “multi-cloud” in the illustrated context.',1],
+[1,36,'MSWSG-RULE-0017','Microsoft','Minor','Heading periods','.','Remove the final period.','Check for an abbreviation or literal name.',0],
+[3,1,'MSWSG-RULE-0008','Microsoft','Suggestion','Concise wording','In order to','To','Remove words that add no meaning.',1],
+[3,29,'MSWSG-WORD-0142','Microsoft','Minor','website','web site','website','Use “website” in ordinary web terminology.',1],
+[3,38,'MSWSG-RULE-0016','Microsoft','Minor','Period spacing','  ','Use one space.','Use one space after a sentence-ending period.',0],
+[3,40,'ORG-001','Team','Suggestion','Click a control','Select','Click','Assume a mouse for ordinary activation. Use click without on.',1],
+[4,21,'ORG-002','Team','Suggestion','Choose one option','select','choose','When picking one alternative, choose takes precedence over click.',1],
+[7,1,'ORG-005','Team','Major','List and table introductions','The following table lists the migration statuses:','Explain how readers can use this information.','Check the heading and context first. Keep the introduction if it already explains the purpose.',0],
+[7,49,'MSWSG-RULE-0029','Microsoft','Minor','Table introduction punctuation',':','.','End the introductory sentence with a period.',1],
+[9,9,'MSWSG-RULE-0052','Microsoft','Minor','Header punctuation','…','Remove the trailing ellipsis.','Remove trailing ellipses from headers.',0],
+[11,11,'ORG-001','Team','Suggestion','Click a control','Click on','Click','Assume a mouse for ordinary activation. Use click without on.',1],
+[12,1,'MSWSG-RULE-0043','Microsoft','Minor','Missing values','| Pending | — |','Confirm whether the cell needs “None” or “Not applicable.”','Do not invent a missing value.',0],
+[14,5,'ORG-007','Team','Minor','AWS terminology','AWS EC2','Amazon EC2','Verify the intended service. Keep exact labels and identifiers.',1],
+[14,17,'ORG-010','Team','Minor','VMware terminology','VMWare','VMware','Verify the intended service. Keep exact labels and identifiers.',1],
+[15,8,'MSWSG-WORD-0161','Microsoft','Minor','real-time monitoring','real time monitoring','real-time monitoring','Use “real-time monitoring” when real-time modifies monitoring.',1],
+[15,37,'MSWSG-WORD-0119','Microsoft','Minor','on-premises','on-premise','on-premises','For a deployment location, prefer “on-premises” over “on-premise” in the illustrated context.',1],
+[16,13,'MSWSG-WORD-0163','Microsoft','Minor','will time out','will timeout','will time out','Use “will time out” when time out is a verb phrase.',1]];
+const F=RAW.map((r,i)=>({i,line:r[0],col:r[1],id:r[2],auth:r[3],sev:r[4],title:r[5],before:r[6],change:r[7],why:r[8],literal:!!r[9],state:'open'}));
+const lines=SRC.split('\n');
+let active=0,filter={sev:null,auth:null},history=[];
+const $=id=>document.getElementById(id);
+const esc=s=>s.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const vis=s=>s===' '||s==='  '?'␣'.repeat(s.length):s;
+
+function renderDoc(){
+ $('lines').innerHTML=lines.map((text,k)=>{
+  const n=k+1,fs=F.filter(f=>f.line===n);
+  // owner per char = shortest covering finding (inner spans win)
+  const own=new Array(text.length).fill(null);
+  fs.slice().sort((a,b)=>b.before.length-a.before.length).forEach(f=>{for(let c=f.col-1;c<f.col-1+f.before.length;c++)own[c]=f});
+  let html='',c=0;
+  while(c<text.length){
+   const f=own[c];let e=c;while(e<text.length&&own[e]===f)e++;
+   const chunk=text.slice(c,e);
+   if(!f)html+=esc(chunk);
+   else if(f.state==='accepted'&&f.literal&&e-c===f.before.length)html+=`<del>${esc(chunk)}</del><ins>${esc(f.change)}</ins>`;
+   else html+=`<mark data-i="${f.i}" class="${f.sev}${f.state==='ignored'?' ignored':''}${f.i===active?' active':''}" title="${esc(f.title)}">${esc(chunk)}</mark>`;
+   c=e;
+  }
+  return `<div class="ln${fs.some(f=>f.state==='open')?' has':''}${SKIP.has(n)?' skipped':''}" id="L${n}"><span class="n">${n}</span><span class="t">${html||' '}</span></div>`;
+ }).join('');
+}
+function shown(){const q=$('q').value.toLowerCase();return F.filter(f=>(!filter.sev||f.sev===filter.sev)&&(!filter.auth||f.auth===filter.auth)&&(!q||[f.title,f.before,f.change,f.id,f.why].join(' ').toLowerCase().includes(q)))}
+function renderFilters(){
+ const open=F.filter(f=>f.state==='open'),cnt=(k,v)=>open.filter(f=>f[k]===v).length;
+ const b=(k,v,label,dot)=>`<button class="f" data-k="${k}" data-v="${v}" aria-pressed="${filter[k]===v}">${dot?`<span class="dot ${v}"></span>`:''}${label} <b>${cnt(k==='sev'?'sev':'auth',v)}</b></button>`;
+ $('filters').innerHTML=b('sev','Major','Major',1)+b('sev','Minor','Minor',1)+b('sev','Suggestion','Suggestion',1)+'<span style="width:6px"></span>'+b('auth','Microsoft','Microsoft')+b('auth','Team','Team');
+}
+function renderList(){
+ const list=shown();
+ $('list').innerHTML=list.map(f=>{
+  const short=f.before.length<=2,word=short?(lines[f.line-1].slice(0,f.col-1).match(/\S+$/)||[''])[0]:'';
+  const swap=f.literal?`<span class="from">${esc(word+vis(f.before))}</span><span class="arrow">→</span><span class="to">${esc(word+f.change)}</span>`:`<span class="advice">${esc(f.title)}</span>`;
+  const st=f.state!=='open'?`<span class="status ${f.state}">${f.state==='accepted'?'✓ Accepted':'Ignored'}</span>`:'';
+  const ctx=esc(lines[f.line-1]).replace(esc(f.before),`<mark class="${f.sev} active">${esc(f.before)}</mark>`);
+  const acts=f.state!=='open'?`<button class="btn" data-act="undo">Restore</button>`:
+   (f.literal?`<button class="btn primary" data-act="accept">Accept</button><button class="btn" data-act="review">Edit…</button>`:`<button class="btn primary" data-act="review">Write a fix…</button>`)+`<button class="btn ghost" data-act="ignore">Ignore</button><button class="btn ghost" data-act="ignoreAll" title="Ignore every finding for this rule in this document">Ignore rule</button>`;
+  return `<div class="row${f.i===active?' active':''}${f.state!=='open'?' done':''}" data-i="${f.i}" role="option" aria-selected="${f.i===active}">
+   <div class="r1"><span class="dot ${f.sev}" title="${f.sev}"></span><span class="swap">${swap}</span><span class="loc">Ln ${f.line}</span></div>
+   <div class="r2"><span class="auth ${f.auth}">${f.auth==='Team'?'Team':'MS'}</span>${f.literal?esc(f.title):esc(f.change)}${st}</div>
+   <div class="detail"><div class="ctx">${ctx}</div><p class="why">${esc(f.why)}</p>
+    <div class="meta"><span>${f.id}</span><span>${f.sev}</span><span>Pattern · needs review</span><a href="#" onclick="return false">Style guide reference ↗</a><a href="#" onclick="return false">Exceptions</a></div>
+    <div class="actions">${acts}</div></div>
+  </div>`}).join('')||'<p style="padding:24px 18px;color:var(--muted)">No findings match. Clear the search or filters.</p>';
+ const open=F.filter(f=>f.state==='open').length,done=F.length-open;
+ $('openCount').textContent=open;$('tabCount').textContent=`(${open})`;
+ $('bar').style.width=(done/F.length*100)+'%';
+ $('ptext').textContent=`${done} resolved · ${F.filter(f=>f.state==='accepted').length} accepted · 215 of 245 rules assessed`;
+}
+function render(){renderDoc();renderFilters();renderList()}
+function select(i,scroll=true){active=i;render();if(!scroll)return;
+ document.querySelector(`.row[data-i="${i}"]`)?.scrollIntoView({block:'nearest',behavior:'smooth'});
+ document.querySelector(`mark[data-i="${i}"]`)?.scrollIntoView({block:'center',behavior:'smooth'});}
+function move(d){const l=shown();if(!l.length)return;let k=l.findIndex(f=>f.i===active);k=k<0?0:Math.min(l.length-1,Math.max(0,k+d));select(l[k].i)}
+function nextOpen(){const l=shown(),k=l.findIndex(f=>f.i===active);const n=l.slice(k+1).find(f=>f.state==='open')||l.find(f=>f.state==='open');if(n)select(n.i);else render()}
+function act(kind,i=active){
+ const f=F[i];
+ if(kind==='accept'&&f.literal&&f.state==='open'){history.push([f,'open']);f.state='accepted';toast(`Accepted “${vis(f.before)}” → “${f.change}”`);nextOpen()}
+ else if(kind==='ignore'&&f.state==='open'){history.push([f,'open']);f.state='ignored';toast(`Ignored ${f.title}`);nextOpen()}
+ else if(kind==='ignoreAll'){const same=F.filter(x=>x.id===f.id&&x.state==='open');same.forEach(x=>history.push([x,'open']));same.forEach(x=>x.state='ignored');toast(`Ignored ${same.length} × ${f.id} in this document`);nextOpen()}
+ else if(kind==='undo'){if(f.state!=='open'){f.state='open';render()}}
+ else if(kind==='review'){toast('Opens the existing preview → Approve and apply flow')}
+}
+function undo(){const h=history.pop();if(h){h[0].state=h[1];select(h[0].i);toast('Undone',false)}}
+let tt;function toast(msg,withUndo=true){$('toastMsg').textContent=msg;$('undoBtn').style.display=withUndo?'':'none';$('toast').classList.add('show');clearTimeout(tt);tt=setTimeout(()=>$('toast').classList.remove('show'),3200)}
+
+$('lines').onclick=e=>{const m=e.target.closest('mark');if(m){select(+m.dataset.i);if(innerWidth<=900)setTab('findings')}};
+$('list').onclick=e=>{const b=e.target.closest('[data-act]'),r=e.target.closest('.row');if(!r)return;const i=+r.dataset.i;if(b){e.stopPropagation();act(b.dataset.act,i)}else select(i)};
+$('filters').onclick=e=>{const b=e.target.closest('.f');if(!b)return;const k=b.dataset.k,v=b.dataset.v;filter[k]=filter[k]===v?null:v;render()};
+$('q').oninput=render;
+$('undoBtn').onclick=undo;
+$('theme').onclick=()=>{document.documentElement.dataset.theme=document.documentElement.dataset.theme==='dark'?'':'dark'};
+if(matchMedia('(prefers-color-scheme: dark)').matches)document.documentElement.dataset.theme='dark';
+function setMode(edit){$('paper').classList.toggle('editing',edit);$('modeEdit').setAttribute('aria-pressed',edit);$('modeView').setAttribute('aria-pressed',!edit);if(edit){$('editor').value=SRC;$('editor').focus()}}
+$('modeView').onclick=()=>setMode(false);$('modeEdit').onclick=()=>setMode(true);
+function setTab(t){document.querySelector('.workspace').dataset.tab=t;document.querySelectorAll('.tabs button').forEach(b=>b.setAttribute('aria-selected',b.dataset.tab===t))}
+document.querySelectorAll('.tabs button').forEach(b=>b.onclick=()=>setTab(b.dataset.tab));
+document.addEventListener('keydown',e=>{
+ if((e.metaKey||e.ctrlKey)&&e.key==='z'&&!/INPUT|TEXTAREA/.test(e.target.tagName)){e.preventDefault();undo();return}
+ if(/INPUT|TEXTAREA/.test(e.target.tagName)){if(e.key==='Escape')e.target.blur();return}
+ const k=e.key.toLowerCase();
+ if(k==='j'||e.key==='ArrowDown'){e.preventDefault();move(1)}
+ else if(k==='k'||e.key==='ArrowUp'){e.preventDefault();move(-1)}
+ else if(k==='a')act('accept');else if(k==='i')act('ignore');
+ else if(e.key==='Enter')act('review');
+ else if(e.key==='/'){e.preventDefault();$('q').focus()}
+ else if(e.key==='?')$('help').showModal();
+ else if(k==='e')setMode(!$('paper').classList.contains('editing'));
+});
+render();
+</script>
+</body>
+</html>

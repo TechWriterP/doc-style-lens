@@ -1,0 +1,19 @@
+72 163 10 35
+735 735
+161 403
+Context validation and simulated local model passed
+DOCX import and 19 Markdown scenarios passed
+UI handler smoke tests passed
+AI panel events passed
+Status, focus, export and layout events passed
+Standalone Word import and stale location protection passed
+17 correction and rewrite scenarios passed
+Writer UI approval, rewrite, protection, stale preview, undo, AI, Word, and downloaded artifact checks passed
+18 Word package, comment, tracked-change, preservation, and exception scenarios passed
+30 contextual pattern, assessment, AI boundary, CLI, and Word integration scenarios passed
+Context UI, writer assessments, findings/JSON/CSV exports, approval/undo, profile separation, and Word invalidation checks passed
+43 organization profile, validation, protection, context, and CLI scenarios passed
+Organization UI creation, switching, validation, JSON/CSV, approval provenance, Microsoft isolation, session limits, and Word invalidation checks passed
+Workspace navigation, finding search/filter, approval mapping, stale feedback, export scope, and startup checks passed
+Verified 245 IDs
+Verified identical inventory, standalone HTML and portable ZIP, and automated checks.
