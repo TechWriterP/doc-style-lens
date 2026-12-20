@@ -9,7 +9,7 @@ with tempfile.TemporaryDirectory() as tmp:
     for name in outputs:
         (work/name).unlink(missing_ok=True)
     shutil.rmtree(work/'site',ignore_errors=True)
-    for script in ('compile.py','cases.js','regression.js','context-test.js','format-test.js','ui-test.js','changes-test.cjs','writer-test.cjs','word-export-test.cjs','editorial-test.cjs','editorial-ui-test.cjs','profiles-test.cjs','profiles-ui-test.cjs','workspace-test.cjs','review-ui-test.cjs','review-flow-test.cjs','rules-ui-test.cjs','device-ui-test.cjs','preview-test.cjs','bulk-ui-test.cjs','clipboard-ui-test.cjs','topbar-ui-test.cjs','start-ui-test.cjs','drafts-test.cjs','compare-test.cjs','ai-test.cjs','coverage-ui-test.cjs','coverage.js','browser-test.cjs'):
+    for script in ('compile.py','cases.js','regression.js','context-test.js','format-test.js','ui-test.js','changes-test.cjs','writer-test.cjs','word-export-test.cjs','editorial-test.cjs','editorial-ui-test.cjs','profiles-test.cjs','profiles-ui-test.cjs','workspace-test.cjs','review-ui-test.cjs','review-flow-test.cjs','rules-ui-test.cjs','device-ui-test.cjs','preview-test.cjs','bulk-ui-test.cjs','clipboard-ui-test.cjs','topbar-ui-test.cjs','start-ui-test.cjs','drafts-test.cjs','compare-test.cjs','ai-test.cjs','coverage-ui-test.cjs','coverage.js','contrast-test.cjs','browser-test.cjs'):
         subprocess.run([sys.executable if script.endswith('.py') else 'node',script],cwd=work,check=True)
     for name in outputs:
         if (work/name).read_bytes()!=(src/name).read_bytes():

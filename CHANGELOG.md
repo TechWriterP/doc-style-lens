@@ -1,5 +1,9 @@
 # Development history
 
+## Fix: text color contrast
+
+Fixed text that fell below the WCAG 2.1 AA contrast ratio of 4.5:1. In the light theme, the teal accent on its tinted background (the selected Review, Edit, or Compare button, file badges, AI section state, and rule counts) measured 4.44:1. Line numbers measured 2.83:1 to 2.96:1, and amber Minor labels on their background measured 4.11:1. In the dark theme, line numbers measured 3.61:1 to 3.95:1, and the **Undo** link in the notification measured 1.28:1 because the notification uses a light background in that theme. The shared colors are now slightly darker in the light theme and lighter in the dark theme, and the **Undo** link has its own color for each theme. The design is otherwise unchanged. contrast-test.cjs checks 52 text and background pairs in both themes and runs with python3 verify.py.
+
 ## Fix: damaged Word files were imported in part
 
 Fixed a defect found in quality testing. A Word file whose document XML was cut off or otherwise malformed, such as an interrupted download or sync, opened without any message. The review copy held only the first part of the document, and **Export Word copy** then produced a .docx that Word reports as damaged. The original file was never changed. Doc Style Lens now refuses such files at import with "This Word file is damaged or incomplete. Open it in Word, save a new copy, and try again." Word export applies the same check to the original file. Valid Word files, including those with XML comments and processing instructions, import as before. word-export-test.cjs adds positive, negative, and exception checks that fail on the previous build.

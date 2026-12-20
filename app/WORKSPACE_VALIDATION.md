@@ -449,10 +449,21 @@ Found by the independent quality assessment of December 20, 2026 (defect DSL-001
 - Actual browser observations: Playwright Chromium 161.0.8219.4 and WebKit 27.2 on macOS, opened through the file URL at 1440 × 900. Opening a .docx whose document.xml is cut at its midpoint shows "Could not review this file. This Word file is damaged or incomplete. Open it in Word, save a new copy, and try again." The review copy stays empty and **Export Word copy** stays unavailable. A valid .docx with a table and tracked changes then imports with 4 findings. No script errors.
 - python3 verify.py passed on Node.js 24.18.0, including the real-browser checks in Chrome 159.0.8154.110.
 
+## Fix: text color contrast
+
+Found by the independent quality assessment of December 20, 2026 (defect DSL-004, priority P2).
+
+- Changes in ui.css. Light theme: `--teal` #087c70 → #08786d, `--faint` #8a97a8 → #67717e, `--minor` #a86a12 → #9c6311. Dark theme: `--faint` #6f8297 → #8394a6. New `--toast-link` token: #7ee0cf in the light theme (8.62:1 on the notification) and #05685f in the dark theme (5.49:1). The app icon keeps #087c70; white on it measures 5.1:1.
+- Automated: contrast-test.cjs checks 52 text and background token pairs. It's included in python3 verify.py.
+- Actual browser observations (automated): axe-core 4.14.1 with WCAG 2.1 A and AA tags in Playwright Chromium 161.0.8219.4 and WebKit 27.2 on macOS, opened through the file URL. Covers 50 states: light and dark themes; 1440 × 900 and 390 × 844; empty start, Edit and Review modes, an active and an ignored finding, Compare, Preview, every view, and the Accept all dialog. Before the change, the QC scan found 18 light-theme color-contrast nodes in four views at 1440 × 900, and the first full scan after the light-theme change found 82 dark-theme nodes in Chromium. After the change: 0 in both browsers.
+- Remaining, not part of this fix: axe reports `scrollable-region-focusable` for the side-by-side Preview panes and the narrow-window AI request preview. These scroll areas can't be reached with the keyboard.
+- Visual inspection: Review mode with an active finding and an ignored finding in both themes at 1440 × 900. Layout and colors match the previous design; line numbers and accents are slightly stronger.
+- python3 verify.py passed on Node.js 24.18.0, including the real-browser checks in Chrome 159.0.8154.110.
+
 ## Current release
 
-- docstylelens.html: 1,202,797 bytes; SHA-256 `ee8a3f61d40c2b32a6c7c58cca85e39ba832909be8d2a8db3482b2ade0f1c225`.
-- docstylelens.zip: 201,839 bytes; SHA-256 `2b0df8d5e176810f3bca081e631547482b6388d382279231e2f74fd4e40a5572`. It contains the HTML and both parser licenses.
-- site/index.html: 1,202,978 bytes; SHA-256 `d010605034042672f2d5bb5d1543c6f64f7a0d1984a33e5dbcd070fb82921ca8`. The site folder also contains the manifest, four icons, sw.js, and both parser licenses.
+- docstylelens.html: 1,202,870 bytes; SHA-256 `f79fce1d9cef098e4341fad8e60eb059f40803919745944dcea21af3e8b98827`.
+- docstylelens.zip: 201,849 bytes; SHA-256 `980b618c3ba87bd843b190fb5f5bac7b565b84bdbbd2f61d0eb515a78569ca28`. It contains the HTML and both parser licenses.
+- site/index.html: 1,203,051 bytes; SHA-256 `348e69e5821106e9705fde381d3531db3b340ac61b63396b13f78222534fffae`. The site folder also contains the manifest, four icons, sw.js, and both parser licenses.
 
 The release contains the full 753-record catalog and all 245 rule IDs.
