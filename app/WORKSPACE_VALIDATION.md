@@ -500,10 +500,21 @@ Found by the independent quality assessment of December 20, 2026 (defects DSL-00
 - Actual browser observations (automated): Playwright Chromium 161.0.8219.4 and WebKit 27.2 on macOS, file URL. Both browsers show the same messages for a Windows-1252 file, a UTF-16 file, and an invalid profile JSON file. A valid Markdown file then opens with 4 findings and no message. No script errors.
 - python3 verify.py passed on Node.js 24.18.0.
 
+## Fix: heading capitalization check
+
+Found by the independent quality assessment of December 20, 2026 (defect DSL-002, priority P2, false negatives).
+
+- Cause: the title-case test in extended.js matched only headings whose last capitalized word was one of about 40 nouns, and skipped any heading that contained a brand.
+- Fix: headingTitleCase() in extended.js runs in addition to the earlier test, so nothing that was flagged before is dropped. After the first word and the first word after a colon, it flags a heading that has a capitalized small word (An, The, With, Your, and similar) together with another capitalized word, or that starts with an action verb and capitalizes every later word. It skips the 753 product names in the cloud catalog, brands and the capitalized words that continue them, acronyms and words with digits, mixed-case names, and protected text, which is already blank in the review text. drafts.js uses the same brand and small-word lists, so drafts keep brands, the names that follow them, and acronyms.
+- Precision check (editorial judgment): the new test was run on the repository's 200 Markdown headings. Before the action-verb condition, it flagged 10, including unknown names such as "Doc Style Lens" and "Blue Oak Model License". With it, 2 are flagged: "Copy, Paste, and Clear" (UI button names in title case) and "Publish Doc Style Lens on GitHub Pages" (an unprotected product name). Adding the product name to protected names removes the second.
+- Automated: heading-case-test.cjs adds 41 scenarios (positive, negative, exception, protected names, and drafts). Against the previous extended.js and drafts.js, it fails on "# Book An Appointment". All existing case, regression, sample, and UI counts are unchanged.
+- Actual browser observations (automated): Playwright Chromium 161.0.8219.4 and WebKit 27.2 on macOS, file URL. The QC file appointment-booking.md now has 7 findings, including Heading capitalization on line 1, "# Book An Appointment". **Review draft…** proposes "# Book an appointment". No script errors.
+- python3 verify.py passed on Node.js 24.18.0.
+
 ## Current release
 
-- docstylelens.html: 1,205,590 bytes; SHA-256 `8cddcfa47201abf4fc10bbe207c991449234d130d77f03e5298c9c45ff921eca`.
-- docstylelens.zip: 202,851 bytes; SHA-256 `4e172f94059a1ba8b0559a77dab9fa530612bed0e174b8d0174b0337321accd0`. It contains the HTML and both parser licenses.
-- site/index.html: 1,205,771 bytes; SHA-256 `24107cbe8bb72e0f77b8db15170345ecae9063a58129f89e2333b6dee66abeff`. The site folder also contains the manifest, four icons, sw.js, and both parser licenses.
+- docstylelens.html: 1,209,273 bytes; SHA-256 `bc961dee5b5126d10c81dd9190d0eefd26d6e272f88e0053cacbc4ad63dafd06`.
+- docstylelens.zip: 204,281 bytes; SHA-256 `0e2f1aa35d9ca5faf811e20e986bc3b0135b4088e91f473e3a307a78d75913fc`. It contains the HTML and both parser licenses.
+- site/index.html: 1,209,454 bytes; SHA-256 `20528f7ab4b697b57cf79e230ddff2454c5a4390762e483c3a31a81172967c17`. The site folder also contains the manifest, four icons, sw.js, and both parser licenses.
 
 The release contains the full 753-record catalog and all 245 rule IDs.

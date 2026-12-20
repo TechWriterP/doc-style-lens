@@ -6,6 +6,18 @@ const Drafts=(()=>{
  const words=s=>s.trim().split(/\s+/).filter(Boolean).length;
  const cap=s=>s.charAt(0).toUpperCase()+s.slice(1),low=s=>s.charAt(0).toLowerCase()+s.slice(1);
  const isTitleWord=w=>/^[A-Z][a-z]+$/.test(w);
+ // Sentence case for a heading: keeps the first word, the first word after a colon, brands and the capitalized words
+ // that continue them (Microsoft Teams, Azure Virtual Machines), acronyms, and mixed-case names. Uses the engine's lists.
+ const headingWords=typeof HEADING_BRAND!=='undefined'?{brand:HEADING_BRAND,small:HEADING_SMALL}:require('./extended').headingWords;
+ const headingSentenceCase=t=>{let inName=false;const ws=t.split(' ');return ws.map((w,i)=>{
+  const bare=w.replace(/^[^A-Za-z]+|[^A-Za-z0-9]+$/g,'');
+  if(!bare)return w;
+  if(i===0||/:$/.test(ws[i-1]||'')){inName=headingWords.brand.test(bare);return w}
+  if(headingWords.brand.test(bare)||/[A-Z].*[A-Z]|\d/.test(bare)||/^[a-z]+[A-Z]/.test(bare)){inName=true;return w}
+  const small=headingWords.small.has(bare.toLowerCase());
+  if(inName&&!small&&isTitleWord(bare))return w;
+  inName=false;return isTitleWord(bare)?w.replace(bare,bare.toLowerCase()):w;
+ }).join(' ')};
  // A term is literal replacement text: short, not a sentence, and not an instruction.
  const literal=c=>!!c&&!/[.!?]$/.test(c.trim())&&words(c)<=5&&!(words(c)>1&&instruction.test(c))&&!/[“”"]/.test(c);
  function lineInfo(text,start){const lineStart=text.lastIndexOf('\n',start-1)+1;return {lineStart,prefix:text.slice(lineStart,start)}}
@@ -70,7 +82,7 @@ const Drafts=(()=>{
   'MSWSG-RULE-0003':b=>{const m=b.match(/^(#+\s+)(\w+)(.*)$/);const v=m&&imperative(m[2]);return v?{after:m[1]+v+m[3],note:'Uses the imperative form to match related headings. Check the verb.'}:null},
   'MSWSG-RULE-0019':b=>{const m=b.match(/^(\s*(?:[-*+]|\d+[.)])\s+)(\w+)(.*)$/);const v=m&&imperative(m[2]);return v?{after:m[1]+v+m[3],note:'Uses the imperative form to match the other list items. Check the verb.'}:null},
   'MSWSG-RULE-0004':()=>({after:'',note:'Removes the introduction because the heading already says it. Keep it if it adds new information, such as a prerequisite.'}),
-  'MSWSG-RULE-0005':b=>{const m=b.match(/^(#+\s+)(.*)$/);if(!m)return null;const ws=m[2].split(' ');const after=m[1]+ws.map((w,i)=>i&&isTitleWord(w)?w.toLowerCase():w).join(' ');return after===b?null:{after,note:'Uses sentence case. Restore capitals for product names, feature names, and other proper nouns.'}},
+  'MSWSG-RULE-0005':b=>{const m=b.match(/^(#+\s+)(.*)$/);if(!m)return null;const after=m[1]+headingSentenceCase(m[2]);return after===b?null:{after,note:'Uses sentence case. Restore capitals for product names, feature names, and other proper nouns.'}},
   'MSWSG-RULE-0006':b=>{const k=b.toLowerCase();return spelling[k]?{after:/^[A-Z]/.test(b)?cap(spelling[k]):spelling[k],note:'Uses US spelling.'}:null},
   'MSWSG-RULE-0012':b=>{const m=b.match(/^(\S+\s+)(the\s+)?(.+?)$/);return m&&!/\*\*/.test(b)?{after:m[1]+(m[2]||'')+'**'+m[3]+'**',note:'Bolds the control name. Keep the label exactly as it appears in the UI.'}:null},
   'MSWSG-RULE-0013':b=>{const m=b.match(/^(\S+)\s+(?:the\s+)?(.+?)\s+(button|box|checkbox|check box|tab|link|menu|option|icon)$/i);return m?{after:m[1]+' **'+m[2]+'**',note:'Omits the control type because the label is clear, and bolds the label.'}:null},

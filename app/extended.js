@@ -1,4 +1,31 @@
 'use strict';
+// Heading capitalization (MSWSG-RULE-0005). A heading is in title case when, after the first word (and the first word
+// after a colon), a capitalized small word such as An, The, With, or Your sits beside another capitalized word, or when
+// a heading that starts with an action verb capitalizes every later word. Product names from the cloud catalog,
+// brands and the words that continue them, acronyms, and mixed-case names such as PowerShell are skipped, and
+// protected names are already blank in the review text. Findings still need a writer's check.
+const HEADING_BRAND=/^(?:Microsoft|Azure|Amazon|AWS|Google|VMware|Windows|SharePoint|GitHub|Linux|Kubernetes|Docker|Concierto|Oracle|Salesforce|Apple|Android|Python|JavaScript|TypeScript|Java|Node|Okta|Entra|Intune|Power|Visual|Dynamics)$/;
+const HEADING_SMALL=new Set('a an the and or but nor for so yet to in on of at by with from as into onto via vs per your you we it its our their this that these those is are be if then than up out off over about after before under'.split(' '));
+const HEADING_ACTION=/^(?:add|open|close|click|choose|select|create|remove|delete|enter|run|check|view|install|configure|save|edit|verify|start|restart|set|download|upload|copy|go|sign|enable|disable|connect|review|update|deploy|export|import|test|move|use|change|apply|send|manage|monitor|find|search|book|get|learn|understand|plan|prepare|troubleshoot|migrate|back|restore|share|assign|define|build|publish|schedule|track|reset)$/i;
+const headingNames=new WeakMap();
+function headingTitleCase(text,db){
+ let names=headingNames.get(db);
+ if(!names){names=[...new Set((db.cloud||[]).map(c=>c.title.replace(/\s*\(.*?\)\s*/g,' ').trim()).filter(Boolean))].sort((a,b)=>b.length-a.length);headingNames.set(db,names)}
+ let t=' '+text+' ';
+ for(const n of names)if(t.includes(n)&&new RegExp('(?<![\\w-])'+n.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+'(?![\\w-])').test(t))t=t.split(n).join(' '.repeat(n.length));
+ const words=[...t.matchAll(/[A-Za-z][A-Za-z0-9'’-]*/g)].map(m=>({w:m[0],at:m.index}));
+ let capContent=0,lowContent=0,capSmall=0,inName=false;
+ words.forEach(({w,at},k)=>{
+  const afterColon=k>0&&/:\s*$/.test(t.slice(words[k-1].at+words[k-1].w.length,at));
+  if(k===0||afterColon){inName=HEADING_BRAND.test(w);return}
+  if(/[A-Z].*[A-Z]|\d/.test(w)||/^[a-z]+[A-Z]/.test(w)||HEADING_BRAND.test(w)){inName=true;return}
+  const cap=/^[A-Z]/.test(w),small=HEADING_SMALL.has(w.toLowerCase());
+  if(small){inName=false;if(cap)capSmall++;return}
+  if(inName&&cap)return;
+  inName=false;if(cap)capContent++;else lowContent++;
+ });
+ return capSmall>=1&&capContent>=1||capContent>=2&&lowContent===0&&HEADING_ACTION.test(words[0]?.w||'');
+}
 function extended(env){
  const {lines,safe,active,team,db,add,rid,wid,org,layout,audience}=env;
  const w=(n)=>wid(n),r=(n)=>rid(n);
@@ -84,10 +111,10 @@ function extended(env){
    tables.push({i,end,headers:cell(s),rows:safe.slice(i+2,end).map(cell)})
   }
   const h=s.match(/^\s{0,3}(#{1,6})\s+(.+)/);
-  if(env.setext.has(i)&&title(s))flag(5,i);
+  if(env.setext.has(i)&&(title(s)||headingTitleCase(s,db)))flag(5,i);
   if(h){let level=h[1].length;heads.length=level+1;const prev=heads[level];
    if(prev&&mixed([prev,h[2]]))flag(3,i);
-   heads[level]=h[2];if(title(h[2]))flag(5,i);
+   heads[level]=h[2];if(title(h[2])||headingTitleCase(h[2],db))flag(5,i);
    let j=i+1;while(j<lines.length&&!lines[j].trim())j++;
    if(safe[j]?.trim().toLowerCase().startsWith('to '+h[2].trim().toLowerCase()+',')&&/follow (?:these|the following) steps/i.test(safe[j]))flag(4,j)
   }
@@ -191,4 +218,5 @@ function extended(env){
  }
  return {reason,tables:tables.map(x=>x.i+1)}
 }
+extended.headingWords={brand:HEADING_BRAND,small:HEADING_SMALL};
 if(typeof module!=='undefined')module.exports=extended;

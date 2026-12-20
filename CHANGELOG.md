@@ -1,5 +1,9 @@
 # Development history
 
+## Fix: heading capitalization check
+
+The **Heading capitalization** check (MSWSG-RULE-0005) flagged a title-case heading only when its last capitalized word was one of about 40 nouns, such as Settings or Status, so headings such as "Book An Appointment", "Search The Catalog", and "Set Up Your Account" were missed. It now also flags a heading when a capitalized small word, such as An, The, With, or Your, appears with another capitalized word, and when a heading that starts with an action verb capitalizes every later word, such as "Configure Network Security Groups". Product names from the cloud catalog, brands and the words that continue them, such as Microsoft Teams, acronyms, mixed-case names such as PowerShell, code, bold UI labels, and protected names are not read as title case. The first word after a colon keeps its capital. The suggested draft now keeps brands, the product names that follow them, and acronyms capitalized. Findings still ask the writer to restore capitals for other proper nouns. heading-case-test.cjs adds 41 positive, negative, and exception scenarios and runs with python3 verify.py.
+
 ## Fix: plain messages for text encoding and profile JSON errors
 
 Opening a text file that isn't UTF-8 showed the browser's own error, such as "Failed to execute 'decode' on 'TextDecoder'" in Chrome or only "Type error" in Safari. Doc Style Lens now says "This file isn't UTF-8 text. Save it as UTF-8, and then open it again." A file saved as UTF-16 gets a message that names UTF-16. Importing a team profile that isn't valid JSON showed the parser's message, with character positions that differ by browser. It now says "The profile file isn't valid JSON. Export the profile again, or fix the file in a text editor." The command-line tool shows the same messages. UTF-8 files with or without a byte-order mark open as before. format-test.js and profiles-test.cjs add checks that fail on the previous build.
