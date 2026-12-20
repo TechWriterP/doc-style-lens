@@ -3,7 +3,7 @@ async function wordImport(bytes,options={}){
  const SAX=typeof sax!=='undefined'?sax:require('./sax');
  const buf=bytes instanceof Uint8Array?bytes:new Uint8Array(bytes),dv=new DataView(buf.buffer,buf.byteOffset,buf.byteLength);
  const u16=p=>dv.getUint16(p,true),u32=p=>dv.getUint32(p,true);
- const files=new Map(),warnings=new Set(),warn=s=>warnings.add(s);
+ const files=new Map(),warnings=new Set(),warn=s=>warnings.add(s),DAMAGED='This Word file is damaged or incomplete. Open it in Word, save a new copy, and try again.';
  if(buf.length>33554432)throw Error('The Word file exceeds the 32 MiB input limit.');
  let end=buf.length-22;
  while(end>=0&&end>buf.length-65558&&u32(end)!==0x06054b50)end--;
@@ -45,7 +45,11 @@ async function wordImport(bytes,options={}){
    const node={tag:e.name.split(':').pop(),a:at,children:[]};stack.at(-1).children.push(node);stack.push(node)
   };
   parser.ontext=x=>{const el=stack.at(-1);if(el.tag==='t')el.text=(el.text||'')+x};
-  parser.onclosetag=()=>stack.pop();parser.write(str).close();return root.children[0]
+  parser.onclosetag=()=>stack.pop();
+  // sax reports malformed XML (for example a part cut off mid-element) through onerror; without this handler the
+  // well-formed prefix would be imported silently and the rest of the document lost.
+  parser.onerror=()=>{throw Error(DAMAGED)};
+  parser.write(str).close();if(stack.length!==1||root.children.length!==1)throw Error(DAMAGED);return root.children[0]
  }
  const all=(x,k)=>x?.children.filter(v=>v.tag===k)||[],one=(x,k)=>all(x,k)[0],val=(x,k)=>one(x,k)?.a.val;
  const enabled=x=>x&&!['0','false','off'].includes(x.a.val);

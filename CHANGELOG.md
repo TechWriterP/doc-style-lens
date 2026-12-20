@@ -1,5 +1,9 @@
 # Development history
 
+## Fix: damaged Word files were imported in part
+
+Fixed a defect found in quality testing. A Word file whose document XML was cut off or otherwise malformed, such as an interrupted download or sync, opened without any message. The review copy held only the first part of the document, and **Export Word copy** then produced a .docx that Word reports as damaged. The original file was never changed. Doc Style Lens now refuses such files at import with "This Word file is damaged or incomplete. Open it in Word, save a new copy, and try again." Word export applies the same check to the original file. Valid Word files, including those with XML comments and processing instructions, import as before. word-export-test.cjs adds positive, negative, and exception checks that fail on the previous build.
+
 ## Real-browser tests
 
 Added browser-test.cjs, which runs 10 user scenarios in headless Chrome with real mouse, keyboard, and file input, and fails on any script error, console error, security policy violation, or outside network request. It covers the empty start, typing and reviewing, Accept, Undo, Ignore, the reported Markdown defect, the change editor during reviews, clearing, and settings changes, Word import and both exports, every view, Compare and Preview, the narrow layout, remembered settings, and the online version offline. It runs with python3 verify.py and in GitHub Actions, where Chrome is required. Run against the previous build, it fails on the reported defect and names the script errors.

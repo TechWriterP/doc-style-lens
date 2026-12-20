@@ -439,10 +439,20 @@ browser-test.cjs drives headless Chrome through the Chrome DevTools Protocol wit
 - Against the build before the change editor fix, the reported-defect scenario failed and listed the script errors ("Cannot set properties of null").
 - While the test was written, three test-side issues were corrected: a helper that closed an already open finding card, the wrong Export menu item for the Word copy, and a hard reload that bypasses the service worker. None was an app defect.
 
+## Fix: damaged Word files were imported in part
+
+Found by the independent quality assessment of December 20, 2026 (defect DSL-001, priority P1).
+
+- Cause: the bundled sax parser reports malformed XML through an onerror callback. docx.js and word-export.js didn't set one, so a Word part cut off mid-element was parsed up to the break and the rest was silently dropped. The Word export rewrote that partial XML.
+- Fix: both parsers now treat any parser error, an unclosed element, or content after the root as "damaged or incomplete" and stop. sax.js is unchanged.
+- Automated: word-export-test.cjs adds one scenario: a complete document imports (positive); truncated, mismatched, and trailing-content XML are refused at import and by the export parser (negative); XML comments, a processing instruction, and trailing whitespace still import (exception). With the previous docx.js and word-export.js, the scenario fails with "Missing expected rejection."
+- Actual browser observations: Playwright Chromium 161.0.8219.4 and WebKit 27.2 on macOS, opened through the file URL at 1440 × 900. Opening a .docx whose document.xml is cut at its midpoint shows "Could not review this file. This Word file is damaged or incomplete. Open it in Word, save a new copy, and try again." The review copy stays empty and **Export Word copy** stays unavailable. A valid .docx with a table and tracked changes then imports with 4 findings. No script errors.
+- python3 verify.py passed on Node.js 24.18.0, including the real-browser checks in Chrome 159.0.8154.110.
+
 ## Current release
 
-- docstylelens.html: 1,202,046 bytes; SHA-256 `0d296e682c8125c9f8fce8428636866f3a21f6264044005080d2e4a58b4a2511`.
-- docstylelens.zip: 201,563 bytes; SHA-256 `58bec1881e34676b49f5e2dacd6107d55984a541996c3bf78045b6b0f671f5b4`. It contains the HTML and both parser licenses.
-- site/index.html: 1,202,227 bytes; SHA-256 `a08536e2b2c3a5f1b3683bed2da9579ea4442fdb52c74857b9a50b8a029e543d`. The site folder also contains the manifest, four icons, sw.js, and both parser licenses.
+- docstylelens.html: 1,202,797 bytes; SHA-256 `ee8a3f61d40c2b32a6c7c58cca85e39ba832909be8d2a8db3482b2ade0f1c225`.
+- docstylelens.zip: 201,839 bytes; SHA-256 `2b0df8d5e176810f3bca081e631547482b6388d382279231e2f74fd4e40a5572`. It contains the HTML and both parser licenses.
+- site/index.html: 1,202,978 bytes; SHA-256 `d010605034042672f2d5bb5d1543c6f64f7a0d1984a33e5dbcd070fb82921ca8`. The site folder also contains the manifest, four icons, sw.js, and both parser licenses.
 
 The release contains the full 753-record catalog and all 245 rule IDs.

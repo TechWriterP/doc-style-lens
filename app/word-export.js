@@ -15,8 +15,11 @@ const WordExport=(()=>{
    if(n.parent)n.parent.children.push(n);else root=n;all.push(n);stack.push(n);
   };
   p.ontext=t=>{if(stack.length)stack.at(-1).text+=t};
-  p.onclosetag=()=>{const n=stack.pop();n.end=p.position;n.closeStart=n.self?n.openEnd:p.startTagPosition-1};p.write(xml).close();
-  if(!root)throw Error('Word XML root is missing.');return {root,all,xml};
+  p.onclosetag=()=>{const n=stack.pop();n.end=p.position;n.closeStart=n.self?n.openEnd:p.startTagPosition-1};
+  // Malformed XML is an error, never a partial tree: a partial tree would be written back as a damaged Word file.
+  p.onerror=()=>{throw Error('The original Word file is damaged or incomplete. Open it in Word, save a new copy, and try again.')};
+  p.write(xml).close();
+  if(!root||stack.length)throw Error('The original Word file is damaged or incomplete. Open it in Word, save a new copy, and try again.');return {root,all,xml};
  }
  const children=(n,tag)=>n?.children.filter(x=>x.uri===W&&x.tag===tag)||[],one=(n,tag)=>children(n,tag)[0],raw=(tree,n)=>n?tree.xml.slice(n.start,n.end):'';
  const val=n=>n?.a['w:val'],enabled=n=>n&&!['0','false','off'].includes(val(n));

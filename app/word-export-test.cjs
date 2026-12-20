@@ -102,6 +102,27 @@ async function main(){
   const p=new ZIP(input);p.entries.get('word/document.xml').crc^=1;
   await assert.rejects(new ZIP(p.write({})).read('word/document.xml'),/Damaged/);
  });
+ // A Word part with a valid checksum but malformed XML, such as a file cut off mid-element, is refused at import and
+ // at export. Before this check the well-formed prefix was imported silently and exported as a damaged .docx.
+ await test('malformed Word XML is refused instead of imported in part',async()=>{
+  const damaged=/damaged or incomplete/;
+  const body=paragraph('Open the web site.')+paragraph('Send an e-mail.')+paragraph('The booking will timeout.');
+  const whole=await simple(body);
+  // Positive: the complete document imports every paragraph.
+  assert.equal((await wordImport(whole)).text,'Open the web site.\nSend an e-mail.\nThe booking will timeout.');
+  const full=await new ZIP(whole).read('word/document.xml'),cut=full.slice(0,full.indexOf('Send an e-mail.')+4);
+  const truncated=new ZIP(fs.readFileSync('fixture.docx')).write({'word/document.xml':cut});
+  // Negative: truncated, mismatched, and trailing-content XML.
+  await assert.rejects(wordImport(truncated),damaged);
+  await assert.rejects(wordImport(await simple('<w:p><w:r><w:t>Open</w:t></w:p>')),damaged);
+  await assert.rejects(wordImport(new ZIP(fs.readFileSync('fixture.docx')).write({'word/document.xml':full+'<w:p/>'})),damaged);
+  assert.throws(()=>WordExport.parse(cut),damaged);
+  assert.throws(()=>WordExport.parse('<w:document xmlns:w="'+W+'"><w:body></w:document>'),damaged);
+  // Exception: comments, processing instructions, and trailing whitespace are well-formed and still import.
+  const extra=full.replace('<w:body>','<w:body><!-- note --><?mso-application progid="Word.Document"?>')+'\r\n  ';
+  assert.equal((await wordImport(new ZIP(fs.readFileSync('fixture.docx')).write({'word/document.xml':extra}))).text,'Open the web site.\nSend an e-mail.\nThe booking will timeout.');
+  assert.equal(WordExport.parse(extra).root.tag,'document');
+ });
  if(process.env.WORD_EXPORT_ARTIFACT_DIR){fs.mkdirSync(process.env.WORD_EXPORT_ARTIFACT_DIR,{recursive:true});for(const [name,out] of [['comments',comments],['tracked',tracked]])fs.writeFileSync(require('node:path').join(process.env.WORD_EXPORT_ARTIFACT_DIR,'word-export-'+name+'.docx'),out.bytes)}
  console.log(count+' Word package, comment, tracked-change, preservation, and exception scenarios passed');
 }
