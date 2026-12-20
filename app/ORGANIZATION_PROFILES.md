@@ -37,7 +37,7 @@ Try [organization-profile.example.json](organization-profile.example.json). The 
 }
 ```
 
-The name must contain 1–80 characters after requiring nonblank text. Unknown fields, unsupported versions, unknown or Microsoft rule IDs, duplicate rule IDs, control characters, nontext phrases, and empty phrases are rejected. There can be at most 100 phrases, each at most 120 UTF-16 code units. Normalized phrases are deduplicated. Imported files and formatted exports must fit within 32 KiB of UTF-8 text. JSON is parsed as data; profile files contain no executable conditions, regular expressions, or replacement code. Severity and new rule definitions are outside this format.
+The name must contain 1–80 characters after requiring nonblank text. Unknown fields, unsupported versions, unknown or Microsoft rule IDs, duplicate rule IDs, control characters, nontext phrases, and empty phrases are rejected. There can be at most 100 phrases, each at most 120 UTF-16 code units. Normalized phrases are deduplicated. Imported files and formatted exports must fit within 32 KiB of UTF-8 text. A file that isn't valid JSON is rejected with "The profile file isn't valid JSON. Export the profile again, or fix the file in a text editor." JSON is parsed as data; profile files contain no executable conditions, regular expressions, or replacement code. Severity and new rule definitions are outside this format.
 
 ```sh
 node cli.js sample.md --organization=organization-profile.example.json

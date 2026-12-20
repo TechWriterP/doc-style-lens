@@ -12,7 +12,7 @@ const OrganizationProfiles=(()=>{
   return profile;
  }
  function defaults(db){return validate({version,name:defaultName,enabledRules:Object.keys(db.rules).filter(id=>id.startsWith('ORG-')),protectedTerms:[]},db)}
- function parse(text,db){if(typeof text!=='string'||new TextEncoder().encode(text).length>32768)throw Error('Choose a profile JSON file no larger than 32 KiB.');return validate(JSON.parse(text),db)}
+ function parse(text,db){if(typeof text!=='string'||new TextEncoder().encode(text).length>32768)throw Error('Choose a profile JSON file no larger than 32 KiB.');let value;try{value=JSON.parse(text)}catch{throw Error('The profile file isn’t valid JSON. Export the profile again, or fix the file in a text editor.')}return validate(value,db)}
  function run(input,db,options={}){
   const {organizationProfile,...rest}=options;
   const config=organizationProfile===undefined?null:validate(organizationProfile,db);

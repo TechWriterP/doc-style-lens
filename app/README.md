@@ -84,7 +84,7 @@ The first table row is treated as a header. Word's repeat-header setting is incl
 
 ## Markdown and text
 
-Open a UTF-8 .md, .markdown, .mdx or .txt file, or paste text directly. Try advanced.md for a ten-finding example. Markdown uses a block lexer and column-preserving masks. Supported cases include Setext and ATX headings, task lists, nested lists, blockquotes, pipe tables, inline code, reference links, nested URL parentheses, YAML and TOML front matter, display math and Mermaid fences. Simple MDX imports, attributes, expressions and custom tags are masked without evaluating them. Complex JavaScript, HTML, multiline constructs, deeply nested markup and irregular tables may be skipped or misread. Plain text uses the original text patterns. Pasted input uses Markdown-aware review. Coordinates are one-based UTF-16 indices.
+Open a UTF-8 .md, .markdown, .mdx or .txt file, or paste text directly. A text file in another encoding, such as UTF-16 or Windows-1252, isn't opened; the message asks you to save it as UTF-8. Try advanced.md for a ten-finding example. Markdown uses a block lexer and column-preserving masks. Supported cases include Setext and ATX headings, task lists, nested lists, blockquotes, pipe tables, inline code, reference links, nested URL parentheses, YAML and TOML front matter, display math and Mermaid fences. Simple MDX imports, attributes, expressions and custom tags are masked without evaluating them. Complex JavaScript, HTML, multiline constructs, deeply nested markup and irregular tables may be skipped or misread. Plain text uses the original text patterns. Pasted input uses Markdown-aware review. Coordinates are one-based UTF-16 indices.
 
 ## Context checks
 

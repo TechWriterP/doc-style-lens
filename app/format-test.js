@@ -17,6 +17,16 @@ const fs=require('node:fs'),assert=require('node:assert/strict'),review=require(
  await assert.rejects(importFile('old.doc',bytes));
  await assert.rejects(importFile('macro.docm',bytes));
  assert.equal((await importFile('A.txt',Buffer.from('test'))).text,'test');
+ // Text encoding: plain messages instead of the browser's decoding error.
+ const notUtf8=/This file isn’t UTF-8 text\. Save it as UTF-8, and then open it again\.$/,utf16=/This file is saved as UTF-16 text\. Save it as UTF-8, and then open it again\.$/;
+ assert.equal((await importFile('cafe.md',Buffer.from('Café ✓ 日本'))).text,'Café ✓ 日本');
+ await assert.rejects(importFile('latin1.md',Buffer.from([0x43,0x61,0x66,0xe9])),notUtf8);
+ await assert.rejects(importFile('nul.txt',Buffer.from('a\u0000b')),notUtf8);
+ await assert.rejects(importFile('le.md',Buffer.from([0xff,0xfe,0x41,0x00])),utf16);
+ await assert.rejects(importFile('be.md',Buffer.from([0xfe,0xff,0x00,0x41])),utf16);
+ // Exception: a UTF-8 byte-order mark is allowed and removed, and an ArrayBuffer works like a Buffer.
+ assert.equal((await importFile('bom.md',Buffer.from('\ufeffCafé'))).text,'Café');
+ assert.equal((await importFile('ab.md',new Uint8Array([0x41,0x42]).buffer)).text,'AB');
  const tests=[
  ['+++\ntitle = "SAAS"\n+++\nAWS EC2',['AWS EC2']],
  ['---\nproduct: AWS EC2\n---\nUse VMWare.',['VMWare']],

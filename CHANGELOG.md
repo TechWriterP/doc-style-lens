@@ -1,5 +1,9 @@
 # Development history
 
+## Fix: plain messages for text encoding and profile JSON errors
+
+Opening a text file that isn't UTF-8 showed the browser's own error, such as "Failed to execute 'decode' on 'TextDecoder'" in Chrome or only "Type error" in Safari. Doc Style Lens now says "This file isn't UTF-8 text. Save it as UTF-8, and then open it again." A file saved as UTF-16 gets a message that names UTF-16. Importing a team profile that isn't valid JSON showed the parser's message, with character positions that differ by browser. It now says "The profile file isn't valid JSON. Export the profile again, or fix the file in a text editor." The command-line tool shows the same messages. UTF-8 files with or without a byte-order mark open as before. format-test.js and profiles-test.cjs add checks that fail on the previous build.
+
 ## Fix: tables in Review-mode Preview
 
 In **Review** mode with **Preview** on, a table showed as plain text with pipe characters when a finding covered the end of a table row, such as a **Specific column headers** finding on the header row. The underline marker was placed after the row's closing pipe, which added a cell, so the row no longer matched the table's delimiter row. Markers now stay inside the last cell. The table renders as a table, each header cell is underlined, and clicking an underline opens the finding. **Compare** with **Preview** uses the same placement. compare-test.cjs adds positive, negative, and exception checks that fail on the previous build.

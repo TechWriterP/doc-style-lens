@@ -490,10 +490,20 @@ Seen during the Preview keyboard testing on December 20, 2026.
 - Actual browser observations (automated): Playwright Chromium 161.0.8219.4 and WebKit 27.2 on macOS, file URL, 1440 × 900. A two-column table with a MSWSG-RULE-0047 finding on its header row renders as a table in Review-mode Preview, with Name and Value underlined and no pipe characters shown. Clicking an underline opens the Specific column headers finding. No script errors.
 - python3 verify.py passed on Node.js 24.18.0.
 
+## Fix: plain messages for text encoding and profile JSON errors
+
+Found by the independent quality assessment of December 20, 2026 (defects DSL-005 and DSL-006, priority P3).
+
+- Cause: importFile() in formats.js showed the TextDecoder error from the browser, and OrganizationProfiles.parse() in profiles.js showed the JSON.parse error. Both are browser-specific and don't say what to do.
+- Fix: formats.js reports a UTF-16 byte-order mark (either byte order) as "This file is saved as UTF-16 text. Save it as UTF-8, and then open it again." Any other decoding failure, or a NUL character, reports "This file isn't UTF-8 text. Save it as UTF-8, and then open it again." profiles.js reports invalid JSON as "The profile file isn't valid JSON. Export the profile again, or fix the file in a text editor." Valid JSON that doesn't match the profile format still gets the existing schema message.
+- Automated: format-test.js checks UTF-8 text (positive); Windows-1252 bytes, a NUL character, and UTF-16 LE and BE (negative); and a UTF-8 byte-order mark and an ArrayBuffer input (exception). profiles-test.cjs checks four invalid JSON inputs and keeps the schema message for valid JSON. Both files fail with the previous formats.js and profiles.js. The CLI prints the new UTF-8 message for Windows-1252 input on stdin.
+- Actual browser observations (automated): Playwright Chromium 161.0.8219.4 and WebKit 27.2 on macOS, file URL. Both browsers show the same messages for a Windows-1252 file, a UTF-16 file, and an invalid profile JSON file. A valid Markdown file then opens with 4 findings and no message. No script errors.
+- python3 verify.py passed on Node.js 24.18.0.
+
 ## Current release
 
-- docstylelens.html: 1,204,963 bytes; SHA-256 `b0ef13d302aa86577322b0aa00f88a34555614f433a9b154463f0cb1ca599b90`.
-- docstylelens.zip: 202,602 bytes; SHA-256 `f3f707c66ba01766dea00614b46f11dfb71c3e1e5992c24fd149e1243f421274`. It contains the HTML and both parser licenses.
-- site/index.html: 1,205,144 bytes; SHA-256 `deda792906db028924a7ba125a0b5e2ab7307cd05ed6088cd8b29316b5f16554`. The site folder also contains the manifest, four icons, sw.js, and both parser licenses.
+- docstylelens.html: 1,205,590 bytes; SHA-256 `8cddcfa47201abf4fc10bbe207c991449234d130d77f03e5298c9c45ff921eca`.
+- docstylelens.zip: 202,851 bytes; SHA-256 `4e172f94059a1ba8b0559a77dab9fa530612bed0e174b8d0174b0337321accd0`. It contains the HTML and both parser licenses.
+- site/index.html: 1,205,771 bytes; SHA-256 `24107cbe8bb72e0f77b8db15170345ecae9063a58129f89e2333b6dee66abeff`. The site folder also contains the manifest, four icons, sw.js, and both parser licenses.
 
 The release contains the full 753-record catalog and all 245 rule IDs.
