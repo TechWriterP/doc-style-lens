@@ -21,6 +21,7 @@ function renderCompare(){
   // Formatted comparison: both sides go through the same safe Markdown renderer as Preview mode.
   const format=/\.txt$/i.test(filename)||imported?.format==='TXT'?'TXT':'Markdown';
   $('compareBody').innerHTML=Compare.formatted(comparison,compareHunks,t=>Preview.render(t,{format}));
+  if(typeof keyboardScroll==='function')keyboardScroll($('compareBody'));
  }else $('compareBody').innerHTML=Compare.render(comparison,compareHunks,{layout:compareLayout,only:compareOnly});
  $('compareOnly').disabled=previewOn;$('compareOnly').title=previewOn?'Not available in Preview: formatted text is shown in full.':'';
  for(const [id,layout] of Object.entries(compareLayouts)){$(id).disabled=previewOn;$(id).title=previewOn?'Preview shows the formatted comparison side by side. Turn off Preview to choose a layout.':''}

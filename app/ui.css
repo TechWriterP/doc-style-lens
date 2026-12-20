@@ -205,6 +205,7 @@ del{color:var(--del);text-decoration:line-through}
 .preview code{font:.88em var(--mono);background:var(--raised);border:1px solid var(--line);border-radius:5px;padding:.1em .35em}
 .preview pre{background:var(--raised);border:1px solid var(--line);border-radius:8px;padding:12px 14px;overflow:auto;white-space:pre}
 .preview pre code{background:none;border:0;padding:0;font-size:13px}
+.preview pre:focus-visible,.preview table:focus-visible{outline-offset:-2px}
 .preview .preview-raw{color:var(--muted)}
 .preview blockquote{border-left:4px solid var(--line);padding:.2em 1em;color:var(--muted)}
 .preview table{border-collapse:collapse;display:block;overflow:auto;max-width:100%}

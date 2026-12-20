@@ -67,7 +67,7 @@ async function launch(){
    for(const type of ['mousePressed','mouseReleased'])await send('Input.dispatchMouseEvent',{type,x:box.x,y:box.y,button:'left',clickCount:1});await sleep(120);
   },
   async type(text){await send('Input.insertText',{text});await sleep(120)},
-  async key(key,modifiers=0){const code=key.length===1?'Key'+key.toUpperCase():key,vk={Enter:13,Escape:27,End:35}[key]||key.toUpperCase().charCodeAt(0);
+  async key(key,modifiers=0){const code=key.length===1?'Key'+key.toUpperCase():key,vk={Enter:13,Escape:27,End:35,ArrowRight:39}[key]||key.toUpperCase().charCodeAt(0);
    for(const type of ['keyDown','keyUp'])await send('Input.dispatchKeyEvent',{type,key,code,windowsVirtualKeyCode:vk,modifiers});await sleep(120)},
   async files(selector,list){const {root}=await send('DOM.getDocument');const {nodeId}=await send('DOM.querySelector',{nodeId:root.nodeId,selector});await send('DOM.setFileInputFiles',{nodeId,files:list})},
   close(){try{ws.close();bws.close()}catch{}proc.kill();for(const dir of [profile,downloads])try{fs.rmSync(dir,{recursive:true,force:true})}catch{}},
@@ -153,6 +153,19 @@ async function scenario(b,name,fn){
    await b.click('#navCoverage');await b.waitFor("document.querySelectorAll('#ruleTable tr').length>10",'the Coverage rule table');
    await b.click('#navRules');await b.click('#libSearch');await b.type('0029');await b.waitFor("/^2 /.test(document.getElementById('libShown').textContent)",'2 matching rules');
    await b.click('#navWorkspace');
+  });
+  await scenario(b,'Preview: scrollable code blocks are reachable and scrollable by keyboard',async()=>{
+   const doc='# Deploy\n\n```sh\ncurl -fsSL \"https://deploy.example.invalid/install?channel=stable&region=westus&verbose=true&retry=5&timeout=600&mode=full\" | sh -s -- --force\n```\n\n```\nls\n```\n';
+   await b.click('#modeEdit');await b.q('const s=document.getElementById("source");s.value='+JSON.stringify(doc)+';s.dispatchEvent(new Event("input"));');
+   await b.click('#run');await b.click('#previewToggle');await b.waitFor("document.querySelectorAll('#preview pre').length===2",'two code blocks in the preview');
+   await b.waitFor("document.querySelector('#preview pre').getAttribute('tabindex')==='0'",'a Tab stop on the long code block');
+   assert.deepEqual(await b.q("const p=document.querySelectorAll('#preview pre');return [p[0].getAttribute('aria-label'),p[0].getAttribute('role'),p[1].hasAttribute('tabindex')]"),['Code block, scrollable','region',false]);
+   await b.eval("document.querySelector('#preview pre').focus()");for(let i=0;i<6;i++)await b.key('ArrowRight');await sleep(500);
+   assert(await b.eval("document.querySelector('#preview pre').scrollLeft")>0,'the arrow keys scroll the focused code block');
+   await b.click('#modeCompare');await b.waitFor("document.querySelectorAll('#compareBody pre').length>0",'code blocks in Compare with Preview');await sleep(200);
+   // In Compare, changed text wraps, so a code block is a Tab stop exactly when it still overflows.
+   assert.deepEqual(await b.q("return [...document.querySelectorAll('#compareBody pre')].filter(e=>(e.scrollWidth>e.clientWidth+1)!==(e.getAttribute('tabindex')==='0')).length"),0);
+   await b.click('#previewToggle');await b.click('#modeEdit');
   });
   await scenario(b,'Narrow window: no sideways scrolling',async()=>{
    await b.size(760,1000);

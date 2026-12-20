@@ -1,5 +1,9 @@
 # Development history
 
+## Fix: keyboard scrolling in Preview
+
+Code blocks in **Preview** scroll sideways inside their own box when a line is too long, but keyboard users couldn't reach them, so the hidden part of the line was available only with a mouse or trackpad. A code block or wide table that overflows is now a Tab stop named "Code block, scrollable" or "Table, scrollable", and the arrow keys scroll it. Boxes that fit add no Tab stop. The check runs again when the window or layout changes, in both **Preview** and **Compare** with **Preview**. browser-test.cjs adds a scenario that fails on the previous build.
+
 ## Fix: text color contrast
 
 Fixed text that fell below the WCAG 2.1 AA contrast ratio of 4.5:1. In the light theme, the teal accent on its tinted background (the selected Review, Edit, or Compare button, file badges, AI section state, and rule counts) measured 4.44:1. Line numbers measured 2.83:1 to 2.96:1, and amber Minor labels on their background measured 4.11:1. In the dark theme, line numbers measured 3.61:1 to 3.95:1, and the **Undo** link in the notification measured 1.28:1 because the notification uses a light background in that theme. The shared colors are now slightly darker in the light theme and lighter in the dark theme, and the **Undo** link has its own color for each theme. The design is otherwise unchanged. contrast-test.cjs checks 52 text and background pairs in both themes and runs with python3 verify.py.

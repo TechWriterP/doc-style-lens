@@ -460,10 +460,20 @@ Found by the independent quality assessment of December 20, 2026 (defect DSL-004
 - Visual inspection: Review mode with an active finding and an ignored finding in both themes at 1440 × 900. Layout and colors match the previous design; line numbers and accents are slightly stronger.
 - python3 verify.py passed on Node.js 24.18.0, including the real-browser checks in Chrome 159.0.8154.110.
 
+## Fix: keyboard scrolling in Preview
+
+Found by the accessibility scan after the contrast fix (axe rule `scrollable-region-focusable`, WCAG 2.1.1).
+
+- Change: keyboardScroll() in workspace-ui.js gives each overflowing code block (role region) or table in Preview a Tab stop and a name, and removes them when the box fits. It runs after each Preview and formatted Compare render and, through ResizeObserver, when either container changes size or becomes visible. The focus outline is drawn inside the box so the scroll area doesn't clip it.
+- Automated: browser-test.cjs adds "Preview: scrollable code blocks are reachable and scrollable by keyboard" (Chrome 159.0.8154.110). It checks that a long code block gets a Tab stop, name, and role; that a short one gets none; that ArrowRight scrolls the focused block; and that in Compare every code block is a Tab stop exactly when it overflows. Against the previous build, the scenario fails with "Timed out waiting for a Tab stop on the long code block".
+- Actual browser observations (automated): Playwright Chromium 161.0.8219.4 and WebKit 27.2 on macOS, file URL, at 1440 × 900 and 390 × 844. The long code block received the Tab stop and the short one didn't. In Chromium, ArrowRight scrolled the focused block 393 to 400 px. In headless WebKit, focus moved to the block, but synthetic arrow keys scrolled it only partly or not at all; this wasn't checked in Safari. axe-core 4.14.1 over 50 states in both themes reports no `scrollable-region-focusable` nodes in Preview or Compare.
+- Remaining, not part of this fix: the AI view's request preview (`#aiPreview`) at 390 × 844 still reports `scrollable-region-focusable`. Also seen during testing, and not changed: in Review mode with Preview on, a finding underline that covers a Markdown table's header row makes the table render as plain text. Edit mode renders it as a table.
+- python3 verify.py passed on Node.js 24.18.0.
+
 ## Current release
 
-- docstylelens.html: 1,202,870 bytes; SHA-256 `f79fce1d9cef098e4341fad8e60eb059f40803919745944dcea21af3e8b98827`.
-- docstylelens.zip: 201,849 bytes; SHA-256 `980b618c3ba87bd843b190fb5f5bac7b565b84bdbbd2f61d0eb515a78569ca28`. It contains the HTML and both parser licenses.
-- site/index.html: 1,203,051 bytes; SHA-256 `348e69e5821106e9705fde381d3531db3b340ac61b63396b13f78222534fffae`. The site folder also contains the manifest, four icons, sw.js, and both parser licenses.
+- docstylelens.html: 1,204,119 bytes; SHA-256 `ea45a72efb1deb71ee3772d97e11ad568587851f321db3770f652e1f2bdb7136`.
+- docstylelens.zip: 202,316 bytes; SHA-256 `c487897fba02cfdbc00372cb7e1c1274f96e64a149c9b0cb97c1857978dafd7a`. It contains the HTML and both parser licenses.
+- site/index.html: 1,204,300 bytes; SHA-256 `209f887a9537b1907b1a8c3600a08ef6779435ced29bc8ca7df638aefdc4ff38`. The site folder also contains the manifest, four icons, sw.js, and both parser licenses.
 
 The release contains the full 753-record catalog and all 245 rule IDs.

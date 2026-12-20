@@ -84,8 +84,19 @@ function renderPreview(now=false){
  const note=(format==='TXT'?'Plain text is shown without Markdown formatting.':(imported?.format==='DOCX'?'Preview of the Markdown review copy, not the Word page layout. ':'')+'Raw HTML and MDX appear as code. Remote images and relative links are not opened.')+(review?' Underlines show findings; turn off Preview to select text to rewrite.':' Updates as you type.');
  const render=t=>Preview.render(t,{format});
  const body=review&&result?Compare.markdown(src.value,previewFindingRanges(),render,(r,run)=>'<mark data-f="'+r.n+'" class="'+sevClass(r.f.severity)+(r.ignored?' is-ignored':'')+(findingKey(r.f)===activeKey?' is-active':'')+'" title="'+esc((db.rules[r.f.id]||{title:r.f.id}).title+': '+r.f.change)+'">'+run+'</mark>'):render(src.value);
- $('preview').innerHTML='<p class=preview-note>'+note+'</p>'+body;
+ $('preview').innerHTML='<p class=preview-note>'+note+'</p>'+body;keyboardScroll($('preview'));
 }
+// Code blocks and wide tables in Preview scroll inside their own box. When one overflows, it becomes a Tab stop so
+// keyboard users can scroll it with the arrow keys (WCAG 2.1.1). Boxes that fit get no extra Tab stop.
+function keyboardScroll(box){
+ for(const el of box?.querySelectorAll?.('pre,table')||[]){
+  const scrolls=el.scrollWidth>el.clientWidth+1||el.scrollHeight>el.clientHeight+1,pre=el.tagName==='PRE';
+  if(scrolls){el.tabIndex=0;if(pre)el.setAttribute('role','region');el.setAttribute('aria-label',pre?'Code block, scrollable':'Table, scrollable')}
+  else if(el.hasAttribute('tabindex')){el.removeAttribute('tabindex');el.removeAttribute('aria-label');if(pre)el.removeAttribute('role')}
+ }
+}
+// Recheck when a preview becomes visible or its width changes, such as a window resize or the narrow layout.
+if(typeof ResizeObserver==='function'){const watch=new ResizeObserver(entries=>{for(const e of entries)keyboardScroll(e.target)});for(const id of ['preview','compareBody'])if(typeof Element==='function'&&$(id) instanceof Element)watch.observe($(id))}
 $('previewToggle').onclick=()=>setPreview(!previewOn);
 $('modeCompare').onclick=()=>setDocMode('compare');
 $('modeReview').onclick=()=>{if(!result&&src.value.trim())run();setDocMode('review')};
