@@ -202,8 +202,7 @@ function renderFindings(a,matched){
  if(activeKey&&!a.some(f=>findingKey(f)===activeKey)){const next=a.slice(Math.min(activePos,a.length-1)).find(f=>!ignoredFindings.has(keys.get(f)))||a.find(f=>!ignoredFindings.has(keys.get(f)));activeKey=next?findingKey(next):''}
  activePos=Math.max(0,a.findIndex(f=>findingKey(f)===activeKey));lastVisible=a;
  const filtered=findingFilter.size||$('findingSearch').value.trim();
- parkChangeEditor();
- $('cards').innerHTML=!remaining&&!filtered&&!(showIgnored&&allIgnored)?doneHtml(approved,allIgnored):a.map((f,i)=>findingRow(f,i,keys,index.get(f))).join('')||'<p class=empty>'+(ignoredHere&&!showIgnored?'All findings in this view are ignored. Select Ignored to show them. ':'No findings in this view. ')+'Try another filter or search, or <button class=link-button data-next=clear>clear filters</button>.</p>';
+ setCards(!remaining&&!filtered&&!(showIgnored&&allIgnored)?doneHtml(approved,allIgnored):a.map((f,i)=>findingRow(f,i,keys,index.get(f))).join('')||'<p class=empty>'+(ignoredHere&&!showIgnored?'All findings in this view are ignored. Select Ignored to show them. ':'No findings in this view. ')+'Try another filter or search, or <button class=link-button data-next=clear>clear filters</button>.</p>');
  placeChangeEditor();
  if(!$('cards').querySelector?.('.change-editor'))$('cards').scrollTop=0;
  document.querySelector?.('#cards .is-active')?.scrollIntoView?.({block:'nearest'});
@@ -428,8 +427,11 @@ function annotatedSelection(){
 // ---------- Change editor, notices, and shortcuts ----------
 // A change for a finding opens inside that finding's card; a selected-passage rewrite opens above the list.
 let editorFindingKey='';
+// The change editor can sit inside a finding card. Every write to the findings list goes through setCards, which first
+// moves the editor back above the list; replacing the list with the editor inside would delete it from the page.
+function setCards(html){parkChangeEditor();$('cards').innerHTML=html}
 function parkChangeEditor(){
- const ed=$('changeEditor');if(!ed.closest?.('#cards'))return;
+ const ed=$('changeEditor');if(!ed?.closest?.('#cards'))return;
  ed.closest('.finding')?.classList?.remove('has-editor');$('findingsPanel').insertBefore?.(ed,$('findingsPanel').querySelector('.findings-head'));
 }
 function placeChangeEditor(){
@@ -468,9 +470,9 @@ async function pasteDocument(){
 const docLabel=()=>!src.value?'No document':src.value===example?'Sample document':'Pasted text';
 function showEmptyDocument(){
  setDocMode('edit');
- $('cards').innerHTML='<div class=start-empty><h3>Start a review</h3><p>Paste or type your content in the document, then click <b>Review content</b>. You can also:</p>'+
+ setCards('<div class=start-empty><h3>Start a review</h3><p>Paste or type your content in the document, then click <b>Review content</b>. You can also:</p>'+
   '<p class=start-actions><button data-start=open>Open file…</button><button data-start=paste>Paste text</button><button class=quiet data-start=sample>Load sample document</button></p>'+
-  '<p class=muted>Word, Markdown, MDX, and text files are supported. Reviews run in your browser.</p></div>';
+  '<p class=muted>Word, Markdown, MDX, and text files are supported. Reviews run in your browser.</p></div>');
  $('notice').textContent='No content to review.';$('heading').textContent='Findings';
  // The findings list sets its own click handler when it renders, so the start panel sets one too.
  $('cards').onclick=e=>{const t=e.target.closest?.('[data-start]')||e.target,kind=t.dataset?.start;if(kind)return startAction(kind)};

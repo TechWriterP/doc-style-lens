@@ -1,5 +1,9 @@
 # Development history
 
+## Fix: Review content and Accept all stopped working after Write a fix
+
+Fixed a defect reported with a Markdown file. After **Write a fix…**, **Review draft…**, or **Edit…** opened the change editor inside a finding card, **Review content** replaced the findings list and deleted the editor from the page. Every later review then failed with a script error, so the findings disappeared, the app asked for a new review, and **Review content** and **Accept all** did nothing. Clearing the document or changing a setting before a review could cause the same failure. Every update of the findings list now goes through one function that first moves the editor back above the list. review-flow-test.cjs adds a regression check that fails on the previous build.
+
 ## Workflow action updates
 
 Updated the GitHub Actions workflow to the latest major versions: checkout v7, setup-python v7, setup-node v7, upload-pages-artifact v5, and deploy-pages v5. They run on Node.js 24, which removes GitHub's Node.js 20 deprecation warnings. The checks now run on Node.js 24 and Python 3.14, and the publish job has the `actions: read` permission that deploy-pages requires. The full verification passed locally on Node.js 24.18.0 before the change.

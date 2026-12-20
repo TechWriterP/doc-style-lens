@@ -422,10 +422,19 @@ The app opens with an empty document and a Start a review panel instead of the r
 - Automated (simulated): start-ui-test.cjs checks the empty start, the start panel and its three buttons, the quiet Review content button, Review content on an empty document ("Enter content first."), Clear, Paste with an allowed and a blocked clipboard, and typing then reviewing. The test found that the findings list attaches its click handler only after a review, so the start panel's buttons did nothing on a fresh start; the start panel now attaches its own handler. The other UI simulations now load the sample first.
 - Actual Chrome observations: headless Chrome 159 on macOS, opened through the file URL at 1440 × 900 in light and dark themes and at 760 × 1000. The page opened in Edit mode with an empty text box showing its paste hint, the cursor in the text box, No document in the footer, a quiet Review content button, and the Start a review panel (in the Findings tab at 760). Load sample document showed 17 findings in Review mode; Clear document returned to the start panel; Paste text with clipboard access blocked kept Edit mode and showed the clipboard message. Typing a sentence made Review content primary, and Command+Enter reviewed it (2 findings). Horizontal overflow was 0, with no policy violations and no console errors.
 
+## Fix: change editor deleted by list updates
+
+Reported: after opening a Markdown file, reviewing, and fixing one finding, the findings disappeared, the app asked for a new review, and Review content and Accept all did nothing.
+
+- Cause: the change editor moves inside the active finding card. reset() (run by Review content), the empty-document start panel, and settings changes before a review replaced the findings list without first moving the editor out, which deleted it. render() then failed in parkChangeEditor with "Cannot read properties of null (reading 'closest')", and every later review failed the same way. The simulated tests missed it because their stand-in page never removes elements.
+- Fix: every write to the findings list now goes through setCards(), which parks the editor first. parkChangeEditor() also tolerates a missing editor.
+- Automated (simulated): review-flow-test.cjs replaces the findings list with a stand-in that deletes the editor if it is still inside. It checks Review content, typing, a settings change, Clear document, Load sample document, and a settings change before a review, and that only setCards writes the list. Run against the previous build, the check fails with the reported TypeError.
+- Actual Chrome observations: headless Chrome 159 on macOS, opened through the file URL at 1440 × 900. Before the fix, the error reproduced with all 12 Markdown files tried after Write a fix…, Review draft…, or Edit… followed by Review content. After the fix, 7 of those files (CHANGELOG.md, TESTING.md, app/README.md, advanced.md, sample.md, context-sample.md, and UX_AUDIT.md) were rerun with no errors. A mouse-and-keyboard walk-through with advanced.md (Review content, Write a fix…, typing, Preview change, Approve and apply, Review content, Accept all) kept the findings (10, then 9), opened the Accept all dialog, and logged no errors. With the editor open, Review content, Clear document, Load sample document, and a settings change also worked, and the editor opened again afterward.
+
 ## Current release
 
-- docstylelens.html: 1,201,795 bytes; SHA-256 `f4c81082c2068119dae8e086d8eabdba56c7b475e6e7ac95416f57a227bb6ddc`.
-- docstylelens.zip: 201,447 bytes; SHA-256 `db94281f7cca4bccc2a244f990c3dd3bb55725f48f0bb710564cf265237721cd`. It contains the HTML and both parser licenses.
-- site/index.html: 1,201,976 bytes; SHA-256 `6e9c79099b654fbead479214d8a4d1854a17ee345e746b53a16bdec2f75eacb0`. The site folder also contains the manifest, four icons, sw.js, and both parser licenses.
+- docstylelens.html: 1,202,046 bytes; SHA-256 `0d296e682c8125c9f8fce8428636866f3a21f6264044005080d2e4a58b4a2511`.
+- docstylelens.zip: 201,563 bytes; SHA-256 `58bec1881e34676b49f5e2dacd6107d55984a541996c3bf78045b6b0f671f5b4`. It contains the HTML and both parser licenses.
+- site/index.html: 1,202,227 bytes; SHA-256 `a08536e2b2c3a5f1b3683bed2da9579ea4442fdb52c74857b9a50b8a029e543d`. The site folder also contains the manifest, four icons, sw.js, and both parser licenses.
 
 The release contains the full 753-record catalog and all 245 rule IDs.

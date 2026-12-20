@@ -85,4 +85,21 @@ key('Escape');assert.equal(e.openMenu.hidden,true);
 e.moreMenuButton.onclick({stopPropagation(){}});assert.equal(e.moreMenu.hidden,false);assert.equal(e.openMenu.hidden,true);
 key('Escape');assert.equal(e.moreMenu.hidden,true);
 e.source.value='Draft.';e.source.oninput();e.openMenuButton.onclick({stopPropagation(){}});e.sample.onclick();assert.equal(e.source.value,sample);assert.equal(e.heading.textContent,'17 findings');
+// Regression (reported with a Markdown file): the change editor sits inside a finding card while it is open. Replacing the
+// findings list with the editor inside deletes it from the page, and every later review then fails. Each list update
+// must park the editor first. This fake list deletes the editor if it is still inside when the list is replaced.
+{
+ const script=html.split('<script>')[1].split('</script>')[0];
+ assert.equal(script.split("$('cards').innerHTML=").length-1,1,'Only setCards writes the findings list');
+ const ed=document.getElementById('changeEditor'),cards=document.getElementById('cards'),panel=document.getElementById('findingsPanel');
+ let inCards=false,list=cards.innerHTML;
+ ed.closest=sel=>sel==='#cards'&&inCards?cards:null;panel.querySelector=()=>null;panel.insertBefore=node=>{if(node===ed)inCards=false};
+ Object.defineProperty(cards,'innerHTML',{configurable:true,get:()=>list,set:v=>{if(inCards){ids.delete('changeEditor');delete elements.changeEditor}list=v}});
+ const steps=[['Review content',()=>e.run.onclick()],['typing after a review',()=>{e.source.value+='\nOpen the web site.';e.source.oninput()}],
+  ['a settings change',()=>{e.audience.value='general';e.audience.onchange()}],['Clear document',()=>e.docClear.onclick()],['Load sample document',()=>e.sample.onclick()],
+  ['a settings change before a review',()=>{e.docClear.onclick();e.audience.value='technical';e.audience.onchange()}]];
+ for(const [name,step] of steps){inCards=true;step();assert(ids.has('changeEditor'),'The change editor was deleted by '+name);assert.equal(inCards,false,name+' did not park the editor')}
+ e.sample.onclick();e.run.onclick();assert.equal(e.heading.textContent,'17 findings');assert.equal(e.bulkAccept.disabled,false);
+ Object.defineProperty(cards,'innerHTML',{configurable:true,writable:true,value:list});
+}
 console.log('Typing keeps findings, combined filters, plain change lines, Ignore rule confirmation, done panel, keyboard selection, and document menu checks passed');
