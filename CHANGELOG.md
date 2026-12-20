@@ -1,5 +1,9 @@
 # Development history
 
+## Fix: tables in Review-mode Preview
+
+In **Review** mode with **Preview** on, a table showed as plain text with pipe characters when a finding covered the end of a table row, such as a **Specific column headers** finding on the header row. The underline marker was placed after the row's closing pipe, which added a cell, so the row no longer matched the table's delimiter row. Markers now stay inside the last cell. The table renders as a table, each header cell is underlined, and clicking an underline opens the finding. **Compare** with **Preview** uses the same placement. compare-test.cjs adds positive, negative, and exception checks that fail on the previous build.
+
 ## Fix: keyboard scrolling in the AI request preview
 
 In the AI view, the preview of the text that will be sent scrolls inside its own box when a request has many lines, but keyboard users couldn't reach it. When the preview overflows, it's now a Tab stop, and the arrow keys scroll it. Screen readers announce it as a region named "Text that will be sent". A short request adds no Tab stop. browser-test.cjs adds a scenario that fails on the previous build.

@@ -190,6 +190,10 @@ const Compare=(()=>{
     if(start>0&&/^\s*\|?\s*:?-/.test(line)&&line.includes('|')){const header=lineAt(start-1);if(header.line.includes('|')&&header.start>0){p=header.start-1;continue}}
     if(start>0){p=start-1;continue}return start+line.length}
    const lead=prefix.exec(line)[0].length;
+   // A marker after the closing pipe of a table row would add a cell, so the row would no longer match the delimiter
+   // row and the table would render as text. Keep it inside the last cell instead.
+   const close=/(?<!\\)\|[ \t]*$/.exec(line);
+   if(close&&line.slice(0,close.index).includes('|')&&p>start+close.index)return Math.max(start+lead,start+line.slice(0,close.index).trimEnd().length);
    return p<start+lead?start+lead:p;
   }
   return p;

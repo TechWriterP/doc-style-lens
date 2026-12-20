@@ -82,6 +82,21 @@ const assert=require('node:assert/strict'),fs=require('node:fs'),vm=require('nod
  const ff=strip(Compare.formatted(fence,undefined,md));
  assert.equal((ff.match(/<pre><code class="language-sh">/g)||[]).length,2);assert(!ff.includes('```'));assert.equal((ff.match(/<table>/g)||[]).length,2);assert.equal((ff.match(/<hr>/g)||[]).length,2);
  assert(!/<table>\s*<(?:ins|del)|<\/tr>\s*<(?:ins|del)/.test(ff),'layout line breaks inside tables are not wrapped');
+ // A highlight that ends after a table row's closing pipe stays inside the last cell. Before this, the marker added a
+ // cell, the header no longer matched the delimiter row, and Review-mode Preview showed the table as plain text.
+ {
+  const mark=(t,a,b)=>Compare.markdown(t,[{start:a,end:b}],md,(r,run)=>'<mark>'+run+'</mark>');
+  const head='| Name | Value |\n|---|---|\n| a | b |\n';
+  // Positive: the whole header row is highlighted and still renders as a table, with both cells marked.
+  const h1=mark(head,2,16);assert.match(h1,/<table>/);assert.match(h1,/<th><mark>Name<\/mark><\/th>\s*<th><mark>Value<\/mark><\/th>/);assert(!/[\uE000\uE001|]/.test(h1));
+  // Positive: a body row and a row without a leading pipe.
+  assert.match(mark('| a | b |\n|---|---|\n| one | two |\n',24,31),/<td>on<mark>e<\/mark><\/td>\s*<td><mark>two<\/mark><\/td>/);
+  assert.match(mark('Name | Value |\n---|---|\na | b |\n',0,14),/<th><mark>Name<\/mark><\/th>\s*<th><mark>Value<\/mark><\/th>/);
+  // Negative: text that only contains a pipe isn't a table and keeps its full highlight.
+  assert.equal(mark('Use a|b here.',0,13),'<p><mark>Use a|b here.</mark></p>\n');
+  // Exception: an escaped pipe is cell text, not the closing pipe.
+  assert.match(mark('| a \\| b |\n|---|\n| c |\n',2,10),/<th><mark>a \| b<\/mark><\/th>/);
+ }
  // Exception: a change inside a link destination is dropped from the attribute, and a pure insertion shows ∅ on the original side.
  const link=Compare.create('See [docs](https://example.org/a).');Compare.typed(link,'See [docs](https://example.org/b).');
  const lh=Compare.formatted(link,undefined,md);assert(!/[\uE000\uE001]/.test(lh));assert.match(lh,/href="https:\/\/example\.org\/b"/);

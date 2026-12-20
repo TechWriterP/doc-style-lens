@@ -480,10 +480,20 @@ Remaining from the Preview keyboard fix (axe rule `scrollable-region-focusable`,
 - axe-core 4.14.1 over 50 states (light and dark, 1440 × 900 and 390 × 844, every view, Compare, Preview, active and ignored findings, and the Accept all dialog) reports no WCAG 2.1 A or AA violations in Chromium or WebKit.
 - python3 verify.py passed on Node.js 24.18.0.
 
+## Fix: tables in Review-mode Preview
+
+Seen during the Preview keyboard testing on December 20, 2026.
+
+- Cause: Compare.markdown() inserts private-use marker characters into the Markdown before rendering. place() kept markers off delimiter rows and block prefixes but not off the end of a table row, so a highlight that ended at the row's closing pipe put the marker after it. The parser read the marker as an extra cell, the header no longer matched the delimiter row, and the table was rendered as a paragraph.
+- Fix: in compare.js, a marker that would land after a row's closing pipe (an unescaped pipe followed only by spaces, with another pipe earlier on the line) is placed at the end of the last cell's text.
+- Automated: compare-test.cjs adds checks with the real Preview renderer: a header row, a body row, and a row without a leading pipe still render as tables with each cell marked (positive); a line that only contains a pipe keeps its full highlight (negative); an escaped pipe stays cell text (exception). With the previous compare.js, the first check fails.
+- Actual browser observations (automated): Playwright Chromium 161.0.8219.4 and WebKit 27.2 on macOS, file URL, 1440 × 900. A two-column table with a MSWSG-RULE-0047 finding on its header row renders as a table in Review-mode Preview, with Name and Value underlined and no pipe characters shown. Clicking an underline opens the Specific column headers finding. No script errors.
+- python3 verify.py passed on Node.js 24.18.0.
+
 ## Current release
 
-- docstylelens.html: 1,204,563 bytes; SHA-256 `b47bad3e657abaf1d94bf84507a6fd43ee661be98305d42994e0ee1e7e99923c`.
-- docstylelens.zip: 202,469 bytes; SHA-256 `4d919bee20d0a3ffce84e51795879e48b3fb714328aaecdb2036a2119b5412ea`. It contains the HTML and both parser licenses.
-- site/index.html: 1,204,744 bytes; SHA-256 `485e848bae6e842a2ea0a19a9604518959ff5eea032063eb63ec5a9c6f89e930`. The site folder also contains the manifest, four icons, sw.js, and both parser licenses.
+- docstylelens.html: 1,204,963 bytes; SHA-256 `b0ef13d302aa86577322b0aa00f88a34555614f433a9b154463f0cb1ca599b90`.
+- docstylelens.zip: 202,602 bytes; SHA-256 `f3f707c66ba01766dea00614b46f11dfb71c3e1e5992c24fd149e1243f421274`. It contains the HTML and both parser licenses.
+- site/index.html: 1,205,144 bytes; SHA-256 `deda792906db028924a7ba125a0b5e2ab7307cd05ed6088cd8b29316b5f16554`. The site folder also contains the manifest, four icons, sw.js, and both parser licenses.
 
 The release contains the full 753-record catalog and all 245 rule IDs.
