@@ -1,6 +1,6 @@
 # Build and verification
 
-Run from the project root with Python 3 and Node.js on PATH. No package installation is needed for the default suite. The Phase 4.2 verification run used Python 3.14.6 and Node.js 20.20.2.
+Run from the project root with Python 3 and Node.js on PATH. No package installation is needed for the default suite. The Phase 4.2 verification run used Python 3.14.6 and Node.js 20.20.2. The GitHub Actions workflow runs the checks on Node.js 24 and Python 3.14; the suite also passed locally on Node.js 24.18.0.
 
 ```sh
 python3 verify.py

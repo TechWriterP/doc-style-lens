@@ -1,6 +1,7 @@
 # Tests Doc Style Lens and publishes the online version (app/site) to GitHub Pages.
 # Every push to main runs python3 verify.py first; the site is published only when every check passes.
 # Pull requests run the checks without publishing.
+# Action versions were updated on 2026-12-20 to the latest major releases, which run on Node.js 24.
 name: Verify and publish
 
 on:
@@ -20,13 +21,13 @@ jobs:
   verify:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
         with:
-          python-version: '3.12'
-      - uses: actions/setup-node@v4
+          python-version: '3.14'
+      - uses: actions/setup-node@v7
         with:
-          node-version: '20'
+          node-version: '24'
       # Rebuild with this runner's tools, so the published site always comes from the committed sources. Compressed files
       # (the ZIP and PNG icons) can differ by a few bytes between zlib versions, so a difference is reported, not fatal.
       - name: Rebuild from the sources
@@ -42,7 +43,7 @@ jobs:
         run: python3 verify.py
       - name: Package the online version
         if: github.event_name != 'pull_request'
-        uses: actions/upload-pages-artifact@v3
+        uses: actions/upload-pages-artifact@v5
         with:
           path: app/site
 
@@ -53,9 +54,10 @@ jobs:
     permissions:
       pages: write
       id-token: write
+      actions: read
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
       - id: deployment
-        uses: actions/deploy-pages@v4
+        uses: actions/deploy-pages@v5

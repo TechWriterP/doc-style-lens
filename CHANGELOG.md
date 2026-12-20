@@ -1,5 +1,9 @@
 # Development history
 
+## Workflow action updates
+
+Updated the GitHub Actions workflow to the latest major versions: checkout v7, setup-python v7, setup-node v7, upload-pages-artifact v5, and deploy-pages v5. They run on Node.js 24, which removes GitHub's Node.js 20 deprecation warnings. The checks now run on Node.js 24 and Python 3.14, and the publish job has the `actions: read` permission that deploy-pages requires. The full verification passed locally on Node.js 24.18.0 before the change.
+
 ## Empty document at startup
 
 Doc Style Lens now opens with an empty document instead of the sample, so writers can paste or type their own content at once. The document opens in Edit mode with the cursor in the text box, and the footer shows **No document**. The Findings panel shows **Start a review** with **Open file…**, **Paste text**, and **Load sample document**. **Review content** stays a quiet button until the document has text. The sample is still available from the start panel and the **Open** menu. Clearing the document returns to the same start. The page no longer embeds the sample text in the text box.
