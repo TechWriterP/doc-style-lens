@@ -67,7 +67,7 @@ async function launch(){
    for(const type of ['mousePressed','mouseReleased'])await send('Input.dispatchMouseEvent',{type,x:box.x,y:box.y,button:'left',clickCount:1});await sleep(120);
   },
   async type(text){await send('Input.insertText',{text});await sleep(120)},
-  async key(key,modifiers=0){const code=key.length===1?'Key'+key.toUpperCase():key,vk={Enter:13,Escape:27,End:35,ArrowRight:39}[key]||key.toUpperCase().charCodeAt(0);
+  async key(key,modifiers=0){const code=key.length===1?'Key'+key.toUpperCase():key,vk={Enter:13,Escape:27,End:35,ArrowRight:39,ArrowDown:40}[key]||key.toUpperCase().charCodeAt(0);
    for(const type of ['keyDown','keyUp'])await send('Input.dispatchKeyEvent',{type,key,code,windowsVirtualKeyCode:vk,modifiers});await sleep(120)},
   async files(selector,list){const {root}=await send('DOM.getDocument');const {nodeId}=await send('DOM.querySelector',{nodeId:root.nodeId,selector});await send('DOM.setFileInputFiles',{nodeId,files:list})},
   close(){try{ws.close();bws.close()}catch{}proc.kill();for(const dir of [profile,downloads])try{fs.rmSync(dir,{recursive:true,force:true})}catch{}},
@@ -166,6 +166,17 @@ async function scenario(b,name,fn){
    // In Compare, changed text wraps, so a code block is a Tab stop exactly when it still overflows.
    assert.deepEqual(await b.q("return [...document.querySelectorAll('#compareBody pre')].filter(e=>(e.scrollWidth>e.clientWidth+1)!==(e.getAttribute('tabindex')==='0')).length"),0);
    await b.click('#previewToggle');await b.click('#modeEdit');
+  });
+  await scenario(b,'AI view: the request preview is reachable and scrollable by keyboard',async()=>{
+   const set=async t=>{await b.click('#navWorkspace');await b.click('#modeEdit');await b.q('const s=document.getElementById("source");s.value='+JSON.stringify(t)+';s.dispatchEvent(new Event("input"));');await b.click('#run');await b.click('#navAI');await sleep(300)};
+   const state="const e=document.getElementById('aiPreview');return [e.scrollHeight>e.clientHeight+1,e.getAttribute('tabindex'),e.getAttribute('role'),e.getAttribute('aria-label')]";
+   await set('# Setup\n\n'+Array.from({length:30},(_,i)=>'Step '+(i+1)+': open the web site and check the gateway settings.').join('\n'));
+   assert.deepEqual(await b.q(state),[true,'0','region','Text that will be sent']);
+   await b.eval("document.getElementById('aiPreview').focus()");for(let i=0;i<6;i++)await b.key('ArrowDown');await sleep(500);
+   assert(await b.eval("document.getElementById('aiPreview').scrollTop")>0,'the arrow keys scroll the request preview');
+   await set('Open the web site.');
+   assert.deepEqual(await b.q(state),[false,null,'region','Text that will be sent']);
+   await b.click('#navWorkspace');
   });
   await scenario(b,'Narrow window: no sideways scrolling',async()=>{
    await b.size(760,1000);

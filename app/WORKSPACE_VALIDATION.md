@@ -470,10 +470,20 @@ Found by the accessibility scan after the contrast fix (axe rule `scrollable-reg
 - Remaining, not part of this fix: the AI view's request preview (`#aiPreview`) at 390 × 844 still reports `scrollable-region-focusable`. Also seen during testing, and not changed: in Review mode with Preview on, a finding underline that covers a Markdown table's header row makes the table render as plain text. Edit mode renders it as a table.
 - python3 verify.py passed on Node.js 24.18.0.
 
+## Fix: keyboard scrolling in the AI request preview
+
+Remaining from the Preview keyboard fix (axe rule `scrollable-region-focusable`, WCAG 2.1.1).
+
+- Change: `#aiPreview` now has role region with its existing name, "Text that will be sent", and the attribute data-scroll-box. keyboardScroll() gives a box with that attribute a Tab stop when its content overflows and removes it when it fits. It runs after each AI preview render and, through ResizeObserver, when the box changes size.
+- Automated: browser-test.cjs adds "AI view: the request preview is reachable and scrollable by keyboard" (Chrome 159.0.8154.110). A 32-line request overflows and gets the Tab stop, role, and name, and ArrowDown scrolls it. A one-line request gets no Tab stop. Against the previous build, the scenario fails.
+- Actual browser observations (automated): Playwright Chromium 161.0.8219.4 and WebKit 27.2 on macOS, file URL, at 1440 × 900 and 390 × 844. The long request received the Tab stop and a visible focus outline at both sizes, and the short one didn't. In Chromium, ArrowDown scrolled the preview 270 to 320 px. In headless WebKit, ArrowDown scrolled it 40 px; this wasn't checked in Safari.
+- axe-core 4.14.1 over 50 states (light and dark, 1440 × 900 and 390 × 844, every view, Compare, Preview, active and ignored findings, and the Accept all dialog) reports no WCAG 2.1 A or AA violations in Chromium or WebKit.
+- python3 verify.py passed on Node.js 24.18.0.
+
 ## Current release
 
-- docstylelens.html: 1,204,119 bytes; SHA-256 `ea45a72efb1deb71ee3772d97e11ad568587851f321db3770f652e1f2bdb7136`.
-- docstylelens.zip: 202,316 bytes; SHA-256 `c487897fba02cfdbc00372cb7e1c1274f96e64a149c9b0cb97c1857978dafd7a`. It contains the HTML and both parser licenses.
-- site/index.html: 1,204,300 bytes; SHA-256 `209f887a9537b1907b1a8c3600a08ef6779435ced29bc8ca7df638aefdc4ff38`. The site folder also contains the manifest, four icons, sw.js, and both parser licenses.
+- docstylelens.html: 1,204,563 bytes; SHA-256 `b47bad3e657abaf1d94bf84507a6fd43ee661be98305d42994e0ee1e7e99923c`.
+- docstylelens.zip: 202,469 bytes; SHA-256 `4d919bee20d0a3ffce84e51795879e48b3fb714328aaecdb2036a2119b5412ea`. It contains the HTML and both parser licenses.
+- site/index.html: 1,204,744 bytes; SHA-256 `485e848bae6e842a2ea0a19a9604518959ff5eea032063eb63ec5a9c6f89e930`. The site folder also contains the manifest, four icons, sw.js, and both parser licenses.
 
 The release contains the full 753-record catalog and all 245 rule IDs.

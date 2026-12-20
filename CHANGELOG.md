@@ -1,5 +1,9 @@
 # Development history
 
+## Fix: keyboard scrolling in the AI request preview
+
+In the AI view, the preview of the text that will be sent scrolls inside its own box when a request has many lines, but keyboard users couldn't reach it. When the preview overflows, it's now a Tab stop, and the arrow keys scroll it. Screen readers announce it as a region named "Text that will be sent". A short request adds no Tab stop. browser-test.cjs adds a scenario that fails on the previous build.
+
 ## Fix: keyboard scrolling in Preview
 
 Code blocks in **Preview** scroll sideways inside their own box when a line is too long, but keyboard users couldn't reach them, so the hidden part of the line was available only with a mouse or trackpad. A code block or wide table that overflows is now a Tab stop named "Code block, scrollable" or "Table, scrollable", and the arrow keys scroll it. Boxes that fit add no Tab stop. The check runs again when the window or layout changes, in both **Preview** and **Compare** with **Preview**. browser-test.cjs adds a scenario that fails on the previous build.

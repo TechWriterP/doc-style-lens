@@ -88,7 +88,10 @@ function renderPreview(now=false){
 }
 // Code blocks and wide tables in Preview scroll inside their own box. When one overflows, it becomes a Tab stop so
 // keyboard users can scroll it with the arrow keys (WCAG 2.1.1). Boxes that fit get no extra Tab stop.
+// A box marked data-scroll-box, such as the AI request preview, is itself the scroll area; it keeps its own role and
+// name and only gains or loses the Tab stop.
 function keyboardScroll(box){
+ if(box?.hasAttribute?.('data-scroll-box')){if(box.scrollHeight>box.clientHeight+1||box.scrollWidth>box.clientWidth+1)box.tabIndex=0;else box.removeAttribute('tabindex')}
  for(const el of box?.querySelectorAll?.('pre,table')||[]){
   const scrolls=el.scrollWidth>el.clientWidth+1||el.scrollHeight>el.clientHeight+1,pre=el.tagName==='PRE';
   if(scrolls){el.tabIndex=0;if(pre)el.setAttribute('role','region');el.setAttribute('aria-label',pre?'Code block, scrollable':'Table, scrollable')}
@@ -96,7 +99,7 @@ function keyboardScroll(box){
  }
 }
 // Recheck when a preview becomes visible or its width changes, such as a window resize or the narrow layout.
-if(typeof ResizeObserver==='function'){const watch=new ResizeObserver(entries=>{for(const e of entries)keyboardScroll(e.target)});for(const id of ['preview','compareBody'])if(typeof Element==='function'&&$(id) instanceof Element)watch.observe($(id))}
+if(typeof ResizeObserver==='function'){const watch=new ResizeObserver(entries=>{for(const e of entries)keyboardScroll(e.target)});for(const id of ['preview','compareBody','aiPreview'])if(typeof Element==='function'&&$(id) instanceof Element)watch.observe($(id))}
 $('previewToggle').onclick=()=>setPreview(!previewOn);
 $('modeCompare').onclick=()=>setDocMode('compare');
 $('modeReview').onclick=()=>{if(!result&&src.value.trim())run();setDocMode('review')};

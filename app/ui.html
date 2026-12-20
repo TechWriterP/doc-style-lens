@@ -128,7 +128,7 @@
 <div id=aiFocusChips class=ai-focus role=group aria-label="Review focus"><span class=muted>Focus</span><button data-focus="" aria-pressed=true>Suggested</button><button data-focus="theme:clarity" aria-pressed=false>Clarity</button><button data-focus="theme:procedures" aria-pressed=false>Procedures</button><button data-focus="theme:lists" aria-pressed=false>Lists and tables</button><button data-focus="theme:headings" aria-pressed=false>Headings</button><button id=aiOneRule data-focus=rule aria-pressed=false>One rule…</button><input id=aiRuleSearch list=aiRuleList placeholder="Search rules, such as concise" aria-label="Search rules" hidden><datalist id=aiRuleList></datalist></div>
 <p id=aiFocusNote class=ai-note></p>
 <div class=ai-split>
-<div><div id=aiPreview class=ai-preview aria-label="Text that will be sent"></div>
+<div><div id=aiPreview class=ai-preview role=region aria-label="Text that will be sent" data-scroll-box></div>
 <details class=ai-raw><summary>Show the raw request (JSON)</summary><textarea readonly id=request aria-label="AI request"></textarea></details></div>
 <div class=ai-side>
 <div id=aiRisk class=ai-box></div>

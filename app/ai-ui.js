@@ -48,7 +48,7 @@ function aiRender(){
  const text=new Map(packet.lines.map(x=>[x.line,x.text]));
  let prev=0;
  $('aiPreview').innerHTML=rows.map(r=>{const gap=prev&&r.line>prev+1?'<div class=ai-gap></div>':'';prev=r.line;const ro=!editable.has(r.line);
-  return gap+'<div class="ai-line'+(ro?' is-context':'')+'"><span>'+r.line+'</span><span>'+aiHighlight(text.get(r.line)??r.text,names,risky)+(ro?' <em>read-only</em>':'')+'</span></div>'}).join('');
+  return gap+'<div class="ai-line'+(ro?' is-context':'')+'"><span>'+r.line+'</span><span>'+aiHighlight(text.get(r.line)??r.text,names,risky)+(ro?' <em>read-only</em>':'')+'</span></div>'}).join('');if(typeof keyboardScroll==='function')keyboardScroll($('aiPreview'));
  // Sensitive items, found on this computer.
  const open=sensitive.filter(x=>!x.masked).length;
  $('aiRisk').className='ai-box'+(open?' is-warn':'');
