@@ -146,6 +146,15 @@ const Drafts=(()=>{
   }
   return null;
  }
+ // “Please” in a routine request. The draft also covers the next word, or the comma before a closing “, please”, so the
+ // sentence that remains keeps its capital letter and spacing.
+ function please(text,range){
+  const word=text.slice(range.start,range.end),next=text.slice(range.end).match(/^[ \t]+(\p{L}[\p{L}\p{N}_’'-]*)/u);
+  let r=null,after='';
+  if(next){r={start:range.start,end:range.end+next[0].length};after=/^P/.test(word)?cap(next[1]):next[1]}
+  else{const comma=text.slice(0,range.start).match(/,[ \t]+$/);if(!comma||!/^\s*(?:[.!?]|$)/.test(text.slice(range.end)))return null;r={start:range.start-comma[0].length,end:range.end}}
+  return {after,range:r,before:text.slice(r.start,r.end),note:'Removes “please” and keeps the rest of the sentence. Keep it if the request inconveniences the reader or follows a product error.'};
+ }
  function suggest(f,text,range){
   if(!f||f.origin==='AI suggestion'||f.origin==='Writer assessment'||!range)return null;
   const before=text.slice(range.start,range.end);if(before!==f.before)return null;
@@ -154,7 +163,7 @@ const Drafts=(()=>{
   let d=null;
   // List and table introductions use the following block; other rules use the passage alone.
   // A draft helper that fails returns no draft; it never blocks the change editor.
-  try{if(['MSWSG-RULE-0027','ORG-005','ORG-006'].includes(f.id))d=introduction(before,text,range);else if(specific[f.id])d=specific[f.id](before,ctx)}catch{d=null}
+  try{if(['MSWSG-RULE-0027','ORG-005','ORG-006'].includes(f.id))d=introduction(before,text,range);else if(f.id==='MSWSG-WORD-0004')d=please(text,range);else if(specific[f.id])d=specific[f.id](before,ctx)}catch{d=null}
   const c=String(f.change||'').trim();
   if(!d&&c){
    const conditional=c.match(/^([^,]+), if (.+)$/),rule=c.match(/^If (.+?), use ([^.]+)\.\s*(.*)$/),such=c.match(/^Use\b.*\bsuch as (.+?)\.?$/);

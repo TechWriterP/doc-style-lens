@@ -531,10 +531,21 @@ Found by the independent quality assessment of December 20, 2026 (recommendation
 - Actual browser observations (automated): Playwright Chromium 161.0.8219.4 and WebKit 27.2 on macOS, file URL, light and dark themes, 720 by 450 window. Importing a profile that drops 39 of 40 protected names opens the dialog with **Cancel** focused and both buttons visible. Escape and Enter keep all 40 names. **Replace profile** applies the import, which is still present after a reload. An axe-core WCAG 2.1 A and AA scan of the dialog found no violations. No script errors.
 - python3 verify.py passed on Node.js 24.18.0 with both fixes.
 
+## Fix: "please" drafts, profile removal, and Escape in search
+
+Found by the exploratory session of December 21, 2026 (defects DSL-007, DSL-008, and DSL-009).
+
+- DSL-007: please() in drafts.js returns a draft with a wider range: the word and the next word, or the comma before a closing ", please". The finding itself, its location, and its severity are unchanged. No draft is offered when code or other marked-up text follows.
+- DSL-008: the **Remove profile** handler in profiles-ui.js asks for confirmation and names the profile, the number of protected names, and any unsaved changes. ORGANIZATION_PROFILES.md no longer says that removal affects only the current session.
+- DSL-009: workspaceKey() in workspace-ui.js clears a search box and refreshes its results on Escape.
+- Automated: new cases in drafts-test.cjs, profiles-ui-test.cjs, and topbar-ui-test.cjs. All three files fail with the previous build. Finding counts are unchanged.
+- Actual browser observations (automated): Playwright Chromium 161.0.8219.4 and WebKit 27.2 on macOS, file URL. "Please type a name" became "Type a name", and "Open Settings, please." became "Open Settings." In booking.docx, the exported copy has a tracked change from "Please confirm" to "Confirm", and its document XML is well formed. It wasn't opened in Microsoft Word. Escape restored all 5 findings in Review and all 245 rules in Rules. Declining the question kept the profile, and accepting it removed the profile. No script errors.
+- python3 verify.py passed on Node.js 24.18.0.
+
 ## Current release
 
-- docstylelens.html: 1,213,913 bytes; SHA-256 `fd960959781d53dd5f1210cba94af69be029a9dfcdff25928e74f77a93f634f4`.
-- docstylelens.zip: 205,889 bytes; SHA-256 `9cc10e1d0f06c4d1cec6177ece354bc2d35c19888a2bd4d16dfaf8936fea5816`. It contains the HTML and both parser licenses.
-- site/index.html: 1,214,094 bytes; SHA-256 `9dfc736317bf983d1283a22af9874499884b64dd71ddab4c7db8736c8998559a`. The site folder also contains the manifest, four icons, sw.js, and both parser licenses.
+- docstylelens.html: 1,215,462 bytes; SHA-256 `94c0cf3adec3792455e07136546fc683020eb61f7ba3988f0fc437a4484caedd`.
+- docstylelens.zip: 206,397 bytes; SHA-256 `842e30c74ff5f560f41da65a35ea9a18237adcafaf111b7a93013aa7706391f5`. It contains the HTML and both parser licenses.
+- site/index.html: 1,215,643 bytes; SHA-256 `8669cf1f05a3a7fed7885d7311a9de1c673cf5280d18fdf186b831af9b64ec11`. The site folder also contains the manifest, four icons, sw.js, and both parser licenses.
 
 The release contains the full 753-record catalog and all 245 rule IDs.

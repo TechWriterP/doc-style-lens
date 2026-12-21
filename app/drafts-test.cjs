@@ -63,6 +63,17 @@ assert.equal(ctx('unknown-check',2,[1]),null);
 // Exception: an introduction that shares its line with other text keeps that text.
 assert.equal(ctx('procedure-introduction',1,[1],'This procedure explains how to create a backup. You need the Backup Operator role.').after,'You need the Backup Operator role.');
 
+// “Please”: the draft covers the next word, or the comma before a closing “, please”, so the sentence stays correct.
+const plead=(text,word='Please')=>{const d=draft('MSWSG-WORD-0004',text,word,'Omit “please” for a routine request.');return d&&text.slice(0,d.range.start)+d.after+text.slice(d.range.end)};
+assert.equal(plead('Please type a name.'),'Type a name.');
+assert.equal(plead('1. Please don’t share it.'),'1. Don’t share it.');
+assert.equal(plead('To continue, please provide a name.','please'),'To continue, provide a name.');
+assert.equal(plead('Could you please forward it?','please'),'Could you forward it?');
+assert.equal(plead('Open Settings, please.','please'),'Open Settings.');
+assert.equal(plead('Please Contoso.'),'Contoso.');assert.equal(plead('PLEASE READ THIS.','PLEASE'),'READ THIS.');
+// Negative and exception: no draft when the word stands alone or the next text is code.
+assert.equal(plead('Yes please','please'),null);assert.equal(plead('Please `run` it.'),null);
+
 // Change editor flow in the standalone page.
 const html=fs.readFileSync(process.argv[2]||'docstylelens.html','utf8'),elements={},downloads=[],blobs=new Map();
 const ids=new Set([...html.split('<script>')[0].matchAll(/\bid=(?:"([^"]+)"|'([^']+)'|([^\s>]+))/g)].map(m=>m[1]||m[2]||m[3]));
@@ -107,8 +118,12 @@ const e=elements,state=n=>vm.runInThisContext(n),findings=()=>state('result').fi
  e.source.value='Avoid an insecure connection.';e.source.oninput();e.run.onclick();
  const open=findings().findIndex(f=>f.id==='MSWSG-WORD-0091');assert(open>=0);
  e.cards.onclick({target:{dataset:{change:String(open)}}});assert.equal(e.draftTitle.textContent,'No automatic draft for this rule');assert.match(e.draftNote.textContent,/Describe what is not secure\./);assert.equal(e.replacement.value,'insecure');assert(e.applyChange.disabled);
+ // Positive: approving the “please” draft leaves a correct sentence, and Undo restores the text.
+ e.source.value='Please type a name.';e.source.oninput();e.run.onclick();const asked=findings().findIndex(f=>f.id==='MSWSG-WORD-0004');
+ e.cards.onclick({target:{dataset:{change:String(asked)}}});assert.equal(e.replacement.value,'Type');e.applyChange.onclick();assert.equal(e.source.value,'Type a name.');
+ undoLastChange();assert.equal(e.source.value,'Please type a name.');e.source.value='Avoid an insecure connection.';e.source.oninput();e.run.onclick();
  // Exception: a finding from an earlier review opens no draft and changes nothing.
- const stale=findings()[open];e.source.value='Avoid an insecure connection now.';e.source.oninput();
+ const stale=findings().find(f=>f.id==='MSWSG-WORD-0091');e.source.value='Avoid an insecure connection now.';e.source.oninput();
  proposeFinding(stale);assert.equal(e.source.value,'Avoid an insecure connection now.');assert.equal(e.applyChange.disabled,true);
  console.log('Suggested draft generator and change editor checks passed.');
 })().catch(err=>{console.error(err);process.exit(1)});

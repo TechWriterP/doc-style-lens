@@ -548,7 +548,8 @@ function workspaceKey(e){
  const target=e.target||{},tag=target.tagName||'',typing=/^(INPUT|TEXTAREA|SELECT)$/.test(tag)||target.isContentEditable;
  if(e.key==='Escape'&&openPopover()){e.preventDefault?.();closePopovers(true);return}
  if(e.key==='Escape'&&$('comparePopover').hidden===false){e.preventDefault?.();closeComparePopover(true);return}
- if(e.key==='Escape'){if(typing)target.blur?.();return}
+ // Escape in a search box clears the text and its results together. Browsers differ: Chrome clears only the text, and Safari clears nothing.
+ if(e.key==='Escape'){if(target.type==='search'&&target.value){e.preventDefault?.();target.value='';target.oninput?.()}if(typing)target.blur?.();return}
  if((e.metaKey||e.ctrlKey)&&!e.altKey&&!e.shiftKey&&e.key.toLowerCase()==='s'){e.preventDefault?.();closePopovers();mainExport();return}
  if(typing)return;
  if((e.metaKey||e.ctrlKey)&&!e.altKey&&!e.shiftKey&&e.key.toLowerCase()==='z'){e.preventDefault?.();undoLast();return}

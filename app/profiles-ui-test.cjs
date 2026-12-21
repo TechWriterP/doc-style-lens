@@ -81,6 +81,11 @@ const stale=()=>e.settingsStale.hidden===false;
  await importProfile({...saved,name:'<Team & review>',enabledRules:['ORG-001'],protectedTerms:[]});assert(e.organization.innerHTML.includes('&lt;Team &amp; review&gt;'));assert(!e.organization.innerHTML.includes('<Team'));assert.match(e.organizationState.innerHTML,/imported/);
  e.run.onclick();assert(e.cards.innerHTML.includes('ORG-001'));
  const before=await report();await importProfile({...saved,enabledRules:['MSWSG-RULE-0008']});assert.match(e.organizationState.innerHTML,/not imported/);assert.deepEqual(await report(),before);
+ // Remove profile asks first, says what is lost, and keeps the profile when the writer declines.
+ {const all=()=>vm.runInThisContext('JSON.stringify(organizationProfiles)'),was=all();let question='';global.confirm=q=>{question=q;return false};
+ e.removeOrganization.onclick();assert.equal(all(),was);assert.match(question,/^Remove the profile “<Team & review>”\? Its convention settings are deleted, and you can’t undo this\./);
+ addTerm('Kept name',true);e.saveOrganization.onclick();const named=all();addTerm('Unsaved name',true);e.removeOrganization.onclick();assert.equal(all(),named);assert.match(question,/settings and 1 protected name, including unsaved changes, are deleted/);
+ e.discardOrganization.onclick();global.confirm=()=>true}
  e.removeOrganization.onclick();assert.equal(e.organization.selectedIndex,0);assert.equal(e.removeOrganization.hidden,true);assert.match(e.organizationState.innerHTML,/removed/);
  await importProfile(saved);e.run.onclick();assert.equal(e.heading.textContent,'0 findings');
  const P=require('./profiles'),db=require('./inventory');await importProfile(P.defaults(db));assert.equal(e.organization.selectedIndex,0);e.run.onclick();assert(e.cards.innerHTML.includes('ORG-001'));

@@ -1,5 +1,11 @@
 # Development history
 
+## Fix: "please" drafts, profile removal, and Escape in search
+
+- **Suggested draft for "please":** Removing "Please" left a leading space and a lowercase first letter, as in " type a name". The finding now has a suggested draft that covers the next word, so "Please type a name" becomes "Type a name". For a request that ends in ", please", the draft also removes the comma. The writer still previews and approves each draft.
+- **Remove profile asks first:** **Remove profile** deleted a saved profile without asking. It now says what is deleted and suggests exporting a copy first.
+- **Escape in search boxes:** In Chrome, pressing Escape cleared the search text but left the list filtered. Escape now clears the text and shows all results again, in every search box and browser.
+
 ## Fix: ask before replacing a saved team profile
 
 Importing a team profile replaced a saved profile with the same name without asking, so protected names could be lost. Doc Style Lens now asks first and lists the protected names and conventions that would be removed, added, turned off, or turned on. **Cancel** is selected by default, and Escape also keeps the saved profile. **Save as profile…** asks in the same way when the name is already in use. Importing an identical profile, or saving edits to the selected profile with **Save profile**, doesn't ask.

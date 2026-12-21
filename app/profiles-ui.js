@@ -176,7 +176,10 @@ $('cancelSaveOrganization').onclick=()=>{organizationNaming=false;organizationMe
 $('organizationName').onkeydown=e=>{if(e.key==='Enter'){e.preventDefault?.();$('confirmSaveOrganization').onclick()}else if(e.key==='Escape'){e.preventDefault?.();e.stopPropagation?.();$('cancelSaveOrganization').onclick()}};
 $('discardOrganization').onclick=()=>{organizationDraft=cloneProfile(organizationProfiles[organizationIndex]);settingsChanged('Unsaved convention changes discarded');$('saveOrganization').focus?.()};
 $('removeOrganization').onclick=()=>{
- if(!organizationIndex)return;const [removed]=organizationProfiles.splice(organizationIndex,1);organizationIndex=0;organizationDraft=cloneProfile(organizationProfiles[0]);organizationChoices();
+ if(!organizationIndex)return;
+ const doomed=organizationProfiles[organizationIndex],names=doomed.protectedTerms.length;
+ if(!confirm('Remove the profile “'+doomed.name+'”? Its convention settings'+(names?' and '+names+' protected name'+(names===1?'':'s'):'')+(organizationDirty()?', including unsaved changes,':'')+' are deleted, and you can’t undo this. To keep a copy, cancel and export the profile first.'))return;
+ const [removed]=organizationProfiles.splice(organizationIndex,1);organizationIndex=0;organizationDraft=cloneProfile(organizationProfiles[0]);organizationChoices();
  settingsChanged('Profile “'+removed.name+'” removed');organizationNote('Profile removed. The built-in conventions are active.');
 };
 $('exportOrganization').onclick=()=>downloadWriter(JSON.stringify(organizationActive(),null,2),'application/json','docstylelens-organization-profile.json');

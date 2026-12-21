@@ -68,4 +68,8 @@ assert.equal(e.docClear.onclick(),true);assert.equal(e.source.value,'');assert.e
 e.settingsButton.onclick();e.settingsLink.onclick();assert.equal(e.settingsPanel.hidden,true);
 // The startup message stays in the page for assistive technology.
 assert.match(e.boot.textContent,/^Ready/);assert.equal(e.boot.className,'ready-status');
+// Escape in a search box clears the text and shows all results again; an empty box or another field only loses focus.
+{let blurred=0,ran=0;const box={tagName:'INPUT',type:'search',value:'zzz',oninput(){ran++},blur(){blurred++}};
+key('Escape',{target:box});assert.equal(box.value,'');assert.equal(ran,1);assert.equal(blurred,1);key('Escape',{target:box});assert.equal(ran,1);
+const field={tagName:'INPUT',type:'text',value:'kept',oninput(){ran++},blur(){}};key('Escape',{target:field});assert.equal(field.value,'kept');assert.equal(ran,1)}
 console.log('Top bar settings, document actions, Escape handling, and review-due state checks passed.');
