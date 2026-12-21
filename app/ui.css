@@ -172,6 +172,7 @@ main:focus{outline:none}
 #boot,.ready-status,#docState{max-width:880px;margin:0 auto 8px}
 .ready-status,.visually-hidden{position:absolute!important;width:1px!important;height:1px!important;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;margin:0!important;padding:0!important}
 #docState:empty{display:none}
+#docState p{margin:4px 0 0}#docState details{margin-top:4px}
 #docState{font-size:13px;background:var(--raised);border:1px solid var(--line);border-radius:8px;padding:8px 12px}
 .paper{flex:1 1 auto;min-height:0;width:100%;display:flex;flex-direction:column;overflow:auto;overscroll-behavior:contain;max-width:880px;margin:0 auto;background:var(--card);border:1px solid var(--line);border-radius:12px;box-shadow:var(--shadow)}
 #source{display:block;width:100%;flex:1 1 auto;min-height:0;border:0;border-radius:12px;padding:18px 22px;font:14px/1.85 var(--mono);background:transparent;resize:none}

@@ -574,10 +574,20 @@ Found by an axe-core scan on December 21, 2026 (scrollable-region-focusable, WCA
 - Actual browser observations (automated): Playwright Chromium 161.0.8219.4 and WebKit 27.2 on macOS, file URL. With a 60-paragraph document, one Tab from **Review content** (Option+Tab in WebKit) reached the pane, and Page Down scrolled it by 521 pixels. J still moved focus to the first finding. Axe-core WCAG 2.1 A and AA scans found no violations in Review, Preview, Edit with Preview, Compare, and a 700-pixel-wide window. No script errors.
 - python3 verify.py passed on Node.js 24.18.0.
 
+## Word import summary
+
+Requested in the independent quality assessment of December 20, 2026 (recommendation UX-02).
+
+- Change: docx.js returns a summary of counts with the imported text, and wordSummary() in ui.html shows it above the document. The imported text, locations, and findings are unchanged. Comments, headers, and footers are read only to describe them; if one can't be read, the import continues.
+- Limits: neighboring tracked elements of the same kind count as one change, so counts can differ from the number of revisions that Word lists. Tracked table rows and formatting changes aren't counted. The counts weren't compared with Microsoft Word. The summary goes away when the text changes.
+- Automated: word-summary-test.cjs adds 16 scenarios.
+- Actual browser observations (automated): Playwright Chromium 161.0.8219.4 and WebKit 27.2 on macOS, file URL. For fixture.docx, the summary says "imported 13 paragraphs (1 heading, 4 in tables), 1 table, and 0 images", 1 insertion included, 1 deletion left out, and header and footer text left out. A copy of booking.docx with 2 comments and a header reports both as left out. No sideways scrolling at 390 pixels, no violations in an axe-core WCAG 2.1 A and AA scan, and no script errors.
+- python3 verify.py passed on Node.js 24.18.0.
+
 ## Current release
 
-- docstylelens.html: 1,217,816 bytes; SHA-256 `3677ec7bf288892dd2c789f58df8e97cc9a314e4db3136e2f9b82a48f3c4e442`.
-- docstylelens.zip: 207,145 bytes; SHA-256 `190440c1180f8b1da0f80ac910b68458b011450c551ad8666475f7d53d689395`. It contains the HTML and both parser licenses.
-- site/index.html: 1,217,997 bytes; SHA-256 `dd667c1ed9e95b6afed2723c6d9ae96be8ae6299ccdfe59de0bb3d2355bb8388`. The site folder also contains the manifest, four icons, sw.js, and both parser licenses.
+- docstylelens.html: 1,221,009 bytes; SHA-256 `5a0be4eb55a8f80ecbae8dc6e6f4ec3f0bf43190851755d5ff6ed7a922f1aaab`.
+- docstylelens.zip: 208,369 bytes; SHA-256 `23d6838d8466807f54dd68461ba8077398e5b6e22318b8e04d70d7dac0d2a0c7`. It contains the HTML and both parser licenses.
+- site/index.html: 1,221,190 bytes; SHA-256 `9789d22724b8697fba56efd247e4443fee3c77f5d6cd27aa2eab5f6d7bfd76bb`. The site folder also contains the manifest, four icons, sw.js, and both parser licenses.
 
 The release contains the full 753-record catalog and all 245 rule IDs.

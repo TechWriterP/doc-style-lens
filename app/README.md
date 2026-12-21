@@ -74,7 +74,7 @@ Saved profiles are remembered in this browser when **Remember settings on this d
 
 1. Choose Software documentation or Microsoft only, then choose the audience and provider.
 2. If required, enable headers, footers, footnotes and endnotes before opening the file.
-3. Click **Open** in the document header, click **Open file…**, and choose an unencrypted .docx. The local review begins automatically. Expand Import notes to check omissions.
+3. Click **Open** in the document header, click **Open file…**, and choose an unencrypted .docx. The local review begins automatically. A summary above the document counts the paragraphs, headings, tables, and images that were imported, and the tracked insertions, deletions, and moves. **Left out** names content that isn't in the review copy, such as comments, header text, footnotes, text boxes, and hidden text. Paragraphs without text aren't counted. Compare the summary with your original, and expand **Import notes** for details. The summary goes away when you change the text.
 4. Use the location button on a finding to select text in the review copy. Body paragraph numbers include paragraphs in cells, including empty paragraphs. Table locations use physical row and cell positions. A finding about an entire row may omit the column. A source line is a line of the review copy, not a Word page.
 5. Export CSV for findings or JSON for the review and structure map from the Export view. Export the rule status CSV from the Coverage view. Editing the review copy removes its Word mapping to avoid stale references. Reopen the original to restore the mapping.
 

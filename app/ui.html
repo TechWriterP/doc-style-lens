@@ -264,11 +264,20 @@ DRAFTS_CODE
 WORD_EXPORT_CODE
 const $=id=>document.getElementById(id),src=$('source'),esc=v=>String(v).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');
 let result=null,imported=null,filename='',reviewRevision=0,settingsStale='';
+// Says what came through from a Word file and what was left out, so writers can compare it with the original.
+function wordSummary(s){
+ const n=(count,one,many=one+'s')=>count+' '+(count===1?one:many),list=a=>a.length<3?a.join(' and '):a.slice(0,-1).join(', ')+', and '+a.at(-1);
+ const detail=[s.headings&&n(s.headings,'heading'),s.tableParagraphs&&s.tableParagraphs+' in tables'].filter(Boolean).join(', ');
+ const tracked=[s.insertions&&n(s.insertions,'insertion')+' included',s.deletions&&n(s.deletions,'deletion')+' left out',s.moves&&n(s.moves,'move')+' shown in the new place'].filter(Boolean);
+ const out=[s.comments&&n(s.comments,'comment'),s.headers&&'header text',s.footers&&'footer text',s.notes&&n(s.notes,'footnote or endnote','footnotes or endnotes'),s.textBoxes&&n(s.textBoxes,'text box','text boxes'),s.nestedTables&&n(s.nestedTables,'nested table'),s.equations&&n(s.equations,'equation'),s.embedded&&n(s.embedded,'embedded document'),s.hiddenText&&'hidden text'].filter(Boolean);
+ return 'imported '+list([n(s.paragraphs,'paragraph')+(detail?' ('+detail+')':''),n(s.tables,'table'),n(s.images,'image')])+
+  '<p>'+(tracked.length?'Tracked changes: '+list(tracked):'No tracked changes')+'.</p>'+(out.length?'<p><b>Left out:</b> '+list(out)+'.</p>':'');
+}
 function showDocument(){
  const info=$('docState');
  $('documentLabel').textContent=filename||docLabel();if(!imported){info.textContent='';return}
  const d=imported;
- info.innerHTML='<b>'+esc(filename)+'</b> · '+esc(d.format)+(d.format==='DOCX'?' · '+d.tables.length+' tables · '+d.images.length+' images<p>Review copy only. Editing this view removes Word locations.</p>':'')+(d.warnings.length?'<details><summary>Import notes ('+d.warnings.length+')</summary>'+d.warnings.map(x=>'<p>'+esc(x)+'</p>').join('')+'</details>':'')
+ info.innerHTML='<b>'+esc(filename)+'</b> · '+(d.format==='DOCX'?wordSummary(d.summary):esc(d.format))+(d.warnings.length||d.format==='DOCX'?'<details><summary>Import notes ('+(d.warnings.length+(d.format==='DOCX'?1:0))+')</summary>'+(d.format==='DOCX'?'<p>This is a review copy. Editing it removes the Word locations from the findings.</p>':'')+d.warnings.map(x=>'<p>'+esc(x)+'</p>').join('')+'</details>':'')
 }
 function stats(){ if(!filename)$('documentLabel').textContent=docLabel();$('docCopy').disabled=$('docClear').disabled=!src.value;settingsSummary();const w=src.value.trim()?src.value.trim().split(/\s+/).length:0,l=src.value.split('\n').length;$('stats').textContent=src.value?w+(w===1?' word · ':' words · ')+l+(l===1?' line':' lines'):'' }
 function reset(){syncComparison();reviewRevision++;clearEditorial();invalidateWriter();invalidateWordExport();if(imported&&src.value!==imported.text){imported=null;$('docState').textContent='Edited copy. Findings use source lines only.'}if(sourceKey!==src.value){sourceKey=src.value;evidence={}}$('audit').disabled=true;$('summary').innerHTML='';coverageClear();clearAI();stats();result=null;$('csv').disabled=$('json').disabled=true;setCards('<p class=empty>Your review needs refreshing. Click Review content to see current findings.</p>');$('error').textContent='';$('heading').textContent='Findings';$('notice').textContent='Review the current text to see findings.';settingsStale='';clearTextChanges();settingsPanel();wordStatus();staleWorkspace()}

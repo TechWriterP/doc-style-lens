@@ -1,5 +1,9 @@
 # Development history
 
+## Word import summary
+
+After a Word file opens, a summary above the document says what was imported: paragraphs, headings, paragraphs in tables, tables, and images. It counts tracked insertions, deletions, and moves, and says which text is in the review copy. A **Left out** line names content that isn't in the review copy, such as comments, header and footer text, footnotes, text boxes, nested tables, equations, and hidden text. Hidden text was left out before without a note; it now has an import note too. word-summary-test.cjs adds 16 scenarios and runs with python3 verify.py.
+
 ## Fix: keyboard scrolling in the document pane
 
 In Review and Compare modes, a long document scrolls inside its pane, but keyboard users couldn't reach the pane in every browser. When the document overflows, the pane is now a Tab stop, and the arrow keys, Page Up, and Page Down scroll it. In Edit mode with **Preview** on, the preview beside the text box is a Tab stop in the same way. A document that fits adds no Tab stop.

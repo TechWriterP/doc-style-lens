@@ -56,6 +56,14 @@ async function wordImport(bytes,options={}){
  const styles=new Map(all(await xml('word/styles.xml'),'style').map(s=>[s.a.styleId,s]));
  const nums=await xml('word/numbering.xml'),abstract=new Map(all(nums,'abstractNum').map(n=>[n.a.abstractNumId,n])),numbering=new Map(all(nums,'num').map(n=>[n.a.numId,n]));
  const text=[],locations=[],tables=[],sections=[],images=[],counts=new Map();let section='',tableNo=0,paragraph=0,field=0;
+ // What came through and what was left out, for the import summary. Paragraphs with no text aren't counted.
+ const tally={paragraphs:0,tableParagraphs:0,headings:0,tables:0,images:0,insertions:0,deletions:0,moves:0,comments:0,notes:0,equations:0,embedded:0,textBoxes:0,nestedTables:0,hiddenText:0,headers:false,footers:false};
+ const REVISIONS={ins:'insertions',del:'deletions',moveTo:'moves'};
+ // Word stores one tracked change as several neighboring elements when its formatting varies, so neighbors count once.
+ function countRevisions(children){children.forEach((c,i)=>{const k=REVISIONS[c.tag];if(k&&children[i-1]?.tag!==c.tag)tally[k]++})}
+ const contains=(x,test)=>test(x)||x.children.some(c=>contains(c,test)),hasText=x=>contains(x,c=>!!c.text?.trim());
+ // Reads a part only to describe it. A part that can't be read must not stop an import that doesn't use it.
+ async function peek(name){try{return await xml(name)}catch{return null}}
  function push(s,where,extra={}){text.push(s);locations.push({location:where,section,...extra})}
  function inline(n,bold=false,code=false){
   if(['del','moveFrom'].includes(n.tag)){warn('Deleted or moved-from text excluded. Insertions and move destinations use the final view.');return ''}
@@ -63,17 +71,19 @@ async function wordImport(bytes,options={}){
   if(n.tag==='fldChar'){if(n.a.fldCharType==='begin')field++;if(n.a.fldCharType==='end')field=Math.max(0,field-1);return ''}
   if(['instrText','fldSimple'].includes(n.tag)){warn('Field instructions and generated field content are excluded.');return ''}
   if(n.tag==='r'){
-   let rp=one(n,'rPr');if(enabled(one(rp,'vanish')))return '';
+   let rp=one(n,'rPr');if(enabled(one(rp,'vanish'))){if(hasText(n)){tally.hiddenText++;warn('Hidden text is excluded.')}return ''}
    bold=enabled(one(rp,'b'));code=/code|verbatim/i.test(val(rp,'rStyle')||'')
   }
   if(n.tag==='AlternateContent')return inline(one(n,'Choice')||one(n,'Fallback')||{children:[]},bold,code);
   if(['drawing','pict','object'].includes(n.tag)){
    const find=x=>x.tag==='docPr'?x:x.children.map(find).find(Boolean);
+   if(contains(n,x=>x.tag==='txbxContent'&&hasText(x)))tally.textBoxes++;
    const a=find(n)?.a,alt=a?.descr||a?.title||'';
    warn('Images use available descriptions only. Text boxes, embedded objects and visual content are not inspected.');
    images.push({part:section,paragraph,description:alt});return '!['+alt.replace(/[\]\r\n]/g,' ')+'](image-'+images.length+')'
   }
-  if(['oMath','altChunk'].includes(n.tag)){warn('Equations or embedded document parts were skipped.');return ''}
+  if(['footnoteReference','endnoteReference'].includes(n.tag)){tally.notes++;return ''}
+  if(['oMath','altChunk'].includes(n.tag)){tally[n.tag==='oMath'?'equations':'embedded']++;warn('Equations or embedded document parts were skipped.');return ''}
   if(n.tag==='t'&&!field){
    const v=(n.text||'').replace(/[\r\n]+/g,' ');if(!v.trim())return v;
    return code?'`'+v.replaceAll('`',' ')+'`':bold?v.replace(/^(\s*)(.*?)(\s*)$/,'$1**$2**$3'):v
@@ -81,7 +91,7 @@ async function wordImport(bytes,options={}){
   if(['tab','br','cr'].includes(n.tag))return ' ';
   if(n.tag==='noBreakHyphen')return '-';
   if(['pPr','rPr','tblPr','tcPr','trPr'].includes(n.tag))return '';
-  return n.children.map(c=>inline(c,bold,code)).join('')
+  countRevisions(n.children);return n.children.map(c=>inline(c,bold,code)).join('')
  }
  function paragraphInfo(n){
   let pp=one(n,'pPr'),sid=val(pp,'pStyle'),chain=[pp],style=styles.get(sid),name=val(style,'name')||sid||'';
@@ -99,9 +109,11 @@ async function wordImport(bytes,options={}){
    lead='   '.repeat(Math.min(level,9))+(bullet?'- ':counts.get(key)+'. ');
    warn('List markers are reconstructed. Custom counters and restart values can differ from Word.')
   }
+  if(content.trim()){tally.paragraphs++;if(lead.startsWith('#'))tally.headings++}
   return {content,lead,style:name}
  }
  function walk(node){
+  countRevisions(node.children);
   for(const n of node.children){
    if(n.tag==='p'){
     paragraph++;const info=paragraphInfo(n);
@@ -114,8 +126,9 @@ async function wordImport(bytes,options={}){
      for(let k=0;k<cells.length;k++){
       const cell=cells[k],prop=one(cell,'tcPr');
       if(one(prop,'gridSpan')||one(prop,'vMerge')||one(cell,'tbl'))warn('Merged cells use physical column order. Nested tables are excluded.');
+      tally.nestedTables+=all(cell,'tbl').length;
       if(one(cell,'sdt'))warn('Wrapped cell content may be omitted.');
-      let value=all(cell,'p').map(p=>{paragraph++;return paragraphInfo(p).content}).join(' ').replace(/\|/g,'\\|');
+      let value=all(cell,'p').map(p=>{paragraph++;const {content}=paragraphInfo(p);if(content.trim())tally.tableParagraphs++;return content}).join(' ').replace(/\|/g,'\\|');
       ranges.push({start:row.length+1,end:row.length+value.length+1,column:k+1});row+=value+' | '
      }
      push(row.trimEnd(),section+' · Table '+no+' · Row '+(i+1),{cells:ranges});
@@ -125,7 +138,7 @@ async function wordImport(bytes,options={}){
     warn('The first row is treated as a header. Review actual layout in Word.');
     push('',section+' · End of table',{generated:true})
    }else if(['sdt','sdtContent','customXml','ins','moveTo'].includes(n.tag))walk(n);
-   else if(n.tag==='altChunk')warn('Embedded document parts were skipped.')
+   else if(n.tag==='altChunk')tally.embedded++,warn('Embedded document parts were skipped.')
   }
  }
  const doc=await xml('word/document.xml'),body=one(doc,'body');if(!body)throw Error('Word document body is unavailable.');
@@ -133,13 +146,18 @@ async function wordImport(bytes,options={}){
  part('Body',body);
  for(const file of [...files.keys()].sort()){
   const m=file.match(/^word\/(header\d+|footer\d+|footnotes|endnotes)\.xml$/);if(!m)continue;
-  if(!options.extras){warn('Headers, footers and notes are excluded unless selected before import.');continue}
+  if(!options.extras){
+   warn('Headers, footers and notes are excluded unless selected before import.');
+   const kind=m[1].match(/^(header|footer)\d/)?.[1];if(kind&&!tally[kind+'s']){const x=await peek(file);tally[kind+'s']=!!x&&hasText(x)}
+   continue
+  }
   const x=await xml(file);
   if(m[1].endsWith('notes')){for(const note of x.children)if(+note.a.id>0)part(m[1]+' '+note.a.id,note)}
   else part(m[1],x)
  }
- if(files.has('word/comments.xml'))warn('Existing Word comments are excluded.');
+ if(files.has('word/comments.xml')){warn('Existing Word comments are excluded.');tally.comments=all(await peek('word/comments.xml'),'comment').length}
  if(!text.join('').trim())throw Error('No supported Word content found.');
- return {text:text.join('\n'),format:'DOCX',locations,tables,images,sections,warnings:[...warnings]}
+ tally.tables=tables.length;tally.images=images.length;if(options.extras)tally.notes=0;
+ return {text:text.join('\n'),format:'DOCX',summary:tally,locations,tables,images,sections,warnings:[...warnings]}
 }
 if(typeof module!=='undefined')module.exports=wordImport;
