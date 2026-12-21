@@ -1,5 +1,12 @@
 # Development history
 
+## Faster long reviews and three small improvements
+
+- **Long documents:** a review of a 5,000-line document with many findings took 3 to 5 seconds, and each accepted change took about 6 seconds. Both now take about a second or less, and CSV and JSON exports are faster too. In documents over 100,000 characters, **Review content** shows "Reviewing…" while the review runs.
+- **Accept all:** the dialog now lists the findings that aren't included, collapsed. Select one to close the dialog without applying anything and open the finding.
+- **Rules:** the detail panel could show a rule that wasn't in the search results. It now shows the first match when a search or filter hides the selected rule.
+- **Columns in reports:** the documentation and the Export view now say how columns are counted. The numbers haven't changed.
+
 ## Fix: Coverage questions are a list for screen readers
 
 In Coverage, the table layout questions under **Check these yourself** were list items outside a list, so screen readers might not announce how many there are. The questions are now a named list, and so are the other checks on that card. The page looks and works the same.

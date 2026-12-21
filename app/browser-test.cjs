@@ -215,6 +215,22 @@ async function scenario(b,name,fn){
    }
    await b.click('#navWorkspace');await b.size(1440,900);
   });
+  await scenario(b,'Accept all: a finding that is left out opens from the dialog; Rules: the detail panel follows the search',async()=>{
+   await b.click('#openMenuButton');await b.click('#sample');await b.waitFor(findings(17),'17 findings');
+   await b.click('#bulkAccept');await b.waitFor("document.getElementById('bulkDialog').open",'the Accept all dialog');
+   assert.equal(await b.eval("document.getElementById('bulkLeft').open"),false);
+   await b.click('#bulkLeftSummary');await b.waitFor("document.getElementById('bulkLeft').open",'the findings that are not included');
+   await b.click('#bulkLeftList button');await b.waitFor("!document.getElementById('bulkDialog').open",'the dialog to close');
+   assert.deepEqual(await b.q("return [document.activeElement.matches('#cards .finding.is-active'),result.findings.length,changeHistory.length]"),[true,17,0]);
+   await b.click('#navRules');await b.eval("$('libClear').onclick()");await b.click('#libSearch');await b.type('please');
+   assert.deepEqual(await b.q("return [document.querySelector('#libDetail code').textContent,document.activeElement.id]"),['MSWSG-WORD-0004','libSearch']);
+   await b.eval("$('libClear').onclick()");await b.click('#navWorkspace');
+  });
+  await scenario(b,'Long document: Reviewing… shows while the review runs, and the button keeps keyboard focus',async()=>{
+   await b.q("window.seen=[];new MutationObserver(()=>{const t=$('run').textContent;requestAnimationFrame(()=>seen.push(t))}).observe($('run'),{childList:true,characterData:true,subtree:true});$('source').value=Array(1500).fill('Open the web site to see the current status of every migration job.').join('\\n\\n');$('source').oninput();$('run').focus();$('run').click();return 1");
+   await b.waitFor(findings(1500),'1500 findings');await b.waitFor("$('run').textContent==='Review content'",'the button label');
+   assert.deepEqual(await b.q("return [seen[0],document.activeElement.id,$('run').getAttribute('aria-disabled')]"),['Reviewing…','run',null]);
+  });
   await scenario(b,'Lists: every list item is in a list, and Coverage answers keep keyboard focus',async()=>{
    // The document has a table, so Coverage shows its table layout questions.
    await b.q("$('source').value='## Regions\\n\\nUse these regions.\\n\\n| Region | Code |\\n| --- | --- |\\n| East | 1 |\\n\\n1. Open the job.\\n2. Run it.';$('source').oninput();$('run').click();return 1");

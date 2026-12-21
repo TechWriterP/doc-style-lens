@@ -48,6 +48,13 @@ const toggle=(id,checked)=>e.conventionList.onchange({target:{dataset:{org:id},c
  // Search covers title, ID, guidance, and examples. Filters combine within and across groups.
  search('0029');assert.deepEqual(rows().sort(),['MSWSG-RULE-0029','MSWSG-WORD-0029']);search('rule-0029');assert.deepEqual(rows(),['MSWSG-RULE-0029']);
  search('web site');assert(rows().includes('MSWSG-WORD-0142'));
+ // The detail panel shows a listed rule: the selected one while it is listed, otherwise the first match.
+ {const detail=()=>e.libDetail.innerHTML.match(/<code>((?:MSWSG|ORG)-[^<]+)<\/code>/)?.[1];
+  search('');click({librule:'MSWSG-RULE-0005'});search('heading');assert.equal(detail(),'MSWSG-RULE-0005');
+  search('please');assert.equal(detail(),rows()[0]);assert.match(e.libRows.innerHTML,/data-librule="MSWSG-WORD-0004" aria-current="true"/);
+  search('zzzz');assert.equal(detail(),undefined);assert.match(e.libDetail.innerHTML,/No rule matches the current search and filters/);
+  // Exception: opening a rule that the search hides, such as one from Product names, clears the search and shows it.
+  search('please');click({librule:'ORG-007'});assert.equal(detail(),'ORG-007');assert.equal(e.libSearch.value,'');assert.equal(rows().length,245);click({librule:'MSWSG-RULE-0005'})}
  search('');click({libfilter:'sev:Major'});assert.equal(rows().length,4);
  click({libtopic:'team'});assert.deepEqual(rows(),['ORG-005']);
  click({libfilter:'sev:Major'});click({libfilter:'fix:oneclick'});assert(rows().length>0&&rows().every(id=>id.startsWith('ORG-')&&fixes.get(id)==='oneclick'));

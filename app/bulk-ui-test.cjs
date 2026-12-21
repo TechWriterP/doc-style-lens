@@ -18,6 +18,12 @@ e.bulkAccept.onclick();
 assert.equal((e.bulkList.innerHTML.match(/data-bulk=/g)||[]).length,15);
 assert.match(e.bulkSummary.textContent,/^15 of 15 suggested changes selected/);assert.match(e.bulkSummary.textContent,/2 findings need your judgment/);
 assert.equal(e.bulkApply.textContent,'Apply 15 changes');
+// Findings that are left out are listed, collapsed, and each one opens in the findings list without applying anything.
+assert.equal(e.bulkLeft.hidden,false);assert.equal(e.bulkLeft.open,false);assert.equal(e.bulkLeftSummary.textContent,'2 findings not included');
+assert.equal((e.bulkLeftList.innerHTML.match(/<button class=bulk-row data-left=/g)||[]).length,2);assert.match(e.bulkLeftList.innerHTML,/List and table introductions/);
+{let closed=0;e.bulkDialog.close=()=>closed++;e.bulkLeftList.onclick({target:{dataset:{}}});assert.equal(closed,0);
+ e.bulkLeftList.onclick({target:{dataset:{left:'0'}}});assert.equal(closed,1);assert.equal(activeFinding().id,state('bulkLeft')[0].id);assert.equal(quickReplacement(activeFinding()),null);assert.equal(e.source.value,sample);
+ e.bulkApply.onclick();assert.equal(e.source.value,sample);delete e.bulkDialog.close;e.bulkAccept.onclick()}
 assert(e.bulkList.innerHTML.includes('<del>web site</del>'));assert(!e.bulkList.innerHTML.includes('List and table introductions'));
 // Nothing changes until Apply.
 assert.equal(e.source.value,sample);
@@ -51,6 +57,21 @@ assert.match(e.progressText.textContent,/^15 approved/);assert.equal(e.bulkAccep
  e.bulkAccept.onclick();e.bulkApply.onclick();assert(!findings().some(f=>f.authority==='Team'&&quickReplacement(f)!==null));assert(findings().some(f=>f.id==='MSWSG-WORD-0142'));
  undoLast();assert.equal(e.source.value,sample);
  e.findingFilters.onclick({target:{dataset:{filter:'src:Team'}}});assert.equal(e.bulkAccept.textContent,'Accept all (15)');
+
+ // Negative: with no findings left out, the section is hidden. Exception: passages from the document are escaped.
+ input('Open the web site.');e.bulkAccept.onclick();assert.equal(e.bulkLeft.hidden,true);assert.equal(e.bulkLeftList.innerHTML,'');
+ input('Open the web site.\n\n1. Restart the <b>job</b> service.');e.bulkAccept.onclick();assert.equal(e.bulkLeftSummary.textContent,'1 finding not included');assert(!e.bulkLeftList.innerHTML.includes('<b>job'));assert.match(e.bulkLeftList.innerHTML,/&lt;b&gt;job/);
+ // A long document shows "Reviewing…" before the review runs, ignores a second click, and then restores the button. A short one doesn't wait.
+ {const wait=()=>new Promise(r=>setTimeout(r,400)),label=e.run.textContent;
+  e.source.value='Open the web site. '+'Text. '.repeat(17000);e.source.oninput();e.run.onclick();
+  assert.equal(e.run.textContent,'Reviewing…');assert.equal(e.heading.textContent,'Reviewing…');e.run.onclick();
+  await wait();assert.equal(e.run.textContent,label);assert.equal(findings().length,1);assert.equal(e.heading.textContent,'1 finding');
+  e.source.value='Open the web site.';e.source.oninput();e.run.onclick();assert.equal(e.run.textContent,label);assert.equal(e.heading.textContent,'1 finding')}
+ // Speed: a review builds the ignore keys a fixed number of times, not once for each finding.
+ {const real=globalThis.ignoreKeys;let calls=0;globalThis.ignoreKeys=()=>{calls++;return real()};
+  try{const count=n=>{input(Array(n).fill('Open the web site.').join('\n\n'));assert.equal(findings().length,n);calls=0;e.run.onclick();const review=calls;calls=0;e.csv.onclick();return [review,calls]};
+   const small=count(10),large=count(200);assert.deepEqual(large,small);assert(small[0]<30&&small[1]<5,'ignoreKeys calls: '+small)}finally{globalThis.ignoreKeys=real}}
+ input(sample);
 
  // Negative: ignored findings, editorial advice, and AI suggestions are never included.
  e.cards.onclick({target:{dataset:{ignore:'0'}}});assert.equal(e.bulkAccept.textContent,'Accept all (14)');

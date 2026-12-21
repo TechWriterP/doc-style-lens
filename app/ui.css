@@ -318,6 +318,11 @@ del{color:var(--del);text-decoration:line-through}
 .bulk-swap ins{background:none;font-weight:700}
 .bulk-row small{grid-column:3;color:var(--muted)}
 #bulkSummary{margin-top:0}
+.bulk-left{margin:8px 0}.bulk-left p{margin:6px 0}
+.bulk-left .bulk-list{max-height:min(30vh,240px)}
+button.bulk-row{width:100%;border:0;border-bottom:1px solid var(--line);border-radius:0;background:none;text-align:left;font-weight:400;grid-template-columns:auto minmax(0,1fr)}
+button.bulk-row small{grid-column:2}
+button.bulk-row .bulk-swap{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 #progressText{font-size:12px;margin:4px 0}
 progress{width:100%;height:6px;border:0;border-radius:9px;background:var(--line);overflow:hidden;appearance:none;-webkit-appearance:none}
 progress::-webkit-progress-bar{background:var(--line);border-radius:9px}

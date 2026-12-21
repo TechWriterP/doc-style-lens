@@ -319,6 +319,11 @@ del{color:var(--del);text-decoration:line-through}
 .bulk-swap ins{background:none;font-weight:700}
 .bulk-row small{grid-column:3;color:var(--muted)}
 #bulkSummary{margin-top:0}
+.bulk-left{margin:8px 0}.bulk-left p{margin:6px 0}
+.bulk-left .bulk-list{max-height:min(30vh,240px)}
+button.bulk-row{width:100%;border:0;border-bottom:1px solid var(--line);border-radius:0;background:none;text-align:left;font-weight:400;grid-template-columns:auto minmax(0,1fr)}
+button.bulk-row small{grid-column:2}
+button.bulk-row .bulk-swap{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 #progressText{font-size:12px;margin:4px 0}
 progress{width:100%;height:6px;border:0;border-radius:9px;background:var(--line);overflow:hidden;appearance:none;-webkit-appearance:none}
 progress::-webkit-progress-bar{background:var(--line);border-radius:9px}
@@ -991,7 +996,7 @@ dialog .tools{justify-content:flex-end;margin-bottom:0}
 <h2 class=export-section>Reports</h2>
 <p class=set-note id=reportState role=status aria-live=polite></p>
 <div class=export-reports>
-<div class=view-card><h3>Findings for a spreadsheet</h3><p>One row per finding with its location, rule ID, Microsoft or organization source, severity, suggestion, and reference. Useful for a lead who assigns or tracks fixes.</p><div class=tools><button id=csv>Export CSV</button></div></div>
+<div class=view-card><h3>Findings for a spreadsheet</h3><p>One row per finding with its location, rule ID, Microsoft or organization source, severity, suggestion, and reference. Useful for a lead who assigns or tracks fixes. Columns are counted as in most code editors, so an emoji usually counts as 2.</p><div class=tools><button id=csv>Export CSV</button></div></div>
 <div class=view-card><h3>Full review for tools</h3><p>Every finding, rule result, and setting, in the same JSON format as the command-line tool.</p><div class=tools><button id=json>Export JSON</button></div></div>
 </div>
 <label class="check report-ignored"><input id=reportIgnored type=checkbox><span>Include ignored findings (<span id=ignoredCount>0</span>)<small id=reportScope></small></span></label>
@@ -1108,6 +1113,7 @@ dialog .tools{justify-content:flex-end;margin-bottom:0}
 <p id=bulkSummary></p>
 <div class=tools><button id=bulkSelectAll class=link-button>Select all</button><button id=bulkSelectNone class=link-button>Clear all</button></div>
 <div id=bulkList class=bulk-list></div>
+<details id=bulkLeft class=bulk-left hidden><summary id=bulkLeftSummary></summary><p class=muted>These need your judgment. Select one to close this dialog without applying anything and open the finding.</p><div id=bulkLeftList class=bulk-list></div></details>
 <p class=muted>Each change applies only to its exact occurrence in the review copy. Changes that are out of date, touch protected text, or overlap another change are skipped and reported. You can undo the whole set in one step.</p>
 <div class=tools><button id=bulkApply class=primary>Apply changes</button><button id=bulkCancel>Cancel</button></div></dialog>
 <dialog id=replaceDialog aria-labelledby=replaceTitle aria-describedby=replaceText><h2 id=replaceTitle>Replace the saved profile?</h2>
@@ -5047,13 +5053,13 @@ function render(){
 function run(){reset();if(!src.value.trim()){$('error').textContent='Enter content first.';return}if(!comparison)comparison=Compare.create(src.value);result=OrganizationProfiles.run(src.value,db,{organizationProfile:organizationActive(),documentInfo:imported,layout:evidence,audience:$('audience').value||"technical",team:!$('profile').selectedIndex,provider:$('vendor').value,history:$('historyMode').checked,protectedTerms:sessionTerms});autoContext();pruneFindingFilter();rememberReviewBase();render();$('csv').disabled=$('json').disabled=false;
  aiReady();$('audit').disabled=false;layoutForm();statusPanel();wordStatus();editorialControls();editorialPanel();settingsPanel()}
 // Reports leave out ignored findings unless the writer includes them; included ones are marked as ignored.
-function exportFile(json){if(!result||reviewOutdated())return;const withIgnored=$('reportIgnored').checked,findings=result.findings.filter(f=>withIgnored||!isIgnored(f)).map(f=>withIgnored&&isIgnored(f)?{...f,ignored:true}:f);const keys=['location','line','column','origin','id','authority','severity','confidence','before','change','why','reference','context','editorialCheck','relatedLines','organizationProfile','organizationProfileApplied',...(withIgnored?['ignored']:[])];const cell=s=>'"'+String(s??"").replace(/^([\s]*[=+@-])/,"'$1").replaceAll('"','""')+'"';let text=json?JSON.stringify({...result,findings,ignoredFindings:withIgnored?'included':'excluded'},null,2):'\ufeff'+[keys,...findings.map(f=>keys.map(k=>k==='organizationProfile'?result.organizationProfile?.name:k==='organizationProfileApplied'?result.organizationProfile?.applied:f[k]))].map(r=>r.map(cell).join(',')).join('\r\n');let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([text],{type:json?'application/json':'text/csv;charset=utf-8'}));a.download='docstylelens-report.'+(json?'json':'csv');a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000)}
+function exportFile(json){if(!result||reviewOutdated())return;const withIgnored=$('reportIgnored').checked,ignoreKey=ignoreKeys(),findings=result.findings.filter(f=>withIgnored||!isIgnored(f,ignoreKey)).map(f=>withIgnored&&isIgnored(f,ignoreKey)?{...f,ignored:true}:f);const keys=['location','line','column','origin','id','authority','severity','confidence','before','change','why','reference','context','editorialCheck','relatedLines','organizationProfile','organizationProfileApplied',...(withIgnored?['ignored']:[])];const cell=s=>'"'+String(s??"").replace(/^([\s]*[=+@-])/,"'$1").replaceAll('"','""')+'"';let text=json?JSON.stringify({...result,findings,ignoredFindings:withIgnored?'included':'excluded'},null,2):'\ufeff'+[keys,...findings.map(f=>keys.map(k=>k==='organizationProfile'?result.organizationProfile?.name:k==='organizationProfileApplied'?result.organizationProfile?.applied:f[k]))].map(r=>r.map(cell).join(',')).join('\r\n');let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([text],{type:json?'application/json':'text/csv;charset=utf-8'}));a.download='docstylelens-report.'+(json?'json':'csv');a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000)}
 $('openFile').onclick=()=>$('file').click();
 function replaceText(t,doc=null,name=''){if((changeEvents.length||src.value!==example&&src.value.trim())&&!confirm('Replace the current review copy? Its approved changes and comparison with the original are cleared. Copy or export the text first if you need it.'))return false;wordSession=null;changeHistory=[];changeEvents=[];changeSequence=0;clearIgnored();src.value=t;keepText();comparison=Compare.create(t);imported=doc;filename=name;sourceKey='';showDocument();run();setDocMode('review');return true}
 $('file').onchange=async e=>{let f=e.target.files[0];if(!f)return;e.target.value='';$('openFile').disabled=true;$('error').textContent='Reading file…';
 try{if(f.size>33554432)throw Error('Choose a file smaller than 32 MiB.');const bytes=await f.arrayBuffer();let doc=await importFile(f.name,bytes,{extras:$('extras').checked});$('error').textContent='';if(replaceText(doc.text,doc,f.name)&&doc.format==='DOCX'){wordSession={bytes:new Uint8Array(bytes).slice(),doc};wordStatus()}}
 catch(err){$('error').textContent='Could not review this file. '+err.message}finally{$('openFile').disabled=false}};
-$('sample').onclick=()=>{closePopovers();return replaceText(example)};$('run').onclick=()=>{run();if(result)setDocMode('review')};src.onkeydown=e=>{if(e.key==='Enter'&&(e.ctrlKey||e.metaKey)){e.preventDefault();$('run').onclick()}};
+$('sample').onclick=()=>{closePopovers();return replaceText(example)};$('run').onclick=()=>whileReviewing(()=>{run();if(result)setDocMode('review')});src.onkeydown=e=>{if(e.key==='Enter'&&(e.ctrlKey||e.metaKey)){e.preventDefault();$('run').onclick()}};
 // AI second opinion: a guided, manual round trip with an approved AI chat. Nothing is sent automatically.
 let sectionNumber=0,packet=null,aiFocus='',aiStep=1;
 const aiMasked=new Set(),aiCopied=new Set();
@@ -5485,7 +5491,8 @@ function invalidateWordExport(){$('wordReport').innerHTML='';$('wordReport').hid
 const fileStem=()=>(filename||'docstylelens').replace(/^.*[\\/]/,'').replace(/\.[^.]*$/,'');
 const copyName=()=>fileStem()+'-reviewed.'+(/\.txt$/i.test(filename)?'txt':'md');
 const wordName=()=>fileStem()+'-reviewed.docx';
-const openFindings=()=>(result?.findings||[]).filter(f=>!isIgnored(f));
+// The ignore keys cover the whole review, so build them once for the list.
+const openFindings=()=>{const keys=ignoreKeys();return (result?.findings||[]).filter(f=>!isIgnored(f,keys))};
 // Current changes against the original Word text, from Compare: approved changes, typed edits, and both combined.
 function wordChanges(){
  syncComparison();
@@ -6183,6 +6190,7 @@ function rulesPanel(){
  else if(libTab==='names')libNamesPanel();
  else if(libTab==='rules')libRulesPanel(rules,found,withRules);
 }
+let libShownIds=new Set();
 function libRulesPanel(rules,found,withRules){
  const q=$('libSearch').value.trim().toLowerCase(),groups=libGroups(found);
  $('libGuideFilter').innerHTML=STYLE_GUIDES.map(g=>{const n=rules.filter(r=>r.guide===g.id).length,on=!!n&&libGuidesOn.has(g.id);
@@ -6199,7 +6207,9 @@ function libRulesPanel(rules,found,withRules){
  $('libAz').hidden=libTopic!=='words';
  if(libTopic==='words'){const have=new Set(pool.filter(r=>r.topic==='words'&&libSearchHit(r,q)).map(libFirst));
   $('libAz').innerHTML='<button data-libletter="" aria-pressed="'+!libLetter+'" class=lib-az-all>All</button>'+[...'ABCDEFGHIJKLMNOPQRSTUVWXYZ'].map(l=>'<button data-libletter="'+l+'" aria-pressed="'+(libLetter===l)+'"'+(have.has(l)?'':' disabled')+'>'+l+'</button>').join('')}
- const shown=base.filter(r=>libMatch(r,groups));
+ const shown=base.filter(r=>libMatch(r,groups));libShownIds=new Set(shown.map(r=>r.id));
+ // The detail panel always shows a listed rule: the selected one, or the first match when a search or filter hides it.
+ if(!libShownIds.has(libSelected))libSelected=shown[0]?.id||'';
  $('libShown').textContent=shown.length+(shown.length===1?' rule':' rules')+' shown';
  $('libClear').hidden=!libFilter.size&&!q&&!libLetter&&libGuidesOn.size===withRules.length;
  let last='';
@@ -6214,7 +6224,7 @@ function libEvidence(r){
 }
 function libDetail(rules,found){
  const r=rules.find(x=>x.id===libSelected),box=$('libDetail');
- if(!r){box.innerHTML='<p class=lib-empty>Select a rule to see what it checks.</p>';return}
+ if(!r){box.innerHTML='<p class=lib-empty>'+(libShownIds.size?'Select a rule to see what it checks.':'No rule matches the current search and filters.')+'</p>';return}
  const g=guideById(r.guide),n=found?.get(r.id)||0,fix=libFixes?.get(r.id),rel=libRelations(r,rules),topic=(LIB_TOPICS.find(t=>t[0]===r.topic)||['',''])[1],note=libProfileNote(r),pages=libEvidence(r),limit=ruleLimit(r.id);
  const sentence=s=>s.charAt(0).toUpperCase()+s.slice(1);
  box.innerHTML='<div class=lib-dhead><p class=eyebrow>'+esc(topic)+'</p><h2><span class="dot '+sevClass(r.severity)+'" role=img aria-label="'+r.severity+'"></span>'+esc(r.title)+'</h2><p class=lib-ids><code>'+esc(r.id)+'</code>'+libTag(r.guide)+'<span>'+r.severity+'</span></p></div>'+
@@ -6311,6 +6321,8 @@ $('viewRules').onclick=e=>{
  if(d.libtopic!==undefined){libTopic=d.libtopic;libLetter='';rulesPanel();return}
  if(d.libfilter!==undefined){if(t.disabled)return;libFilter.has(d.libfilter)?libFilter.delete(d.libfilter):libFilter.add(d.libfilter);rulesPanel();return}
  if(d.libletter!==undefined){if(t.disabled)return;libLetter=d.libletter;rulesPanel();return}
+ // A rule that the search or filters hide, such as a related rule or one from Product names: clear them first.
+ if(d.librule!==undefined&&!libShownIds.has(d.librule))openRule(d.librule);
  if(d.librule!==undefined){libTab='rules';libSelected=d.librule;const r=libraryRules().find(x=>x.id===d.librule);if(r&&!libGuidesOn.has(r.guide))libGuidesOn.add(r.guide);rulesPanel();
   if(globalThis.innerWidth<=1250)$('libDetail').scrollIntoView?.({block:'start'});else $('libRows').querySelector?.('[data-librule="'+libQuote(d.librule)+'"]')?.focus?.();return}
  if(d.libclear!==undefined){$('libClear').onclick();return}
@@ -6666,7 +6678,16 @@ $('findingFilters').onclick=e=>{
  else if(d.ignored!==undefined){showIgnored=!showIgnored;render()}
 };
 $('whatChecked').onclick=()=>goRoute('coverage');
-$('rerunFromReview').onclick=()=>{run();if(result)toast('Review updated.')};
+$('rerunFromReview').onclick=()=>whileReviewing(()=>{run();if(result)toast('Review updated.')});
+// The review runs in one step, so the page can't repaint until it ends. For a long document, show "Reviewing…" first.
+const LONG_DOCUMENT=100000;let reviewing=false;
+function whileReviewing(work){
+ if(reviewing)return;
+ if(src.value.length<LONG_DOCUMENT){work();return}
+ const button=$('run'),label=button.textContent,heading=$('heading').textContent;
+ reviewing=true;button.textContent='Reviewing…';button.setAttribute?.('aria-disabled','true');$('heading').textContent='Reviewing…';
+ setTimeout(()=>{try{work()}finally{reviewing=false;button.textContent=label;button.removeAttribute?.('aria-disabled');if($('heading').textContent==='Reviewing…')$('heading').textContent=heading}},50);
+}
 function staleWorkspace(){
  reviewDue(true);lastVisible=[];$('bulkAccept').disabled=true;$('bulkAccept').textContent='Accept all';$('findingFilters').innerHTML='';$('progressText').textContent='';$('progressBar').value=0;$('tabFindings').textContent='Findings';
  if(docMode==='review')renderAnnotated();
@@ -6675,15 +6696,18 @@ function staleWorkspace(){
 
 // ---------- Accept all ----------
 // Candidates are the visible, non-ignored findings with a known literal replacement, in list order.
-let bulkItems=[],bulkSelected=new Set();
+let bulkItems=[],bulkSelected=new Set(),bulkLeft=[];
 function bulkCandidates(list=lastVisible){const keys=ignoreKeys();return list.filter(f=>!ignoredFindings.has(keys.get(f))&&!changedFindings.has(f)&&quickReplacement(f)!==null)}
 function openBulk(){
  if(textStale())run();
  if(!result)return;
  bulkItems=bulkCandidates();bulkSelected=new Set(bulkItems.map((_,i)=>i));
- const keys=ignoreKeys(),excluded=lastVisible.filter(f=>!ignoredFindings.has(keys.get(f))&&quickReplacement(f)===null).length;
- $('bulkList').innerHTML=bulkItems.map((f,i)=>'<label class=bulk-row><input type=checkbox data-bulk="'+i+'" checked><span class="dot '+sevClass(f.severity)+'"></span><span class=bulk-swap>'+swapHtml(f,quickReplacement(f))+'</span><small>Ln '+f.line+' · '+esc((db.rules[f.id]||{title:f.id}).title)+' · '+(f.authority==='Team'?'Team':'Microsoft')+'</small></label>').join('');
- $('bulkList').dataset.excluded=excluded;bulkSummary();
+ const keys=ignoreKeys(),left=lastVisible.filter(f=>!ignoredFindings.has(keys.get(f))&&quickReplacement(f)===null),place=f=>'Ln '+f.line+' · '+esc((db.rules[f.id]||{title:f.id}).title)+' · '+(f.authority==='Team'?'Team':'Microsoft');
+ $('bulkList').innerHTML=bulkItems.map((f,i)=>'<label class=bulk-row><input type=checkbox data-bulk="'+i+'" checked><span class="dot '+sevClass(f.severity)+'"></span><span class=bulk-swap>'+swapHtml(f,quickReplacement(f))+'</span><small>'+place(f)+'</small></label>').join('');
+ // Findings that Accept all leaves out, collapsed. Each one opens in the findings list.
+ bulkLeft=left;$('bulkLeft').hidden=!left.length;$('bulkLeft').open=false;$('bulkLeftSummary').textContent=left.length+(left.length===1?' finding':' findings')+' not included';
+ $('bulkLeftList').innerHTML=left.map((f,i)=>'<button class=bulk-row data-left="'+i+'"><span class="dot '+sevClass(f.severity)+'" role=img aria-label="'+esc(f.severity)+'"></span><span class=bulk-swap>'+esc(f.before.trim()||(db.rules[f.id]||{title:f.id}).title)+'</span><small>'+place(f)+'</small></button>').join('');
+ $('bulkList').dataset.excluded=left.length;bulkSummary();
  $('bulkDialog').showModal?.();
 }
 function bulkSummary(){
@@ -6698,6 +6722,10 @@ function setBulkAll(on){
 }
 $('bulkAccept').onclick=openBulk;
 $('bulkList').onchange=e=>{const i=Number(e.target.dataset?.bulk);if(Number.isNaN(i))return;e.target.checked?bulkSelected.add(i):bulkSelected.delete(i);bulkSummary()};
+$('bulkLeftList').onclick=e=>{
+ const f=bulkLeft[Number((e.target.closest?.('[data-left]')||e.target).dataset?.left)];if(!f)return;
+ $('bulkDialog').close?.();bulkItems=[];bulkSelected=new Set();selectFinding(f,{scrollDocument:true});focusFindings();
+};
 $('bulkSelectAll').onclick=()=>setBulkAll(true);
 $('bulkSelectNone').onclick=()=>setBulkAll(false);
 $('bulkCancel').onclick=()=>$('bulkDialog').close?.();

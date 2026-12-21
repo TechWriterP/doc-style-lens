@@ -627,10 +627,33 @@ Found by an axe-core scan during the 200% zoom work (listitem, WCAG 1.3.1).
 - Not tested: speech output from a screen reader.
 - python3 verify.py passed on Node.js 24.18.0.
 
+## Faster long reviews and three small improvements
+
+Requested in the independent quality assessment of December 20, 2026 (UX-06, UX-08, UX-09) and the exploratory session of December 21, 2026 (UX-13).
+
+- UX-09, cause: openFindings() in word-ui.js and exportFile() in ui.html built the ignore keys for the whole review once for each finding. They now build them once. whileReviewing() in workspace-ui.js shows "Reviewing…" on the button and in the findings heading for documents of 100,000 characters or more.
+- UX-06: openBulk() lists the findings that Accept all leaves out in a collapsed section. Selecting one closes the dialog and opens the finding.
+- UX-13: the Rules detail panel always shows a listed rule. Opening a hidden rule from another place clears the search and filters.
+- UX-08: README.md and the Export view state the column unit. Column values are unchanged, so existing reports stay comparable.
+- Automated: new cases in bulk-ui-test.cjs, rules-ui-test.cjs, and regression.js, and two new scenarios in browser-test.cjs. The new bulk-ui-test.cjs and rules-ui-test.cjs cases fail with the previous build. The column case records existing behavior.
+- Actual browser observations (automated): Playwright Chromium 161.0.8219.4 and WebKit 27.2 on macOS, file URL. The left-out finding opened with keyboard focus on it. The dialog fit a 390-pixel window. No violations in axe-core WCAG 2.1 A and AA scans of the dialog and the Rules view, and no script errors.
+
+Times for a 5,000-line document made from repeated sample text (about 3,700 findings), one measurement each, before the "Reviewing…" state was added:
+
+| Action | Chromium, before | Chromium, after | WebKit, after |
+|---|---|---|---|
+| First review | 3.4 s | 0.6 s | 0.9 s |
+| Review again | 4.7 s | 0.4 s | 1.1 s |
+| Accept one finding | 6.3 s | 0.7 s | 1.0 s |
+| Export CSV | 1.4 s | 0.02 s | 0.01 s |
+
+- Known limit: a 20,000-line document with about 14,800 findings still took 11 to 12 seconds to review in Chromium and 3 to 5 seconds in WebKit, mostly to lay out the findings list. Accepting a finding took about 5 seconds, and it doesn't show "Reviewing…".
+- python3 verify.py passed on Node.js 24.18.0.
+
 ## Current release
 
-- docstylelens.html: 1,242,371 bytes; SHA-256 `a7668912f77f4b77d6567502da355bd4c7cf9896e43329d55121f9a9dd7bc7c0`.
-- docstylelens.zip: 215,752 bytes; SHA-256 `57c5b02bc1f510145e0060756d0791a5e81facdebf5e613440dffc37435d5ee6`. It contains the HTML and both parser licenses.
-- site/index.html: 1,242,552 bytes; SHA-256 `9778b843e2b2aa3499ee568835ccd710276159a77a1264a289e62fd8cad80b46`. The site folder also contains the manifest, four icons, sw.js, and both parser licenses.
+- docstylelens.html: 1,245,384 bytes; SHA-256 `1be3c3929d76e200cd47adb6a6613ebb8b73c1412b862aa0edc2f500040c0608`.
+- docstylelens.zip: 216,597 bytes; SHA-256 `53d39c798a1cdf8e366064a4911b2fb1a7cbc4c57ed208a6f733649ea7f978e8`. It contains the HTML and both parser licenses.
+- site/index.html: 1,245,565 bytes; SHA-256 `ac725f656034ccbf36c963b4ee468bbce9579945fe49eb7750d586f1b37c7b97`. The site folder also contains the manifest, four icons, sw.js, and both parser licenses.
 
 The release contains the full 753-record catalog and all 245 rule IDs.

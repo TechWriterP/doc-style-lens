@@ -330,7 +330,16 @@ $('findingFilters').onclick=e=>{
  else if(d.ignored!==undefined){showIgnored=!showIgnored;render()}
 };
 $('whatChecked').onclick=()=>goRoute('coverage');
-$('rerunFromReview').onclick=()=>{run();if(result)toast('Review updated.')};
+$('rerunFromReview').onclick=()=>whileReviewing(()=>{run();if(result)toast('Review updated.')});
+// The review runs in one step, so the page can't repaint until it ends. For a long document, show "Reviewing…" first.
+const LONG_DOCUMENT=100000;let reviewing=false;
+function whileReviewing(work){
+ if(reviewing)return;
+ if(src.value.length<LONG_DOCUMENT){work();return}
+ const button=$('run'),label=button.textContent,heading=$('heading').textContent;
+ reviewing=true;button.textContent='Reviewing…';button.setAttribute?.('aria-disabled','true');$('heading').textContent='Reviewing…';
+ setTimeout(()=>{try{work()}finally{reviewing=false;button.textContent=label;button.removeAttribute?.('aria-disabled');if($('heading').textContent==='Reviewing…')$('heading').textContent=heading}},50);
+}
 function staleWorkspace(){
  reviewDue(true);lastVisible=[];$('bulkAccept').disabled=true;$('bulkAccept').textContent='Accept all';$('findingFilters').innerHTML='';$('progressText').textContent='';$('progressBar').value=0;$('tabFindings').textContent='Findings';
  if(docMode==='review')renderAnnotated();
@@ -339,15 +348,18 @@ function staleWorkspace(){
 
 // ---------- Accept all ----------
 // Candidates are the visible, non-ignored findings with a known literal replacement, in list order.
-let bulkItems=[],bulkSelected=new Set();
+let bulkItems=[],bulkSelected=new Set(),bulkLeft=[];
 function bulkCandidates(list=lastVisible){const keys=ignoreKeys();return list.filter(f=>!ignoredFindings.has(keys.get(f))&&!changedFindings.has(f)&&quickReplacement(f)!==null)}
 function openBulk(){
  if(textStale())run();
  if(!result)return;
  bulkItems=bulkCandidates();bulkSelected=new Set(bulkItems.map((_,i)=>i));
- const keys=ignoreKeys(),excluded=lastVisible.filter(f=>!ignoredFindings.has(keys.get(f))&&quickReplacement(f)===null).length;
- $('bulkList').innerHTML=bulkItems.map((f,i)=>'<label class=bulk-row><input type=checkbox data-bulk="'+i+'" checked><span class="dot '+sevClass(f.severity)+'"></span><span class=bulk-swap>'+swapHtml(f,quickReplacement(f))+'</span><small>Ln '+f.line+' · '+esc((db.rules[f.id]||{title:f.id}).title)+' · '+(f.authority==='Team'?'Team':'Microsoft')+'</small></label>').join('');
- $('bulkList').dataset.excluded=excluded;bulkSummary();
+ const keys=ignoreKeys(),left=lastVisible.filter(f=>!ignoredFindings.has(keys.get(f))&&quickReplacement(f)===null),place=f=>'Ln '+f.line+' · '+esc((db.rules[f.id]||{title:f.id}).title)+' · '+(f.authority==='Team'?'Team':'Microsoft');
+ $('bulkList').innerHTML=bulkItems.map((f,i)=>'<label class=bulk-row><input type=checkbox data-bulk="'+i+'" checked><span class="dot '+sevClass(f.severity)+'"></span><span class=bulk-swap>'+swapHtml(f,quickReplacement(f))+'</span><small>'+place(f)+'</small></label>').join('');
+ // Findings that Accept all leaves out, collapsed. Each one opens in the findings list.
+ bulkLeft=left;$('bulkLeft').hidden=!left.length;$('bulkLeft').open=false;$('bulkLeftSummary').textContent=left.length+(left.length===1?' finding':' findings')+' not included';
+ $('bulkLeftList').innerHTML=left.map((f,i)=>'<button class=bulk-row data-left="'+i+'"><span class="dot '+sevClass(f.severity)+'" role=img aria-label="'+esc(f.severity)+'"></span><span class=bulk-swap>'+esc(f.before.trim()||(db.rules[f.id]||{title:f.id}).title)+'</span><small>'+place(f)+'</small></button>').join('');
+ $('bulkList').dataset.excluded=left.length;bulkSummary();
  $('bulkDialog').showModal?.();
 }
 function bulkSummary(){
@@ -362,6 +374,10 @@ function setBulkAll(on){
 }
 $('bulkAccept').onclick=openBulk;
 $('bulkList').onchange=e=>{const i=Number(e.target.dataset?.bulk);if(Number.isNaN(i))return;e.target.checked?bulkSelected.add(i):bulkSelected.delete(i);bulkSummary()};
+$('bulkLeftList').onclick=e=>{
+ const f=bulkLeft[Number((e.target.closest?.('[data-left]')||e.target).dataset?.left)];if(!f)return;
+ $('bulkDialog').close?.();bulkItems=[];bulkSelected=new Set();selectFinding(f,{scrollDocument:true});focusFindings();
+};
 $('bulkSelectAll').onclick=()=>setBulkAll(true);
 $('bulkSelectNone').onclick=()=>setBulkAll(false);
 $('bulkCancel').onclick=()=>$('bulkDialog').close?.();

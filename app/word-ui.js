@@ -5,7 +5,8 @@ function invalidateWordExport(){$('wordReport').innerHTML='';$('wordReport').hid
 const fileStem=()=>(filename||'docstylelens').replace(/^.*[\\/]/,'').replace(/\.[^.]*$/,'');
 const copyName=()=>fileStem()+'-reviewed.'+(/\.txt$/i.test(filename)?'txt':'md');
 const wordName=()=>fileStem()+'-reviewed.docx';
-const openFindings=()=>(result?.findings||[]).filter(f=>!isIgnored(f));
+// The ignore keys cover the whole review, so build them once for the list.
+const openFindings=()=>{const keys=ignoreKeys();return (result?.findings||[]).filter(f=>!isIgnored(f,keys))};
 // Current changes against the original Word text, from Compare: approved changes, typed edits, and both combined.
 function wordChanges(){
  syncComparison();

@@ -47,6 +47,8 @@ browser-test.cjs also checks short windows (640 by 360, 720 by 450, 960 by 540, 
 
 browser-test.cjs also checks that every list item in every view is inside a list, that the two lists under **Check these yourself** in Coverage keep their list role, that focus stays on an answer after the review reruns, and that no empty list shows without a table.
 
+bulk-ui-test.cjs also checks the list of findings that **Accept all** leaves out, the "Reviewing…" state for long documents, and that a review and an export do a fixed number of passes to find ignored findings, whatever the number of findings. rules-ui-test.cjs checks that the detail panel always shows a listed rule. regression.js checks the column unit. browser-test.cjs repeats the dialog, "Reviewing…", and detail panel checks in a real browser.
+
 rule-limits-test.cjs covers the **What this check can miss** text in rule-limits.js. Every rule must have a limit, and every problem listed as not flagged is reviewed to confirm that the check doesn't flag it. When you change a check and this test fails, update the limit text.
 
 contrast-test.cjs reads the color tokens in ui.css and checks 52 text and background pairs in the light and dark themes against the WCAG 2.1 AA ratio of 4.5:1. It also confirms that the automatic and chosen dark themes use the same colors, and that the previous failing colors are still detected.

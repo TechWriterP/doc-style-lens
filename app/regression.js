@@ -38,6 +38,9 @@ test('*','Choose **West** in the **Region** list.',false)
 test('*','Cloud Functions',false)
 test('ORG-009','Google Cloud Functions',true)
 let sample=review(fs.readFileSync('sample.md','utf8'),db)
-assert.equal(sample.findings.length,17);for(let f of sample.findings){assert(f.reference.startsWith('https://'));assert.equal(f.context.slice(f.column-1,f.column-1+f.before.length),f.before)}
+assert.equal(sample.findings.length,17);
+// Columns count UTF-16 code units, as documented in README.md: an emoji before the passage counts as 2.
+{const at=text=>review(text,db,{}).findings.find(f=>f.id==='MSWSG-WORD-0142').column;assert.equal(at('📚 Open the web site.'),at('Open the web site.')+3);assert.equal(at('é Open the web site.'),at('Open the web site.')+2)}
+for(let f of sample.findings){assert(f.reference.startsWith('https://'));assert.equal(f.context.slice(f.column-1,f.column-1+f.before.length),f.before)}
 fs.writeFileSync('results.json',JSON.stringify({enabled:[...ids],results},null,2))
 console.log(ids.size,results.length)

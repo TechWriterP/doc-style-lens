@@ -112,6 +112,7 @@ function rulesPanel(){
  else if(libTab==='names')libNamesPanel();
  else if(libTab==='rules')libRulesPanel(rules,found,withRules);
 }
+let libShownIds=new Set();
 function libRulesPanel(rules,found,withRules){
  const q=$('libSearch').value.trim().toLowerCase(),groups=libGroups(found);
  $('libGuideFilter').innerHTML=STYLE_GUIDES.map(g=>{const n=rules.filter(r=>r.guide===g.id).length,on=!!n&&libGuidesOn.has(g.id);
@@ -128,7 +129,9 @@ function libRulesPanel(rules,found,withRules){
  $('libAz').hidden=libTopic!=='words';
  if(libTopic==='words'){const have=new Set(pool.filter(r=>r.topic==='words'&&libSearchHit(r,q)).map(libFirst));
   $('libAz').innerHTML='<button data-libletter="" aria-pressed="'+!libLetter+'" class=lib-az-all>All</button>'+[...'ABCDEFGHIJKLMNOPQRSTUVWXYZ'].map(l=>'<button data-libletter="'+l+'" aria-pressed="'+(libLetter===l)+'"'+(have.has(l)?'':' disabled')+'>'+l+'</button>').join('')}
- const shown=base.filter(r=>libMatch(r,groups));
+ const shown=base.filter(r=>libMatch(r,groups));libShownIds=new Set(shown.map(r=>r.id));
+ // The detail panel always shows a listed rule: the selected one, or the first match when a search or filter hides it.
+ if(!libShownIds.has(libSelected))libSelected=shown[0]?.id||'';
  $('libShown').textContent=shown.length+(shown.length===1?' rule':' rules')+' shown';
  $('libClear').hidden=!libFilter.size&&!q&&!libLetter&&libGuidesOn.size===withRules.length;
  let last='';
@@ -143,7 +146,7 @@ function libEvidence(r){
 }
 function libDetail(rules,found){
  const r=rules.find(x=>x.id===libSelected),box=$('libDetail');
- if(!r){box.innerHTML='<p class=lib-empty>Select a rule to see what it checks.</p>';return}
+ if(!r){box.innerHTML='<p class=lib-empty>'+(libShownIds.size?'Select a rule to see what it checks.':'No rule matches the current search and filters.')+'</p>';return}
  const g=guideById(r.guide),n=found?.get(r.id)||0,fix=libFixes?.get(r.id),rel=libRelations(r,rules),topic=(LIB_TOPICS.find(t=>t[0]===r.topic)||['',''])[1],note=libProfileNote(r),pages=libEvidence(r),limit=ruleLimit(r.id);
  const sentence=s=>s.charAt(0).toUpperCase()+s.slice(1);
  box.innerHTML='<div class=lib-dhead><p class=eyebrow>'+esc(topic)+'</p><h2><span class="dot '+sevClass(r.severity)+'" role=img aria-label="'+r.severity+'"></span>'+esc(r.title)+'</h2><p class=lib-ids><code>'+esc(r.id)+'</code>'+libTag(r.guide)+'<span>'+r.severity+'</span></p></div>'+
@@ -240,6 +243,8 @@ $('viewRules').onclick=e=>{
  if(d.libtopic!==undefined){libTopic=d.libtopic;libLetter='';rulesPanel();return}
  if(d.libfilter!==undefined){if(t.disabled)return;libFilter.has(d.libfilter)?libFilter.delete(d.libfilter):libFilter.add(d.libfilter);rulesPanel();return}
  if(d.libletter!==undefined){if(t.disabled)return;libLetter=d.libletter;rulesPanel();return}
+ // A rule that the search or filters hide, such as a related rule or one from Product names: clear them first.
+ if(d.librule!==undefined&&!libShownIds.has(d.librule))openRule(d.librule);
  if(d.librule!==undefined){libTab='rules';libSelected=d.librule;const r=libraryRules().find(x=>x.id===d.librule);if(r&&!libGuidesOn.has(r.guide))libGuidesOn.add(r.guide);rulesPanel();
   if(globalThis.innerWidth<=1250)$('libDetail').scrollIntoView?.({block:'start'});else $('libRows').querySelector?.('[data-librule="'+libQuote(d.librule)+'"]')?.focus?.();return}
  if(d.libclear!==undefined){$('libClear').onclick();return}
