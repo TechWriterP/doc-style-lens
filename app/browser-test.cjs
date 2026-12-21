@@ -67,7 +67,7 @@ async function launch(){
    for(const type of ['mousePressed','mouseReleased'])await send('Input.dispatchMouseEvent',{type,x:box.x,y:box.y,button:'left',clickCount:1});await sleep(120);
   },
   async type(text){await send('Input.insertText',{text});await sleep(120)},
-  async key(key,modifiers=0){const code=key.length===1?'Key'+key.toUpperCase():key,vk={Enter:13,Escape:27,End:35,ArrowRight:39,ArrowDown:40}[key]||key.toUpperCase().charCodeAt(0);
+  async key(key,modifiers=0){const code=key.length===1?'Key'+key.toUpperCase():key,vk={Tab:9,Enter:13,Escape:27,End:35,ArrowRight:39,ArrowDown:40}[key]||key.toUpperCase().charCodeAt(0);
    for(const type of ['keyDown','keyUp'])await send('Input.dispatchKeyEvent',{type,key,code,windowsVirtualKeyCode:vk,modifiers});await sleep(120)},
   async files(selector,list){const {root}=await send('DOM.getDocument');const {nodeId}=await send('DOM.querySelector',{nodeId:root.nodeId,selector});await send('DOM.setFileInputFiles',{nodeId,files:list})},
   close(){try{ws.close();bws.close()}catch{}proc.kill();for(const dir of [profile,downloads])try{fs.rmSync(dir,{recursive:true,force:true})}catch{}},
@@ -111,6 +111,22 @@ async function scenario(b,name,fn){
    await b.click(await pickFinding(b,'[data-accept]'));await b.waitFor(findings(16),'16 findings after Accept');
    await b.click('#toastUndo');await b.waitFor(findings(17),'17 findings after Undo');
    await b.click(await pickFinding(b,'[data-ignore]'));await b.waitFor("/1 ignored/.test(document.getElementById('progressText').textContent)",'1 ignored');
+  });
+  await scenario(b,'Findings: J and K move keyboard focus, and Accept, Ignore, and Cancel keep it',async()=>{
+   await b.click('#moreMenuButton');await b.click('#docClear');await b.waitFor("!!document.querySelector('#cards .start-empty')",'the start panel');
+   await b.click('#cards [data-start=sample]');await b.waitFor(findings(17),'17 findings');
+   const at=()=>b.q("const a=document.activeElement,c=a.closest?.('#cards .finding');return {onCard:a===c,active:!!c?.classList.contains('is-active'),n:[...document.querySelectorAll('#cards .finding')].indexOf(c),label:c?.getAttribute('aria-label')||''}");
+   await b.key('j');let s=await at();assert.equal(s.onCard&&s.active,true);assert.equal(s.n,0);assert.match(s.label,/, line \d+/);
+   await b.key('j');s=await at();assert.equal(s.n,1);assert.equal(s.onCard,true);
+   // Tab goes to the selected finding's own controls, not to the start of the page.
+   await b.key('Tab');s=await at();assert.deepEqual([s.n,s.onCard,s.active],[1,false,true]);
+   await b.key('k');s=await at();assert.deepEqual([s.n,s.onCard],[0,true]);
+   await b.key('a');await b.waitFor(findings(16),'16 findings after A');s=await at();assert.equal(s.onCard&&s.active,true);
+   await b.key('i');await b.waitFor("/1 ignored/.test(document.getElementById('progressText').textContent)",'1 ignored');s=await at();assert.equal(s.onCard&&s.active,true);
+   await b.key('Enter');await b.waitFor("document.activeElement.id==='replacement'",'the change editor');
+   await b.click('#cancelChange');s=await at();assert.equal(s.onCard&&s.active,true);
+   // Exception: typing j in a field moves nothing.
+   await b.click('#findingSearch');await b.type('j');assert.equal(await b.eval("document.activeElement.id"),'findingSearch');await b.key('Escape');
   });
   await scenario(b,'Markdown file: Write a fix, Review content, Accept all (reported defect)',async()=>{
    await b.files('#file',[path.join(appDir,'advanced.md')]);await b.waitFor(findings(10),'10 findings in advanced.md');

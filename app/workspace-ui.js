@@ -179,7 +179,8 @@ function findingRow(f,i,keys,index){
   actions='<span class=confirm-rule>Ignore all '+n+(n===1?' finding':' findings')+' for '+esc(r.title)+' in this session?</span><button class=primary data-ignorerule="'+i+'">Ignore '+n+'</button><button data-cancelrule="'+i+'">Cancel</button>'}
  else actions=(quick!==null?'<button class=primary data-accept="'+i+'"'+held+'>Accept</button><button data-change="'+i+'"'+held+'>Edit…</button>':'<button class=primary data-change="'+i+'"'+held+'>'+(f.origin==='AI suggestion'?'Review AI suggestion':draft?'Review draft…':'Write a fix…')+'</button>')+
   '<button class=quiet data-ignore="'+i+'">Ignore</button><details class=more-actions><summary aria-label="More actions for this finding" title="More actions">⋯</summary><div class=more-list><button data-askrule="'+i+'">Ignore rule…<small>Every finding for '+esc(r.title)+'</small></button><button data-copyid="'+i+'">Copy rule ID</button></div></details>';
- return '<article class="finding '+sevClass(f.severity)+(active?' is-active':'')+(ignored?' is-ignored':'')+(changed?' is-changed':'')+'" data-pick="'+i+'" data-f="'+index+'"'+(active?' data-drafted=1':'')+'>'+
+ const label=r.title+', '+f.severity+', line '+f.line+(quick===null?'':quick===''?': remove “'+f.before+'”':': “'+f.before+'” to “'+quick+'”');
+ return '<article tabindex=-1 aria-label="'+esc(label)+'" class="finding '+sevClass(f.severity)+(active?' is-active':'')+(ignored?' is-ignored':'')+(changed?' is-changed':'')+'" data-pick="'+i+'" data-f="'+index+'"'+(active?' data-drafted=1':'')+'>'+
   '<div class=finding-line><span class="dot '+sevClass(f.severity)+'" role=img aria-label="'+esc(f.severity)+'" title="'+esc(f.severity)+'"></span><button class=finding-summary data-pick="'+i+'" aria-expanded="'+active+'">'+summary+'</button><button class=loc data-i="'+i+'" title="Show line '+f.line+' in the document">Ln '+f.line+'</button></div>'+
   '<div class=finding-sub><span class="auth '+(team?'auth-team':'auth-ms')+'">'+(team?'Team':'Microsoft')+'</span>'+esc(r.title)+(f.origin!=='Pattern'?' · '+esc(f.origin):'')+(ignored?' · Ignored':'')+(changed?' <span class=changed-tag>Text changed</span>':'')+'</div>'+
   '<div class=finding-detail>'+(changed?'<p class=changed-note>You edited this line after the review. Re-run the review to check it again.</p>':'<div class=context>'+esc(f.context.slice(0,k))+'<mark>'+esc(f.before)+'</mark>'+esc(f.context.slice(k+f.before.length))+'</div>')+
@@ -220,6 +221,7 @@ function renderFindings(a,matched){
  placeChangeEditor();
  if(!$('cards').querySelector?.('.change-editor'))$('cards').scrollTop=0;
  document.querySelector?.('#cards .is-active')?.scrollIntoView?.({block:'nearest'});
+ restoreCardFocus();
  renderAnnotated();renderPreview();renderCompare();
 }
 // Drafts are computed only for the selected finding, so long reviews stay fast.
@@ -244,7 +246,7 @@ function selectFinding(f,{scrollDocument=false}={}){
 function moveFinding(step){
  if(!lastVisible.length)return;
  const at=lastVisible.findIndex(f=>findingKey(f)===activeKey),next=lastVisible[Math.min(lastVisible.length-1,Math.max(0,at<0?0:at+step))];
- selectFinding(next,{scrollDocument:true});
+ selectFinding(next,{scrollDocument:true});focusFindings();
 }
 // ---------- Typing keeps the findings ----------
 // After a review, typing maps each finding to its new line. Findings on edited lines are marked "Text changed" and wait
@@ -443,7 +445,8 @@ function annotatedSelection(){
 let editorFindingKey='';
 // The change editor can sit inside a finding card. Every write to the findings list goes through setCards, which first
 // moves the editor back above the list; replacing the list with the editor inside would delete it from the page.
-function setCards(html){parkChangeEditor();$('cards').innerHTML=html}
+let cardsHadFocus=false;
+function setCards(html){if($('cards').contains?.(document.activeElement))cardsHadFocus=true;parkChangeEditor();$('cards').innerHTML=html}
 function parkChangeEditor(){
  const ed=$('changeEditor');if(!ed?.closest?.('#cards'))return;
  ed.closest('.finding')?.classList?.remove('has-editor');$('findingsPanel').insertBefore?.(ed,$('findingsPanel').querySelector('.findings-head'));
@@ -458,7 +461,13 @@ function showChangeEditor(){
  // Keep Approve and apply in view: the editor's action row is sticky inside the findings list.
  ($('changeEditor').querySelector?.('.tools')||$('changeEditor')).scrollIntoView?.({block:'nearest'});
 }
-function focusFindings(){$('cards').focus?.({preventScroll:true})}
+// Keyboard focus follows the selected finding, so Tab reaches its own buttons and screen readers announce it.
+function focusFindings(){(document.querySelector?.('#cards .finding.is-active')||$('cards')).focus?.({preventScroll:true})}
+// Redrawing the list removes the focused card. If the list had focus, move it to the finding that is selected now.
+function restoreCardFocus(){
+ const lost=cardsHadFocus&&(!document.activeElement||document.activeElement===document.body);
+ cardsHadFocus=false;if(lost)focusFindings();
+}
 // ---------- Unexported changes ----------
 // The browser asks before the page closes or reloads when the text differs from the text that was last opened, pasted,
 // exported, or copied. Reports and settings don't count, because they don't hold the review copy.

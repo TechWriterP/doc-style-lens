@@ -48,7 +48,7 @@ Click Review content after review-option changes. Rule results are in the Covera
 | Review content | Command+Enter or Ctrl+Enter |
 | Export the main copy for the open file | Command+S or Ctrl+S |
 
-Shortcuts are inactive while you type in a field. Press Esc to leave the field. On screens narrower than 900 pixels, the navigation moves to the bottom of the window and Document and Findings tabs replace the side-by-side layout. The theme follows the system setting; use the theme button to switch between light and dark.
+J and K also move keyboard focus to the finding, so Tab goes to its buttons next. After you accept, ignore, or cancel, focus moves to the selected finding. Shortcuts are inactive while you type in a field. Press Esc to leave the field. On screens narrower than 900 pixels, the navigation moves to the bottom of the window and Document and Findings tabs replace the side-by-side layout. The theme follows the system setting; use the theme button to switch between light and dark.
 
 ## Change review settings
 

@@ -127,7 +127,7 @@ $('previewChange').onclick=()=>{
 $('applyChange').onclick=()=>{
  try{
   if(!proposal||proposal.settings!==writerSettings()||!preview||preview.after!==$('replacement').value)throw Error('Prepare and preview the change again.');
-  commitPlan(preview);
+  commitPlan(preview);focusFindings();
  }catch(e){$('writerMessage').textContent=e.message}
 };
 $('cancelChange').onclick=()=>{invalidateWriter();focusFindings()};

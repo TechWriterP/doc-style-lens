@@ -1,5 +1,9 @@
 # Development history
 
+## Fix: keyboard focus follows J and K
+
+J and K highlighted a finding but didn't move keyboard focus to it, so Tab went to **Accept all** instead of the finding's own buttons. Focus now moves with the highlight. After a finding is accepted, ignored, restored by Undo, or edited, or when an edit is canceled, focus goes to the finding that is selected next instead of being lost. Each finding also has a label for screen readers with its rule, severity, line, and replacement. browser-test.cjs covers this in Chrome.
+
 ## Warning before unexported changes are lost
 
 Closing or reloading the page discarded approved and typed changes without a warning. The browser now asks first when the text differs from the text that was last opened, pasted, exported, or copied. It doesn't ask for an empty document, an unchanged document, or changes that were undone. CSV and JSON reports don't count as an export, because they don't hold the full text. Some mobile browsers don't show this question. unexported-test.cjs adds 18 scenarios and runs with python3 verify.py.

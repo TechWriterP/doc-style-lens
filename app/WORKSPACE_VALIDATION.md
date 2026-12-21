@@ -552,10 +552,22 @@ Found by the exploratory session of December 21, 2026 (recommendation UX-11).
 - Actual browser observations (automated): Playwright Chromium 161.0.8219.4 and WebKit 27.2 on macOS, file URL. Reloading an empty page, the unchanged sample, an exported copy, or text pasted with the keyboard asked nothing. Reloading or closing after an approved change, and reloading after typing, asked once. Staying kept the text; leaving opened an empty page. No script errors.
 - python3 verify.py passed on Node.js 24.18.0.
 
+## Fix: keyboard focus follows J and K
+
+Found by the exploratory session of December 21, 2026 (recommendation UX-12).
+
+- Cause: moveFinding() in workspace-ui.js changed the highlight only, and redrawing the findings list removed the focused button.
+- Fix: finding cards can take focus from script, and focusFindings() moves focus to the selected card. setCards() notes when the list has focus, and restoreCardFocus() returns it after the list is redrawn. Each card has a label with the rule, severity, line, and replacement.
+- Automated: a new scenario in browser-test.cjs. It fails with the previous build.
+- Actual browser observations (automated): Playwright Chromium 161.0.8219.4 and WebKit 27.2 on macOS, file URL. J, J, and Tab reached the second finding's first button (Option+Tab in WebKit). Focus stayed on the selected finding after K, A, I, Undo, and **Approve and apply**. Clicking **Accept** with a mouse shows no focus outline on the next finding. No script errors.
+- Not tested: speech output from a screen reader.
+- Known issue, also in the previous build: an axe-core WCAG 2.1 A and AA scan reports that the document pane in Review mode (#documentPaper) scrolls but isn't a Tab stop.
+- python3 verify.py passed on Node.js 24.18.0.
+
 ## Current release
 
-- docstylelens.html: 1,216,320 bytes; SHA-256 `44fc5631a74665ab9f1c2b08b1280fb45f8348c2dec3e76b03dc5cb0b47d92b9`.
-- docstylelens.zip: 206,688 bytes; SHA-256 `2fe80ac5b56aaad30bb34534cbfc7f268716ffed8e933a5880bf3fe3ab9db2cf`. It contains the HTML and both parser licenses.
-- site/index.html: 1,216,501 bytes; SHA-256 `31013fccc3fa9e029d480f019cc38e020887873437c07770faed5f3b4df4f880`. The site folder also contains the manifest, four icons, sw.js, and both parser licenses.
+- docstylelens.html: 1,217,161 bytes; SHA-256 `a7e5fc1ffb66ee854e49d7ca6e33a5169e0a2e165d79e29f6e82c3a0800d041a`.
+- docstylelens.zip: 206,942 bytes; SHA-256 `a41e68365a9dd1eb86b28ab0363a6ad26d340472309724d58136508847b7da8d`. It contains the HTML and both parser licenses.
+- site/index.html: 1,217,342 bytes; SHA-256 `cfcb8c13e02866e26ce5f1b5c2161de89e447e36681a2e06d6565ee869847d63`. The site folder also contains the manifest, four icons, sw.js, and both parser licenses.
 
 The release contains the full 753-record catalog and all 245 rule IDs.
