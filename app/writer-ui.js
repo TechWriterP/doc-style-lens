@@ -145,5 +145,5 @@ $('saveCopy').onclick=()=>{
  if(!src.value.trim())return;
  const stem=(filename||'docstylelens').replace(/^.*[\\/]/,'').replace(/\.[^.]*$/,'');
  const extension=/\.txt$/i.test(filename)?'txt':'md';
- downloadWriter(src.value,'text/plain;charset=utf-8',stem+'-reviewed.'+extension);toast('Exported '+stem+'-reviewed.'+extension+'.');
+ downloadWriter(src.value,'text/plain;charset=utf-8',stem+'-reviewed.'+extension);keepText();toast('Exported '+stem+'-reviewed.'+extension+'.');
 };

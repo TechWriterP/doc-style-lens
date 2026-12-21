@@ -542,10 +542,20 @@ Found by the exploratory session of December 21, 2026 (defects DSL-007, DSL-008,
 - Actual browser observations (automated): Playwright Chromium 161.0.8219.4 and WebKit 27.2 on macOS, file URL. "Please type a name" became "Type a name", and "Open Settings, please." became "Open Settings." In booking.docx, the exported copy has a tracked change from "Please confirm" to "Confirm", and its document XML is well formed. It wasn't opened in Microsoft Word. Escape restored all 5 findings in Review and all 245 rules in Rules. Declining the question kept the profile, and accepting it removed the profile. No script errors.
 - python3 verify.py passed on Node.js 24.18.0.
 
+## Warning before unexported changes are lost
+
+Found by the exploratory session of December 21, 2026 (recommendation UX-11).
+
+- Change: workspace-ui.js keeps the text that was last opened, pasted, exported, or copied, and handles beforeunload when the review copy differs from it. Nothing is stored on the device.
+- Limits: the browser supplies the wording of the question, and some mobile browsers don't show it. Copying a selection with the keyboard doesn't count as keeping the text. A download counts as an export when it starts; the page can't tell whether the file was saved.
+- Automated: unexported-test.cjs adds 18 scenarios. It fails with the previous build, which has no beforeunload handler.
+- Actual browser observations (automated): Playwright Chromium 161.0.8219.4 and WebKit 27.2 on macOS, file URL. Reloading an empty page, the unchanged sample, an exported copy, or text pasted with the keyboard asked nothing. Reloading or closing after an approved change, and reloading after typing, asked once. Staying kept the text; leaving opened an empty page. No script errors.
+- python3 verify.py passed on Node.js 24.18.0.
+
 ## Current release
 
-- docstylelens.html: 1,215,462 bytes; SHA-256 `94c0cf3adec3792455e07136546fc683020eb61f7ba3988f0fc437a4484caedd`.
-- docstylelens.zip: 206,397 bytes; SHA-256 `842e30c74ff5f560f41da65a35ea9a18237adcafaf111b7a93013aa7706391f5`. It contains the HTML and both parser licenses.
-- site/index.html: 1,215,643 bytes; SHA-256 `8669cf1f05a3a7fed7885d7311a9de1c673cf5280d18fdf186b831af9b64ec11`. The site folder also contains the manifest, four icons, sw.js, and both parser licenses.
+- docstylelens.html: 1,216,320 bytes; SHA-256 `44fc5631a74665ab9f1c2b08b1280fb45f8348c2dec3e76b03dc5cb0b47d92b9`.
+- docstylelens.zip: 206,688 bytes; SHA-256 `2fe80ac5b56aaad30bb34534cbfc7f268716ffed8e933a5880bf3fe3ab9db2cf`. It contains the HTML and both parser licenses.
+- site/index.html: 1,216,501 bytes; SHA-256 `31013fccc3fa9e029d480f019cc38e020887873437c07770faed5f3b4df4f880`. The site folder also contains the manifest, four icons, sw.js, and both parser licenses.
 
 The release contains the full 753-record catalog and all 245 rule IDs.

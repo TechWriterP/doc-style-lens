@@ -1,5 +1,9 @@
 # Development history
 
+## Warning before unexported changes are lost
+
+Closing or reloading the page discarded approved and typed changes without a warning. The browser now asks first when the text differs from the text that was last opened, pasted, exported, or copied. It doesn't ask for an empty document, an unchanged document, or changes that were undone. CSV and JSON reports don't count as an export, because they don't hold the full text. Some mobile browsers don't show this question. unexported-test.cjs adds 18 scenarios and runs with python3 verify.py.
+
 ## Fix: "please" drafts, profile removal, and Escape in search
 
 - **Suggested draft for "please":** Removing "Please" left a leading space and a lowercase first letter, as in " type a name". The finding now has a suggested draft that covers the next word, so "Please type a name" becomes "Type a name". For a request that ends in ", please", the draft also removes the comma. The writer still previews and approves each draft.

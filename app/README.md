@@ -165,7 +165,7 @@ When a rule offers alternatives, choose one above **Replacement text**, or click
 
 **Ignore** hides a finding in the current session. **Ignore rule…**, in the finding's **More actions** (⋯) menu, hides every finding for that rule after you confirm; the confirmation shows how many findings it hides. The same menu has **Copy rule ID**. Select the **Ignored** chip to show ignored findings and restore them. Ignore does not change the source, rule results, or the heading count. CSV and JSON reports leave out ignored findings unless you select **Include ignored findings** in the Export view; included ones are marked as ignored. Loading another file or the sample, or reloading the page, clears ignored findings.
 
-Doc Style Lens keeps no review records. Approvals exist only in the current session: loading another file or the sample, pasting, clearing, or reloading the page clears them. Export the review copy first. The Markdown and text exports do not retain Word formatting. Use the separate Word export below for comments and tracked changes.
+Doc Style Lens keeps no review records. Approvals exist only in the current session: loading another file or the sample, pasting, clearing, or reloading the page clears them. Export the review copy first. If the text has changed since you last opened, pasted, exported, or copied it, the browser asks before the page closes or reloads. Some mobile browsers don't show this question. CSV and JSON reports don't count as an export of the text. The Markdown and text exports do not retain Word formatting. Use the separate Word export below for comments and tracked changes.
 
 ## Export Word comments and tracked changes
 

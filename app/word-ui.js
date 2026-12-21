@@ -80,7 +80,7 @@ async function exportWordCopy(){
    stat(r.findingComments,r.findingComments===1?'finding comment':'finding comments')+'</div>'+
    (r.fallbackEdits.length?'<div class=word-fallback><b>Added as a comment instead ('+r.fallbackEdits.length+')</b><ul class=word-fallbacks>'+r.fallbackEdits.map(item).join('')+'</ul></div>':'')+
    '<p class=muted>'+(!tracked&&changes.length?'Your changes are listed as comments; the Word text is not revised. ':'')+(r.unmappedFindings.filter(x=>x.rule).length?r.unmappedFindings.filter(x=>x.rule).length+' findings could not be placed on a Word paragraph and were left out. ':'All findings were placed on their paragraphs. ')+'Your original file is unchanged.</p>';
-  toast('Exported '+wordName()+'.');
+  keepText(source);toast('Exported '+wordName()+'.');
   return true;
  }catch(e){$('wordReport').innerHTML='<p><b>Word copy not exported.</b> '+esc(e.message)+'</p>';return false}
  finally{$('exportWord').disabled=!wordSession||!result}

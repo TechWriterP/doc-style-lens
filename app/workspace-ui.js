@@ -459,6 +459,16 @@ function showChangeEditor(){
  ($('changeEditor').querySelector?.('.tools')||$('changeEditor')).scrollIntoView?.({block:'nearest'});
 }
 function focusFindings(){$('cards').focus?.({preventScroll:true})}
+// ---------- Unexported changes ----------
+// The browser asks before the page closes or reloads when the text differs from the text that was last opened, pasted,
+// exported, or copied. Reports and settings don't count, because they don't hold the review copy.
+let keptText='',pastingAll=false;
+function keepText(text=src.value){keptText=text}
+const hasUnexported=()=>!!src.value.trim()&&src.value!==keptText;
+// Text pasted over the whole document still exists where it came from, so it counts as kept until it changes.
+src.onpaste=()=>{pastingAll=src.selectionStart===0&&src.selectionEnd===src.value.length};
+src.oninput=()=>{textEdited();if(pastingAll)keepText();pastingAll=false};
+globalThis.addEventListener?.('beforeunload',e=>{if(!hasUnexported())return;e.preventDefault();e.returnValue=true});
 // ---------- Copy, paste, and clear the review copy ----------
 // Copy exports the current review copy, including approved changes. Paste and Clear replace it, so they use the same confirmation as opening a file.
 function selectSource(){const was=src.hidden;src.hidden=false;src.focus?.();src.select?.();return was}
@@ -467,6 +477,7 @@ async function copyDocument(){
  let copied=false;
  try{await navigator.clipboard.writeText(text);copied=true}
  catch{const was=selectSource();try{copied=!!document.execCommand?.('copy')}catch{}src.hidden=was;if(!copied){setDocMode('edit');selectSource()}}
+ if(copied)keepText(text);
  const applied=changeEvents.filter(e=>e.status==='Applied').length,words=text.trim()?text.trim().split(/\s+/).length:0;
  toast(copied?'Copied '+words+' words'+(applied?' with '+applied+' approved change'+(applied===1?'':'s'):'')+'.':'Your browser blocked copying. The text is selected. Press ⌘C or Ctrl+C.');
  return copied;
@@ -500,7 +511,7 @@ function clearDocument(){
  if(!src.value&&!imported)return false;
  if((changeEvents.length||src.value!==example&&src.value.trim())&&!confirm('Clear the review copy? Its approved changes and comparison with the original are cleared. Copy or export the text first if you need it.'))return false;
  wordSession=null;changeHistory=[];changeEvents=[];changeSequence=0;clearIgnored();
- src.value='';comparison=null;imported=null;filename='';sourceKey='';showDocument();reset();showEmptyDocument();
+ src.value='';keepText();comparison=null;imported=null;filename='';sourceKey='';showDocument();reset();showEmptyDocument();
  src.focus?.();toast('Cleared. Paste or type content, or open a file.');return true;
 }
 $('docCopy').onclick=()=>copyDocument();
