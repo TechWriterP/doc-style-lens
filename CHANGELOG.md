@@ -1,5 +1,15 @@
 # Development history
 
+## Create documentation in Markdown or rich text
+
+The **Create** view provides a separate documentation draft with linked Markdown and rich text editors. Markdown updates the rich text view after a short pause; rich text edits update Markdown immediately. Formatting controls, draft undo and redo, Markdown import, copy, export, and an explicit **Review draft** action are available. Narrow screens use editor tabs.
+
+Unchanged Markdown blocks retain their exact source. Rich text edits can normalize the edited block. Source-only constructs remain editable in Markdown, and clipboard HTML is never inserted into the rich editor. Drafts remain in the page session and are covered by the unexported-change warning. Review corrections, profiles, rule data, the CLI, and existing reports are unchanged. The portable HTML remains self-contained.
+
+Rich text edits add a backslash only where Markdown would otherwise read a character as formatting, so text such as multi-cloud stays searchable and reviewable. Spaces at the ends of bold, italic, or strikethrough text stay outside the markers. Undo and redo place the cursor where the text changed and keep the selection when only formatting changed. Code blocks inside list items stay code blocks.
+
+compose-test.cjs adds conversion and preservation checks, and compose-ui-test.cjs adds draft lifecycle simulations. browser-test.cjs adds real-browser creation, synchronization, rich formatting, undo and redo, source preservation, paste safety, responsive layout, export, and Review handoff scenarios.
+
 ## Write Markdown with a live preview
 
 Edit mode is now a Markdown editor with a live formatted preview.

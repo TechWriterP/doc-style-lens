@@ -85,6 +85,7 @@ async function pickFinding(b,actionSelector,label=''){
 }
 const results=[];
 async function scenario(b,name,fn){
+ if(process.env.BROWSER_SCENARIO&&!name.includes(process.env.BROWSER_SCENARIO))return;
  const before=b.problems.length;
  try{await fn()}catch(err){const seen=b.problems.slice(before);err.message=name+': '+err.message+(seen.length?'\nBrowser problems: '+seen.join(' | '):'');throw err}
  const found=b.problems.slice(before);
@@ -378,6 +379,100 @@ async function scenario(b,name,fn){
    await b.size(960,540);await b.click('#navWorkspace');assert(await b.eval("document.getElementById('progressText').scrollWidth<=document.getElementById('progressText').clientWidth"),'The progress text is cut off');
    // Exception: in a tall window, the team profile bar still stays in view.
    await b.size(1440,900);assert.equal(await b.eval("getComputedStyle(document.querySelector('.set-savebar')).position"),'sticky');await b.click('#navWorkspace');
+  });
+  await scenario(b,'Create: separate draft and Markdown to rich editing',async()=>{
+   const previous=await b.eval("typeof src==='undefined'?'':src.value");
+   await b.open(fileUrl+'#create');await b.waitFor("!$('viewCreate').hidden",'Create view');
+   assert.equal(await b.eval('currentRoute'),'create');
+   await b.click('#composeMarkdown');await b.type('---\ntitle: Draft\n---\n\nTitle\n=====\n\nA **bold** paragraph.\n\n| A | B |\n| :--- | ---: |\n| one | two |\n\n```js\nconst x = 1;\n```\n\n- [x] Done\n- [ ] Next\n\n[r]: https://example.com\n');
+   await b.waitFor("!!$('composeRich').querySelector('h1')",'formatted draft');
+   assert.deepEqual(await b.q("return [$('source').value,$('composeRich').querySelectorAll('table').length,$('composeRich').querySelectorAll('[contenteditable=false]').length,composeDirty()]"),[previous,1,2,true]);
+  });
+  await scenario(b,'Create: rich typing updates Markdown without moving the caret or rewriting untouched blocks',async()=>{
+   await b.q("const h=$('composeRich').querySelector('h1');h.focus();$('composeRich').focus();const r=document.createRange();r.selectNodeContents(h);const s=getSelection();s.removeAllRanges();s.addRange(r);return 1");
+   await b.type('New title');
+   const source=await b.eval("$('composeMarkdown').value");assert.match(source,/# New title\n/);assert.match(source,/title: Draft/);assert.match(source,/\| :--- \| ---: \|/);assert.match(source,/```js\nconst x = 1;/);assert.match(source,/- \[x\] Done/);assert.match(source,/\[r\]: https:\/\/example.com/);
+   await b.type(' continued');assert.match(await b.eval("$('composeMarkdown').value"),/# New title continued/);
+   assert.equal(await b.eval("document.activeElement.id"),'composeRich');
+  });
+  await scenario(b,'Create: rich toolbar, undo and redo, and typing from either editor',async()=>{
+   await b.q("const p=$('composeRich').querySelector('p'),r=document.createRange();r.selectNodeContents(p);getSelection().removeAllRanges();getSelection().addRange(r);$('composeRich').focus();composeActive='rich';return 1");
+   await b.click('#composeToolbar [data-compose=italic]');assert.match(await b.eval("$('composeMarkdown').value"),/\*A /);
+   const formatted=await b.eval("$('composeMarkdown').value");await b.click('#composeUndo');assert.notEqual(await b.eval("$('composeMarkdown').value"),formatted);await b.click('#composeRedo');assert.equal(await b.eval("$('composeMarkdown').value"),formatted);
+   await b.q("$('composeMarkdown').focus();$('composeMarkdown').setSelectionRange(0,0);return 1");await b.type('# Opening\n\n');await b.waitFor("$('composeRich').querySelector('h1')?.textContent==='Opening'",'Markdown back to rich text');
+   await b.click('#navSettings');await b.click('#navCreate');assert.equal(await b.eval("$('composeMarkdown').value.startsWith('# Opening')"),true);
+  });
+  await scenario(b,'Create: rich edits keep plain punctuation, findings, and bold that includes a space',async()=>{
+   const at=(sel,from,to)=>b.q("const n=$('composeRich').querySelector("+JSON.stringify(sel)+").firstChild,r=document.createRange();$('composeRich').focus();r.setStart(n,"+from+");r.setEnd(n,"+to+");getSelection().removeAllRanges();getSelection().addRange(r);return 1");
+   await b.q("composeSet('Use a multi-cloud and on-premise setup.\\n\\nMake bold word here.\\n');return 1");
+   await at('p',39,39);await b.type(' See step #1 - now!');
+   assert.match(await b.eval("$('composeMarkdown').value"),/^Use a multi-cloud and on-premise setup\. See step #1 - now!\n\nMake bold word here\.\n$/);
+   assert(await b.eval("OrganizationProfiles.run($('composeMarkdown').value,db,{team:true,provider:'All',audience:'technical'}).findings.length>=2"));
+   await at('[data-compose-block="1"] p',5,10);await b.click('#composeToolbar [data-compose=bold]');
+   assert.match(await b.eval("$('composeMarkdown').value"),/Make \*\*bold\*\* word here\./);
+   await at('p',0,0);await b.type('# ');assert.match(await b.eval("$('composeMarkdown').value"),/^\\# *\u00a0?Use/);
+  });
+  await scenario(b,'Create: undo and redo keep the cursor where the text changed',async()=>{
+   const caret=sel=>b.q("$('composeRich').focus();const r=document.createRange();r.selectNodeContents($('composeRich').querySelector("+JSON.stringify(sel)+"));r.collapse(false);getSelection().removeAllRanges();getSelection().addRange(r);return 1");
+   const value=()=>b.eval("$('composeMarkdown').value");
+   await b.q("composeSet('# Title\\n\\nFirst text.\\n\\nLast text.\\n');return 1");
+   await caret('[data-compose-block="1"] p');await b.type('A');await b.type('B');await b.click('#composeUndo');await b.type('C');
+   assert.match(await value(),/First text\.AC\n\nLast text\./);assert.equal(await b.eval('document.activeElement.id'),'composeRich');
+   // Redo, the start of a paragraph, and a cursor that is far from the change.
+   await b.eval('composeRestore(-1)');await b.eval('composeRestore(1)');await b.type('D');assert.match(await value(),/First text\.ACD\n/);
+   await b.q("const n=$('composeRich').querySelector('[data-compose-block=\"2\"] p').firstChild;getSelection().collapse(n,0);return 1");await b.type('X');await b.eval('composeRestore(-1)');await b.type('Y');assert.match(await value(),/ACD\n\nYLast text\./);
+   await caret('h1');await b.eval('composeRestore(-1)');await b.type('Z');assert.match(await value(),/^# Title\n[\s\S]*\n\nZLast text\./);
+   // Undoing a format changes no text, so the selection stays.
+   await b.q("composeSet('One two three.');const n=$('composeRich').querySelector('p').firstChild,r=document.createRange();$('composeRich').focus();r.setStart(n,4);r.setEnd(n,7);getSelection().removeAllRanges();getSelection().addRange(r);return 1");
+   await b.click('#composeToolbar [data-compose=bold]');await b.click('#composeUndo');assert.equal(await b.eval('getSelection().toString()'),'two');assert.equal(await value(),'One two three.');
+   // The Markdown editor, and Undo when neither editor is in use.
+   await b.q("composeSet('One.\\n\\nTwo.');$('composeMarkdown').focus();$('composeMarkdown').setSelectionRange(4,4);return 1");
+   await b.type('A');await b.click('#composeUndo');assert.deepEqual(await b.q("return [document.activeElement.id,$('composeMarkdown').selectionStart]"),['composeMarkdown',4]);
+   await b.type('B');assert.equal(await value(),'One.B\n\nTwo.');
+   await b.q("$('composeUndo').focus();$('composeUndo').click();return 1");assert.equal(await value(),'One.\n\nTwo.');assert.notEqual(await b.eval('document.activeElement.id'),'composeRich');
+   // Undoing all text, and a change inside a block that is edited only in Markdown.
+   await b.q("composeSet('');return 1");await caret('p');await b.type('A');await b.eval('composeRestore(-1)');await b.type('B');assert.match(await value(),/^B\s*$/);
+   await b.q("composeSet('Text\\n\\n<b>raw</b>\\n');$('composeMarkdown').value='Text\\n\\n<b>raw!</b>\\n';composeFromMarkdown();return 1");await caret('p');await b.eval('composeRestore(-1)');await b.type('!');assert.match(await value(),/^Text!\n\n<b>raw<\/b>\n$/);
+  });
+  await scenario(b,'Create: rich paragraphs, tables, nested lists, and code serialize to Markdown',async()=>{
+   await b.q("composeSet('# Heading\\n\\nParagraph\\n\\n| A | B |\\n| --- | --- |\\n| one | two |\\n\\n- Parent\\n  - Child\\n\\n```js\\nx\\n```');composeTab('rich');return 1");
+   await b.q("const cell=$('composeRich').querySelector('td');const r=document.createRange();r.selectNodeContents(cell);getSelection().removeAllRanges();getSelection().addRange(r);$('composeRich').focus();return 1");await b.type('new | value');assert.match(await b.eval("$('composeMarkdown').value"),/new \\\| value/);
+   await b.q("const p=$('composeRich').querySelector('p');const r=document.createRange();r.selectNodeContents(p);r.collapse(false);getSelection().removeAllRanges();getSelection().addRange(r);return 1");await b.send('Input.dispatchKeyEvent',{type:'keyDown',key:'Enter',code:'Enter',windowsVirtualKeyCode:13,text:'\r'});await b.send('Input.dispatchKeyEvent',{type:'keyUp',key:'Enter',code:'Enter',windowsVirtualKeyCode:13});await b.type('Second paragraph');
+   const draft=await b.eval("$('composeMarkdown').value");assert.match(draft,/Paragraph\n\nSecond paragraph/);assert.match(draft,/- Parent\n  - Child/);assert.match(draft,/```js\nx\n```/);
+  });
+  await scenario(b,'Create: rich heading, code, lists, quote, link, and table controls update Markdown',async()=>{
+   await b.open(fileUrl+'#create');
+   const select=()=>b.q("$('composeRich').focus();const p=$('composeRich').querySelector('p'),r=document.createRange();r.selectNodeContents(p);getSelection().removeAllRanges();getSelection().addRange(r);composeActive='rich';return 1");
+   for(const [action,pattern] of [['heading2',/^## Text/],['code',/`Text`/],['codeblock',/```\nText\n```/],['bullet',/- Text/],['number',/1\. Text/],['quote',/> Text/]]){
+    await b.q("composeSet('Text');return 1");await select();await b.q('composeFormat('+JSON.stringify(action)+');return 1');const draft=await b.eval("$('composeMarkdown').value");assert.match(draft,pattern,action+': '+JSON.stringify(draft)+' DOM '+await b.eval("$('composeRich').innerHTML"));
+   }
+   await b.q("composeSet('Text');return 1");await select();await b.q("const saved=window.prompt;window.prompt=()=> 'https://example.com';composeFormat('link');window.prompt=saved;return 1");assert.match(await b.eval("$('composeMarkdown').value"),/\[Text\]\(https:\/\/example.com\)/);
+   await b.q("composeSet('Text');return 1");await select();await b.click('#composeToolbar [data-compose=table]');assert.match(await b.eval("$('composeMarkdown').value"),/\| Column 1 \| Column 2 \|/);
+  });
+  await scenario(b,'Create: source-only content stays inert and rich paste ignores HTML',async()=>{
+   await b.q("window.composePwned=0;composeSet('<script>window.composePwned=1</script>\\n\\n![r](https://remote.invalid/a.png)\\n\\n<X onOpen={bad}/>\\n\\nSafe paragraph');return 1");
+   assert.deepEqual(await b.q("return [window.composePwned,$('composeRich').querySelectorAll('script,img,iframe').length,$('composeRich').querySelectorAll('[contenteditable=false]').length]"),[0,0,3]);
+   await b.q("const p=$('composeRich').querySelector('p');$('composeRich').focus();const r=document.createRange();r.selectNodeContents(p);getSelection().removeAllRanges();getSelection().addRange(r);const data=new DataTransfer();data.setData('text/plain','Pasted text');data.setData('text/html','<img src=https://remote.invalid/x onerror=bad()>');$('composeRich').dispatchEvent(new ClipboardEvent('paste',{clipboardData:data,cancelable:true,bubbles:true}));return 1");
+   assert.match(await b.eval("$('composeMarkdown').value"),/Pasted text/);assert.equal(await b.eval("$('composeRich').querySelectorAll('img').length"),0);
+  });
+  await scenario(b,'Create: desktop, dark, narrow layout, and keyboard editor tabs',async()=>{
+   await b.q("composeSet('# Create documentation\\n\\nWrite here in **rich text** or Markdown.\\n\\n## Steps\\n\\n1. Open the app.\\n2. Create a draft.\\n\\n| Format | Editor |\\n| --- | --- |\\n| Markdown | Left pane |\\n| Rich text | Right pane |');return 1");
+   await b.size(1440,900);await b.eval("document.documentElement.dataset.theme='light'");assert.deepEqual(await b.q("return ['composeMarkdownPane','composeRichPane'].map(id=>$(id).getBoundingClientRect().width>0)"),[true,true]);
+   if(process.env.DSL_CAPTURE)fs.writeFileSync(path.join(process.env.DSL_CAPTURE,'create-desktop.png'),Buffer.from((await b.send('Page.captureScreenshot',{format:'png'})).data,'base64'));
+   await b.click('#themeToggle');assert.equal(await b.eval("document.documentElement.dataset.theme"),'dark');
+   if(process.env.DSL_CAPTURE)fs.writeFileSync(path.join(process.env.DSL_CAPTURE,'create-dark.png'),Buffer.from((await b.send('Page.captureScreenshot',{format:'png'})).data,'base64'));
+   await b.size(390,844);await b.click('#composeRichTab');assert.equal(await b.eval("$('composeMarkdownPane').getBoundingClientRect().width"),0);assert(await b.eval("$('composeRich').clientHeight>100"));
+   await b.q("$('composeRichTab').focus();return 1");await b.key('ArrowLeft');assert.equal(await b.eval("document.activeElement.id"),'composeMarkdownTab');
+   assert.equal(await b.eval('document.documentElement.scrollWidth<=innerWidth'),true);
+   if(process.env.DSL_CAPTURE)fs.writeFileSync(path.join(process.env.DSL_CAPTURE,'create-mobile.png'),Buffer.from((await b.send('Page.captureScreenshot',{format:'png'})).data,'base64'));
+   await b.size(640,360);assert(await b.eval("$('composePanes').clientHeight>=180"));await b.size(1440,900);
+  });
+  await scenario(b,'Create: Markdown export and explicit handoff to Review',async()=>{
+   await b.q("composeSet('Open the web site.');$('composeMarkdown').value+='\\n\\nDraft';composeFromMarkdown();return 1");
+   const expected=await b.eval("$('composeMarkdown').value");await b.click('#composeExport');await b.waitFor("!composeDirty()",'exported state');
+   await b.click('#composeReview');await b.waitFor("currentRoute==='review'",'Review handoff');assert.equal(await b.eval('src.value'),expected);assert.equal(await b.eval("$('composeMarkdown').value"),expected);
+   const downloaded=path.join(b.downloads,'document.md');const end=Date.now()+5000;while(!fs.existsSync(downloaded)&&Date.now()<end)await sleep(50);assert.equal(fs.readFileSync(downloaded,'utf8'),expected);
+   await b.reload();
   });
   await scenario(b,'Remembered settings across a reload',async()=>{
    await b.click('#navSettings');

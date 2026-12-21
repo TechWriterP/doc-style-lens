@@ -419,6 +419,31 @@ progress::-moz-progress-bar{background:var(--teal)}
 /* Secondary views */
 .view:not(#viewReview){padding:26px 32px 60px;max-width:1280px;margin:0 auto}
 .view:focus{outline:none}
+/* Creation draft: both panes are editors. It has no dependency on the review copy. */
+#viewCreate{max-width:none;height:100%;display:flex;flex-direction:column;padding:22px 24px 12px;gap:10px;min-height:0}
+#viewCreate .view-head{margin:0}#viewCreate .view-head h1{font-size:24px}
+.compose-actions,.compose-toolbar{display:flex;align-items:center;flex-wrap:wrap;gap:6px}
+.compose-toolbar{padding:8px;background:var(--raised);border:1px solid var(--line);border-radius:8px}
+.compose-toolbar button,.compose-toolbar select{font-size:12px;min-height:32px;padding:4px 9px}
+.compose-toolbar label{font-size:12px;margin:0 2px}
+.compose-panes{flex:1;min-height:180px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}
+.compose-pane{min-width:0;min-height:0;display:flex;flex-direction:column;background:var(--card);border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.compose-pane-label{display:block;padding:8px 14px;border-bottom:1px solid var(--line);font-size:12px;font-weight:600;color:var(--muted);background:var(--raised)}
+#composeMarkdown{flex:1;resize:none;min-height:0;width:100%;border:0;border-radius:0;padding:18px;font:13px/1.7 var(--mono);background:var(--card);color:var(--ink)}
+#composeRich{flex:1;min-height:0;padding:18px;overflow:auto;overflow-wrap:anywhere;outline-offset:-3px}
+#composeRich:empty:before{content:"Start writing here, or enter Markdown in the other editor.";color:var(--muted)}
+#composeRich p{min-height:1.5em}#composeRich pre,#composeRich table{max-width:100%;overflow:auto}
+.compose-locked{border:1px dashed var(--line);border-radius:6px;background:var(--raised);padding:8px;margin:8px 0}
+.compose-lock-label{font-size:11px;color:var(--muted)}.compose-locked pre{margin:4px 0;white-space:pre-wrap}
+.compose-tabs{display:none}#viewCreate .field-help{margin:0}#composeStatus{margin:0;color:var(--muted);font-size:12px;min-height:18px}
+@media(max-width:900px){
+ #viewCreate{padding:14px 12px 10px}.compose-tabs{display:flex;gap:6px}
+ .compose-tabs [aria-selected=true]{background:var(--teal-soft);color:var(--teal);border-color:var(--teal)}
+ .compose-panes{grid-template-columns:minmax(0,1fr)}
+ .compose-panes[data-editor=markdown] #composeRichPane,.compose-panes[data-editor=rich] #composeMarkdownPane{display:none}
+ #viewCreate .view-head h1{font-size:20px}#viewCreate .view-head p:not(.eyebrow){display:none}
+}
+@media(max-height:600px){#viewCreate{height:auto;min-height:100%}.compose-panes{flex:none;height:55vh;min-height:200px}}
 .view-head{margin-bottom:16px}
 .view-head h1{font-size:26px;letter-spacing:-.01em;margin:2px 0 6px}
 .view-head p{color:var(--muted);max-width:760px}
@@ -913,6 +938,7 @@ dialog .tools{justify-content:flex-end;margin-bottom:0}
 <nav class=rail aria-label="Workspace">
 <a class=brand href="#review" aria-label="Doc Style Lens home"><span class=brand-mark aria-hidden=true><svg viewBox="0 0 24 24" width=22 height=22 fill=none stroke=currentColor stroke-width=2.4 stroke-linecap=round><circle cx=10.5 cy=10.5 r=6 /><path d="M15 15l5 5"/></svg><span>✓</span></span></a>
 <button id=navWorkspace class=nav-current aria-current=page data-route=review title="Document review"><svg viewBox="0 0 24 24" aria-hidden=true><path d="M6 3h9l4 4v14H6z"/><path d="M9 12h7M9 16h7M9 8h3"/></svg><span>Review</span></button>
+<button id=navCreate data-route=create title="Create documentation"><svg viewBox="0 0 24 24" aria-hidden=true><path d="M4 20h16M5 15L16 4l4 4L9 19H5zM13 7l4 4"/></svg><span>Create</span></button>
 <button id=navWord data-route=export title="Export reports, review copy, and Word copy"><svg viewBox="0 0 24 24" aria-hidden=true><path d="M12 3v12M7 10l5 5 5-5M5 21h14"/></svg><span>Export</span></button>
 <button id=navAI data-route=ai title="AI assistance · Optional"><svg viewBox="0 0 24 24" aria-hidden=true><path d="M12 3l2 5 5 2-5 2-2 5-2-5-5-2 5-2z"/><path d="M19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8z"/></svg><span>AI</span></button>
 <span class=rail-spacer></span>
@@ -938,6 +964,22 @@ dialog .tools{justify-content:flex-end;margin-bottom:0}
 <button id=themeToggle class="icon-button quiet" aria-label="Switch between light and dark themes" title="Switch theme">◐</button>
 </header>
 <main id=workspace tabindex=-1>
+
+<section id=viewCreate class="view compose-view" aria-label="Create documentation" tabindex=-1 hidden>
+<div class=view-head><p class=eyebrow>Documentation</p><h1>Create a document</h1><p>Write in Markdown or rich text. Both editors update as you type. Your draft stays here when you switch views.</p></div>
+<div class=compose-actions><button id=composeNew>New draft</button><button id=composeOpen>Open Markdown…</button><input id=composeFile type=file accept=".md,.markdown,.mdx,.txt" hidden><button id=composeCopy>Copy Markdown</button><button id=composeExport>Export Markdown</button><button id=composeReview class=primary>Review draft</button></div>
+<div id=composeToolbar class=compose-toolbar role=group aria-label="Draft formatting">
+<label for=composeHeading>Style</label><select id=composeHeading><option value=0>Paragraph</option><option value=1>Heading 1</option><option value=2>Heading 2</option><option value=3>Heading 3</option><option value=4>Heading 4</option><option value=5>Heading 5</option><option value=6>Heading 6</option></select>
+<button data-compose=bold title="Bold (⌘ or Ctrl+B)"><b>Bold</b></button><button data-compose=italic title="Italic (⌘ or Ctrl+I)"><i>Italic</i></button><button data-compose=code>Code</button><button data-compose=codeblock>Code block</button><button data-compose=bullet>Bullets</button><button data-compose=number>Numbered list</button><button data-compose=quote>Quote</button><button data-compose=link>Link</button><button data-compose=table>Table</button><button id=composeUndo>Undo</button><button id=composeRedo>Redo</button>
+</div>
+<div class=compose-tabs role=tablist aria-label="Draft editors"><button id=composeMarkdownTab role=tab aria-selected=true aria-controls=composeMarkdownPane>Markdown</button><button id=composeRichTab role=tab aria-selected=false aria-controls=composeRichPane tabindex=-1>Rich text</button></div>
+<div id=composePanes class=compose-panes data-editor=markdown>
+<section id=composeMarkdownPane class=compose-pane aria-label="Markdown editor"><label for=composeMarkdown class=compose-pane-label>Markdown</label><textarea id=composeMarkdown spellcheck=false aria-describedby=composeHelp placeholder="# Document title&#10;&#10;Start writing your documentation…"></textarea></section>
+<section id=composeRichPane class=compose-pane aria-label="Rich text editor"><span id=composeRichLabel class=compose-pane-label>Rich text · Live editor</span><div id=composeRich class="preview compose-rich" contenteditable=true role=textbox aria-multiline=true aria-labelledby=composeRichLabel aria-describedby=composeHelp spellcheck=true></div></section>
+</div>
+<p id=composeHelp class=field-help>Edits flow both ways. HTML, MDX, images, and other source-only blocks are edited in Markdown. Pasted rich content is inserted as plain text. Export your draft before closing.</p>
+<p id=composeStatus role=status aria-live=polite></p>
+</section>
 
 <section id=viewReview class=view data-mode=edit data-tab=document aria-label="Document review">
 <div class=review-tabs role=tablist aria-label="Review panes"><button id=tabDocument role=tab aria-selected=true>Document</button><button id=tabFindings role=tab aria-selected=false>Findings</button></div>
@@ -4889,6 +4931,158 @@ const MarkdownEdit=(()=>{
 })();
 if(typeof module!=='undefined')module.exports=MarkdownEdit;
 
+'use strict';
+// Markdown remains the draft format. Unchanged blocks retain their exact source; only edited rich-text blocks are
+// serialized. Syntax that cannot be represented by this editor stays in a source-only block, never executable HTML.
+const Compose=(()=>{
+ const parser=typeof marked!=='undefined'?marked:require('./marked');
+ const preview=typeof Preview!=='undefined'?Preview:require('./preview');
+ const esc=s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');
+ // Escape a character only where Markdown would read it as syntax. Needless backslashes would hide text from the review
+ // and clutter the export. Unknown neighbors, at the edge of a text run, count as syntax.
+ const word=/[\p{L}\p{N}]/u;
+ const literal=(s,loneTilde)=>String(s).replace(/_+|[\\`*[\]~<&]/g,(mark,at,all)=>{
+  const before=all[at-1]||'',after=all[at+mark.length]||'';
+  if(mark==='\\'&&after&&!/[!-/:-@[-`{-~\s]/.test(after)||mark==='*'&&/\s/.test(before)&&/\s/.test(after)||mark[0]==='_'&&word.test(before)&&word.test(after)||
+   mark==='~'&&loneTilde||mark==='<'&&!/[a-z/!?]/i.test(after)||mark==='&'&&!/^&#?\w+;/.test(all.slice(at,at+40)))return mark;
+  return mark.replace(/./g,'\\$&');
+ });
+ // Some characters are syntax only at the start of a line: list markers, headings, quotes, underlines, and table borders.
+ const guard=s=>s.split('\n').map(line=>line.replace(/^[ \t]+/,'')
+  .replace(/^(?:[*+-](?=\s|$)|#{1,6}(?=\s|$)|>|(?:=+|-+|\+{3,})\s*$|(?=[^-]*-)[|:-][|:\s-]*$)/,'\\$&')
+  .replace(/^(\d{1,9})([.)])(?=\s|$)/,'$1\\$2')).join('\n');
+ const safeURL=s=>/^(https?:\/\/|mailto:)[^\s<>]*$/i.test(s);
+ function unsupported(token){
+  if(['html','image','def'].includes(token.type))return true;
+  if(token.type==='link'&&(!safeURL(token.href||'')||!/^\[.*\]\(/s.test(token.raw)))return true;
+  return ['tokens','items','header','rows'].some(key=>Array.isArray(token[key])&&token[key].flat().some(unsupported));
+ }
+ function split(source){
+  source=String(source).replace(/\r\n?/g,'\n');const out=[];let at=0;
+  const add=(raw,locked=false)=>{if(!raw)return;if(!raw.trim()&&out.length){out.at(-1).raw+=raw;return}out.push({raw,locked})};
+  const front=/^(---|\+\+\+)\n[\s\S]*?\n(?:\1|\.\.\.)(?:\n|$)/.exec(source);
+  if(front){add(front[0],true);at=front[0].length}
+  let tokens;try{tokens=parser.lexer(source.slice(at),{gfm:true})}catch{return [{raw:source,locked:true}]}
+  for(const t of tokens){
+   const start=source.indexOf(t.raw,at);if(start<0)return [{raw:source,locked:true}];
+   if(start>at)add(source.slice(at,start),true);
+   if(t.type==='space'&&out.length)out.at(-1).raw+=t.raw;
+   else add(t.raw,unsupported(t)||/^\s*(?:import|export)\s/m.test(t.raw));
+   at=start+t.raw.length;
+  }
+  add(source.slice(at),true);return out;
+ }
+ function render(source){
+  const records=split(source).map((r,i)=>({...r,id:String(i)}));
+  const html=records.map(r=>'<div data-compose-block="'+r.id+'"'+(r.locked?' contenteditable="false" class="compose-locked" aria-label="Edit this block in Markdown"':'')+'>'+
+   (r.locked?'<span class="compose-lock-label">Edit in Markdown</span><pre><code>'+esc(r.raw)+'</code></pre>':preview.render(r.raw))+'</div>').join('');
+  return {records,html:html||'<p><br></p>'};
+ }
+ const children=node=>Array.from(node.childNodes||[]),tag=node=>String(node.tagName||'').toUpperCase();
+ const attr=(node,name)=>node.getAttribute?.(name)||'';
+ const MARKS={STRONG:'**',B:'**',EM:'*',I:'*',DEL:'~~',S:'~~',STRIKE:'~~'};
+ const isBlock=node=>/^(P|DIV|H[1-6]|UL|OL|PRE|TABLE|BLOCKQUOTE|HR)$/.test(tag(node));
+ // A marker beside a space is not emphasis in Markdown, so spaces at the ends of a selection stay outside the markers.
+ function emphasize(mark,body){
+  const [,before,text,after]=/^(\s*)([\s\S]*?)(\s*)$/.exec(body);if(!text)return body;
+  // A lone asterisk that ends up beside a marker needs its own backslash.
+  return before+mark+text.replace(/^\*(?=\s|$)/,'\\*').replace(/(\s)\*$/,'$1\\*')+mark+after;
+ }
+ function inlines(nodes,loneTilde){
+  const runs=[];for(const node of nodes){
+   const kind=node.nodeType===3?'text':MARKS[tag(node)]||'';
+   if(kind&&runs.at(-1)?.kind===kind)runs.at(-1).nodes.push(node);else runs.push({kind,nodes:[node]});
+  }
+  let out='';for(const {kind,nodes} of runs){
+   const part=kind==='text'?literal(nodes.map(x=>x.nodeValue||'').join(''),loneTilde):kind?emphasize(kind,inlines(nodes.flatMap(children),loneTilde)):inline(nodes[0],loneTilde);
+   if(part[0]==='['&&out.endsWith('!'))out=out.slice(0,-1)+'\\!'; // Text before a link must not turn it into an image.
+   out+=part;
+  }return out;
+ }
+ function inline(node,loneTilde){
+  const name=tag(node);
+  if(['SCRIPT','STYLE','IFRAME','OBJECT','FORM','INPUT'].includes(name))return '';
+  if(name==='BR')return '  \n';
+  if(name==='CODE'){
+   const text=(node.textContent||'').replace(/\n/g,' '),mark='`'.repeat(Math.max(1,...(text.match(/`+/g)||[]).map(x=>x.length+1))),pad=/^`|`$|^ .* $/s.test(text)?' ':'';
+   return text?mark+pad+text+pad+mark:'';
+  }
+  const body=inlines(children(node),loneTilde);
+  if(name==='A'){
+   const href=attr(node,'href'),title=attr(node,'title');
+   return safeURL(href)?'['+body+']('+href.replaceAll('(','%28').replaceAll(')','%29')+(title?' "'+title.replace(/["\\]/g,'\\$&')+'"':'')+')':body;
+  }
+  return body;
+ }
+ // One tilde is text; a second one could close a strikethrough.
+ const prose=nodes=>inlines(nodes,(nodes.map(x=>x.textContent||'').join('').match(/~/g)||[]).length<2).replace(/(?:  \n)+$/,'');
+ // Neighboring text and inline elements form one paragraph, so they are converted together.
+ function group(nodes){
+  const out=[];for(const node of nodes){if(isBlock(node))out.push(node);else if(Array.isArray(out.at(-1)))out.at(-1).push(node);else out.push([node])}
+  return out;
+ }
+ function blocks(nodes){
+  let out='';for(const part of group(nodes)){
+   const next=Array.isArray(part)?guard(prose(part)):block(part);
+   if(!next.trim()&&Array.isArray(part))continue;
+   if(out&&!/\n$/.test(out))out+='\n\n';out+=next;
+  }return out;
+ }
+ function list(node){
+  let n=Number(attr(node,'start'))||1;const ordered=tag(node)==='OL';
+  return children(node).filter(x=>tag(x)==='LI').map(item=>{
+   const parts=children(item),findTask=part=>['UL','OL'].includes(tag(part))?null:tag(part)==='INPUT'&&attr(part,'type')==='checkbox'?part:children(part).map(findTask).find(Boolean);
+   const checkbox=parts.map(findTask).find(Boolean),mark=ordered?(n++)+'. ':'- ',prefix=mark+(checkbox?'['+(checkbox.checked?'x':' ')+'] ':'');
+   let content='';for(const part of group(parts)){
+    const next=(Array.isArray(part)?guard(prose(part)):block(part)).trimEnd();
+    if(next.trim())content+=(content?['UL','OL'].includes(tag(part))?'\n':'\n\n':'')+next;
+   }
+   return prefix+content.trim().split('\n').map((line,i)=>i&&line?' '.repeat(mark.length)+line:line).join('\n');
+  }).join('\n')+'\n';
+ }
+ function block(node){
+  if(node.nodeType===3)return guard(prose([node]));
+  const name=tag(node),body=()=>prose(children(node));
+  if(['SCRIPT','STYLE','IFRAME','OBJECT','FORM','IMG'].includes(name))return '';
+  if(/^H[1-6]$/.test(name))return '#'.repeat(Number(name[1]))+' '+body().replace(/\s*\n\s*/g,' ').replace(/(^|\s)(#+\s*)$/,'$1\\$2')+'\n\n';
+  if(name==='PRE'){
+   const code=node.querySelector?.('code'),text=(code||node).textContent||'',language=/\blanguage-([\w+-]+)/.exec(code?.className||'')?.[1]||'';
+   const fence='`'.repeat(Math.max(3,...(text.match(/`+/g)||[]).map(x=>x.length+1)));
+   return fence+language+'\n'+text.replace(/\n$/,'')+'\n'+fence+'\n\n';
+  }
+  if(name==='UL'||name==='OL')return list(node)+'\n';
+  if(name==='BLOCKQUOTE')return blocks(children(node)).trimEnd().split('\n').map(x=>'> '+x).join('\n')+'\n\n';
+  if(name==='HR')return '---\n\n';
+  if(name==='TABLE'){
+   const rows=Array.from(node.querySelectorAll?.('tr')||[]).map(row=>children(row).filter(x=>['TH','TD'].includes(tag(x))));
+   if(!rows.length)return '';
+   const cell=x=>x?prose(children(x)).trim().replace(/\s*\n\s*/g,' ').replaceAll('|','\\|'):'';
+   const width=Math.max(...rows.map(x=>x.length)),row=cells=>'| '+Array.from({length:width},(_,i)=>cell(cells[i])).join(' | ')+' |';
+   const borders=rows[0].map(c=>{const a=attr(c,'align');return a==='center'?':---:':a==='right'?'---:':a==='left'?':---':'---'});
+   return [row(rows[0]),'| '+Array.from({length:width},(_,i)=>borders[i]||'---').join(' | ')+' |',...rows.slice(1).map(row)].join('\n')+'\n\n';
+  }
+  // Native rich-text commands can temporarily put a list or table inside a paragraph before HTML is reparsed.
+  if(['DIV','P'].includes(name)&&children(node).some(isBlock))return blocks(children(node));
+  return guard(body())+(name==='P'||name==='DIV'?'\n\n':'');
+ }
+ // Snapshots are made after the browser parses our safe markup, so browser normalization is never an edit.
+ function snapshot(root,records){for(const r of records){const el=root.querySelector?.('[data-compose-block="'+r.id+'"]');r.html=el?.innerHTML}}
+ function read(root,records){
+  const byId=new Map(records.map(r=>[r.id,r])),seen=new Set();
+  let result='';for(const part of group(children(root))){
+   if(!Array.isArray(part)){
+    const id=attr(part,'data-compose-block'),r=byId.get(id);
+    if(r&&!seen.has(id)){seen.add(id);if(r.locked||part.innerHTML===r.html){result+=r.raw;continue}}
+   }
+   const next=Array.isArray(part)?guard(prose(part)):block(part);
+   if(next&&result&&!/\n$/.test(result))result+='\n\n';
+   result+=next;
+  }return result;
+ }
+ return {render,split,snapshot,read,block,safeURL};
+})();
+if(typeof module!=='undefined')module.exports=Compose;
+
 // Suggested drafts for findings that have no fixed replacement.
 // Drafts are proposals only. They start the change editor with improved wording, but the writer must preview and approve them.
 // Drafts never apply automatically, never count as one-click replacements, and never invent facts such as missing table values.
@@ -6652,6 +6846,7 @@ $('libGoAI').onclick=()=>goRoute('ai');
 // ---------- Views (hash routes inside the single offline file) ----------
 const routes={
  review:['navWorkspace','viewReview','Document review'],
+ create:['navCreate','viewCreate','Create documentation'],
  export:['navWord','viewExport','Export'],
  ai:['navAI','viewAI','AI assistance'],
  coverage:['navCoverage','viewCoverage','Rule coverage'],
@@ -7153,7 +7348,7 @@ const hasUnexported=()=>!!src.value.trim()&&src.value!==keptText;
 // Text pasted over the whole document still exists where it came from, so it counts as kept until it changes.
 src.onpaste=()=>{pastingAll=src.selectionStart===0&&src.selectionEnd===src.value.length};
 src.oninput=()=>{textEdited();if(pastingAll)keepText();pastingAll=false};
-globalThis.addEventListener?.('beforeunload',e=>{if(!hasUnexported())return;e.preventDefault();e.returnValue=true});
+globalThis.addEventListener?.('beforeunload',e=>{if(!hasUnexported()&&!composeDirty())return;e.preventDefault();e.returnValue=true});
 // ---------- Copy, paste, and clear the review copy ----------
 // Copy exports the current review copy, including approved changes. Paste and Clear replace it, so they use the same confirmation as opening a file.
 function selectSource(){const pane=$('markdownPane'),was=[src.hidden,pane.hidden];src.hidden=pane.hidden=false;src.focus?.();src.select?.();return was}
@@ -7248,8 +7443,9 @@ function workspaceKey(e){
  if(e.key==='Escape'&&$('comparePopover').hidden===false){e.preventDefault?.();closeComparePopover(true);return}
  // Escape in a search box clears the text and its results together. Browsers differ: Chrome clears only the text, and Safari clears nothing.
  if(e.key==='Escape'){if(target.type==='search'&&target.value){e.preventDefault?.();target.value='';target.oninput?.()}if(typing)target.blur?.();return}
- if((e.metaKey||e.ctrlKey)&&!e.altKey&&!e.shiftKey&&e.key.toLowerCase()==='s'){e.preventDefault?.();closePopovers();mainExport();return}
+ if((e.metaKey||e.ctrlKey)&&!e.altKey&&!e.shiftKey&&e.key.toLowerCase()==='s'){e.preventDefault?.();closePopovers();if(currentRoute==='create')composeExport();else mainExport();return}
  if(typing)return;
+ if(currentRoute==='create')return;
  if((e.metaKey||e.ctrlKey)&&!e.altKey&&!e.shiftKey&&e.key.toLowerCase()==='z'){e.preventDefault?.();undoLast();return}
  if(currentRoute==='rules'&&e.key==='/'&&!e.metaKey&&!e.ctrlKey&&!e.altKey&&!openPopover()){e.preventDefault?.();if(libTab!=='rules'){libTab='rules';rulesPanel()}$('libSearch').focus?.();return}
  if(e.metaKey||e.ctrlKey||e.altKey||currentRoute!=='review'||openPopover()||$('shortcutHelp').open||$('bulkDialog').open)return;
@@ -7466,6 +7662,162 @@ function editorKey(e){
  if(!action||docMode!=='edit'||previewFormat()==='TXT')return;
  e.preventDefault?.();formatText(action);
 }
+
+// The creation draft is separate from the review copy and never persisted or sent to a service.
+let composeRecords=[],composeTimer=0,composeComposing=false,composeActive='markdown',composeKept='',composeName='document.md';
+let composeHistory=[''],composeHistoryAt=0;
+const composeDirty=()=>$('composeMarkdown').value!==composeKept;
+function composeStatus(message=''){
+ const text=$('composeMarkdown').value,count=text.trim()?text.trim().split(/\s+/u).length:0;
+ $('composeStatus').textContent=message||(count+' '+(count===1?'word':'words')+' · '+(composeDirty()?'Draft has unexported changes':'Draft ready'));
+ $('composeUndo').disabled=composeHistoryAt===0;$('composeRedo').disabled=composeHistoryAt===composeHistory.length-1;
+ $('composeReview').disabled=!text.trim();
+}
+function composeRemember(){
+ const text=$('composeMarkdown').value;if(text!==composeHistory[composeHistoryAt]){composeHistory.splice(composeHistoryAt+1);composeHistory.push(text);if(composeHistory.length>200)composeHistory.shift();composeHistoryAt=composeHistory.length-1}
+ composeStatus();
+}
+function composeRender(){
+ clearTimeout(composeTimer);composeTimer=0;const view=Compose.render($('composeMarkdown').value);composeRecords=view.records;
+ $('composeRich').innerHTML=view.html;Compose.snapshot($('composeRich'),composeRecords);
+}
+function composeFlush(){if(composeTimer){composeRender();composeTimer=0}}
+function composeFromMarkdown(){
+ if(composeComposing)return;composeRemember();clearTimeout(composeTimer);composeTimer=setTimeout(()=>{composeRender();composeTimer=0},150);
+}
+function composeFromRich(){
+ if(composeComposing)return;
+ $('composeMarkdown').value=Compose.read($('composeRich'),composeRecords);composeRemember();
+}
+// Undo and redo replace the text, which would leave the cursor at the start or end of the draft. These helpers put it
+// where the text changed. Returns the end of the changed part of the new text, or null if both texts are the same.
+function composeChangeEnd(before,after){
+ if(before===after)return null;
+ const most=Math.min(before.length,after.length);let start=0,tail=0;
+ while(start<most&&before[start]===after[start])start++;
+ while(tail<most-start&&before[before.length-1-tail]===after[after.length-1-tail])tail++;
+ let at=after.length-tail,from=before.length-tail;
+ // After a removed line, prefer the end of the line before it to the start of the line after it.
+ if(at===start)while(at&&after[at-1]==='\n'&&before[from-1]==='\n'){at--;from--}
+ return at;
+}
+// The rich text as one string, with a line break between blocks, and where each text node starts in it.
+function composeRichText(){
+ const rich=$('composeRich'),walker=document.createTreeWalker(rich,4),parts=[];let text='',last=null;
+ for(let node;node=walker.nextNode();){
+  if(!node.data||/^\s*\n\s*$/.test(node.data)&&!node.parentElement.closest('pre'))continue;
+  const block=node.parentElement.closest('p,li,h1,h2,h3,h4,h5,h6,td,th,pre,blockquote,div');
+  if(last&&block!==last)text+='\n';last=block;
+  parts.push({node,start:text.length,end:text.length+node.data.length});text+=node.data;
+ }
+ return {text,parts};
+}
+function composeRichOffset(parts,node,offset){
+ const own=parts.find(p=>p.node===node);if(own)return own.start+offset;
+ const point=document.createRange();point.setStart(node,offset);
+ return parts.filter(p=>point.comparePoint(p.node,p.node.data.length)<=0).at(-1)?.end??0;
+}
+function composeRichSelect(parts,start,end){
+ const rich=$('composeRich'),open=parts.filter(p=>!p.node.parentElement.closest('[contenteditable="false"]')),range=document.createRange();
+ const place=at=>{
+  let best=null,distance=Infinity;for(const p of open){const near=Math.max(p.start,Math.min(p.end,at));if(Math.abs(near-at)<distance){best=[p.node,near-p.start];distance=Math.abs(near-at)}}
+  return best||[rich.querySelector('p')||rich,0];
+ };
+ range.setStart(...place(start));range.setEnd(...place(end));
+ const selection=getSelection();selection.removeAllRanges();selection.addRange(range);
+}
+function composeRestore(step){
+ const at=composeHistoryAt+step;if(at<0||at>=composeHistory.length)return;
+ const md=$('composeMarkdown'),rich=$('composeRich'),before=md.value,scroll=[md.scrollTop,rich.scrollTop];
+ const selection=document.activeElement===rich?globalThis.getSelection?.():null,kept=selection?.rangeCount?selection.getRangeAt(0):null;
+ const old=kept&&composeRichText(),start=old&&composeRichOffset(old.parts,kept.startContainer,kept.startOffset),end=old&&composeRichOffset(old.parts,kept.endContainer,kept.endOffset);
+ composeHistoryAt=at;md.value=composeHistory[at];composeRender();composeStatus();
+ const caret=composeChangeEnd(before,md.value);md.setSelectionRange?.(caret,caret);
+ if(old){const now=composeRichText(),changed=composeChangeEnd(old.text,now.text);composeRichSelect(now.parts,changed??start,changed??end)}
+ [md.scrollTop,rich.scrollTop]=scroll;
+}
+function composeTab(name,focus=false){
+ composeFlush();composeActive=name;$('composePanes').dataset.editor=name;
+ for(const [id,key] of [['composeMarkdownTab','markdown'],['composeRichTab','rich']]){$(id).setAttribute?.('aria-selected',String(key===name));$(id).tabIndex=key===name?0:-1}
+ if(focus)$(name==='markdown'?'composeMarkdown':'composeRich').focus?.();
+}
+function composeSet(text,name='document.md'){
+ clearTimeout(composeTimer);composeTimer=0;$('composeMarkdown').value=String(text).replace(/\r\n?/g,'\n');composeName=name.replace(/\.(?:mdx?|markdown|txt)$/i,'')+'.md';
+ composeKept=$('composeMarkdown').value;composeHistory=[composeKept];composeHistoryAt=0;composeRender();composeStatus();
+}
+function composeExport(){
+ composeFlush();downloadWriter($('composeMarkdown').value,'text/markdown;charset=utf-8',composeName);composeKept=$('composeMarkdown').value;composeStatus('Exported '+composeName+'.');
+}
+function composeFormat(action){
+ if(composeComposing)return;
+ const md=$('composeMarkdown'),rich=$('composeRich');
+ if(composeActive==='markdown'){
+  md.focus?.();const edit=MarkdownEdit.apply(action,md.value,md.selectionStart,md.selectionEnd);
+  if(edit.text!==undefined){md.value=md.value.slice(0,edit.start)+edit.text+md.value.slice(edit.end);composeFromMarkdown()}
+  md.setSelectionRange?.(edit.selStart,edit.selEnd);if(edit.message)composeStatus(edit.message);return;
+ }
+ composeFlush();rich.focus?.();
+ const selection=globalThis.getSelection?.();
+ if(!selection?.rangeCount||!rich.contains?.(selection.anchorNode)||!rich.contains?.(selection.focusNode)){composeStatus('Select text or place the cursor in the rich text editor first.');return}
+ const parent=selection.anchorNode.nodeType===1?selection.anchorNode:selection.anchorNode.parentElement;
+ if(parent?.closest?.('[contenteditable="false"]')){composeStatus('Edit this block in Markdown.');return}
+ const commands={bold:'bold',italic:'italic',bullet:'insertUnorderedList',number:'insertOrderedList'};
+ if(commands[action])document.execCommand(commands[action],false);
+ else if(/^heading[0-6]$/.test(action))document.execCommand('formatBlock',false,action==='heading0'?'p':'h'+action.at(-1));
+ else if(action==='quote'||action==='codeblock')document.execCommand('formatBlock',false,action==='quote'?'blockquote':'pre');
+ else if(action==='link'){
+  const href=globalThis.prompt('Link address (https://, http://, or mailto:)', 'https://');if(href===null)return;
+  if(!Compose.safeURL(href)){composeStatus('Enter a web or email address.');return}document.execCommand('createLink',false,href);
+ }else if(action==='code'){
+  const range=selection.getRangeAt(0),code=document.createElement('code');code.append(range.extractContents());if(!code.textContent)code.textContent='code';range.insertNode(code);range.selectNodeContents(code);selection.removeAllRanges();selection.addRange(range);
+ }else if(action==='table')document.execCommand('insertHTML',false,'<table><thead><tr><th>Column 1</th><th>Column 2</th></tr></thead><tbody><tr><td>Value</td><td>Value</td></tr></tbody></table><p><br></p>');
+ composeFromRich();
+}
+$('composeMarkdown').oninput=composeFromMarkdown;
+$('composeRich').oninput=composeFromRich;
+$('composeRich').onpointerdown=composeFlush;
+for(const id of ['composeMarkdown','composeRich']){
+ const el=$(id);el.onfocus=()=>{if(id==='composeRich')composeFlush();composeActive=id==='composeMarkdown'?'markdown':'rich'};
+ el.oncompositionstart=()=>{composeComposing=true;clearTimeout(composeTimer);composeTimer=0};el.oncompositionend=()=>{composeComposing=false;if(id==='composeMarkdown')composeFromMarkdown();else composeFromRich()};
+ el.onkeydown=e=>{
+  if(e.isComposing||composeComposing||e.keyCode===229||!(e.ctrlKey||e.metaKey)||e.altKey)return;
+  const key=String(e.key).toLowerCase();
+  if(key==='z'||key==='y'){e.preventDefault?.();composeRestore(key==='y'||e.shiftKey?1:-1)}
+  else if(!e.shiftKey&&['b','i'].includes(key)){e.preventDefault?.();composeFormat(key==='b'?'bold':'italic')}
+ };
+}
+// Never attach pasted HTML or files to the live DOM. Plain text is inserted through the browser's editing command.
+$('composeRich').onpaste=e=>{
+ e.preventDefault();const text=e.clipboardData?.getData('text/plain')||'';if(!text)return;
+ document.execCommand('insertText',false,text);composeFromRich();
+};
+$('composeRich').ondrop=e=>{e.preventDefault();composeStatus('Paste text here, or use Open Markdown to open a file.')};
+$('composeRich').ondragover=e=>e.preventDefault();
+$('composeRich').onclick=e=>{if(e.target.closest?.('a'))e.preventDefault()};
+$('composeToolbar').onmousedown=e=>{if(e.target.closest?.('button'))e.preventDefault()};
+$('composeToolbar').onclick=e=>{const action=e.target.closest?.('[data-compose]')?.dataset.compose||e.target.dataset?.compose;if(action)composeFormat(action)};
+$('composeHeading').onchange=e=>composeFormat('heading'+e.target.value);
+$('composeUndo').onclick=()=>composeRestore(-1);$('composeRedo').onclick=()=>composeRestore(1);
+$('composeMarkdownTab').onclick=()=>composeTab('markdown',true);$('composeRichTab').onclick=()=>composeTab('rich',true);
+for(const id of ['composeMarkdownTab','composeRichTab'])$(id).onkeydown=e=>{if(!['ArrowLeft','ArrowRight','Home','End'].includes(e.key))return;e.preventDefault();const name=e.key==='Home'?'markdown':e.key==='End'?'rich':composeActive==='markdown'?'rich':'markdown';composeTab(name);$(name==='markdown'?'composeMarkdownTab':'composeRichTab').focus?.()};
+$('composeNew').onclick=()=>{if(composeDirty()&&!confirm('Discard the unexported draft and create a new document? Export or copy it first if you need it.'))return;composeSet('');composeTab('markdown',true)};
+$('composeOpen').onclick=()=>$('composeFile').click();
+$('composeFile').onchange=async e=>{
+ const file=e.target.files?.[0];e.target.value='';if(!file)return;
+ if(!/\.(md|markdown|mdx|txt)$/i.test(file.name)||file.size>33554432){composeStatus('Choose a Markdown or text file smaller than 32 MiB.');return}
+ const before=$('composeMarkdown').value;
+ try{const text=await file.text();if(before!==$('composeMarkdown').value){composeStatus('The draft changed while the file was read. Open the file again.');return}
+  if(composeDirty()&&!confirm('Replace the unexported draft? Export or copy it first if you need it.'))return;composeSet(text,file.name);
+ }catch{composeStatus('The file could not be read. Your draft is unchanged.')}
+};
+$('composeCopy').onclick=async()=>{
+ composeFlush();const text=$('composeMarkdown').value;
+ try{if(!navigator.clipboard?.writeText)throw Error('Clipboard unavailable');await navigator.clipboard.writeText(text);composeKept=text;composeStatus('Markdown copied.')}
+ catch{composeTab('markdown',true);$('composeMarkdown').select?.();composeStatus('Copy was unavailable. The Markdown is selected; press Command+C or Ctrl+C.')}
+};
+$('composeExport').onclick=composeExport;
+$('composeReview').onclick=()=>{composeFlush();const text=$('composeMarkdown').value;if(!text.trim())return;if(replaceText(text,null,composeName)){composeStatus('A copy of the draft is open in Review.');goRoute('review')}};
+composeRender();composeStatus();
 
 // ---------- Remembered settings and the installable web app ----------
 // Settings can be kept in this browser's local storage so that they survive a reload. Only settings are stored:

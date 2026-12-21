@@ -418,6 +418,31 @@ progress::-moz-progress-bar{background:var(--teal)}
 /* Secondary views */
 .view:not(#viewReview){padding:26px 32px 60px;max-width:1280px;margin:0 auto}
 .view:focus{outline:none}
+/* Creation draft: both panes are editors. It has no dependency on the review copy. */
+#viewCreate{max-width:none;height:100%;display:flex;flex-direction:column;padding:22px 24px 12px;gap:10px;min-height:0}
+#viewCreate .view-head{margin:0}#viewCreate .view-head h1{font-size:24px}
+.compose-actions,.compose-toolbar{display:flex;align-items:center;flex-wrap:wrap;gap:6px}
+.compose-toolbar{padding:8px;background:var(--raised);border:1px solid var(--line);border-radius:8px}
+.compose-toolbar button,.compose-toolbar select{font-size:12px;min-height:32px;padding:4px 9px}
+.compose-toolbar label{font-size:12px;margin:0 2px}
+.compose-panes{flex:1;min-height:180px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}
+.compose-pane{min-width:0;min-height:0;display:flex;flex-direction:column;background:var(--card);border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.compose-pane-label{display:block;padding:8px 14px;border-bottom:1px solid var(--line);font-size:12px;font-weight:600;color:var(--muted);background:var(--raised)}
+#composeMarkdown{flex:1;resize:none;min-height:0;width:100%;border:0;border-radius:0;padding:18px;font:13px/1.7 var(--mono);background:var(--card);color:var(--ink)}
+#composeRich{flex:1;min-height:0;padding:18px;overflow:auto;overflow-wrap:anywhere;outline-offset:-3px}
+#composeRich:empty:before{content:"Start writing here, or enter Markdown in the other editor.";color:var(--muted)}
+#composeRich p{min-height:1.5em}#composeRich pre,#composeRich table{max-width:100%;overflow:auto}
+.compose-locked{border:1px dashed var(--line);border-radius:6px;background:var(--raised);padding:8px;margin:8px 0}
+.compose-lock-label{font-size:11px;color:var(--muted)}.compose-locked pre{margin:4px 0;white-space:pre-wrap}
+.compose-tabs{display:none}#viewCreate .field-help{margin:0}#composeStatus{margin:0;color:var(--muted);font-size:12px;min-height:18px}
+@media(max-width:900px){
+ #viewCreate{padding:14px 12px 10px}.compose-tabs{display:flex;gap:6px}
+ .compose-tabs [aria-selected=true]{background:var(--teal-soft);color:var(--teal);border-color:var(--teal)}
+ .compose-panes{grid-template-columns:minmax(0,1fr)}
+ .compose-panes[data-editor=markdown] #composeRichPane,.compose-panes[data-editor=rich] #composeMarkdownPane{display:none}
+ #viewCreate .view-head h1{font-size:20px}#viewCreate .view-head p:not(.eyebrow){display:none}
+}
+@media(max-height:600px){#viewCreate{height:auto;min-height:100%}.compose-panes{flex:none;height:55vh;min-height:200px}}
 .view-head{margin-bottom:16px}
 .view-head h1{font-size:26px;letter-spacing:-.01em;margin:2px 0 6px}
 .view-head p{color:var(--muted);max-width:760px}

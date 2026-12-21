@@ -5,6 +5,7 @@
 // ---------- Views (hash routes inside the single offline file) ----------
 const routes={
  review:['navWorkspace','viewReview','Document review'],
+ create:['navCreate','viewCreate','Create documentation'],
  export:['navWord','viewExport','Export'],
  ai:['navAI','viewAI','AI assistance'],
  coverage:['navCoverage','viewCoverage','Rule coverage'],
@@ -506,7 +507,7 @@ const hasUnexported=()=>!!src.value.trim()&&src.value!==keptText;
 // Text pasted over the whole document still exists where it came from, so it counts as kept until it changes.
 src.onpaste=()=>{pastingAll=src.selectionStart===0&&src.selectionEnd===src.value.length};
 src.oninput=()=>{textEdited();if(pastingAll)keepText();pastingAll=false};
-globalThis.addEventListener?.('beforeunload',e=>{if(!hasUnexported())return;e.preventDefault();e.returnValue=true});
+globalThis.addEventListener?.('beforeunload',e=>{if(!hasUnexported()&&!composeDirty())return;e.preventDefault();e.returnValue=true});
 // ---------- Copy, paste, and clear the review copy ----------
 // Copy exports the current review copy, including approved changes. Paste and Clear replace it, so they use the same confirmation as opening a file.
 function selectSource(){const pane=$('markdownPane'),was=[src.hidden,pane.hidden];src.hidden=pane.hidden=false;src.focus?.();src.select?.();return was}
@@ -601,8 +602,9 @@ function workspaceKey(e){
  if(e.key==='Escape'&&$('comparePopover').hidden===false){e.preventDefault?.();closeComparePopover(true);return}
  // Escape in a search box clears the text and its results together. Browsers differ: Chrome clears only the text, and Safari clears nothing.
  if(e.key==='Escape'){if(target.type==='search'&&target.value){e.preventDefault?.();target.value='';target.oninput?.()}if(typing)target.blur?.();return}
- if((e.metaKey||e.ctrlKey)&&!e.altKey&&!e.shiftKey&&e.key.toLowerCase()==='s'){e.preventDefault?.();closePopovers();mainExport();return}
+ if((e.metaKey||e.ctrlKey)&&!e.altKey&&!e.shiftKey&&e.key.toLowerCase()==='s'){e.preventDefault?.();closePopovers();if(currentRoute==='create')composeExport();else mainExport();return}
  if(typing)return;
+ if(currentRoute==='create')return;
  if((e.metaKey||e.ctrlKey)&&!e.altKey&&!e.shiftKey&&e.key.toLowerCase()==='z'){e.preventDefault?.();undoLast();return}
  if(currentRoute==='rules'&&e.key==='/'&&!e.metaKey&&!e.ctrlKey&&!e.altKey&&!openPopover()){e.preventDefault?.();if(libTab!=='rules'){libTab='rules';rulesPanel()}$('libSearch').focus?.();return}
  if(e.metaKey||e.ctrlKey||e.altKey||currentRoute!=='review'||openPopover()||$('shortcutHelp').open||$('bulkDialog').open)return;

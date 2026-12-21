@@ -691,10 +691,25 @@ Editorial judgment, from screenshots: the panes, labels, toolbar, tabs, and head
 - Not tested: Firefox, because the installed test build didn't start; desktop Safari; Windows; touch devices; a real input method; screen readers; and Microsoft Word.
 - python3 verify.py passed on Node.js 20.20.2.
 
+## Create documentation with two-way editing
+
+- Change: the **Create** navigation tab opens a session draft with Markdown and rich text editors. Markdown changes refresh rich text after 150 ms. Rich text edits immediately update Markdown without rebuilding the active rich text DOM. Unchanged blocks keep their original source; unsupported blocks remain source-only. The draft has formatting controls, shared undo and redo, Markdown import, copy, export, and an explicit copy-to-Review action.
+- Automated conversion checks: compose-test.cjs has 31 positive, negative, and exception scenarios. They cover source preservation, unsupported content, rich text conversion, safe links, tables, nested tasks, temporary browser list markup, code, Unicode, new block boundaries, minimal escaping, and spaces beside emphasis. One scenario converts 20,000 sets of random text in seven structures (140,000 conversions at most) and checks that the rendered text is unchanged.
+- Simulated UI checks: compose-ui-test.cjs has 23 scenarios for navigation, draft isolation, formatting, undo and redo, the cursor position after them, pending-render cancellation, composition boundaries, replacement cancellation, failed copy, unexported changes, imports, stale asynchronous reads, export, and Review handoff. These do not establish actual layout or native editing behavior.
+- Actual browser observations, automated: Chrome 159.0.8154.110 on macOS 27.2.1, opened from the standalone docstylelens.html through a file URL in a temporary browser profile. Ten creation scenarios exercised actual typing and selection, both synchronization directions, rich text formatting controls, table editing, paragraph insertion, undo and redo, view navigation, Markdown download, and Review handoff. Source-only front matter, definitions, scripts, remote images, and MDX stayed inert. Pasting was exercised with a constructed clipboard event containing both plain text and HTML; only the plain text was inserted. No external network requests or script errors were observed in these scenarios.
+- Corrections before release: editing a paragraph in rich text changed `multi-cloud` to `multi\-cloud` in the Markdown, which hid findings from the review; bold text that ended with a space didn't render as bold; and Undo moved the cursor to the start of the draft. In the browser, a rich text edit now keeps the same two findings, bold with a trailing space exports as `**bold** word`, and typing after Undo or Redo continues at the change.
+- Actual browser observations, separate automated probe: Playwright Chromium 161 and WebKit 27.2, opened from docstylelens.html through a file URL, gave the same results for these three corrections, with no script errors. WebKit is the Safari engine, not desktop Safari.
+- Known limit, observed in the probe: in a draft of about 4,800 lines, 10 keystrokes in rich text took about 9.5 seconds in Chromium and 0.1 seconds in WebKit.
+- Visible results: at 1440 × 900, both editors were visible. At 390 × 844, Markdown and Rich text tabs switched between editors, keyboard arrows moved between the tabs, and the page did not scroll horizontally. At 640 × 360, the editor area retained at least 180 pixels of height. This smaller viewport approximates zoom; the browser zoom command was not used.
+- Editorial judgment from inspected screenshots: the toolbar, pane labels, editable content, status, and navigation are legible and aligned in the light and dark themes. The narrow layout provides space for one editor at a time.
+- Limits: an edited rich text block can normalize Markdown markers and spacing. The draft does not support arbitrary rich document styles. Images, HTML, MDX, reference-style links, and other unsupported constructs are edited in Markdown. Review corrections do not flow back into the separate creation draft. Draft text is not persisted after the page closes.
+- Not tested for this feature: desktop Safari, Firefox, Windows, touch devices, screen reader speech, an operating-system clipboard paste, a real input method, or browser-command zoom. Composition boundaries were checked in simulation.
+- Final verification: python3 verify.py passed on Node.js 20.20.2, including the full Chrome suite and byte-for-byte comparisons of the inventory, standalone HTML, portable ZIP, and online site.
+
 ## Current release
 
-- docstylelens.html: 1,285,438 bytes; SHA-256 `9d2ea262a8401c34710be89412f69b717f6f74c95d0a3dc0ecf0f600be1e3c09`.
-- docstylelens.zip: 228,810 bytes; SHA-256 `4bd0121ee7f82ff120684695d7e02370178f7cd9a202b2dee9660447d8e17569`. It contains the HTML and both parser licenses.
-- site/index.html: 1,285,619 bytes; SHA-256 `30392e17a50d11ab26bed16b33e4acc45fba34ed5669c8322ea474a9886a998f`. The site folder also contains the manifest, four icons, sw.js, and both parser licenses.
+- docstylelens.html: 1,312,771 bytes; SHA-256 `b55e779813415466533f0b30c84f650729736551e889dfe7ccc9057411be5e90`.
+- docstylelens.zip: 236,612 bytes; SHA-256 `66deeba87b31082dd92c6d3b190e32c4e87171dba3a046d3bdb40141dcfa44f0`. It contains the HTML and both parser licenses.
+- site/index.html: 1,312,952 bytes; SHA-256 `771f5de9ca510600bc65ac3575315d084cd09619ff0e86be041d119adf4ed9c5`. The site folder also contains the manifest, four icons, sw.js, and both parser licenses.
 
 The release contains the full 753-record catalog and all 245 rule IDs.

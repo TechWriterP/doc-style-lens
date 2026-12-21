@@ -1,5 +1,7 @@
 # Rule architecture
 
+The Create view is independent of review state. compose.js renders Markdown through the existing safe preview and serializes supported rich text blocks back to Markdown. It retains raw source for unchanged blocks and marks unsupported constructs as source-only. compose-ui.js keeps the session draft, two-way synchronization, composition boundaries, shared draft history, copy and export, and the explicit handoff through replaceText(). It does not call the review engine while typing or persist document text. compile.py embeds both modules in the standalone and site builds.
+
 All paths below are relative to app. The compiled inventory has 245 identifiers.
 
 | Layer | Inputs in baseline | Compiled IDs | Purpose |
