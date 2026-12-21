@@ -29,6 +29,16 @@ const toggle=(id,checked)=>e.conventionList.onchange({target:{dataset:{org:id},c
  assert.match(e.libDetail.innerHTML,/When it doesn’t apply/);assert.match(e.libDetail.innerHTML,/SRC-0957 · page 1112/);assert.match(e.libDetail.innerHTML,/rel="noopener noreferrer"[^>]*>Guidance ↗/);
  assert.match(e.libDetail.innerHTML,/Only one style guide has rules/);
 
+ // Coverage limits: a rule's own limit with problems that aren't flagged, or a general statement, apart from the guidance.
+ assert.match(html,/Select a rule to see what its check can miss\./);
+ {const section=()=>e.libDetail.innerHTML.match(/<section><h3>What this check can miss<\/h3>.*?<\/section>/s)[0];
+  assert.match(section(),/Flags a capitalized small word/);assert.match(section(),/Not flagged, for example:.*<code>## Release Notes<\/code>/);
+  click({librule:'MSWSG-WORD-0004'});assert.match(section(),/where a request starts/);
+  click({librule:'MSWSG-WORD-0142'});assert.match(section(),/It can miss plurals/);assert(!section().includes('Not flagged'));
+  // Exception: limit text is escaped like all other text.
+  RULE_LIMITS['MSWSG-WORD-0142']=['<img src=x>','<b>x</b>'];try{click({librule:'MSWSG-WORD-0142'});assert(!section().includes('<img')&&!section().includes('<b>x'));assert.match(section(),/&lt;img/)}finally{delete RULE_LIMITS['MSWSG-WORD-0142']}
+  assert(!JSON.stringify(db.rules).includes('It can miss'));click({librule:'MSWSG-RULE-0005'})}
+
  // Fix types come from the app's own Accept and draft logic.
  const fixes=libFixesNow();assert.equal(fixes.size,245);
  assert.equal(fixes.get('MSWSG-WORD-0142'),'oneclick');assert.equal(fixes.get('MSWSG-RULE-0029'),'oneclick');assert.equal(fixes.get('ORG-005'),'draft');assert.equal(fixes.get('MSWSG-RULE-0043'),'draft');assert.equal(fixes.get('MSWSG-RULE-0001'),'judgment');
@@ -106,7 +116,7 @@ const toggle=(id,checked)=>e.conventionList.onchange({target:{dataset:{org:id},c
  assert.equal(csv.length,246);assert(csv[0].startsWith('"guide","id","title","topic","severity","fix"'));assert(csv.some(r=>r.startsWith('"Microsoft Writing Style Guide","MSWSG-WORD-0142","website","Word list","Minor","One-click fix"')));
  e.libJson.onclick();file=downloads.findLast(d=>d.name==='docstylelens-rules.json');const catalog=JSON.parse(await file.blob.text());
  assert.equal(catalog.rules.length,245);assert.deepEqual(catalog.styleGuides.map(g=>[g.id,g.rules]),[['msft',235],['team',10],['google',0],['apple',0]]);
- assert.equal(catalog.rules.find(r=>r.id==='MSWSG-RULE-0005').evidence,'SRC-0957 · page 1112');
+ assert.equal(catalog.rules.find(r=>r.id==='MSWSG-RULE-0005').evidence,'SRC-0957 · page 1112');assert(catalog.rules.every(r=>r.checkLimits));assert(csv[0].endsWith('"evidence","checkLimits"'));
 
  // Multi-guide structure: a rule from a later guide joins by its ID prefix, stays separate, and compares with Microsoft.
  db.rules['GDSG-TEST-0001']={id:'GDSG-TEST-0001',title:'Heading capitalization',guidance:'Test rule for a second guide.',severity:'Minor',tests:{flag:'',accept:''},related:[{id:'MSWSG-RULE-0005',relation:'differs'}]};

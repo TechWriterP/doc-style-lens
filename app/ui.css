@@ -794,6 +794,7 @@ dialog .tools{justify-content:flex-end;margin-bottom:0}
 .lib-ex div{display:grid;grid-template-columns:20px 1fr;gap:6px;border-radius:9px;padding:7px 10px}
 .lib-ex code{font:12.5px/1.5 ui-monospace,SFMono-Regular,Menlo,monospace;white-space:pre-wrap;overflow-wrap:anywhere}
 .lib-ex .is-bad{background:var(--del-bg)}.lib-ex .is-bad span{color:var(--del);font-weight:800}
+.lib-ex .is-miss{background:var(--raised)}.lib-ex .is-miss span{color:var(--muted)}.lib-dbody .lib-miss-label{margin:8px 0 6px;font-size:13px;color:var(--muted)}
 .lib-ex .is-good{background:var(--ins-bg)}.lib-ex .is-good span{color:var(--ins);font-weight:800}
 .lib-facts{display:grid;grid-template-columns:auto 1fr;gap:5px 14px;margin:0;font-size:13px}
 .lib-facts dt{color:var(--muted)}.lib-facts dd{margin:0}

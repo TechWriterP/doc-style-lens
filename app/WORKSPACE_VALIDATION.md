@@ -584,10 +584,20 @@ Requested in the independent quality assessment of December 20, 2026 (recommenda
 - Actual browser observations (automated): Playwright Chromium 161.0.8219.4 and WebKit 27.2 on macOS, file URL. For fixture.docx, the summary says "imported 13 paragraphs (1 heading, 4 in tables), 1 table, and 0 images", 1 insertion included, 1 deletion left out, and header and footer text left out. A copy of booking.docx with 2 comments and a header reports both as left out. No sideways scrolling at 390 pixels, no violations in an axe-core WCAG 2.1 A and AA scan, and no script errors.
 - python3 verify.py passed on Node.js 24.18.0.
 
+## Coverage limits in the Rules view
+
+Requested in the independent quality assessment of December 20, 2026 (recommendation UX-04).
+
+- Change: rule-limits.js holds the limit of each check, and rules-ui.js shows it after the exception. All 72 formatting and grammar rules, all 10 team conventions, and 32 word list rules have their own text. The other word list rules share a general statement. No check, finding, severity, or evidence changed.
+- Limits: the text was written from the patterns in the code. The test confirms the examples and some of the stated conditions, not every sentence.
+- Automated: rule-limits-test.cjs reviews every problem listed as not flagged. rules-ui-test.cjs covers the section, the general statement, escaping, and the catalog column.
+- Actual browser observations (automated): Playwright Chromium 161.0.8219.4 and WebKit 27.2 on macOS, file URL. The section showed the expected text for five rules, including multiline examples. No violations in an axe-core WCAG 2.1 A and AA scan at 1,280 and 390 pixels wide, no sideways scrolling at 390 pixels, and no script errors.
+- python3 verify.py passed on Node.js 24.18.0.
+
 ## Current release
 
-- docstylelens.html: 1,221,009 bytes; SHA-256 `5a0be4eb55a8f80ecbae8dc6e6f4ec3f0bf43190851755d5ff6ed7a922f1aaab`.
-- docstylelens.zip: 208,369 bytes; SHA-256 `23d6838d8466807f54dd68461ba8077398e5b6e22318b8e04d70d7dac0d2a0c7`. It contains the HTML and both parser licenses.
-- site/index.html: 1,221,190 bytes; SHA-256 `9789d22724b8697fba56efd247e4443fee3c77f5d6cd27aa2eab5f6d7bfd76bb`. The site folder also contains the manifest, four icons, sw.js, and both parser licenses.
+- docstylelens.html: 1,240,725 bytes; SHA-256 `cb0ede26e7beb8060b3241493d0872747a22abde1e92335a2f3ab3bda0afd91d`.
+- docstylelens.zip: 215,372 bytes; SHA-256 `4cb29dbcb07d3c9463200ed665ef0bb3a75b95f5773402c8ef38f0f1cb128d4e`. It contains the HTML and both parser licenses.
+- site/index.html: 1,240,906 bytes; SHA-256 `32a9bd8f569d87a20b5d363e8fb36ca3efddffc02845bdb8826244d3f2f830fb`. The site folder also contains the manifest, four icons, sw.js, and both parser licenses.
 
 The release contains the full 753-record catalog and all 245 rule IDs.

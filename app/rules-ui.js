@@ -144,7 +144,7 @@ function libEvidence(r){
 function libDetail(rules,found){
  const r=rules.find(x=>x.id===libSelected),box=$('libDetail');
  if(!r){box.innerHTML='<p class=lib-empty>Select a rule to see what it checks.</p>';return}
- const g=guideById(r.guide),n=found?.get(r.id)||0,fix=libFixes?.get(r.id),rel=libRelations(r,rules),topic=(LIB_TOPICS.find(t=>t[0]===r.topic)||['',''])[1],note=libProfileNote(r),pages=libEvidence(r);
+ const g=guideById(r.guide),n=found?.get(r.id)||0,fix=libFixes?.get(r.id),rel=libRelations(r,rules),topic=(LIB_TOPICS.find(t=>t[0]===r.topic)||['',''])[1],note=libProfileNote(r),pages=libEvidence(r),limit=ruleLimit(r.id);
  const sentence=s=>s.charAt(0).toUpperCase()+s.slice(1);
  box.innerHTML='<div class=lib-dhead><p class=eyebrow>'+esc(topic)+'</p><h2><span class="dot '+sevClass(r.severity)+'" role=img aria-label="'+r.severity+'"></span>'+esc(r.title)+'</h2><p class=lib-ids><code>'+esc(r.id)+'</code>'+libTag(r.guide)+'<span>'+r.severity+'</span></p></div>'+
   '<div class=lib-dbody>'+
@@ -152,6 +152,7 @@ function libDetail(rules,found){
   '<section><h3>What it asks</h3><p class=lib-guidance>'+esc(r.guidance)+'</p></section>'+
   (r.flag||r.accept?'<section><h3>Example</h3><div class=lib-ex>'+(r.flag?'<div class=is-bad><span aria-label="Flagged">✗</span><code>'+esc(r.flag)+'</code></div>':'')+(r.accept?'<div class=is-good><span aria-label="Correct">✓</span><code>'+esc(r.accept)+'</code></div>':'')+'</div></section>':'')+
   (r.exception?'<section><h3>When it doesn’t apply</h3><p>'+esc(r.exception)+'</p></section>':'')+
+  '<section><h3>What this check can miss</h3><p>'+esc(limit.text)+'</p>'+(limit.misses.length?'<p class=lib-miss-label>Not flagged, for example:</p><div class=lib-ex>'+limit.misses.map(x=>'<div class=is-miss><span aria-hidden=true>–</span><code>'+esc(x)+'</code></div>').join('')+'</div>':'')+'</section>'+
   (r.guide!=='team'?'<section><h3>In other guides</h3>'+(rel.length?'<div class=lib-rel>'+rel.map(([id,how])=>{const o=rules.find(x=>x.id===id);return '<button data-librule="'+esc(id)+'">'+libTag(o.guide)+'<span>'+esc(o.title)+'<small>'+esc(o.guidance)+'</small></span><span class="lib-'+(how==='differs'?'differ">Differs':'agree">Agrees')+'</span></button>'}).join('')+'</div>':'<p class=muted>'+(libGuidesWithRules(rules).filter(x=>x.id!=='team').length>1?'No matching rule in the other guides.':'Only one style guide has rules. Matching rules from other guides will appear here when guides are added.')+'</p>')+'</section>':'')+
   '<section><h3>Details</h3><dl class=lib-facts><dt>Style guide</dt><dd>'+esc(g.name)+'</dd><dt>Severity</dt><dd>'+r.severity+'</dd>'+(r.scope?'<dt>Applies to</dt><dd>'+esc(sentence(r.scope))+'</dd>':'')+
   '<dt>Fix</dt><dd>'+(fix?'<b class="lib-fix is-'+fix+'">'+LIB_FIX[fix][0]+'</b><br><span class=muted>'+LIB_FIX[fix][1]+'</span>':'<span class=muted>Working it out…</span>')+'</dd>'+
@@ -221,7 +222,7 @@ function openRule(id){
 }
 function libCatalog(){
  const rules=libraryRules(),fixes=libFixes||libFixesNow();
- return rules.map(r=>({guide:guideById(r.guide).name,id:r.id,title:r.title,topic:(LIB_TOPICS.find(t=>t[0]===r.topic)||['',''])[1],severity:r.severity,fix:LIB_FIX[fixes.get(r.id)]?.[0]||'',guidance:r.guidance,exception:r.exception,flaggedExample:r.flag,correctExample:r.accept,appliesTo:r.scope,reference:r.reference,evidence:libEvidence(r).replace(/&amp;/g,'&')}));
+ return rules.map(r=>({guide:guideById(r.guide).name,id:r.id,title:r.title,topic:(LIB_TOPICS.find(t=>t[0]===r.topic)||['',''])[1],severity:r.severity,fix:LIB_FIX[fixes.get(r.id)]?.[0]||'',guidance:r.guidance,exception:r.exception,flaggedExample:r.flag,correctExample:r.accept,appliesTo:r.scope,reference:r.reference,evidence:libEvidence(r).replace(/&amp;/g,'&'),checkLimits:ruleLimit(r.id).text}));
 }
 function libDownload(kind){
  const rows=libCatalog();

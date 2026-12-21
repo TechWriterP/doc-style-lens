@@ -1,5 +1,9 @@
 # Development history
 
+## Coverage limits in the Rules view
+
+Every rule in the rule library now has a **What this check can miss** section. It says which wording, names, or structures the check looks for, and most entries list problems that the check doesn't flag. For example, the heading capitalization check doesn't flag "Release Notes". Many word list rules share a general statement. A note at the top of the Rules view says that checks match patterns, not meaning, and what most checks skip. The rule catalog download has a new last column, checkLimits. The checks, their findings, and the Microsoft guidance are unchanged.
+
 ## Word import summary
 
 After a Word file opens, a summary above the document says what was imported: paragraphs, headings, paragraphs in tables, tables, and images. It counts tracked insertions, deletions, and moves, and says which text is in the review copy. A **Left out** line names content that isn't in the review copy, such as comments, header and footer text, footnotes, text boxes, nested tables, equations, and hidden text. Hidden text was left out before without a note; it now has an import note too. word-summary-test.cjs adds 16 scenarios and runs with python3 verify.py.

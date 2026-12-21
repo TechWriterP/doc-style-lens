@@ -44,7 +44,7 @@ def render(inventory,site=False):
         'DRAFTS_CODE':P('drafts.js').read_text(),
         'COMPARE_CODE':P('compare.js').read_text(),
         'COMPARE_UI_CODE':P('compare-ui.js').read_text(),
-        'RULES_UI_CODE':P('rules-ui.js').read_text(),
+        'RULES_UI_CODE':P('rule-limits.js').read_text()+'\n'+P('rules-ui.js').read_text(),
         'WORD_EXPORT_CODE':P('zip.js').read_text()+'\n'+P('word-export.js').read_text(),
         'WORD_UI_CODE':P('word-ui.js').read_text(),
         'WRITER_UI_CODE':P('writer-ui.js').read_text(),
