@@ -1,5 +1,9 @@
 # Development history
 
+## Fix: Coverage questions are a list for screen readers
+
+In Coverage, the table layout questions under **Check these yourself** were list items outside a list, so screen readers might not announce how many there are. The questions are now a named list, and so are the other checks on that card. The page looks and works the same.
+
 ## Fix: more room for the page at 200% zoom
 
 At 200% zoom, the top bar, the navigation, and the team profile bar in Settings took up to half of the window. In windows up to 600 pixels high, these bars are now smaller, and the team profile bar scrolls with the page. At 720 by 450 pixels, the page in Settings now gets 84% of the height, up from 61%. In Review, the visible document is 40 to 100 pixels taller. The bars also fit at 400% zoom. No control or text was removed, and taller windows look the same as before.

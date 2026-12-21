@@ -45,6 +45,8 @@ word-summary-test.cjs covers the Word import summary with 16 scenarios built fro
 
 browser-test.cjs also checks short windows (640 by 360, 720 by 450, 960 by 540, and 320 by 256 pixels, which stand for 200% and 400% zoom). Every view must keep a minimum share of the height and must not scroll sideways. In a tall window, the team profile bar in Settings must stay in view.
 
+browser-test.cjs also checks that every list item in every view is inside a list, that the two lists under **Check these yourself** in Coverage keep their list role, that focus stays on an answer after the review reruns, and that no empty list shows without a table.
+
 rule-limits-test.cjs covers the **What this check can miss** text in rule-limits.js. Every rule must have a limit, and every problem listed as not flagged is reviewed to confirm that the check doesn't flag it. When you change a check and this test fails, update the limit text.
 
 contrast-test.cjs reads the color tokens in ui.css and checks 52 text and background pairs in the light and dark themes against the WCAG 2.1 AA ratio of 4.5:1. It also confirms that the automatic and chosen dark themes use the same colors, and that the previous failing colors are still detected.

@@ -215,6 +215,20 @@ async function scenario(b,name,fn){
    }
    await b.click('#navWorkspace');await b.size(1440,900);
   });
+  await scenario(b,'Lists: every list item is in a list, and Coverage answers keep keyboard focus',async()=>{
+   // The document has a table, so Coverage shows its table layout questions.
+   await b.q("$('source').value='## Regions\\n\\nUse these regions.\\n\\n| Region | Code |\\n| --- | --- |\\n| East | 1 |\\n\\n1. Open the job.\\n2. Run it.';$('source').oninput();$('run').click();return 1");
+   for(const nav of ['navWorkspace','navWord','navAI','navRules','navSettings','navCoverage']){
+    await b.click('#'+nav);await sleep(100);
+    assert.deepEqual(await b.q("return [...document.querySelectorAll('li')].filter(e=>!e.parentElement.matches('ul,ol,menu')).map(e=>e.parentElement.id||e.parentElement.className)"),[],nav+' has list items outside a list');
+   }
+   assert.deepEqual(await b.q("return ['layoutInputs','selfChecks'].map(id=>{const e=document.getElementById(id);return [e.tagName,e.getAttribute('role'),e.children.length>0,[...e.children].every(x=>x.tagName==='LI')]})"),[['UL','list',true,true],['UL','list',true,true]]);
+   await b.q("const x=document.querySelector('#layoutInputs input[value=Yes]');x.focus();x.click();return 1");
+   assert.deepEqual(await b.q("return [document.activeElement.value,document.activeElement.checked,!!document.activeElement.closest('#layoutInputs')]"),['Yes',true,true]);
+   // Exception: a document without a table shows no empty list.
+   await b.click('#navWorkspace');await b.q("$('source').value='Open the job.';$('source').oninput();$('run').click();return 1");await b.click('#navCoverage');
+   assert.equal(await b.eval("getComputedStyle(document.getElementById('layoutInputs')).display"),'none');await b.click('#navWorkspace');
+  });
   await scenario(b,'Short windows (200% and 400% zoom): the page keeps most of the height, and nothing scrolls sideways',async()=>{
    // 640 by 360 is a 1280 by 720 window at 200% zoom. 320 by 256 is 1280 by 1024 at 400%.
    for(const [w,h,least] of [[640,360,.78],[720,450,.82],[960,540,.9],[320,256,.65]]){

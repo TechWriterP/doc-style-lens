@@ -616,10 +616,21 @@ Found by the independent quality assessment of December 20, 2026 (recommendation
 - Not tested: the browser's own zoom command and a phone.
 - python3 verify.py passed on Node.js 24.18.0.
 
+## Fix: Coverage questions are a list for screen readers
+
+Found by an axe-core scan during the 200% zoom work (listitem, WCAG 1.3.1).
+
+- Cause: #layoutInputs in ui.html was a div, but dashboard.js fills it with list items.
+- Fix: it is now a list named "Table layout questions". The list below it is named "Other checks to make yourself". Both have an explicit list role, because Safari can drop the list meaning when the bullets are hidden.
+- Automated: a new scenario in browser-test.cjs. It fails with the previous build.
+- Actual browser observations (automated): Playwright Chromium 161.0.8219.4 and WebKit 27.2 on macOS, file URL, sample document. Axe-core WCAG 2.1 A and AA scans found no violations in any of the six main views in light and dark themes; the previous build had this one violation. The accessibility tree shows both lists with their names and items. The card height is unchanged, and there were no script errors.
+- Not tested: speech output from a screen reader.
+- python3 verify.py passed on Node.js 24.18.0.
+
 ## Current release
 
-- docstylelens.html: 1,242,274 bytes; SHA-256 `ae872fbea3fc852c0d04757e378ce04c1b0c248918c3bec4cf7e88c73a39bb96`.
-- docstylelens.zip: 215,721 bytes; SHA-256 `e7169966b8ce5d810d6922a2df96a93426d607fc111688024931ed27361e822b`. It contains the HTML and both parser licenses.
-- site/index.html: 1,242,455 bytes; SHA-256 `a1d678f5b5e271752604510f7e1d7b528a097a601b068c8e90b9fde12cc7d637`. The site folder also contains the manifest, four icons, sw.js, and both parser licenses.
+- docstylelens.html: 1,242,371 bytes; SHA-256 `a7668912f77f4b77d6567502da355bd4c7cf9896e43329d55121f9a9dd7bc7c0`.
+- docstylelens.zip: 215,752 bytes; SHA-256 `57c5b02bc1f510145e0060756d0791a5e81facdebf5e613440dffc37435d5ee6`. It contains the HTML and both parser licenses.
+- site/index.html: 1,242,552 bytes; SHA-256 `9778b843e2b2aa3499ee568835ccd710276159a77a1264a289e62fd8cad80b46`. The site folder also contains the manifest, four icons, sw.js, and both parser licenses.
 
 The release contains the full 753-record catalog and all 245 rule IDs.
