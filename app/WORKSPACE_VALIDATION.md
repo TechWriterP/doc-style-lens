@@ -723,10 +723,18 @@ Editorial judgment, from screenshots: the panes, labels, toolbar, tabs, and head
 - Correction found by these tests: all three browsers left nonbreaking spaces in the Markdown after some typing, for example after Undo or beside a link, which could hide a phrase from the review. Between words, compose.js now writes ordinary spaces, unless the block's source already has nonbreaking spaces. This also applies to a nonbreaking space that the writer types in rich text.
 - Limits: editing a block can change an address in angle brackets to a bare address. The **Link** control accepts only web and email addresses. Not tested: desktop Safari, Firefox, Windows, and a real input method.
 
+## MDX file names and blank drafts in Create
+
+- Change: Export Markdown keeps the .md, .markdown, or .mdx extension of an opened file. Blank lines at the start of a draft belong to the first block, and a draft with only blank lines shows an empty paragraph.
+- Simulated checks: compose-ui-test.cjs, now 25 scenarios, covers the exported names, including uppercase extensions, text files, and new drafts. compose-test.cjs, now 36 scenarios, covers empty and blank drafts, leading blank lines before text, headings, and source-only blocks, and exact source preservation.
+- Actual browser observations, automated: the standalone HTML opened through a file URL on macOS. In Chrome 159.0.8154.110, browser-test.cjs, now with 13 Create scenarios, typed in a blank draft and opened and downloaded an MDX file with the same name and content. A probe in Playwright WebKit 27.2 and Chromium 161.0.8219.4 typed in blank drafts and downloaded page.mdx, with no script errors.
+- Test correction: browser-test.cjs sometimes kept running after every check had passed, because Chrome's error output stayed open. It now exits when the checks finish. The checks and the exit code are unchanged.
+- Not tested: desktop Safari, Firefox, and Windows.
+
 ## Current release
 
-- docstylelens.html: 1,318,958 bytes; SHA-256 `620afa6460b959aa421b07ae8d71cd27666a5fb4b1d5af394af05a32481aeb90`.
-- docstylelens.zip: 238,831 bytes; SHA-256 `ebc7e0a014a436db78a6cf6da356d04aa19a59f047151bd67afaab1e6bddd7b4`. It contains the HTML and both parser licenses.
-- site/index.html: 1,319,139 bytes; SHA-256 `e08fa5570757cf343e28638ca1d5f6840619f643961637073287c96a100e0253`. The site folder also contains the manifest, four icons, sw.js, and both parser licenses.
+- docstylelens.html: 1,319,176 bytes; SHA-256 `1cf0e1c1d4c53e478b485a9f26a4f37d886eca08591337e6201997f42c38ed1f`.
+- docstylelens.zip: 238,926 bytes; SHA-256 `8371678cc8a551d30f387f5197870f4976dfdd2a7ee1f0562a128f35d3f71f4c`. It contains the HTML and both parser licenses.
+- site/index.html: 1,319,357 bytes; SHA-256 `84168ab1a5350a4c2491f7f3ddd517ff85919855ed432e0f3584959817e42433`. The site folder also contains the manifest, four icons, sw.js, and both parser licenses.
 
 The release contains the full 753-record catalog and all 245 rule IDs.

@@ -94,7 +94,7 @@ function composeTab(name,focus=false){
  if(focus)$(name==='markdown'?'composeMarkdown':'composeRich').focus?.();
 }
 function composeSet(text,name='document.md'){
- clearTimeout(composeTimer);composeTimer=0;composeWrite(String(text).replace(/\r\n?/g,'\n'));composeName=name.replace(/\.(?:mdx?|markdown|txt)$/i,'')+'.md';
+ clearTimeout(composeTimer);composeTimer=0;composeWrite(String(text).replace(/\r\n?/g,'\n'));composeName=/\.(?:mdx?|markdown)$/i.test(name)?name:name.replace(/\.txt$/i,'')+'.md';
  composeKept=$('composeMarkdown').value;composeHistory=[composeKept];composeHistoryAt=0;composeRender();composeStatus();
 }
 function composeExport(){

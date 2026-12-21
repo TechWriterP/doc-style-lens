@@ -57,7 +57,10 @@ const Compose=(()=>{
  }
  function split(source){
   source=String(source).replace(/\r\n?/g,'\n');const out=[];let at=0;
-  const add=(raw,locked=false)=>{if(!raw)return;if(!raw.trim()&&out.length){out.at(-1).raw+=raw;return}out.push({raw,locked})};
+  const add=(raw,locked=false)=>{if(!raw)return;if(!raw.trim()&&out.length){out.at(-1).raw+=raw;return}
+   // Blank lines at the start belong to the first block, so they don't become a block of their own.
+   if(out.length===1&&!out[0].raw.trim())raw=out.pop().raw+raw;
+   out.push({raw,locked})};
   const front=/^(---|\+\+\+)\n[\s\S]*?\n(?:\1|\.\.\.)(?:\n|$)/.exec(source);
   if(front){add(front[0],true);at=front[0].length}
   let tokens;try{tokens=parser.lexer(source.slice(at),{gfm:true})}catch{return [{raw:source,locked:true}]}
@@ -73,7 +76,7 @@ const Compose=(()=>{
  function render(source){
   const records=split(source).map((r,i)=>({...r,id:String(i)}));
   const html=records.map(r=>'<div data-compose-block="'+r.id+'"'+(r.locked?' contenteditable="false" class="compose-locked" aria-label="Edit this block in Markdown"':'')+'>'+
-   (r.locked?'<span class="compose-lock-label">Edit in Markdown</span><pre><code>'+esc(r.raw)+'</code></pre>':preview.render(r.raw))+'</div>').join('');
+   (r.locked?'<span class="compose-lock-label">Edit in Markdown</span><pre><code>'+esc(r.raw)+'</code></pre>':r.raw.trim()?preview.render(r.raw):'<p><br></p>')+'</div>').join('');
   return {records,html:html||'<p><br></p>'};
  }
  const children=node=>Array.from(node.childNodes||[]),tag=node=>String(node.tagName||'').toUpperCase();

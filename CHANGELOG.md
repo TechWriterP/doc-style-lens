@@ -1,5 +1,11 @@
 # Development history
 
+## Keep MDX file names and start from a blank draft
+
+In the **Create** view, **Export Markdown** keeps the name of an opened .md, .markdown, or .mdx file. Before, an MDX file was exported with the .md extension. Text files and new drafts are still exported as .md.
+
+A draft that has only blank lines, or that starts with blank lines, no longer shows "Nothing to preview. Enter text or open a file." in the rich text editor, where it could become part of the document. The blank lines stay in the Markdown.
+
 ## Edit relative links and web addresses in rich text
 
 In the **Create** view, paragraphs, lists, and tables that contain relative links, section links, bare web or email addresses, or addresses in angle brackets can now be edited in rich text. Before, the whole block could be edited only in Markdown. A relative link keeps its address, stays inert, and shows the address in a tooltip. A bare address stays bare, and editing its text changes where it goes. Text typed at the end of other links goes after the link.

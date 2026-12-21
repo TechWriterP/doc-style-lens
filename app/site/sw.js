@@ -1,7 +1,7 @@
 // Doc Style Lens service worker for the online version. It caches the app's own files so that the installed app opens
 // without a network connection. It never caches or sends document text: the app makes no network requests.
 'use strict';
-const CACHE='docstylelens-e0051c1d3837',FILES=["./", "MARKED-LICENSE.md", "SAX-LICENSE.md", "icon-192.png", "icon-512.png", "icon-maskable-512.png", "icon.svg", "index.html", "manifest.webmanifest"];
+const CACHE='docstylelens-185924420ff1',FILES=["./", "MARKED-LICENSE.md", "SAX-LICENSE.md", "icon-192.png", "icon-512.png", "icon-maskable-512.png", "icon.svg", "index.html", "manifest.webmanifest"];
 self.addEventListener('install',e=>{e.waitUntil(caches.open(CACHE).then(c=>c.addAll(FILES)).then(()=>self.skipWaiting()))});
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(keys=>Promise.all(keys.filter(k=>k.startsWith('docstylelens-')&&k!==CACHE).map(k=>caches.delete(k)))).then(()=>self.clients.claim()))});
 // Pages: try the network first so a new release appears when online, and fall back to the cached copy offline.

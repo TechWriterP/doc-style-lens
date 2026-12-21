@@ -84,6 +84,10 @@ check('nonbreaking spaces from typing become ordinary spaces, but those in the s
  assert.equal(read('web','web\u00a0site ',el('b',['is']),'\u00a0up'),'web site **is** up\n\n');assert.equal(read('a','a\u00a0b\u00a0c'),'a b c\n\n');assert.equal(read('a','a\u00a0 b'),'a\u00a0 b\n\n');assert.equal(read('a','a\u00a0'),'a\u00a0\n\n');assert.equal(read('a\u00a0','a\u00a0b'),'a b\n\n');
  assert.equal(read('10\u00a0MB','10\u00a0MB free'),'10\u00a0MB free\n\n');assert.equal(read('10&nbsp;MB','10\u00a0MB free'),'10\u00a0MB free\n\n');
 });
+check('blank lines never show the preview message, and stay in the source',()=>{
+ for(const [s,blocks] of [['',0],['\n',1],['\n\n  \n',1],['\n\nText\n',1],['\n\n# A\n\nText\n',2],['\n\n<b>x</b>\n',1]]){const r=Compose.render(s);assert.doesNotMatch(r.html,/Nothing to preview/,JSON.stringify(s));assert.equal(r.records.length,blocks,JSON.stringify(s));assert.equal(r.records.map(x=>x.raw).join(''),s)}
+ assert.match(Compose.render('\n\n').html,/><p><br><\/p><\/div>$/);assert(Compose.render('\n\n<b>x</b>\n').records[0].locked);
+});
 check('any text survives conversion and rendering',()=>{
  let seed=7;const random=k=>(seed=(seed*48271)%2147483647)%k;
  const bits=['a','B9',' ',' ',' ','-','--','#','##','*','**','_','__','~','~~','`','``','[','](x)',']','<','<b>','>','!','&','&amp;','&#35;','\\','|','=','==','+','1.','2)','.',':','---','word','é','https://a.co/b','www.a.co','x@a.co'];

@@ -453,6 +453,13 @@ async function scenario(b,name,fn){
    assert.match(await value(),/\n\nGo to https:\/\/example\.com\/docs\/a_b_c now\.\n\n\[x\]\(javascript:bad\)\n$/);
    await b.click('#composeRich .preview-link');await b.click('#composeRich a');assert.equal(await b.eval("location.hash+document.activeElement.id"),'#createcomposeRich');
   });
+  await scenario(b,'Create: a blank draft is ready for typing, and an MDX file keeps its name',async()=>{
+   const caret=()=>b.q("$('composeRich').focus();const p=$('composeRich').querySelector('p');getSelection().collapse(p.firstChild.nodeType===3?p.firstChild:p,0);return 1");
+   await b.q("composeSet('\\n\\n');return 1");assert.equal((await b.eval("$('composeRich').innerText")).trim(),'');await caret();await b.type('First words');assert.equal((await b.eval("$('composeMarkdown').value")).trim(),'First words');
+   await b.q("composeSet('\\n\\nText\\n\\nLast\\n');return 1");assert.doesNotMatch(await b.eval("$('composeRich').innerText"),/Nothing to preview/);await caret();await b.type('A');assert.match(await b.eval("$('composeMarkdown').value"),/^\s*AText\n\nLast\n$/);
+   const file=path.join(b.downloads,'page source.mdx');fs.writeFileSync(file,'# Page\n\n<Note />\n');await b.files('#composeFile',[file]);await b.waitFor("$('composeMarkdown').value.startsWith('# Page')",'the MDX file');fs.unlinkSync(file);
+   await b.click('#composeExport');const end=Date.now()+5000;while(!fs.existsSync(file)&&Date.now()<end)await sleep(50);assert.equal(fs.readFileSync(file,'utf8'),'# Page\n\n<Note />\n');
+  });
   await scenario(b,'Create: rich paragraphs, tables, nested lists, and code serialize to Markdown',async()=>{
    await b.q("composeSet('# Heading\\n\\nParagraph\\n\\n| A | B |\\n| --- | --- |\\n| one | two |\\n\\n- Parent\\n  - Child\\n\\n```js\\nx\\n```');composeTab('rich');return 1");
    await b.q("const cell=$('composeRich').querySelector('td');const r=document.createRange();r.selectNodeContents(cell);getSelection().removeAllRanges();getSelection().addRange(r);$('composeRich').focus();return 1");await b.type('new | value');assert.match(await b.eval("$('composeMarkdown').value"),/new \\\| value/);
@@ -521,5 +528,6 @@ async function scenario(b,name,fn){
   });
   console.log('Real-browser checks passed in '+b.version+': '+results.join('; ')+'.');
  }catch(err){console.error(err.message||err);console.error('Completed before the failure: '+(results.join('; ')||'none'));process.exitCode=1}
- finally{b.close()}
+ // Exit explicitly: Chrome's error output can stay open after Chrome closes, which would keep a finished run waiting.
+ finally{b.close();process.exit()}
 })();
