@@ -1,5 +1,13 @@
 # Development history
 
+## Fix: ask before replacing a saved team profile
+
+Importing a team profile replaced a saved profile with the same name without asking, so protected names could be lost. Doc Style Lens now asks first and lists the protected names and conventions that would be removed, added, turned off, or turned on. **Cancel** is selected by default, and Escape also keeps the saved profile. **Save as profile…** asks in the same way when the name is already in use. Importing an identical profile, or saving edits to the selected profile with **Save profile**, doesn't ask.
+
+## Fix: "please" in routine requests
+
+The **please** check (MSWSG-WORD-0004) flagged "please" only before eight verbs, so requests such as "Please type a name." and "Please confirm the booking." were missed. It now flags "please" when it starts a request, follows "could you" or a similar phrase, comes before a common action verb, or ends a request, as in "Open Settings, please." The check skips requests that inconvenience the reader, such as "Please wait" and "Please try again", passages about product errors, "please" used as a verb, code, and protected names. please-test.cjs adds 41 positive, negative, and exception scenarios and runs with python3 verify.py.
+
 ## Fix: heading capitalization check
 
 The **Heading capitalization** check (MSWSG-RULE-0005) flagged a title-case heading only when its last capitalized word was one of about 40 nouns, such as Settings or Status, so headings such as "Book An Appointment", "Search The Catalog", and "Set Up Your Account" were missed. It now also flags a heading when a capitalized small word, such as An, The, With, or Your, appears with another capitalized word, and when a heading that starts with an action verb capitalizes every later word, such as "Configure Network Security Groups". Product names from the cloud catalog, brands and the words that continue them, such as Microsoft Teams, acronyms, mixed-case names such as PowerShell, code, bold UI labels, and protected names are not read as title case. The first word after a colon keeps its capital. The suggested draft now keeps brands, the product names that follow them, and acronyms capitalized. Findings still ask the writer to restore capitals for other proper nouns. heading-case-test.cjs adds 41 positive, negative, and exception scenarios and runs with python3 verify.py.

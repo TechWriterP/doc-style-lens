@@ -511,10 +511,30 @@ Found by the independent quality assessment of December 20, 2026 (defect DSL-002
 - Actual browser observations (automated): Playwright Chromium 161.0.8219.4 and WebKit 27.2 on macOS, file URL. The QC file appointment-booking.md now has 7 findings, including Heading capitalization on line 1, "# Book An Appointment". **Review draft…** proposes "# Book an appointment". No script errors.
 - python3 verify.py passed on Node.js 24.18.0.
 
+## Fix: "please" in routine requests
+
+Found by the independent quality assessment of December 20, 2026 (defect DSL-003, priority P3, false negatives).
+
+- Cause: the pattern in engine.js required one of eight verbs after "please".
+- Fix: PLEASE_REQUEST in engine.js keeps the eight verbs and adds requests that start a clause with "please", follow "can you", "could you", "would you", or "will you", come before a common action verb, or end with ", please". PLEASE_JUSTIFIED extends the existing exception for apologies and product errors. Rule ID, severity, evidence, and guidance are unchanged.
+- Limits (editorial judgment): the product-error exception applies to the whole line, so a routine request in a paragraph that mentions an error isn't flagged. A mid-sentence "please" before an uncommon verb, without a comma, can also be missed.
+- Automated: please-test.cjs adds 41 scenarios. Against the previous engine.js, it fails on "Please type a name." All existing case, regression, sample, and UI counts are unchanged.
+- Actual browser observations (automated): Playwright Chromium 161.0.8219.4 and WebKit 27.2 on macOS, file URL. The QC file employee-directory.md now has the finding at line 5, column 1.
+
+## Fix: ask before replacing a saved team profile
+
+Found by the independent quality assessment of December 20, 2026 (recommendation UX-03).
+
+- Cause: installOrganization() in profiles-ui.js replaced a custom profile with the same name without asking.
+- Fix: installWithConsent() holds the profile and opens a dialog when a different saved profile has the same name. The dialog lists the protected names removed and added, the conventions turned off and on, and a change in the capitalization of the name. The saved profile changes only after **Replace profile**.
+- Automated: profiles-ui-test.cjs covers import and **Save as profile…**: replace, cancel, close, identical content, a new name, escaped names, and saving the selected profile.
+- Actual browser observations (automated): Playwright Chromium 161.0.8219.4 and WebKit 27.2 on macOS, file URL, light and dark themes, 720 by 450 window. Importing a profile that drops 39 of 40 protected names opens the dialog with **Cancel** focused and both buttons visible. Escape and Enter keep all 40 names. **Replace profile** applies the import, which is still present after a reload. An axe-core WCAG 2.1 A and AA scan of the dialog found no violations. No script errors.
+- python3 verify.py passed on Node.js 24.18.0 with both fixes.
+
 ## Current release
 
-- docstylelens.html: 1,209,273 bytes; SHA-256 `bc961dee5b5126d10c81dd9190d0eefd26d6e272f88e0053cacbc4ad63dafd06`.
-- docstylelens.zip: 204,281 bytes; SHA-256 `0e2f1aa35d9ca5faf811e20e986bc3b0135b4088e91f473e3a307a78d75913fc`. It contains the HTML and both parser licenses.
-- site/index.html: 1,209,454 bytes; SHA-256 `20528f7ab4b697b57cf79e230ddff2454c5a4390762e483c3a31a81172967c17`. The site folder also contains the manifest, four icons, sw.js, and both parser licenses.
+- docstylelens.html: 1,213,913 bytes; SHA-256 `fd960959781d53dd5f1210cba94af69be029a9dfcdff25928e74f77a93f634f4`.
+- docstylelens.zip: 205,889 bytes; SHA-256 `9cc10e1d0f06c4d1cec6177ece354bc2d35c19888a2bd4d16dfaf8936fea5816`. It contains the HTML and both parser licenses.
+- site/index.html: 1,214,094 bytes; SHA-256 `9dfc736317bf983d1283a22af9874499884b64dd71ddab4c7db8736c8998559a`. The site folder also contains the manifest, four icons, sw.js, and both parser licenses.
 
 The release contains the full 753-record catalog and all 245 rule IDs.

@@ -85,6 +85,32 @@ const stale=()=>e.settingsStale.hidden===false;
  await importProfile(saved);e.run.onclick();assert.equal(e.heading.textContent,'0 findings');
  const P=require('./profiles'),db=require('./inventory');await importProfile(P.defaults(db));assert.equal(e.organization.selectedIndex,0);e.run.onclick();assert(e.cards.innerHTML.includes('ORG-001'));
 
+ // Replacing a saved profile with the same name (compared without case) asks first and lists what changes.
+ const list=()=>vm.runInThisContext('JSON.stringify(organizationProfiles)'),openDialog=()=>vm.runInThisContext('Boolean(pendingReplace)');
+ const team={...saved,name:'Shared team',enabledRules:['ORG-001','ORG-002'],protectedTerms:['Alpha <One>','Beta Two']},update={...team,enabledRules:['ORG-001','ORG-003'],protectedTerms:['Beta Two','Gamma Three']};
+ await importProfile(team);assert(!openDialog(),'a new name needs no question');const kept=list();
+ // Exception: importing the same content again loses nothing, so it doesn't ask.
+ await importProfile(team);assert(!openDialog());assert.equal(list(),kept);
+ // Negative: Cancel and Escape keep the saved profile.
+ for(const close of ['replaceCancel','replaceDialog']){
+  await importProfile(update);assert(openDialog());assert.equal(list(),kept,'nothing changes before the decision');
+  close==='replaceCancel'?e.replaceCancel.onclick():e.replaceDialog.onclose();
+  assert(!openDialog());assert.equal(list(),kept);assert.match(e.organizationState.innerHTML,/Profile not imported\. “Shared team” is unchanged/);
+ }
+ // Positive: the dialog names each removal and addition, escaped, and Replace profile applies the import once.
+ await importProfile(update);assert.match(e.replaceText.textContent,/“Shared team” is already saved/);
+ const shown=e.replaceChanges.innerHTML;assert.match(shown,/Protected names removed \(1\)<\/h3><ul><li>Alpha &lt;One&gt;<\/li>/);assert.match(shown,/Protected names added \(1\)<\/h3><ul><li>Gamma Three/);
+ assert.match(shown,/Conventions turned off \(1\)<\/h3><ul><li>[^<]+\(ORG-002\)/);assert.match(shown,/Conventions turned on \(1\)<\/h3><ul><li>[^<]+\(ORG-003\)/);
+ e.replaceConfirm.onclick();e.replaceDialog.onclose();assert.match(e.organizationState.innerHTML,/Profile imported and applied/);assert.deepEqual(JSON.parse(list()).at(-1),update);
+ await importProfile({...update,name:'SHARED TEAM'});assert.match(e.replaceChanges.innerHTML,/Shared team → SHARED TEAM/);e.replaceCancel.onclick();
+ // Save as profile asks in the same way; Cancel keeps the name form open.
+ select(0);e.saveOrganization.onclick();e.organizationName.value='shared team';e.confirmSaveOrganization.onclick();assert(openDialog());assert.match(e.replaceChanges.innerHTML,/Protected names removed \(2\)/);
+ e.replaceCancel.onclick();assert.match(e.organizationState.innerHTML,/Profile not saved/);assert.equal(e.organizationNameForm.hidden,false);assert.equal(e.organizationName.value,'shared team');assert.deepEqual(JSON.parse(list()).at(-1),update);
+ e.confirmSaveOrganization.onclick();e.replaceConfirm.onclick();assert.match(e.organizationState.innerHTML,/Profile saved/);assert.deepEqual(JSON.parse(list()).at(-1).protectedTerms,[]);
+ // Saving edits to the selected profile is an explicit update and doesn't ask.
+ toggle('ORG-002',false);e.saveOrganization.onclick();assert(!openDialog());assert.match(e.organizationState.innerHTML,/Profile saved/);
+ e.removeOrganization.onclick();select(1);e.run.onclick();
+
  // Word export waits for a rerun after a settings change and keeps the text.
  const bytes=fs.readFileSync('fixture.docx');await e.file.onchange({target:{files:[{name:'fixture.docx',size:bytes.length,arrayBuffer:async()=>bytes.buffer.slice(bytes.byteOffset,bytes.byteOffset+bytes.length)}]}});
  e.wordTracked.checked=true;e.wordComments.checked=true;assert.equal(await e.exportWord.onclick(),true,e.wordReport.innerHTML);const source=e.source.value;

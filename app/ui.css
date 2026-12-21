@@ -302,6 +302,11 @@ del{color:var(--del);text-decoration:line-through}
 .findings-title{display:flex;align-items:center;justify-content:space-between;gap:10px}
 #bulkAccept{white-space:nowrap}
 #bulkDialog{width:min(620px,calc(100vw - 32px))}
+.replace-changes{max-height:min(44vh,340px);overflow:auto;border:1px solid var(--line);border-radius:10px;margin:12px 0;padding:10px 14px;font-size:13px}
+.replace-changes h3{font-size:13px;margin:8px 0 4px}
+.replace-changes h3:first-child{margin-top:0}
+.replace-changes ul{margin:0;padding-left:18px}
+.replace-changes li{overflow-wrap:anywhere}
 .bulk-list{max-height:min(52vh,460px);overflow:auto;border:1px solid var(--line);border-radius:10px;margin:8px 0}
 .bulk-row{display:grid;grid-template-columns:auto auto minmax(0,1fr);grid-template-rows:auto auto;column-gap:10px;align-items:center;padding:8px 12px;border-bottom:1px solid var(--line);cursor:pointer}
 .bulk-row:last-child{border-bottom:0}

@@ -303,6 +303,11 @@ del{color:var(--del);text-decoration:line-through}
 .findings-title{display:flex;align-items:center;justify-content:space-between;gap:10px}
 #bulkAccept{white-space:nowrap}
 #bulkDialog{width:min(620px,calc(100vw - 32px))}
+.replace-changes{max-height:min(44vh,340px);overflow:auto;border:1px solid var(--line);border-radius:10px;margin:12px 0;padding:10px 14px;font-size:13px}
+.replace-changes h3{font-size:13px;margin:8px 0 4px}
+.replace-changes h3:first-child{margin-top:0}
+.replace-changes ul{margin:0;padding-left:18px}
+.replace-changes li{overflow-wrap:anywhere}
 .bulk-list{max-height:min(52vh,460px);overflow:auto;border:1px solid var(--line);border-radius:10px;margin:8px 0}
 .bulk-row{display:grid;grid-template-columns:auto auto minmax(0,1fr);grid-template-rows:auto auto;column-gap:10px;align-items:center;padding:8px 12px;border-bottom:1px solid var(--line);cursor:pointer}
 .bulk-row:last-child{border-bottom:0}
@@ -1064,6 +1069,10 @@ dialog .tools{justify-content:flex-end;margin-bottom:0}
 <div id=bulkList class=bulk-list></div>
 <p class=muted>Each change applies only to its exact occurrence in the review copy. Changes that are out of date, touch protected text, or overlap another change are skipped and reported. You can undo the whole set in one step.</p>
 <div class=tools><button id=bulkApply class=primary>Apply changes</button><button id=bulkCancel>Cancel</button></div></dialog>
+<dialog id=replaceDialog aria-labelledby=replaceTitle aria-describedby=replaceText><h2 id=replaceTitle>Replace the saved profile?</h2>
+<p id=replaceText></p>
+<div id=replaceChanges class=replace-changes tabindex=0 role=region aria-label="What changes"></div>
+<div class=tools><button id=replaceCancel class=primary autofocus>Cancel</button><button id=replaceConfirm>Replace profile</button></div></dialog>
 <div id=toast class=toast role=status aria-live=polite hidden><span id=toastMessage></span><button id=toastUndo class=link-button>Undo</button></div>
 <div id=comparePopover class=compare-popover hidden role=dialog aria-labelledby=compareCardTitle>
 <h3 id=compareCardTitle>Change</h3><p id=compareCardMeta class=muted></p><div id=compareCardSwap class=compare-swap></div><p id=compareCardWhy></p><p id=compareCardNote class=muted></p>
@@ -3595,6 +3604,19 @@ extended.headingWords={brand:HEADING_BRAND,small:HEADING_SMALL};
 if(typeof module!=='undefined')module.exports=extended;
 
 ;"use strict";
+// MSWSG-WORD-0004: “please” in a routine request. Any of these counts as a request:
+// a clause that starts with “please” and an action, “you please” and an action, a common action verb anywhere, or a closing “, please.”
+// Inconvenient requests (waiting, trying again) and objects of the verb “to please” are left out.
+const PLEASE_REQUEST=(()=>{
+ const inconvenient='wait|hold|stand by|bear with|be patient|allow|try (?:\\S+ ){0,4}again|retry|excuse|forgive|pardon|accept (?:our|my)',
+  object='and|or|but|the|a|an|them|him|her|us|me|everyone|everybody|anyone|someone|no one|nobody|your|our|their|its|his|my|all|both|any|some|most|many|customers?|users?|people|readers?|of|in|on|at|for|with|as',
+  common='open|click|choose|select|enter|save|install|restart',
+  more='send|type|confirm|contact|review|read|see|refer|visit|check|make sure|ensure|note|complete|provide|submit|follow|use|go|sign|verify|download|upload|update|add|remove|delete|run|close|create|specify|email|call|ask|report|include|reply|fill',
+  start='(?<=(?:^|[.!?:;,(|–—>#\\]]|^\\s*[-*+])\\s*)',
+  next='(?=\\s+(?!(?:'+inconvenient+'|'+object+')(?![\\p{L}\\p{N}_]))\\p{L})';
+ return 'please(?= (?:'+common+')\\b)|'+start+'please'+next+'|(?<=\\b(?:can|could|would|will) you )please'+next+'|(?<![“"‘\'(]|\\bto )please(?=\\s+(?:'+more+')\\b)|(?<=, )(?<!\\b(?:yes|no|thanks), )please(?=\\s*(?:[.!?]|$))';
+})();
+const PLEASE_JUSTIFIED=/sorry|apolog|unfortunately|inconvenien|failed|error|unable|couldn.t|went wrong|timed out|unavailable|not responding|connection (?:was|is) lost/i;
 function review(input,db,{team=true,provider="All",history=false,protectedTerms=[],audience="technical",layout={},documentInfo=null}={}){
  const rid=n=>'MSWSG-RULE-'+String(n).padStart(4,'0'),wid=n=>'MSWSG-WORD-'+String(n).padStart(4,'0'),org=n=>'ORG-'+String(n).padStart(3,'0');
  const lines=input.split(/\r?\n/),findings=[],active=new Set(),skips=[],patterns=[];
@@ -3612,7 +3634,7 @@ function review(input,db,{team=true,provider="All",history=false,protectedTerms=
  for(let [n,a,c] of [[8,'e-mail','email'],[9,'and/or','or'],[15,'filename','file name'],[18,'log (?:in|on)(?= to )','sign in'],[19,'okay','OK'],[21,'(?:log (?:out|off)|signoff(?= from))','sign out'],[23,'administrate','administer'],[24,'afterwards','afterward'],[26,'catalogue','catalog'],[28,'imbed','embed'],[34,'numerical(?! keypad)','numeric'],[35,'(?:numerical keypad|numeric keyboard)','numeric keypad'],[37,'power cable','power cord'],[39,'towards','toward'],[40,'upwards','upward'],[41,'useable','usable'],[90,'i\\.e\\.','that is'],[100,'uncheck','clear'],[102,'upsize','scale up'],[104,'Domain Name Server \\(DNS\\)','Domain Name System (DNS)'],[111,'cloud native(?= (?:app|service|platform|workload|architecture))','cloud-native']])term(n,a,c)
  for(const [n,a,b] of [
  [3,'highlight(?= (?:the )?text to (?:copy|move|delete))','select'],
- [4,'please(?= (?:open|click|choose|select|enter|save|install|restart)\\b)','Omit “please” for a routine request.'],
+ [4,PLEASE_REQUEST,'Omit “please” for a routine request.'],
  [5,'signin(?= to )','sign in'],[10,'backup(?= (?:the|your|this|all) )','back up'],
  [11,'(?<=a )back up(?! to )','backup'],[17,'deinstall','uninstall'],[20,'right click(?= (?:the|a|an|this) )','right-click'],
  [25,'alphabetic(?= order)','alphabetical'],[27,'center around','center on'],[29,'inside of(?= the (?:file|folder|directory|window))','inside'],
@@ -3718,7 +3740,7 @@ function review(input,db,{team=true,provider="All",history=false,protectedTerms=
    if(j-i>7)add(i,rid(20),0,raw.length,'Consider grouping these '+(j-i)+' items.','Keep a coherent sequence together if splitting would make it harder to follow.')
   }
   for(const [id,re,fix] of patterns)for(const m of s.matchAll(re)){
-   if(id===wid(4)&&/sorry|inconvenien|failed|error|unable|couldn.t/i.test(s))continue;
+   if(id===wid(4)&&PLEASE_JUSTIFIED.test(s))continue;
    if(id===wid(10)&&!/^(?:\s*(?:\d+[.)]|[-*])?\s*|.*\b(?:to|then|must|should|can|and)\s+)$/i.test(s.slice(0,m.index)))continue;
    if(id===wid(160)&&/^\s+[a-z]+/i.test(s.slice(m.index+m[0].length)))continue;
    if(raw.slice(m.index,m.index+m[0].length)!==m[0])continue;
@@ -5608,6 +5630,35 @@ function installOrganization(profile){
  organizationDraft=cloneProfile(organizationProfiles[organizationIndex]);organizationNaming=false;organizationChoices();
  settingsChanged('Team profile “'+organizationProfiles[organizationIndex].name+'” applied');
 }
+// A profile that would replace a different saved profile with the same name waits for the writer's decision.
+let pendingReplace=null;
+function replacedProfile(profile){
+ const old=organizationProfiles.slice(1).find(p=>p.name.toLowerCase()===profile.name.toLowerCase());
+ return old&&JSON.stringify(old)!==JSON.stringify(profile)?old:null;
+}
+function profileChanges(old,next){
+ const minus=(a,b)=>a.filter(x=>!b.includes(x)),rule=id=>db.rules[id].title+' ('+id+')';
+ const groups=[['Protected names removed',minus(old.protectedTerms,next.protectedTerms)],['Protected names added',minus(next.protectedTerms,old.protectedTerms)],
+  ['Conventions turned off',minus(old.enabledRules,next.enabledRules).map(rule)],['Conventions turned on',minus(next.enabledRules,old.enabledRules).map(rule)],
+  ['Profile name',old.name===next.name?[]:[old.name+' → '+next.name]]].filter(g=>g[1].length);
+ return groups.length?groups:[['Protected names',['Same names in a different order']]];
+}
+function installWithConsent(profile,done,cancelled){
+ const old=replacedProfile(profile);if(!old){installOrganization(profile);done();return}
+ pendingReplace={profile,done,cancelled,name:old.name};
+ $('replaceText').textContent='A profile named “'+old.name+'” is already saved. Replacing it makes these changes, and you can’t undo them.';
+ $('replaceChanges').innerHTML=profileChanges(old,profile).map(([title,items])=>'<h3>'+esc(title)+' ('+items.length+')</h3><ul>'+items.map(t=>'<li>'+esc(t)+'</li>').join('')+'</ul>').join('');
+ $('replaceDialog').showModal?.();$('replaceChanges').scrollTop=0;
+}
+// Cancel, Escape, and any other way of closing the dialog keep the saved profile.
+function settleReplace(accepted){
+ const pending=pendingReplace;if(!pending)return;pendingReplace=null;$('replaceDialog').close?.();
+ if(!accepted){pending.cancelled(pending.name);return}
+ try{installOrganization(pending.profile);pending.done()}catch(err){organizationNote(err.message)}
+}
+$('replaceConfirm').onclick=()=>settleReplace(true);
+$('replaceCancel').onclick=()=>settleReplace(false);
+$('replaceDialog').onclose=()=>settleReplace(false);
 const keepUnsaved=()=>!organizationDirty()||confirm('Discard unsaved changes to the team conventions?');
 
 // Review profile: the page controls and the top-bar popover share one set of values.
@@ -5666,7 +5717,7 @@ $('saveOrganization').onclick=()=>{
  organizationNaming=true;organizationMessage='';organizationBar();$('organizationName').focus?.();
 };
 $('confirmSaveOrganization').onclick=()=>{
- try{installOrganization(OrganizationProfiles.validate({...organizationDraft,name:$('organizationName').value},db));$('organizationName').value='';organizationNote('Profile saved. '+keepHint());$('saveOrganization').focus?.()}
+ try{installWithConsent(OrganizationProfiles.validate({...organizationDraft,name:$('organizationName').value},db),()=>{$('organizationName').value='';organizationNote('Profile saved. '+keepHint());$('saveOrganization').focus?.()},name=>{organizationNote('Profile not saved. “'+name+'” is unchanged. To keep both, enter another name.');$('organizationName').focus?.()})}
  catch(err){organizationNote(err.message)}
 };
 $('cancelSaveOrganization').onclick=()=>{organizationNaming=false;organizationMessage='';organizationBar();$('saveOrganization').focus?.()};
@@ -5680,7 +5731,7 @@ $('exportOrganization').onclick=()=>downloadWriter(JSON.stringify(organizationAc
 $('importOrganization').onclick=()=>$('organizationFile').click();
 $('organizationFile').onchange=async e=>{
  const file=e.target.files[0];if(!file)return;e.target.value='';
- try{if(file.size>32768)throw Error('Choose a profile JSON file no larger than 32 KiB.');const profile=OrganizationProfiles.parse(await file.text(),db);if(!keepUnsaved())return;installOrganization(profile);organizationNote('Profile imported and applied. '+keepHint())}
+ try{if(file.size>32768)throw Error('Choose a profile JSON file no larger than 32 KiB.');const profile=OrganizationProfiles.parse(await file.text(),db);if(!keepUnsaved())return;installWithConsent(profile,()=>organizationNote('Profile imported and applied. '+keepHint()),name=>organizationNote('Profile not imported. “'+name+'” is unchanged. To keep both, change the name in the file and import it again.'))}
  catch(err){organizationNote('Profile not imported. '+err.message)}
 };
 organizationChoices();

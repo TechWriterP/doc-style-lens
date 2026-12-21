@@ -228,6 +228,10 @@
 <div id=bulkList class=bulk-list></div>
 <p class=muted>Each change applies only to its exact occurrence in the review copy. Changes that are out of date, touch protected text, or overlap another change are skipped and reported. You can undo the whole set in one step.</p>
 <div class=tools><button id=bulkApply class=primary>Apply changes</button><button id=bulkCancel>Cancel</button></div></dialog>
+<dialog id=replaceDialog aria-labelledby=replaceTitle aria-describedby=replaceText><h2 id=replaceTitle>Replace the saved profile?</h2>
+<p id=replaceText></p>
+<div id=replaceChanges class=replace-changes tabindex=0 role=region aria-label="What changes"></div>
+<div class=tools><button id=replaceCancel class=primary autofocus>Cancel</button><button id=replaceConfirm>Replace profile</button></div></dialog>
 <div id=toast class=toast role=status aria-live=polite hidden><span id=toastMessage></span><button id=toastUndo class=link-button>Undo</button></div>
 <div id=comparePopover class=compare-popover hidden role=dialog aria-labelledby=compareCardTitle>
 <h3 id=compareCardTitle>Change</h3><p id=compareCardMeta class=muted></p><div id=compareCardSwap class=compare-swap></div><p id=compareCardWhy></p><p id=compareCardNote class=muted></p>

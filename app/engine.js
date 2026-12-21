@@ -1,4 +1,17 @@
 "use strict";
+// MSWSG-WORD-0004: “please” in a routine request. Any of these counts as a request:
+// a clause that starts with “please” and an action, “you please” and an action, a common action verb anywhere, or a closing “, please.”
+// Inconvenient requests (waiting, trying again) and objects of the verb “to please” are left out.
+const PLEASE_REQUEST=(()=>{
+ const inconvenient='wait|hold|stand by|bear with|be patient|allow|try (?:\\S+ ){0,4}again|retry|excuse|forgive|pardon|accept (?:our|my)',
+  object='and|or|but|the|a|an|them|him|her|us|me|everyone|everybody|anyone|someone|no one|nobody|your|our|their|its|his|my|all|both|any|some|most|many|customers?|users?|people|readers?|of|in|on|at|for|with|as',
+  common='open|click|choose|select|enter|save|install|restart',
+  more='send|type|confirm|contact|review|read|see|refer|visit|check|make sure|ensure|note|complete|provide|submit|follow|use|go|sign|verify|download|upload|update|add|remove|delete|run|close|create|specify|email|call|ask|report|include|reply|fill',
+  start='(?<=(?:^|[.!?:;,(|–—>#\\]]|^\\s*[-*+])\\s*)',
+  next='(?=\\s+(?!(?:'+inconvenient+'|'+object+')(?![\\p{L}\\p{N}_]))\\p{L})';
+ return 'please(?= (?:'+common+')\\b)|'+start+'please'+next+'|(?<=\\b(?:can|could|would|will) you )please'+next+'|(?<![“"‘\'(]|\\bto )please(?=\\s+(?:'+more+')\\b)|(?<=, )(?<!\\b(?:yes|no|thanks), )please(?=\\s*(?:[.!?]|$))';
+})();
+const PLEASE_JUSTIFIED=/sorry|apolog|unfortunately|inconvenien|failed|error|unable|couldn.t|went wrong|timed out|unavailable|not responding|connection (?:was|is) lost/i;
 function review(input,db,{team=true,provider="All",history=false,protectedTerms=[],audience="technical",layout={},documentInfo=null}={}){
  const rid=n=>'MSWSG-RULE-'+String(n).padStart(4,'0'),wid=n=>'MSWSG-WORD-'+String(n).padStart(4,'0'),org=n=>'ORG-'+String(n).padStart(3,'0');
  const lines=input.split(/\r?\n/),findings=[],active=new Set(),skips=[],patterns=[];
@@ -16,7 +29,7 @@ function review(input,db,{team=true,provider="All",history=false,protectedTerms=
  for(let [n,a,c] of [[8,'e-mail','email'],[9,'and/or','or'],[15,'filename','file name'],[18,'log (?:in|on)(?= to )','sign in'],[19,'okay','OK'],[21,'(?:log (?:out|off)|signoff(?= from))','sign out'],[23,'administrate','administer'],[24,'afterwards','afterward'],[26,'catalogue','catalog'],[28,'imbed','embed'],[34,'numerical(?! keypad)','numeric'],[35,'(?:numerical keypad|numeric keyboard)','numeric keypad'],[37,'power cable','power cord'],[39,'towards','toward'],[40,'upwards','upward'],[41,'useable','usable'],[90,'i\\.e\\.','that is'],[100,'uncheck','clear'],[102,'upsize','scale up'],[104,'Domain Name Server \\(DNS\\)','Domain Name System (DNS)'],[111,'cloud native(?= (?:app|service|platform|workload|architecture))','cloud-native']])term(n,a,c)
  for(const [n,a,b] of [
  [3,'highlight(?= (?:the )?text to (?:copy|move|delete))','select'],
- [4,'please(?= (?:open|click|choose|select|enter|save|install|restart)\\b)','Omit “please” for a routine request.'],
+ [4,PLEASE_REQUEST,'Omit “please” for a routine request.'],
  [5,'signin(?= to )','sign in'],[10,'backup(?= (?:the|your|this|all) )','back up'],
  [11,'(?<=a )back up(?! to )','backup'],[17,'deinstall','uninstall'],[20,'right click(?= (?:the|a|an|this) )','right-click'],
  [25,'alphabetic(?= order)','alphabetical'],[27,'center around','center on'],[29,'inside of(?= the (?:file|folder|directory|window))','inside'],
@@ -122,7 +135,7 @@ function review(input,db,{team=true,provider="All",history=false,protectedTerms=
    if(j-i>7)add(i,rid(20),0,raw.length,'Consider grouping these '+(j-i)+' items.','Keep a coherent sequence together if splitting would make it harder to follow.')
   }
   for(const [id,re,fix] of patterns)for(const m of s.matchAll(re)){
-   if(id===wid(4)&&/sorry|inconvenien|failed|error|unable|couldn.t/i.test(s))continue;
+   if(id===wid(4)&&PLEASE_JUSTIFIED.test(s))continue;
    if(id===wid(10)&&!/^(?:\s*(?:\d+[.)]|[-*])?\s*|.*\b(?:to|then|must|should|can|and)\s+)$/i.test(s.slice(0,m.index)))continue;
    if(id===wid(160)&&/^\s+[a-z]+/i.test(s.slice(m.index+m[0].length)))continue;
    if(raw.slice(m.index,m.index+m[0].length)!==m[0])continue;

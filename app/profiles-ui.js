@@ -82,6 +82,35 @@ function installOrganization(profile){
  organizationDraft=cloneProfile(organizationProfiles[organizationIndex]);organizationNaming=false;organizationChoices();
  settingsChanged('Team profile “'+organizationProfiles[organizationIndex].name+'” applied');
 }
+// A profile that would replace a different saved profile with the same name waits for the writer's decision.
+let pendingReplace=null;
+function replacedProfile(profile){
+ const old=organizationProfiles.slice(1).find(p=>p.name.toLowerCase()===profile.name.toLowerCase());
+ return old&&JSON.stringify(old)!==JSON.stringify(profile)?old:null;
+}
+function profileChanges(old,next){
+ const minus=(a,b)=>a.filter(x=>!b.includes(x)),rule=id=>db.rules[id].title+' ('+id+')';
+ const groups=[['Protected names removed',minus(old.protectedTerms,next.protectedTerms)],['Protected names added',minus(next.protectedTerms,old.protectedTerms)],
+  ['Conventions turned off',minus(old.enabledRules,next.enabledRules).map(rule)],['Conventions turned on',minus(next.enabledRules,old.enabledRules).map(rule)],
+  ['Profile name',old.name===next.name?[]:[old.name+' → '+next.name]]].filter(g=>g[1].length);
+ return groups.length?groups:[['Protected names',['Same names in a different order']]];
+}
+function installWithConsent(profile,done,cancelled){
+ const old=replacedProfile(profile);if(!old){installOrganization(profile);done();return}
+ pendingReplace={profile,done,cancelled,name:old.name};
+ $('replaceText').textContent='A profile named “'+old.name+'” is already saved. Replacing it makes these changes, and you can’t undo them.';
+ $('replaceChanges').innerHTML=profileChanges(old,profile).map(([title,items])=>'<h3>'+esc(title)+' ('+items.length+')</h3><ul>'+items.map(t=>'<li>'+esc(t)+'</li>').join('')+'</ul>').join('');
+ $('replaceDialog').showModal?.();$('replaceChanges').scrollTop=0;
+}
+// Cancel, Escape, and any other way of closing the dialog keep the saved profile.
+function settleReplace(accepted){
+ const pending=pendingReplace;if(!pending)return;pendingReplace=null;$('replaceDialog').close?.();
+ if(!accepted){pending.cancelled(pending.name);return}
+ try{installOrganization(pending.profile);pending.done()}catch(err){organizationNote(err.message)}
+}
+$('replaceConfirm').onclick=()=>settleReplace(true);
+$('replaceCancel').onclick=()=>settleReplace(false);
+$('replaceDialog').onclose=()=>settleReplace(false);
 const keepUnsaved=()=>!organizationDirty()||confirm('Discard unsaved changes to the team conventions?');
 
 // Review profile: the page controls and the top-bar popover share one set of values.
@@ -140,7 +169,7 @@ $('saveOrganization').onclick=()=>{
  organizationNaming=true;organizationMessage='';organizationBar();$('organizationName').focus?.();
 };
 $('confirmSaveOrganization').onclick=()=>{
- try{installOrganization(OrganizationProfiles.validate({...organizationDraft,name:$('organizationName').value},db));$('organizationName').value='';organizationNote('Profile saved. '+keepHint());$('saveOrganization').focus?.()}
+ try{installWithConsent(OrganizationProfiles.validate({...organizationDraft,name:$('organizationName').value},db),()=>{$('organizationName').value='';organizationNote('Profile saved. '+keepHint());$('saveOrganization').focus?.()},name=>{organizationNote('Profile not saved. “'+name+'” is unchanged. To keep both, enter another name.');$('organizationName').focus?.()})}
  catch(err){organizationNote(err.message)}
 };
 $('cancelSaveOrganization').onclick=()=>{organizationNaming=false;organizationMessage='';organizationBar();$('saveOrganization').focus?.()};
@@ -154,7 +183,7 @@ $('exportOrganization').onclick=()=>downloadWriter(JSON.stringify(organizationAc
 $('importOrganization').onclick=()=>$('organizationFile').click();
 $('organizationFile').onchange=async e=>{
  const file=e.target.files[0];if(!file)return;e.target.value='';
- try{if(file.size>32768)throw Error('Choose a profile JSON file no larger than 32 KiB.');const profile=OrganizationProfiles.parse(await file.text(),db);if(!keepUnsaved())return;installOrganization(profile);organizationNote('Profile imported and applied. '+keepHint())}
+ try{if(file.size>32768)throw Error('Choose a profile JSON file no larger than 32 KiB.');const profile=OrganizationProfiles.parse(await file.text(),db);if(!keepUnsaved())return;installWithConsent(profile,()=>organizationNote('Profile imported and applied. '+keepHint()),name=>organizationNote('Profile not imported. “'+name+'” is unchanged. To keep both, change the name in the file and import it again.'))}
  catch(err){organizationNote('Profile not imported. '+err.message)}
 };
 organizationChoices();
