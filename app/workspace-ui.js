@@ -62,6 +62,7 @@ function setDocMode(mode){
  if(docMode==='review')renderAnnotated();
  renderPreview(true);
  if(docMode==='compare')renderCompare();
+ paperScroll();
 }
 function setPreview(on){previewOn=!!on;setDocMode(docMode)}
 const previewFormat=()=>/\.txt$/i.test(filename)||imported?.format==='TXT'?'TXT':'Markdown';
@@ -90,8 +91,15 @@ function renderPreview(now=false){
 // keyboard users can scroll it with the arrow keys (WCAG 2.1.1). Boxes that fit get no extra Tab stop.
 // A box marked data-scroll-box, such as the AI request preview, is itself the scroll area; it keeps its own role and
 // name and only gains or loses the Tab stop.
+const boxScrolls=box=>getComputedStyle(box).overflowY!=='visible'&&(box.scrollHeight>box.clientHeight+1||box.scrollWidth>box.clientWidth+1);
+// The document pane scrolls Review, Preview, and Compare. In Edit mode the text box scrolls and is already a Tab stop.
+function paperScroll(){
+ const paper=$('documentPaper');if(!paper?.hasAttribute)return;
+ if(docMode!=='edit'&&boxScrolls(paper)){paper.tabIndex=0;paper.setAttribute('role','group');paper.setAttribute('aria-label','Document text, scrollable')}
+ else for(const name of ['tabindex','role','aria-label'])paper.removeAttribute(name);
+}
 function keyboardScroll(box){
- if(box?.hasAttribute?.('data-scroll-box')){if(box.scrollHeight>box.clientHeight+1||box.scrollWidth>box.clientWidth+1)box.tabIndex=0;else box.removeAttribute('tabindex')}
+ if(box?.hasAttribute?.('data-scroll-box')){if(boxScrolls(box))box.tabIndex=0;else box.removeAttribute('tabindex')}
  for(const el of box?.querySelectorAll?.('pre,table')||[]){
   const scrolls=el.scrollWidth>el.clientWidth+1||el.scrollHeight>el.clientHeight+1,pre=el.tagName==='PRE';
   if(scrolls){el.tabIndex=0;if(pre)el.setAttribute('role','region');el.setAttribute('aria-label',pre?'Code block, scrollable':'Table, scrollable')}
@@ -99,7 +107,7 @@ function keyboardScroll(box){
  }
 }
 // Recheck when a preview becomes visible or its width changes, such as a window resize or the narrow layout.
-if(typeof ResizeObserver==='function'){const watch=new ResizeObserver(entries=>{for(const e of entries)keyboardScroll(e.target)});for(const id of ['preview','compareBody','aiPreview'])if(typeof Element==='function'&&$(id) instanceof Element)watch.observe($(id))}
+if(typeof ResizeObserver==='function'){const watch=new ResizeObserver(entries=>{for(const e of entries)keyboardScroll(e.target);paperScroll()});for(const id of ['documentPaper','annotated','preview','compareBody','aiPreview'])if(typeof Element==='function'&&$(id) instanceof Element)watch.observe($(id))}
 $('previewToggle').onclick=()=>setPreview(!previewOn);
 $('modeCompare').onclick=()=>setDocMode('compare');
 $('modeReview').onclick=()=>{if(!result&&src.value.trim())run();setDocMode('review')};

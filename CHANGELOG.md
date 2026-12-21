@@ -1,5 +1,9 @@
 # Development history
 
+## Fix: keyboard scrolling in the document pane
+
+In Review and Compare modes, a long document scrolls inside its pane, but keyboard users couldn't reach the pane in every browser. When the document overflows, the pane is now a Tab stop, and the arrow keys, Page Up, and Page Down scroll it. In Edit mode with **Preview** on, the preview beside the text box is a Tab stop in the same way. A document that fits adds no Tab stop.
+
 ## Fix: keyboard focus follows J and K
 
 J and K highlighted a finding but didn't move keyboard focus to it, so Tab went to **Accept all** instead of the finding's own buttons. Focus now moves with the highlight. After a finding is accepted, ignored, restored by Undo, or edited, or when an edit is canceled, focus goes to the finding that is selected next instead of being lost. Each finding also has a label for screen readers with its rule, severity, line, and replacement. browser-test.cjs covers this in Chrome.

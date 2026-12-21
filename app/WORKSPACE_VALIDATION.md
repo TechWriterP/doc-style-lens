@@ -564,10 +564,20 @@ Found by the exploratory session of December 21, 2026 (recommendation UX-12).
 - Known issue, also in the previous build: an axe-core WCAG 2.1 A and AA scan reports that the document pane in Review mode (#documentPaper) scrolls but isn't a Tab stop.
 - python3 verify.py passed on Node.js 24.18.0.
 
+## Fix: keyboard scrolling in the document pane
+
+Found by an axe-core scan on December 21, 2026 (scrollable-region-focusable, WCAG 2.1.1).
+
+- Cause: #documentPaper scrolls the annotated, preview, and comparison views, but had no Tab stop.
+- Fix: paperScroll() in workspace-ui.js adds a Tab stop, a group role, and the name "Document text, scrollable" when the pane overflows outside Edit mode, and removes them otherwise. The side-by-side preview uses the existing data-scroll-box check. The checks run again when the mode, the content size, or the window size changes.
+- Automated: a new scenario in browser-test.cjs. It fails with the previous build.
+- Actual browser observations (automated): Playwright Chromium 161.0.8219.4 and WebKit 27.2 on macOS, file URL. With a 60-paragraph document, one Tab from **Review content** (Option+Tab in WebKit) reached the pane, and Page Down scrolled it by 521 pixels. J still moved focus to the first finding. Axe-core WCAG 2.1 A and AA scans found no violations in Review, Preview, Edit with Preview, Compare, and a 700-pixel-wide window. No script errors.
+- python3 verify.py passed on Node.js 24.18.0.
+
 ## Current release
 
-- docstylelens.html: 1,217,161 bytes; SHA-256 `a7e5fc1ffb66ee854e49d7ca6e33a5169e0a2e165d79e29f6e82c3a0800d041a`.
-- docstylelens.zip: 206,942 bytes; SHA-256 `a41e68365a9dd1eb86b28ab0363a6ad26d340472309724d58136508847b7da8d`. It contains the HTML and both parser licenses.
-- site/index.html: 1,217,342 bytes; SHA-256 `cfcb8c13e02866e26ce5f1b5c2161de89e447e36681a2e06d6565ee869847d63`. The site folder also contains the manifest, four icons, sw.js, and both parser licenses.
+- docstylelens.html: 1,217,816 bytes; SHA-256 `3677ec7bf288892dd2c789f58df8e97cc9a314e4db3136e2f9b82a48f3c4e442`.
+- docstylelens.zip: 207,145 bytes; SHA-256 `190440c1180f8b1da0f80ac910b68458b011450c551ad8666475f7d53d689395`. It contains the HTML and both parser licenses.
+- site/index.html: 1,217,997 bytes; SHA-256 `dd667c1ed9e95b6afed2723c6d9ae96be8ae6299ccdfe59de0bb3d2355bb8388`. The site folder also contains the manifest, four icons, sw.js, and both parser licenses.
 
 The release contains the full 753-record catalog and all 245 rule IDs.

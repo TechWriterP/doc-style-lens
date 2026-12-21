@@ -183,6 +183,20 @@ async function scenario(b,name,fn){
    assert.deepEqual(await b.q("return [...document.querySelectorAll('#compareBody pre')].filter(e=>(e.scrollWidth>e.clientWidth+1)!==(e.getAttribute('tabindex')==='0')).length"),0);
    await b.click('#previewToggle');await b.click('#modeEdit');
   });
+  await scenario(b,'Document pane: reachable and scrollable by keyboard when it overflows',async()=>{
+   const set=async t=>{await b.click('#modeEdit');await b.q('const s=document.getElementById("source");s.value='+JSON.stringify(t)+';s.dispatchEvent(new Event("input"));');await b.click('#run');await sleep(250)};
+   const state="const e=document.getElementById('documentPaper');return [e.scrollHeight>e.clientHeight+1,e.getAttribute('tabindex'),e.getAttribute('aria-label')]",on=[true,'0','Document text, scrollable'],off=[false,null,null];
+   await set('# Setup\n\n'+Array.from({length:60},(_,i)=>'Step '+(i+1)+': open the web site.').join('\n\n'));
+   assert.deepEqual(await b.q(state),on);
+   await b.eval("document.getElementById('documentPaper').focus()");for(let i=0;i<4;i++)await b.key('ArrowDown');await sleep(500);
+   assert(await b.eval("document.getElementById('documentPaper').scrollTop")>0,'the arrow keys scroll the document');
+   await b.click('#previewToggle');await sleep(200);assert.deepEqual(await b.q(state),on);
+   // Edit mode: the text box scrolls. With Preview on, the preview beside it is its own Tab stop.
+   await b.click('#modeEdit');await sleep(200);assert.deepEqual(await b.q("const p=document.getElementById('documentPaper'),v=document.getElementById('preview');return [p.getAttribute('tabindex'),v.scrollHeight>v.clientHeight+1,v.getAttribute('tabindex')]"),[null,true,'0']);
+   await b.click('#previewToggle');await b.click('#modeCompare');await sleep(200);assert.deepEqual(await b.q(state),on);
+   // Negative: text that fits adds no Tab stop.
+   await set('Open the web site.');assert.deepEqual(await b.q(state),off);
+  });
   await scenario(b,'AI view: the request preview is reachable and scrollable by keyboard',async()=>{
    const set=async t=>{await b.click('#navWorkspace');await b.click('#modeEdit');await b.q('const s=document.getElementById("source");s.value='+JSON.stringify(t)+';s.dispatchEvent(new Event("input"));');await b.click('#run');await b.click('#navAI');await sleep(300)};
    const state="const e=document.getElementById('aiPreview');return [e.scrollHeight>e.clientHeight+1,e.getAttribute('tabindex'),e.getAttribute('role'),e.getAttribute('aria-label')]";
