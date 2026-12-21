@@ -1,5 +1,13 @@
 # Development history
 
+## Edit relative links and web addresses in rich text
+
+In the **Create** view, paragraphs, lists, and tables that contain relative links, section links, bare web or email addresses, or addresses in angle brackets can now be edited in rich text. Before, the whole block could be edited only in Markdown. A relative link keeps its address, stays inert, and shows the address in a tooltip. A bare address stays bare, and editing its text changes where it goes. Text typed at the end of other links goes after the link.
+
+Browsers insert nonbreaking spaces while you type in rich text, which could hide a phrase from the review. Between words, they are now written as ordinary spaces, unless the paragraph already contained nonbreaking spaces. To add a nonbreaking space, use the Markdown editor.
+
+Links with other schemes, such as javascript: or file:, addresses that start with two slashes, addresses that contain character entities, reference-style links, and relative links with a title are still edited in Markdown. The preview's link restrictions are unchanged.
+
 ## Type faster in long rich text drafts
 
 In the **Create** view, typing in rich text no longer replaces the whole Markdown text on every key when a draft is 20,000 characters or longer. The Markdown editor catches up when typing pauses, usually after 0.3 seconds, and waits up to 3 seconds in a browser that is slow to display the new text. Undo, copy, export, **Review draft**, and the unexported-change warning always use the newest text. Shorter drafts still update immediately.

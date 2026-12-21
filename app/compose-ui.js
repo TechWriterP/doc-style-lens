@@ -62,7 +62,7 @@ function composeRichText(){
   if(last&&block!==last)text+='\n';last=block;
   parts.push({node,start:text.length,end:text.length+node.data.length});text+=node.data;
  }
- return {text,parts};
+ return {text:text.replaceAll('\u00a0',' '),parts}; // Browsers use both kinds of space for typed spaces.
 }
 function composeRichOffset(parts,node,offset){
  const own=parts.find(p=>p.node===node);if(own)return own.start+offset;
@@ -138,6 +138,18 @@ for(const id of ['composeMarkdown','composeRich']){
   else if(!e.shiftKey&&['b','i'].includes(key)){e.preventDefault?.();composeFormat(key==='b'?'bold':'italic')}
  };
 }
+// Text typed at the end of a link belongs after it. A bare web address is different: more characters extend the address.
+$('composeRich').addEventListener?.('beforeinput',e=>{
+ if(e.inputType!=='insertText'||!e.data||e.isComposing||composeComposing)return;
+ const selection=getSelection();if(!selection.isCollapsed||!selection.anchorNode)return;
+ const at=selection.anchorNode,link=(at.nodeType===1?at:at.parentElement)?.closest('a:not([data-compose-self]),.preview-link');if(!link||!$('composeRich').contains(link))return;
+ const rest=document.createRange();rest.selectNodeContents(link);rest.setStart(at,selection.anchorOffset);if(rest.toString())return;
+ e.preventDefault();
+ const next=link.nextSibling,text=next?.nodeType===3?next:document.createTextNode('');if(text!==next)link.after(text);
+ // At the end of a line, only a nonbreaking space is visible. Compose.read() writes it as an ordinary space once text follows.
+ text.insertData(0,e.data===' '&&(!text.data||/^\s/.test(text.data))?'\u00a0':e.data);if(!link.textContent)link.remove();
+ selection.collapse(text,e.data.length);composeFromRich();
+});
 // Never attach pasted HTML or files to the live DOM. Plain text is inserted through the browser's editing command.
 $('composeRich').onpaste=e=>{
  e.preventDefault();const text=e.clipboardData?.getData('text/plain')||'';if(!text)return;

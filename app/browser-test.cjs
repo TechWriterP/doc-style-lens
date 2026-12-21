@@ -442,6 +442,17 @@ async function scenario(b,name,fn){
    await b.type('K');await b.click('#composeUndo');await b.type('L');assert.equal(await b.eval("composeText().includes('check it.abcdefghijL\\n')"),true);
    await b.type('M');await b.click('#composeMarkdown');assert.equal(await b.eval("$('composeMarkdown').value.includes('abcdefghijLM\\n')"),true);
   });
+  await scenario(b,'Create: relative links and bare web addresses are edited in rich text without opening them',async()=>{
+   const caret=(sel,at)=>b.q("$('composeRich').focus();const n=$('composeRich').querySelector("+JSON.stringify(sel)+").firstChild;getSelection().collapse(n,"+at+"??n.data.length);return 1"),value=()=>b.eval("$('composeMarkdown').value");
+   await b.q("composeSet('See [the guide](./guide.md)\\n\\nGo to https://example.com/a_b now.\\n\\n[x](javascript:bad)\\n');return 1");
+   assert.deepEqual(await b.q("return [$('composeRich').querySelectorAll('.compose-locked').length,[...$('composeRich').querySelectorAll('a')].map(x=>x.getAttribute('href'))]"),[1,['https://example.com/a_b']]);
+   await caret('.preview-link',3);await b.type(' new');await caret('.preview-link',null);await b.type(' ');await b.type('today');
+   assert.match(await value(),/^See \[the new guide\]\(\.\/guide\.md\) today\n\nGo to https:\/\/example\.com\/a_b now\./);
+   await caret('.preview-link',null);await b.type(' ');await b.type('later');await b.eval('composeRestore(-1)');await b.type('on');assert.equal(await b.eval("composeText().includes('\\u00a0')"),false);assert.match(await value(),/\(\.\/guide\.md\) on today/);
+   await caret('a',19);await b.type('/docs');await caret('a',null);await b.type('_c');
+   assert.match(await value(),/\n\nGo to https:\/\/example\.com\/docs\/a_b_c now\.\n\n\[x\]\(javascript:bad\)\n$/);
+   await b.click('#composeRich .preview-link');await b.click('#composeRich a');assert.equal(await b.eval("location.hash+document.activeElement.id"),'#createcomposeRich');
+  });
   await scenario(b,'Create: rich paragraphs, tables, nested lists, and code serialize to Markdown',async()=>{
    await b.q("composeSet('# Heading\\n\\nParagraph\\n\\n| A | B |\\n| --- | --- |\\n| one | two |\\n\\n- Parent\\n  - Child\\n\\n```js\\nx\\n```');composeTab('rich');return 1");
    await b.q("const cell=$('composeRich').querySelector('td');const r=document.createRange();r.selectNodeContents(cell);getSelection().removeAllRanges();getSelection().addRange(r);$('composeRich').focus();return 1");await b.type('new | value');assert.match(await b.eval("$('composeMarkdown').value"),/new \\\| value/);

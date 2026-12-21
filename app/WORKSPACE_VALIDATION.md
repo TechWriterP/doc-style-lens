@@ -714,10 +714,19 @@ Editorial judgment, from screenshots: the panes, labels, toolbar, tabs, and head
 - Actual browser observations, automated: the standalone HTML opened through a file URL on macOS. Typing took about 6 ms per key in Chrome 159.0.8154.110, 6 ms in Playwright Chromium 161.0.8219.4, and 14 ms in Playwright WebKit 27.2, with no script errors. browser-test.cjs, now with 11 Create scenarios, confirms in Chrome that the Markdown text is not replaced during continuous typing and is current after a pause, Undo, or a click in the Markdown editor.
 - Limits: Chromium 161 can still stall for about 0.1 to 0.4 seconds, and possibly longer, when the Markdown editor catches up. Typing directly in the Markdown editor was not changed. Not tested: desktop Safari, Firefox, and Windows.
 
+## Relative links and bare addresses in rich text
+
+- Change: blocks with relative links, section links, bare web or email addresses, or addresses in angle brackets can be edited in rich text in the Create view. compose.js reads a relative address from the inert text that preview.js already produces; preview.js and its sanitization are unchanged.
+- Still edited in Markdown: links with other schemes, such as javascript:, data:, or file:; addresses that start with two slashes or backslashes; addresses with character entities; empty and reference-style links; and relative links with a title.
+- Conversion checks: compose-test.cjs, now 35 scenarios, covers the allowed and excluded addresses, address preservation, and bare addresses. The random text test now includes web and email addresses, link text, and text beside code (nine structures, up to 180,000 conversions).
+- Actual browser observations, automated: the standalone HTML opened through a file URL on macOS. A probe with real key presses typed before, inside, and after each type of link, pressed Enter, deleted a link, undid typing, and applied bold. Chrome 159.0.8154.110, Playwright Chromium 161.0.8219.4, and Playwright WebKit 27.2 gave the same Markdown. Clicking the links, with and without the Command key, didn't leave the page or request anything, and there were no script errors. browser-test.cjs, now with 12 Create scenarios, repeats the main cases in Chrome.
+- Correction found by these tests: all three browsers left nonbreaking spaces in the Markdown after some typing, for example after Undo or beside a link, which could hide a phrase from the review. Between words, compose.js now writes ordinary spaces, unless the block's source already has nonbreaking spaces. This also applies to a nonbreaking space that the writer types in rich text.
+- Limits: editing a block can change an address in angle brackets to a bare address. The **Link** control accepts only web and email addresses. Not tested: desktop Safari, Firefox, Windows, and a real input method.
+
 ## Current release
 
-- docstylelens.html: 1,313,890 bytes; SHA-256 `1a31a69d60475a4a4c5f8c294f87a714be6d40a72b98da1afc37d7825314fd45`.
-- docstylelens.zip: 237,035 bytes; SHA-256 `b74ef87bcd54d5709ee4312a5e3405bfeececf970d527c71ddf7dd713aca638c`. It contains the HTML and both parser licenses.
-- site/index.html: 1,314,071 bytes; SHA-256 `73c7deaf61c422aded40636c699df82f384128eb762ab808ec3b69977eb0b423`. The site folder also contains the manifest, four icons, sw.js, and both parser licenses.
+- docstylelens.html: 1,318,958 bytes; SHA-256 `620afa6460b959aa421b07ae8d71cd27666a5fb4b1d5af394af05a32481aeb90`.
+- docstylelens.zip: 238,831 bytes; SHA-256 `ebc7e0a014a436db78a6cf6da356d04aa19a59f047151bd67afaab1e6bddd7b4`. It contains the HTML and both parser licenses.
+- site/index.html: 1,319,139 bytes; SHA-256 `e08fa5570757cf343e28638ca1d5f6840619f643961637073287c96a100e0253`. The site folder also contains the manifest, four icons, sw.js, and both parser licenses.
 
 The release contains the full 753-record catalog and all 245 rule IDs.

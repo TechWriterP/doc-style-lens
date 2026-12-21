@@ -60,13 +60,37 @@ check('an exclamation point before a link does not make an image',()=>assert.equ
 check('a pipe inside code does not split a table cell',()=>assert.match(Compose.block(el('table',[el('tr',[el('th',[el('code',['a|b'])])])])),/^\| `a\\\|b` \|\n/));
 check('code in a list item stays a code block',()=>assert.equal(Compose.block(el('ul',[el('li',['Run:',el('pre',[el('code',['1\n- b\n'])])])])),'- Run:\n\n  ```\n  1\n  - b\n  ```\n\n'));
 check('text without a wrapping paragraph is one paragraph beside its formatting',()=>assert.equal(Compose.read(el('div',['a ',el('b',['b']),' - c',el('p',['d'])]),[]),'a **b** - c\n\nd\n\n'));
+check('relative links and bare addresses are editable; other addresses stay source-only',()=>{
+ for(const s of ['See [g](./guide.md).','[g](guide.md#a)','[g](#top)','[g](/a/b)','[g](<a b.md>)','Go to https://example.com/a_b now','www.example.com','me@example.com','<https://example.com>','- [g](../a.md)','| A |\n| --- |\n| [g](a.md) |']){const r=Compose.render(s);assert.deepEqual(r.records.map(x=>x.locked),[false],s);assert(!/href="(?!https?:|mailto:)/.test(r.html),s)}
+ for(const s of ['[x](javascript:bad)','[x](JAVA&#115;CRIPT:bad)','[x](data:text/html,a)','[x](a&amp;b.md)','[x](//host/a)','[x](\\\\\\\\host)','[x](C:\\a)','[x]()','[x](file:///a)','[g](a.md "Title")','[x][r]\n\n[r]: a.md'])assert(Compose.render(s).records[0].locked,s);
+});
+const local=(href,...parts)=>el('span',parts,{class:'preview-link',title:'Link not opened in preview: '+href});
+check('relative links keep their address',()=>{
+ const {lexer}=require('./marked');for(const href of ['./guide.md','a.md#b-c','#top','/x/y?z=1&b=2','a b.md','a(1).md','a_b*c.md','a\\_b.md']){const md=paragraph('See ',local(href,'the ',el('b',['guide'])),'.');assert.equal(lexer(md)[0].tokens.find(t=>t.type==='link').href,href,md)}
+ assert.equal(paragraph('See ',local('./guide.md','g'),'.'),'See [g](./guide.md).\n\n');assert.equal(paragraph(local('javascript:x','g')),'g\n\n');assert.equal(paragraph(local('a.md'),'x'),'x\n\n');
+ assert.equal(paragraph(el('span',['x'],{class:'preview-link',title:'Other'})),'x\n\n');
+});
+check('bare addresses stay bare and follow their text',()=>{
+ const a=(href,text,more={})=>el('a',[text],{href,...more}),self={'data-compose-self':'1'};
+ for(const [href,text] of [['https://example.com/a_b/_c_?x=1&y=2','https://example.com/a_b/_c_?x=1&y=2'],['http://www.example.com','www.example.com'],['mailto:me_x@example.com','me_x@example.com']])assert.equal(paragraph('Go ',a(href,text),' now.'),'Go '+text+' now.\n\n');
+ assert.equal(paragraph(a('https://example.com','https://example.com/new',self),'/_page_ x'),'https://example.com/new/_page_ x\n\n');
+ assert.equal(paragraph(a('https://example.com','Example',self)),'[Example](https://example.com)\n\n');
+ assert.equal(paragraph(a('https://b.example.com','https://a.example.com')),'[https://a.example.com](https://b.example.com)\n\n');
+ assert.equal(paragraph(a('https://example.com','https://example.com',{title:'T'})),'[https://example.com](https://example.com "T")\n\n');
+ assert.equal(paragraph(el('b',[a('https://example.com','https://example.com')])),'**https://example.com**\n\n');
+});
+check('nonbreaking spaces from typing become ordinary spaces, but those in the source stay',()=>{
+ const read=(raw,...parts)=>Compose.read(el('div',[el('div',[el('p',parts)],{'data-compose-block':'0'})]),[{id:'0',html:'old',raw}]);
+ assert.equal(read('web','web\u00a0site ',el('b',['is']),'\u00a0up'),'web site **is** up\n\n');assert.equal(read('a','a\u00a0b\u00a0c'),'a b c\n\n');assert.equal(read('a','a\u00a0 b'),'a\u00a0 b\n\n');assert.equal(read('a','a\u00a0'),'a\u00a0\n\n');assert.equal(read('a\u00a0','a\u00a0b'),'a b\n\n');
+ assert.equal(read('10\u00a0MB','10\u00a0MB free'),'10\u00a0MB free\n\n');assert.equal(read('10&nbsp;MB','10\u00a0MB free'),'10\u00a0MB free\n\n');
+});
 check('any text survives conversion and rendering',()=>{
  let seed=7;const random=k=>(seed=(seed*48271)%2147483647)%k;
- const bits=['a','B9',' ',' ',' ','-','--','#','##','*','**','_','__','~','~~','`','``','[','](x)',']','<','<b>','>','!','&','&amp;','&#35;','\\','|','=','==','+','1.','2)','.',':','---','word','é'];
+ const bits=['a','B9',' ',' ',' ','-','--','#','##','*','**','_','__','~','~~','`','``','[','](x)',']','<','<b>','>','!','&','&amp;','&#35;','\\','|','=','==','+','1.','2)','.',':','---','word','é','https://a.co/b','www.a.co','x@a.co'];
  for(let i=0;i<20000;i++){
   const make=()=>Array.from({length:1+random(9)},()=>bits[random(bits.length)]).join(''),s=make(),t=make(),want=x=>x.replace(/\s+/g,' ').trim();
   if(!want(s)||!want(t))continue;
-  for(const [name,node,text] of [['p',el('p',[s]),s],['break',el('p',[s,el('br'),t]),s+' '+t],['heading',el('h2',[s]),s],['item',el('ul',[el('li',[s]),el('li',[t])]),s+' '+t],['quote',el('blockquote',[el('p',[s])]),s],['cell',el('table',[el('tr',[el('th',[s])]),el('tr',[el('td',[t])])]),s+' '+t],['bold',el('p',['a ',el('b',[s]),' b']),'a '+s+' b']]){
+  for(const [name,node,text] of [['p',el('p',[s]),s],['break',el('p',[s,el('br'),t]),s+' '+t],['heading',el('h2',[s]),s],['item',el('ul',[el('li',[s]),el('li',[t])]),s+' '+t],['quote',el('blockquote',[el('p',[s])]),s],['cell',el('table',[el('tr',[el('th',[s])]),el('tr',[el('td',[t])])]),s+' '+t],['bold',el('p',['a ',el('b',[s]),' b']),'a '+s+' b'],['beside code',el('p',[s,el('code',['c']),t]),s+'c'+t],['link',el('p',['a ',el('a',[s],{href:'https://z.co'}),' b']),'a '+s+' b']]){
    const markdown=Compose.block(node);assert.equal(shown(markdown),want(text),name+' '+JSON.stringify([s,t,markdown]));
   }
  }
