@@ -434,6 +434,14 @@ async function scenario(b,name,fn){
    await b.q("composeSet('');return 1");await caret('p');await b.type('A');await b.eval('composeRestore(-1)');await b.type('B');assert.match(await value(),/^B\s*$/);
    await b.q("composeSet('Text\\n\\n<b>raw</b>\\n');$('composeMarkdown').value='Text\\n\\n<b>raw!</b>\\n';composeFromMarkdown();return 1");await caret('p');await b.eval('composeRestore(-1)');await b.type('!');assert.match(await value(),/^Text!\n\n<b>raw<\/b>\n$/);
   });
+  await scenario(b,'Create: typing in a long rich draft replaces the Markdown only at a pause',async()=>{
+   await b.q("composeSet(Array.from({length:1200},(_,i)=>'## Part '+i+'\\n\\nOpen the **job** and check it.\\n').join('\\n'));$('composeRich').focus();const r=document.createRange();r.selectNodeContents($('composeRich').querySelector('p'));r.collapse(false);getSelection().removeAllRanges();getSelection().addRange(r);return 1");
+   const [writes,took]=await b.q("const md=$('composeMarkdown'),own=Object.getOwnPropertyDescriptor(HTMLTextAreaElement.prototype,'value');let writes=0;Object.defineProperty(md,'value',{configurable:true,get(){return own.get.call(this)},set(v){writes++;own.set.call(this,v)}});const t=performance.now();for(const c of 'abcdefghij'){document.execCommand('insertText',false,c);document.body.offsetHeight}const took=Math.round(performance.now()-t);const during=writes;delete md.value;return [during,took]");
+   assert.equal(writes,0);console.log('Long rich draft (4,800 lines): '+took/10+' ms per key');
+   await b.waitFor("$('composeMarkdown').value.includes('check it.abcdefghij\\n')",'Markdown after the pause');
+   await b.type('K');await b.click('#composeUndo');await b.type('L');assert.equal(await b.eval("composeText().includes('check it.abcdefghijL\\n')"),true);
+   await b.type('M');await b.click('#composeMarkdown');assert.equal(await b.eval("$('composeMarkdown').value.includes('abcdefghijLM\\n')"),true);
+  });
   await scenario(b,'Create: rich paragraphs, tables, nested lists, and code serialize to Markdown',async()=>{
    await b.q("composeSet('# Heading\\n\\nParagraph\\n\\n| A | B |\\n| --- | --- |\\n| one | two |\\n\\n- Parent\\n  - Child\\n\\n```js\\nx\\n```');composeTab('rich');return 1");
    await b.q("const cell=$('composeRich').querySelector('td');const r=document.createRange();r.selectNodeContents(cell);getSelection().removeAllRanges();getSelection().addRange(r);$('composeRich').focus();return 1");await b.type('new | value');assert.match(await b.eval("$('composeMarkdown').value"),/new \\\| value/);

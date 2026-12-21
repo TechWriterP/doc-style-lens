@@ -8,7 +8,7 @@ The navigation rail opens seven views: Review, Create, Export, AI, Coverage, Rul
 
 ## Create documentation
 
-Select **Create** to write a separate documentation draft. The Markdown editor and rich text editor appear side by side on wide screens. Markdown changes appear in rich text after a short pause. Rich text changes update the Markdown immediately without replacing the rich text selection. On narrow screens, select the **Markdown** or **Rich text** tab. The draft remains available when you switch workspace views.
+Select **Create** to write a separate documentation draft. The Markdown editor and rich text editor appear side by side on wide screens. Markdown changes appear in rich text after a short pause. Rich text changes update the Markdown immediately without replacing the rich text selection. In a draft of 20,000 characters or more, the Markdown catches up when you pause typing; copy, export, and **Review draft** always include your latest changes. On narrow screens, select the **Markdown** or **Rich text** tab. The draft remains available when you switch workspace views.
 
 Use the formatting controls for headings, emphasis, code, lists, quotes, links, and tables. The controls act on the editor you used most recently. Select text or place the cursor in that editor first. **Undo** and **Redo** work across both editors; Command+Z or Ctrl+Z and Command+Shift+Z or Ctrl+Shift+Z use the same draft history. After you undo or redo, the cursor is where the text changed. Composition input is synchronized when composition ends.
 

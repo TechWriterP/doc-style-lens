@@ -1,5 +1,9 @@
 # Development history
 
+## Type faster in long rich text drafts
+
+In the **Create** view, typing in rich text no longer replaces the whole Markdown text on every key when a draft is 20,000 characters or longer. The Markdown editor catches up when typing pauses, usually after 0.3 seconds, and waits up to 3 seconds in a browser that is slow to display the new text. Undo, copy, export, **Review draft**, and the unexported-change warning always use the newest text. Shorter drafts still update immediately.
+
 ## Create documentation in Markdown or rich text
 
 The **Create** view provides a separate documentation draft with linked Markdown and rich text editors. Markdown updates the rich text view after a short pause; rich text edits update Markdown immediately. Formatting controls, draft undo and redo, Markdown import, copy, export, and an explicit **Review draft** action are available. Narrow screens use editor tabs.

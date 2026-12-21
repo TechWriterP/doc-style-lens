@@ -5,7 +5,7 @@ const html=fs.readFileSync('docstylelens.html','utf8'),ids=new Set([...html.spli
 const elements={},downloads=[],blobs=new Map(),handlers={},data=new Map();
 const document={documentElement:{dataset:{}},getElementById:k=>ids.has(k)?elements[k]??={id:k,value:k==='vendor'?'All':'',dataset:{},attrs:{},selectedIndex:0,checked:false,selectionStart:0,selectionEnd:0,setAttribute(n,v){this.attrs[n]=v},removeAttribute(n){delete this.attrs[n]},focus(){document.activeElement=this;this.onfocus?.()},select(){this.selectionStart=0;this.selectionEnd=this.value.length},setSelectionRange(a,b){this.selectionStart=a;this.selectionEnd=b}}:null,createElement:()=>({click(){downloads.push({name:this.download,blob:blobs.get(this.href)})}})};
 class U extends URL{static createObjectURL(b){const key='blob:'+blobs.size;blobs.set(key,b);return key}static revokeObjectURL(){}}
-const context=vm.createContext({document,confirm:()=>true,console,setTimeout,clearTimeout,TextEncoder,TextDecoder,URL:U,Blob,Response,DecompressionStream,CompressionStream,structuredClone,queueMicrotask,atob,btoa,location:{protocol:'file:',hash:''},navigator:{},localStorage:{getItem:k=>data.get(k)??null,setItem:(k,v)=>data.set(k,v)},addEventListener:(name,fn)=>(handlers[name]??=[]).push(fn)});
+const context=vm.createContext({document,confirm:()=>true,console,setTimeout,clearTimeout,performance,TextEncoder,TextDecoder,URL:U,Blob,Response,DecompressionStream,CompressionStream,structuredClone,queueMicrotask,atob,btoa,location:{protocol:'file:',hash:''},navigator:{},localStorage:{getItem:k=>data.get(k)??null,setItem:(k,v)=>data.set(k,v)},addEventListener:(name,fn)=>(handlers[name]??=[]).push(fn)});
 vm.runInContext(html.split('<script>')[1].split('</script>')[0],context);const run=code=>vm.runInContext(code,context),e=elements;
 const asks=()=>{const event={prevented:false,preventDefault(){this.prevented=true}};handlers.beforeunload.forEach(fn=>fn(event));return event.prevented};
 let n=0;const check=async(name,fn)=>{try{await fn();n++}catch(error){error.message=name+': '+error.message;throw error}};
@@ -38,5 +38,20 @@ const type=s=>{e.composeMarkdown.value=s;e.composeMarkdown.oninput()};
  await check('import normalizes line endings and resets history',async()=>{await e.composeFile.onchange({target:{files:[{name:'new.mdx',size:20,text:async()=>'# Imported\r\nText'}],value:'x'}});assert.equal(e.composeMarkdown.value,'# Imported\nText');assert.equal(run('composeName'),'new.md');assert.equal(run('composeHistory.length'),1)});
  await check('Create save shortcut exports draft',()=>{run("showRoute('create')");type('# Saved');let prevented=false;run("workspaceKey({key:'s',ctrlKey:true,target:{tagName:'TEXTAREA'},preventDefault(){}})");assert.equal(downloads.at(-1).name,'new.md');assert.equal(run('composeDirty()'),false)});
  await check('draft content is absent from remembered settings',()=>{run('saveSettings()');for(const value of data.values())assert(!value.includes('Imported')&&!value.includes('# Saved'))});
+ await check('a long rich text draft waits for a pause but every action uses the newest text',async()=>{
+  run("confirm=()=>true;globalThis.savedRead=Compose.read;globalThis.richText='';Compose.read=()=>richText");
+  const long='Open the web site. '.repeat(1200),rich=s=>{context.richText=s;e.composeRich.oninput()},shown=()=>e.composeMarkdown.value;
+  run('composeSet('+JSON.stringify(long)+')');rich(long+'A');assert.equal(shown(),long);assert.equal(run('composeText()'),long+'A');assert.equal(run('composeDirty()'),true);assert.match(e.composeStatus.textContent,/unexported/);
+  await new Promise(r=>setTimeout(r,400));assert.equal(shown(),long+'A');assert.equal(run('composeWaiting'),null);
+  rich(long+'AB');e.composeExport.onclick();assert.equal(await downloads.at(-1).blob.text(),long+'AB');assert.equal(run('composeDirty()'),false);
+  rich(long+'ABC');e.composeUndo.onclick();assert.equal(shown(),long+'AB');await new Promise(r=>setTimeout(r,400));assert.equal(shown(),long+'AB','a canceled update must not come back');
+  e.composeRedo.onclick();assert.equal(shown(),long+'ABC');
+  rich(long+'D');e.composeMarkdown.focus();assert.equal(shown(),long+'D');
+  rich(long+'E');e.composeReview.onclick();assert.equal(e.source.value,long+'E');
+  rich(long+'F');run("composeSet('New')");await new Promise(r=>setTimeout(r,400));assert.equal(shown(),'New');
+  Object.defineProperty(e.composeMarkdown,'offsetHeight',{configurable:true,get(){const end=performance.now()+120;while(performance.now()<end);return 0}});
+  run('composeSet('+JSON.stringify(long)+')');rich(long+'G');await new Promise(r=>setTimeout(r,500));assert.equal(shown(),long+'G');assert(run('composePause')>=480&&run('composePause')<=3000,'a slow update lengthens the pause');delete e.composeMarkdown.offsetHeight;
+  rich('Short');assert.equal(shown(),'Short');run('Compose.read=savedRead');
+ });
  run('composeFlush()');console.log(n+' creation draft lifecycle, review isolation, and export simulations passed');
 })().catch(error=>{console.error(error);process.exitCode=1});

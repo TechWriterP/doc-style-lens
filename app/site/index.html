@@ -7666,28 +7666,45 @@ function editorKey(e){
 // The creation draft is separate from the review copy and never persisted or sent to a service.
 let composeRecords=[],composeTimer=0,composeComposing=false,composeActive='markdown',composeKept='',composeName='document.md';
 let composeHistory=[''],composeHistoryAt=0;
-const composeDirty=()=>$('composeMarkdown').value!==composeKept;
+// Replacing the text of a long text box can take a browser hundreds of milliseconds, too slow for every key. While the
+// writer types in rich text, a long draft waits here and the Markdown editor catches up at the next pause.
+// Read the draft with composeText(), which is always current.
+let composeWaiting=null,composeWriteTimer=0,composePause=300;
+const COMPOSE_LONG=20000;
+const composeText=()=>composeWaiting??$('composeMarkdown').value;
+function composeWrite(text=composeWaiting){
+ clearTimeout(composeWriteTimer);composeWriteTimer=0;composeWaiting=null;if(text!==null&&text!==$('composeMarkdown').value)$('composeMarkdown').value=text;
+}
+// If a browser is slow to lay out the new text, wait for a longer pause before the next update.
+function composeCatchUp(){
+ const start=performance.now();composeWrite();void $('composeMarkdown').offsetHeight;
+ composePause=Math.max(300,Math.min(3000,(performance.now()-start)*4));
+}
+const composeDirty=()=>composeText()!==composeKept;
 function composeStatus(message=''){
- const text=$('composeMarkdown').value,count=text.trim()?text.trim().split(/\s+/u).length:0;
+ const text=composeText(),count=text.trim()?text.trim().split(/\s+/u).length:0;
  $('composeStatus').textContent=message||(count+' '+(count===1?'word':'words')+' · '+(composeDirty()?'Draft has unexported changes':'Draft ready'));
  $('composeUndo').disabled=composeHistoryAt===0;$('composeRedo').disabled=composeHistoryAt===composeHistory.length-1;
  $('composeReview').disabled=!text.trim();
 }
 function composeRemember(){
- const text=$('composeMarkdown').value;if(text!==composeHistory[composeHistoryAt]){composeHistory.splice(composeHistoryAt+1);composeHistory.push(text);if(composeHistory.length>200)composeHistory.shift();composeHistoryAt=composeHistory.length-1}
+ const text=composeText();if(text!==composeHistory[composeHistoryAt]){composeHistory.splice(composeHistoryAt+1);composeHistory.push(text);if(composeHistory.length>200)composeHistory.shift();composeHistoryAt=composeHistory.length-1}
  composeStatus();
 }
 function composeRender(){
  clearTimeout(composeTimer);composeTimer=0;const view=Compose.render($('composeMarkdown').value);composeRecords=view.records;
  $('composeRich').innerHTML=view.html;Compose.snapshot($('composeRich'),composeRecords);
 }
-function composeFlush(){if(composeTimer){composeRender();composeTimer=0}}
+function composeFlush(){composeWrite();if(composeTimer){composeRender();composeTimer=0}}
 function composeFromMarkdown(){
  if(composeComposing)return;composeRemember();clearTimeout(composeTimer);composeTimer=setTimeout(()=>{composeRender();composeTimer=0},150);
 }
 function composeFromRich(){
  if(composeComposing)return;
- $('composeMarkdown').value=Compose.read($('composeRich'),composeRecords);composeRemember();
+ const text=Compose.read($('composeRich'),composeRecords);
+ if(text.length<COMPOSE_LONG)composeWrite(text);
+ else{composeWaiting=text;clearTimeout(composeWriteTimer);composeWriteTimer=setTimeout(composeCatchUp,composePause)}
+ composeRemember();
 }
 // Undo and redo replace the text, which would leave the cursor at the start or end of the draft. These helpers put it
 // where the text changed. Returns the end of the changed part of the new text, or null if both texts are the same.
@@ -7728,10 +7745,10 @@ function composeRichSelect(parts,start,end){
 }
 function composeRestore(step){
  const at=composeHistoryAt+step;if(at<0||at>=composeHistory.length)return;
- const md=$('composeMarkdown'),rich=$('composeRich'),before=md.value,scroll=[md.scrollTop,rich.scrollTop];
+ const md=$('composeMarkdown'),rich=$('composeRich'),before=composeText(),scroll=[md.scrollTop,rich.scrollTop];
  const selection=document.activeElement===rich?globalThis.getSelection?.():null,kept=selection?.rangeCount?selection.getRangeAt(0):null;
  const old=kept&&composeRichText(),start=old&&composeRichOffset(old.parts,kept.startContainer,kept.startOffset),end=old&&composeRichOffset(old.parts,kept.endContainer,kept.endOffset);
- composeHistoryAt=at;md.value=composeHistory[at];composeRender();composeStatus();
+ composeHistoryAt=at;composeWrite(composeHistory[at]);composeRender();composeStatus();
  const caret=composeChangeEnd(before,md.value);md.setSelectionRange?.(caret,caret);
  if(old){const now=composeRichText(),changed=composeChangeEnd(old.text,now.text);composeRichSelect(now.parts,changed??start,changed??end)}
  [md.scrollTop,rich.scrollTop]=scroll;
@@ -7742,7 +7759,7 @@ function composeTab(name,focus=false){
  if(focus)$(name==='markdown'?'composeMarkdown':'composeRich').focus?.();
 }
 function composeSet(text,name='document.md'){
- clearTimeout(composeTimer);composeTimer=0;$('composeMarkdown').value=String(text).replace(/\r\n?/g,'\n');composeName=name.replace(/\.(?:mdx?|markdown|txt)$/i,'')+'.md';
+ clearTimeout(composeTimer);composeTimer=0;composeWrite(String(text).replace(/\r\n?/g,'\n'));composeName=name.replace(/\.(?:mdx?|markdown|txt)$/i,'')+'.md';
  composeKept=$('composeMarkdown').value;composeHistory=[composeKept];composeHistoryAt=0;composeRender();composeStatus();
 }
 function composeExport(){
@@ -7752,7 +7769,7 @@ function composeFormat(action){
  if(composeComposing)return;
  const md=$('composeMarkdown'),rich=$('composeRich');
  if(composeActive==='markdown'){
-  md.focus?.();const edit=MarkdownEdit.apply(action,md.value,md.selectionStart,md.selectionEnd);
+  composeWrite();md.focus?.();const edit=MarkdownEdit.apply(action,md.value,md.selectionStart,md.selectionEnd);
   if(edit.text!==undefined){md.value=md.value.slice(0,edit.start)+edit.text+md.value.slice(edit.end);composeFromMarkdown()}
   md.setSelectionRange?.(edit.selStart,edit.selEnd);if(edit.message)composeStatus(edit.message);return;
  }
@@ -7775,9 +7792,9 @@ function composeFormat(action){
 }
 $('composeMarkdown').oninput=composeFromMarkdown;
 $('composeRich').oninput=composeFromRich;
-$('composeRich').onpointerdown=composeFlush;
+$('composeRich').onpointerdown=composeFlush;$('composeMarkdown').onpointerdown=()=>composeWrite();
 for(const id of ['composeMarkdown','composeRich']){
- const el=$(id);el.onfocus=()=>{if(id==='composeRich')composeFlush();composeActive=id==='composeMarkdown'?'markdown':'rich'};
+ const el=$(id);el.onfocus=()=>{if(id==='composeRich')composeFlush();else composeWrite();composeActive=id==='composeMarkdown'?'markdown':'rich'};
  el.oncompositionstart=()=>{composeComposing=true;clearTimeout(composeTimer);composeTimer=0};el.oncompositionend=()=>{composeComposing=false;if(id==='composeMarkdown')composeFromMarkdown();else composeFromRich()};
  el.onkeydown=e=>{
   if(e.isComposing||composeComposing||e.keyCode===229||!(e.ctrlKey||e.metaKey)||e.altKey)return;
@@ -7805,8 +7822,8 @@ $('composeOpen').onclick=()=>$('composeFile').click();
 $('composeFile').onchange=async e=>{
  const file=e.target.files?.[0];e.target.value='';if(!file)return;
  if(!/\.(md|markdown|mdx|txt)$/i.test(file.name)||file.size>33554432){composeStatus('Choose a Markdown or text file smaller than 32 MiB.');return}
- const before=$('composeMarkdown').value;
- try{const text=await file.text();if(before!==$('composeMarkdown').value){composeStatus('The draft changed while the file was read. Open the file again.');return}
+ const before=composeText();
+ try{const text=await file.text();if(before!==composeText()){composeStatus('The draft changed while the file was read. Open the file again.');return}
   if(composeDirty()&&!confirm('Replace the unexported draft? Export or copy it first if you need it.'))return;composeSet(text,file.name);
  }catch{composeStatus('The file could not be read. Your draft is unchanged.')}
 };
