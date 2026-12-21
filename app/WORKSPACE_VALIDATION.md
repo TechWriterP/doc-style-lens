@@ -650,10 +650,22 @@ Times for a 5,000-line document made from repeated sample text (about 3,700 find
 - Known limit: a 20,000-line document with about 14,800 findings still took 11 to 12 seconds to review in Chromium and 3 to 5 seconds in WebKit, mostly to lay out the findings list. Accepting a finding took about 5 seconds, and it doesn't show "Reviewing…".
 - python3 verify.py passed on Node.js 24.18.0.
 
+## Sensitive items are masked by default in AI requests
+
+Requested in the independent quality assessment of December 20, 2026 (recommendation UX-07). The project owner chose masking as the default on December 21, 2026.
+
+- Change: ai-ui.js asks contextPacket() to mask every sensitive item except those that the writer chooses to send as written. The choices reset when another document opens. What counts as sensitive hasn't changed.
+- Unchanged: local-ai.js still sends text as written, because it connects only to a model on the same computer.
+- Limits: the check finds IP addresses, host names, keys, labeled secret values, and GUIDs by pattern. It can't find names, customer details, or every secret.
+- Automated: new cases in ai-test.cjs, which fail with the previous build, and a new scenario in browser-test.cjs.
+- Actual browser observations (automated): Playwright Chromium 161.0.8219.4 and WebKit 27.2 on macOS, file URL, with invented values. The copied request contained none of an IP address, a host name, a password, a GUID, and an email address. A pasted reply with IP-1 and HOST-1 came back with the original values. **Send all as written** put back the four sensitive items; the email address stayed a placeholder. No network requests, no violations in an axe-core WCAG 2.1 A and AA scan, no sideways scrolling at 390 pixels, and no script errors.
+- Not tested: a request in a live AI chat.
+- python3 verify.py passed on Node.js 24.18.0.
+
 ## Current release
 
-- docstylelens.html: 1,245,384 bytes; SHA-256 `1be3c3929d76e200cd47adb6a6613ebb8b73c1412b862aa0edc2f500040c0608`.
-- docstylelens.zip: 216,597 bytes; SHA-256 `53d39c798a1cdf8e366064a4911b2fb1a7cbc4c57ed208a6f733649ea7f978e8`. It contains the HTML and both parser licenses.
-- site/index.html: 1,245,565 bytes; SHA-256 `ac725f656034ccbf36c963b4ee468bbce9579945fe49eb7750d586f1b37c7b97`. The site folder also contains the manifest, four icons, sw.js, and both parser licenses.
+- docstylelens.html: 1,246,198 bytes; SHA-256 `a263f16067971bbe3f22f56aae4f2d11fc6498b9820fdad242447f75edc9e627`.
+- docstylelens.zip: 216,856 bytes; SHA-256 `b73fadab05daa1569b4b0aa3f27a454139ef2543637d8552a69b76488ed1a5c9`. It contains the HTML and both parser licenses.
+- site/index.html: 1,246,379 bytes; SHA-256 `be8a7537d99cdf0bcaaee33c86e9fbfbd7aaf3c382fc8a7a3e78b2364f716c4b`. The site folder also contains the manifest, four icons, sw.js, and both parser licenses.
 
 The release contains the full 753-record catalog and all 245 rule IDs.

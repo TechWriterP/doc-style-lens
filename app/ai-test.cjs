@@ -37,6 +37,7 @@ test('sensitive items are found locally and masked on request',()=>{
  ({p}=packetFor(text,null,{mask:['10.20.4.15']}));assert(!JSON.stringify(p).includes('10.20.4.15'));assert(JSON.stringify(p).includes('IP-1'));assert(JSON.stringify(p).includes('Hunter22'));
  const all=packetFor(text,null,{mask:true});for(const v of ['10.20.4.15','build01','AKIA','Hunter22','3f2504e0'])assert(!JSON.stringify(all.p).includes(v),v);
  assert(C.contextSensitive(all.p).every(x=>x.masked));
+ const some=packetFor(text,null,{mask:true,show:['10.20.4.15']});assert(JSON.stringify(some.p).includes('10.20.4.15'));assert(!JSON.stringify(some.p).includes('Hunter22'));
  const out=C.mergeContext(all.r,db,all.p,reply({line:1,id:'MSWSG-RULE-0008',before:'Connect to IP-1 on HOST-1',change:'Connect to IP-1',why:'Shorter wording.'}),text);
  assert.equal(out.accepted,0);assert.match(out.rejected[0],/placeholder/);
  const ok=C.mergeContext(all.r,db,all.p,reply({line:1,id:'MSWSG-RULE-0008',before:'Connect to IP-1',change:'Connect to server IP-1',why:'Shorter wording.'}),text);
@@ -105,12 +106,22 @@ let copied='';Object.defineProperty(globalThis,'navigator',{value:{clipboard:{wr
  assert.equal((e.aiSections.innerHTML.match(/data-section=/g)||[]).length,2);
  assert.match(e.aiSections.innerHTML,/1 · Configure the migration/);assert.match(e.aiSections.innerHTML,/2 · Check the status/);assert.match(e.aiSections.innerHTML,/In progress/);
  assert.equal(e.aiStep1.className,'is-on');
- assert.match(e.aiPreview.innerHTML,/is-risk[^>]*>10\.20\.4\.15/);assert.match(e.aiPreview.innerHTML,/is-masked[^>]*>UI-1/);assert(!e.aiPreview.innerHTML.includes('read-only'));
- assert.match(e.aiRisk.innerHTML,/1 item may be sensitive/);assert.equal(e.aiProtected.hidden,false);assert.match(e.aiProtected.innerHTML,/1 UI label/);
+ // Sensitive items are masked before the writer does anything.
+ assert(!e.request.value.includes('10.20.4.15'));assert(e.request.value.includes('IP-1'));assert(!e.aiPreview.innerHTML.includes('10.20.4.15'));assert.match(e.aiPreview.innerHTML,/is-masked[^>]*>IP-1/);assert.match(e.aiPreview.innerHTML,/is-masked[^>]*>UI-1/);assert(!e.aiPreview.innerHTML.includes('read-only'));
+ assert.match(e.aiRisk.innerHTML,/1 sensitive item masked/);assert.match(e.aiRisk.innerHTML,/aria-label="Send as written: 10\.20\.4\.15">Send as written</);assert.equal(e.aiProtected.hidden,false);assert.match(e.aiProtected.innerHTML,/1 UI label/);
  assert.match(e.aiCounts.innerHTML,/<dt>4<\/dt><dd>lines to review/);
- assert(e.request.value.includes('10.20.4.15'));
+ // The writer can send an item as written, and mask it again. The choice survives a new review of the same document.
  click(e.aiRisk,{mask:'0'});
- assert(!e.request.value.includes('10.20.4.15'));assert(e.request.value.includes('IP-1'));assert.match(e.aiRisk.innerHTML,/All sensitive items masked/);assert.match(e.aiPreview.innerHTML,/is-masked[^>]*>IP-1/);
+ assert(e.request.value.includes('10.20.4.15'));assert.match(e.aiRisk.innerHTML,/1 sensitive item will be sent as written/);assert.match(e.aiPreview.innerHTML,/is-risk[^>]*>10\.20\.4\.15/);
+ run();showPacket(0);assert(e.request.value.includes('10.20.4.15'));
+ click(e.aiRisk,{mask:'0'});
+ assert(!e.request.value.includes('10.20.4.15'));assert(e.request.value.includes('IP-1'));assert.match(e.aiRisk.innerHTML,/1 sensitive item masked/);
+ // Exception: opening another document masks everything again, even the same value.
+ click(e.aiRisk,{mask:'0'});replaceText('Connect to 10.20.4.15 and build01.contoso.local.');showPacket(0);
+ assert(!/10\.20\.4\.15|build01/.test(e.request.value));assert.match(e.aiRisk.innerHTML,/2 sensitive items masked/);
+ e.aiRisk.onclick({target:{closest:()=>({id:'aiShowAll',dataset:{}})}});assert(/10\.20\.4\.15/.test(e.request.value)&&/build01/.test(e.request.value));assert.match(e.aiRisk.innerHTML,/2 sensitive items will be sent as written/);
+ e.aiRisk.onclick({target:{closest:()=>({id:'aiMaskAll',dataset:{}})}});assert(!/10\.20\.4\.15|build01/.test(e.request.value));
+ replaceText(text);showPacket(0);assert.match(e.aiPreview.innerHTML,/is-masked[^>]*>IP-1/);
  click(e.aiFocusChips,{focus:'theme:clarity'});assert.match(e.aiFocusNote.textContent,/^Clarity · 6 rules: Concise wording/);
  assert.equal(aiPickRule('nothing'),false);assert.match(e.message.textContent,/Choose a rule/);
  assert.equal(aiPickRule('MSWSG-RULE-0008 · Concise wording'),true);assert.equal(e.aiFocusNote.textContent,'One rule: Concise wording');

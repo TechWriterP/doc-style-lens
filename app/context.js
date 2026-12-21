@@ -100,9 +100,10 @@ function contextPacket(report,db,portion=0,focus=null,source=null,options={}){
  const nearbyRows=[];let contextSize=0;
  for(const row of prior.slice(-2).reverse()){if(contextSize+row.text.length>1000)continue;nearbyRows.unshift(row);contextSize+=row.text.length}
  const headingRows=headings.filter(h=>h.line<=last).slice(-1);
- // Replace protected text with placeholders such as UI-1, and mask the sensitive items the writer chose.
+ // Replace protected text with placeholders such as UI-1, and mask sensitive items: all of them (mask: true)
+ // except those in show, or only those listed in mask.
  const sourceLines=typeof source==='string'?source.split(/\r?\n/):null,whole=typeof source==='string'?source:report.reviewText.join('\n');
- const mask=options.mask===true?true:new Set(options.mask||[]),tokens=new Map(),byValue=new Map(),counts={},rows=new Map(),found=new Map();
+ const mask=options.mask===true?true:new Set(options.mask||[]),show=new Set(options.show||[]),tokens=new Map(),byValue=new Map(),counts={},rows=new Map(),found=new Map();
  const token=(kind,value)=>{
   const key=kind+'\u0000'+value;if(byValue.has(key))return byValue.get(key);
   let name;do{counts[kind]=(counts[kind]||0)+1;name=kind+'-'+counts[kind]}while(whole.includes(name));
@@ -113,7 +114,7 @@ function contextPacket(report,db,portion=0,focus=null,source=null,options={}){
   const safe=report.reviewText[n-1],line=sourceLines?.[n-1],spans=protectedSpans(safe,line);
   for(const item of sensitiveSpans(safe)){
    const seen=found.get(item.value)||{kind:item.kind,value:item.value,count:0,masked:false};seen.count++;
-   if(mask===true||mask.has(item.value)){seen.masked=true;spans.push(item)}
+   if(mask===true?!show.has(item.value):mask.has(item.value)){seen.masked=true;spans.push(item)}
    found.set(item.value,seen)
   }
   spans.sort((a,b)=>a.start-b.start);

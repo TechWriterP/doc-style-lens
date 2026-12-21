@@ -231,6 +231,13 @@ async function scenario(b,name,fn){
    await b.waitFor(findings(1500),'1500 findings');await b.waitFor("$('run').textContent==='Review content'",'the button label');
    assert.deepEqual(await b.q("return [seen[0],document.activeElement.id,$('run').getAttribute('aria-disabled')]"),['Reviewing…','run',null]);
   });
+  await scenario(b,'AI view: sensitive items are masked by default, and the choice to send one keeps keyboard focus',async()=>{
+   await b.q("$('source').value='# Connect\\n\\nConnect to 10.20.4.15 and then to build01.contoso.local.';$('source').oninput();$('run').click();return 1");await b.click('#navAI');
+   const sent=()=>b.q("const t=$('request').value;return [t.includes('10.20.4.15'),t.includes('build01'),document.activeElement.dataset.mask||'',document.activeElement.textContent]");
+   assert.deepEqual((await sent()).slice(0,2),[false,false]);
+   await b.click('#aiRisk [data-mask="0"]');assert.deepEqual(await sent(),[true,false,'0','Mask']);
+   await b.click('#aiRisk [data-mask="0"]');assert.deepEqual(await sent(),[false,false,'0','Send as written']);await b.click('#navWorkspace');
+  });
   await scenario(b,'Lists: every list item is in a list, and Coverage answers keep keyboard focus',async()=>{
    // The document has a table, so Coverage shows its table layout questions.
    await b.q("$('source').value='## Regions\\n\\nUse these regions.\\n\\n| Region | Code |\\n| --- | --- |\\n| East | 1 |\\n\\n1. Open the job.\\n2. Run it.';$('source').oninput();$('run').click();return 1");

@@ -139,7 +139,7 @@ function ignoreKeys(){
  return keys;
 }
 const isIgnored=(f,keys=ignoreKeys())=>ignoredFindings.has(keys.get(f));
-function clearIgnored(){ignoredFindings.clear();undoStack=[];findingFilter=new Set();showIgnored=false;activeKey='';activePos=0}
+function clearIgnored(){aiSendAsIs.clear();ignoredFindings.clear();undoStack=[];findingFilter=new Set();showIgnored=false;activeKey='';activePos=0}
 function visibleFindings(matched){
  const keys=ignoreKeys();
  return matched.filter(f=>showIgnored||!ignoredFindings.has(keys.get(f)));

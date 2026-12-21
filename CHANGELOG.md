@@ -1,5 +1,9 @@
 # Development history
 
+## Sensitive items are masked by default in AI requests
+
+IP addresses, host names, keys, secret values, and IDs that Doc Style Lens finds are now sent as placeholders, such as IP-1, unless the writer chooses otherwise. Before, the writer had to select **Mask**. **Send as written** sends one item unmasked, and **Send all as written** sends them all. Opening another document masks everything again. Suggestions still come back with the original text. The check can't find every sensitive fact, so read each request before you copy it.
+
 ## Faster long reviews and three small improvements
 
 - **Long documents:** a review of a 5,000-line document with many findings took 3 to 5 seconds, and each accepted change took about 6 seconds. Both now take about a second or less, and CSV and JSON exports are faster too. In documents over 100,000 characters, **Review content** shows "Reviewing…" while the review runs.

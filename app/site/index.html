@@ -518,7 +518,6 @@ dialog .tools{justify-content:flex-end;margin-bottom:0}
 .ai-risk code{font-size:12px;overflow-wrap:anywhere}
 .ai-risk small{grid-row:2;color:var(--muted);font-size:11.5px}
 .ai-risk button{grid-row:span 2;border:1px solid var(--line);background:var(--card);border-radius:6px;font-size:11.5px;font-weight:600;padding:1px 8px}
-.ai-risk button[aria-pressed=true]{background:var(--suggestion);border-color:var(--suggestion);color:var(--card)}
 .ai-counts{display:grid;grid-template-columns:auto 1fr;gap:2px 10px;font-size:12.5px}
 .ai-counts dt{font-weight:700;text-align:right}.ai-counts dd{margin:0}
 .ai-actions{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:12px}
@@ -4229,9 +4228,10 @@ function contextPacket(report,db,portion=0,focus=null,source=null,options={}){
  const nearbyRows=[];let contextSize=0;
  for(const row of prior.slice(-2).reverse()){if(contextSize+row.text.length>1000)continue;nearbyRows.unshift(row);contextSize+=row.text.length}
  const headingRows=headings.filter(h=>h.line<=last).slice(-1);
- // Replace protected text with placeholders such as UI-1, and mask the sensitive items the writer chose.
+ // Replace protected text with placeholders such as UI-1, and mask sensitive items: all of them (mask: true)
+ // except those in show, or only those listed in mask.
  const sourceLines=typeof source==='string'?source.split(/\r?\n/):null,whole=typeof source==='string'?source:report.reviewText.join('\n');
- const mask=options.mask===true?true:new Set(options.mask||[]),tokens=new Map(),byValue=new Map(),counts={},rows=new Map(),found=new Map();
+ const mask=options.mask===true?true:new Set(options.mask||[]),show=new Set(options.show||[]),tokens=new Map(),byValue=new Map(),counts={},rows=new Map(),found=new Map();
  const token=(kind,value)=>{
   const key=kind+'\u0000'+value;if(byValue.has(key))return byValue.get(key);
   let name;do{counts[kind]=(counts[kind]||0)+1;name=kind+'-'+counts[kind]}while(whole.includes(name));
@@ -4242,7 +4242,7 @@ function contextPacket(report,db,portion=0,focus=null,source=null,options={}){
   const safe=report.reviewText[n-1],line=sourceLines?.[n-1],spans=protectedSpans(safe,line);
   for(const item of sensitiveSpans(safe)){
    const seen=found.get(item.value)||{kind:item.kind,value:item.value,count:0,masked:false};seen.count++;
-   if(mask===true||mask.has(item.value)){seen.masked=true;spans.push(item)}
+   if(mask===true?!show.has(item.value):mask.has(item.value)){seen.masked=true;spans.push(item)}
    found.set(item.value,seen)
   }
   spans.sort((a,b)=>a.start-b.start);
@@ -5062,7 +5062,8 @@ catch(err){$('error').textContent='Could not review this file. '+err.message}fin
 $('sample').onclick=()=>{closePopovers();return replaceText(example)};$('run').onclick=()=>whileReviewing(()=>{run();if(result)setDocMode('review')});src.onkeydown=e=>{if(e.key==='Enter'&&(e.ctrlKey||e.metaKey)){e.preventDefault();$('run').onclick()}};
 // AI second opinion: a guided, manual round trip with an approved AI chat. Nothing is sent automatically.
 let sectionNumber=0,packet=null,aiFocus='',aiStep=1;
-const aiMasked=new Set(),aiCopied=new Set();
+// Sensitive items are masked unless the writer chooses to send them as written. Choices reset when another document opens.
+const aiSendAsIs=new Set(),aiCopied=new Set();
 const aiKinds={UI:'UI label',CODE:'code',LINK:'link target',TERM:'protected term',URL:'URL',EMAIL:'email address',IP:'IP address',HOST:'host name',KEY:'key or secret',ID:'ID'};
 const aiPlural=(n,word)=>n+' '+word+(n===1?'':word.endsWith('s')?'es':'s');
 function aiSetStep(n){
@@ -5112,11 +5113,11 @@ function aiRender(){
  $('aiPreview').innerHTML=rows.map(r=>{const gap=prev&&r.line>prev+1?'<div class=ai-gap></div>':'';prev=r.line;const ro=!editable.has(r.line);
   return gap+'<div class="ai-line'+(ro?' is-context':'')+'"><span>'+r.line+'</span><span>'+aiHighlight(text.get(r.line)??r.text,names,risky)+(ro?' <em>read-only</em>':'')+'</span></div>'}).join('');if(typeof keyboardScroll==='function')keyboardScroll($('aiPreview'));
  // Sensitive items, found on this computer.
- const open=sensitive.filter(x=>!x.masked).length;
+ const open=sensitive.filter(x=>!x.masked).length,hidden=sensitive.length-open;
  $('aiRisk').className='ai-box'+(open?' is-warn':'');
- $('aiRisk').innerHTML=sensitive.length?'<h3>'+(open?aiPlural(open,'item')+' may be sensitive':'All sensitive items masked')+'</h3><p class=muted>Found on this computer. Mask them unless your AI chat is approved for this content.</p>'+
-  sensitive.map((x,i)=>'<div class=ai-risk><code>'+esc(x.value)+'</code><small>'+esc(aiKinds[x.kind])+'</small><button data-mask="'+i+'" aria-pressed="'+x.masked+'">'+(x.masked?'Masked':'Mask')+'</button></div>').join('')+
-  (open>1?'<button id=aiMaskAll class=quiet>Mask all</button>':''):
+ $('aiRisk').innerHTML=sensitive.length?'<h3>'+(open?aiPlural(open,'sensitive item')+' will be sent as written':aiPlural(hidden,'sensitive item')+' masked')+'</h3><p class=muted>'+(open?'Mask them unless your AI chat is approved for this content.':'Found on this computer and sent as placeholders. Suggestions come back with your text.')+' The check can’t find everything, so read the text before you copy it.</p>'+
+  sensitive.map((x,i)=>'<div class=ai-risk><code>'+esc(x.value)+'</code><small>'+esc(aiKinds[x.kind])+' · '+(x.masked?'masked':'sent as written')+'</small><button data-mask="'+i+'" aria-label="'+esc((x.masked?'Send as written: ':'Mask: ')+x.value)+'">'+(x.masked?'Send as written':'Mask')+'</button></div>').join('')+
+  (open>1?'<button id=aiMaskAll class=quiet>Mask all</button>':'')+(hidden>1?'<button id=aiShowAll class=quiet>Send all as written</button>':''):
   '<h3>No sensitive items found</h3><p class=muted>No IP addresses, host names, keys, or IDs were found. URLs and email addresses are always sent as placeholders. Still read the text before you copy it.</p>';
  const kinds={};for(const n of names){const k=n.replace(/-\d+$/,'');kinds[k]=(kinds[k]||0)+1}
  const masked=sensitive.filter(x=>x.masked).length,protectedCount=names.length-masked;
@@ -5133,7 +5134,7 @@ function showPacket(i){
  if(!result){$('message').textContent='Review content first.';return}
  $('aiEmpty').hidden=true;$('aiFlow').hidden=false;
  let next;
- try{next=contextPacket(result,db,i,aiFocus||null,src.value,{mask:aiMasked})}catch(e){$('message').textContent=e.message;return}
+ try{next=contextPacket(result,db,i,aiFocus||null,src.value,{mask:true,show:aiSendAsIs})}catch(e){$('message').textContent=e.message;return}
  sectionNumber=i;packet=next;
  $('reply').value='';$('aiResults').hidden=true;$('aiResults').innerHTML='';
  if(!next.lines.length){packet=null;$('request').value='';$('aiPreview').innerHTML='';$('message').textContent='No reviewable lines are available for this AI request. Protected content and long lines are not sent.';aiSections();return}
@@ -5155,10 +5156,14 @@ $('aiRuleSearch').onchange=()=>aiPickRule($('aiRuleSearch').value);
 $('aiRisk').onclick=e=>{
  const b=e.target.closest?.('button');if(!b||!packet)return;
  const items=contextSensitive(packet);
- if(b.id==='aiMaskAll')items.forEach(x=>aiMasked.add(x.value));
- else if(b.dataset.mask!==undefined){const x=items[Number(b.dataset.mask)];if(aiMasked.has(x.value))aiMasked.delete(x.value);else aiMasked.add(x.value)}
+ if(b.id==='aiMaskAll')items.forEach(x=>aiSendAsIs.delete(x.value));
+ else if(b.id==='aiShowAll')items.forEach(x=>aiSendAsIs.add(x.value));
+ else if(b.dataset.mask!==undefined){const x=items[Number(b.dataset.mask)];if(!x)return;if(x.masked)aiSendAsIs.add(x.value);else aiSendAsIs.delete(x.value)}
  else return;
+ const spot=b.dataset.mask!==undefined?'[data-mask="'+b.dataset.mask+'"]':'button';
  aiCopied.delete(sectionNumber);showPacket(sectionNumber);
+ // The list is redrawn; keep keyboard focus on the same item.
+ $('aiRisk').querySelector?.(spot)?.focus?.();
 };
 $('copy').onclick=async()=>{
  if(!packet)return;
@@ -6487,7 +6492,7 @@ function ignoreKeys(){
  return keys;
 }
 const isIgnored=(f,keys=ignoreKeys())=>ignoredFindings.has(keys.get(f));
-function clearIgnored(){ignoredFindings.clear();undoStack=[];findingFilter=new Set();showIgnored=false;activeKey='';activePos=0}
+function clearIgnored(){aiSendAsIs.clear();ignoredFindings.clear();undoStack=[];findingFilter=new Set();showIgnored=false;activeKey='';activePos=0}
 function visibleFindings(matched){
  const keys=ignoreKeys();
  return matched.filter(f=>showIgnored||!ignoredFindings.has(keys.get(f)));
