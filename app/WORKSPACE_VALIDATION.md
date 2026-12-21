@@ -594,10 +594,32 @@ Requested in the independent quality assessment of December 20, 2026 (recommenda
 - Actual browser observations (automated): Playwright Chromium 161.0.8219.4 and WebKit 27.2 on macOS, file URL. The section showed the expected text for five rules, including multiline examples. No violations in an axe-core WCAG 2.1 A and AA scan at 1,280 and 390 pixels wide, no sideways scrolling at 390 pixels, and no script errors.
 - python3 verify.py passed on Node.js 24.18.0.
 
+## Fix: more room for the page at 200% zoom
+
+Found by the independent quality assessment of December 20, 2026 (recommendation UX-01).
+
+- Cause: the top bar, the bottom navigation, and the sticky team profile bar in Settings kept their full height in short windows. In Review, the document footer also took space from the document.
+- Fix: styles in ui.css for windows up to 600 pixels high. The bars are smaller, the team profile bar scrolls with the page, and the findings list is narrower between 901 and 1,100 pixels. No control or text is hidden.
+- Automated: a new scenario in browser-test.cjs. It fails with the previous build.
+- Actual browser observations (automated): Playwright Chromium 161.0.8219.4 and WebKit 27.2 on macOS, file URL, with the window set to the size that zoom produces. Both browsers gave the same results.
+
+| Window | Page height in Settings, before | After | Visible document in Review, before | After |
+|---|---|---|---|---|
+| 640 by 360 | 46% | 80% | 154 px | 211 px |
+| 720 by 450 | 61% | 84% | 244 px | 301 px |
+| 960 by 540 | 79% | 93% | 242 px | 344 px |
+| 320 by 256 | None | 70% | See note | See note |
+
+- Note: at 320 by 256 (400% zoom), the bars covered all of Settings before. The document scrolls with the page at this size, so its height isn't comparable.
+- No sideways scrolling in any view, the last item in the Review settings, Open, and More menus could be reached, and no script errors, also at 844 by 390 and 1,280 by 600 pixels.
+- Known issue, also in the previous build: an axe-core scan reports that the table layout questions in Coverage are list items outside a list (listitem, WCAG 1.3.1).
+- Not tested: the browser's own zoom command and a phone.
+- python3 verify.py passed on Node.js 24.18.0.
+
 ## Current release
 
-- docstylelens.html: 1,240,725 bytes; SHA-256 `cb0ede26e7beb8060b3241493d0872747a22abde1e92335a2f3ab3bda0afd91d`.
-- docstylelens.zip: 215,372 bytes; SHA-256 `4cb29dbcb07d3c9463200ed665ef0bb3a75b95f5773402c8ef38f0f1cb128d4e`. It contains the HTML and both parser licenses.
-- site/index.html: 1,240,906 bytes; SHA-256 `32a9bd8f569d87a20b5d363e8fb36ca3efddffc02845bdb8826244d3f2f830fb`. The site folder also contains the manifest, four icons, sw.js, and both parser licenses.
+- docstylelens.html: 1,242,274 bytes; SHA-256 `ae872fbea3fc852c0d04757e378ce04c1b0c248918c3bec4cf7e88c73a39bb96`.
+- docstylelens.zip: 215,721 bytes; SHA-256 `e7169966b8ce5d810d6922a2df96a93426d607fc111688024931ed27361e822b`. It contains the HTML and both parser licenses.
+- site/index.html: 1,242,455 bytes; SHA-256 `a1d678f5b5e271752604510f7e1d7b528a097a601b068c8e90b9fde12cc7d637`. The site folder also contains the manifest, four icons, sw.js, and both parser licenses.
 
 The release contains the full 753-record catalog and all 245 rule IDs.

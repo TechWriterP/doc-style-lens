@@ -1,5 +1,9 @@
 # Development history
 
+## Fix: more room for the page at 200% zoom
+
+At 200% zoom, the top bar, the navigation, and the team profile bar in Settings took up to half of the window. In windows up to 600 pixels high, these bars are now smaller, and the team profile bar scrolls with the page. At 720 by 450 pixels, the page in Settings now gets 84% of the height, up from 61%. In Review, the visible document is 40 to 100 pixels taller. The bars also fit at 400% zoom. No control or text was removed, and taller windows look the same as before.
+
 ## Coverage limits in the Rules view
 
 Every rule in the rule library now has a **What this check can miss** section. It says which wording, names, or structures the check looks for, and most entries list problems that the check doesn't flag. For example, the heading capitalization check doesn't flag "Release Notes". Many word list rules share a general statement. A note at the top of the Rules view says that checks match patterns, not meaning, and what most checks skip. The rule catalog download has a new last column, checkLimits. The checks, their findings, and the Microsoft guidance are unchanged.

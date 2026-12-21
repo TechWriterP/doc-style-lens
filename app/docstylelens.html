@@ -843,6 +843,44 @@ dialog .tools{justify-content:flex-end;margin-bottom:0}
 /* Start panel shown in place of the findings when the document is empty. */
 .start-empty{padding:22px 18px;color:var(--muted)}.start-empty h3{margin:0 0 6px;color:var(--ink);font-size:16px}.start-empty p{margin:0 0 12px}
 .start-actions{display:flex;flex-wrap:wrap;gap:8px}
+
+/* Short windows, such as 200% zoom: the fixed bars get smaller so the page keeps most of the height. Nothing is hidden. */
+@media(max-height:600px){
+ .toolbar{padding-top:4px;padding-bottom:4px}
+ .toolbar button{padding-top:4px;padding-bottom:4px}
+ .set-savebar{position:static;margin:0;border-radius:12px;box-shadow:none}
+ /* Menus scroll instead of running past the bottom of the window. */
+ .popover{max-height:calc(100vh - 100px);overflow-y:auto}
+}
+@media(max-height:600px) and (max-width:900px){
+ .rail{padding:2px 6px}
+ .rail button{flex-direction:row;justify-content:center;gap:6px;padding:6px 4px}
+ .rail svg{width:16px;height:16px;flex:none}
+ .review-tabs button{padding:5px 10px}
+ .doc-column{padding-top:8px}
+ .product{flex-basis:auto}
+}
+@media(max-height:600px) and (max-width:600px){
+ .rail button{flex-direction:column;gap:1px;min-width:0;padding:3px 2px}
+ .rail button span{font-size:9.5px}
+ .toolbar{flex-wrap:nowrap}
+ .toolbar .menu-wrap{flex:1;min-width:0}
+ .toolbar .menu-wrap .bar-button{min-width:0;max-width:100%}
+ .toolbar .settings-summary{min-width:0}
+ #themeToggle{flex:none}
+}
+@media(max-height:600px) and (min-width:901px){
+ .doc-column{padding:10px 16px 8px}
+ .doc-head{margin-bottom:8px}
+ .editor-footer{margin-top:6px;gap:2px 12px}
+ .findings-head{gap:6px;padding:8px 18px 6px}
+}
+@media(max-height:600px) and (min-width:901px) and (max-width:1100px){
+ .review-grid{grid-template-columns:minmax(0,1fr) 360px}
+ .doc-column{padding-left:12px;padding-right:12px}
+ .doc-head{gap:3px}
+ #progressText{white-space:normal}
+}
 </style></head><body>
 <a class=skip-link href="#cards">Skip to findings</a>
 <nav class=rail aria-label="Workspace">

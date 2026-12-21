@@ -215,6 +215,21 @@ async function scenario(b,name,fn){
    }
    await b.click('#navWorkspace');await b.size(1440,900);
   });
+  await scenario(b,'Short windows (200% and 400% zoom): the page keeps most of the height, and nothing scrolls sideways',async()=>{
+   // 640 by 360 is a 1280 by 720 window at 200% zoom. 320 by 256 is 1280 by 1024 at 400%.
+   for(const [w,h,least] of [[640,360,.78],[720,450,.82],[960,540,.9],[320,256,.65]]){
+    await b.size(w,h);
+    for(const nav of ['navWorkspace','navWord','navAI','navCoverage','navRules','navSettings']){
+     await b.click('#'+nav);await sleep(100);
+     const [share,over]=await b.q("const m=document.getElementById('workspace').getBoundingClientRect(),s=document.querySelector('.set-savebar'),r=s.getBoundingClientRect();return [(m.height-(getComputedStyle(s).position==='sticky'?r.height:0))/innerHeight,document.documentElement.scrollWidth-innerWidth]");
+     assert(share>=least,nav+' at '+w+' by '+h+' keeps only '+Math.round(share*100)+'% of the height');assert(over<=0,nav+' at '+w+' by '+h+' scrolls sideways by '+over+' px');
+    }
+   }
+   // The progress text isn't cut off beside the narrower findings list.
+   await b.size(960,540);await b.click('#navWorkspace');assert(await b.eval("document.getElementById('progressText').scrollWidth<=document.getElementById('progressText').clientWidth"),'The progress text is cut off');
+   // Exception: in a tall window, the team profile bar still stays in view.
+   await b.size(1440,900);assert.equal(await b.eval("getComputedStyle(document.querySelector('.set-savebar')).position"),'sticky');await b.click('#navWorkspace');
+  });
   await scenario(b,'Remembered settings across a reload',async()=>{
    await b.click('#navSettings');
    await b.q("const a=document.getElementById('setAudience');a.value='general';a.dispatchEvent(new Event('change'));const v=document.getElementById('setVendor');v.value='Azure';v.dispatchEvent(new Event('change'));return 1");
