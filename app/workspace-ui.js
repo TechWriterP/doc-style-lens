@@ -22,6 +22,7 @@ function showRoute(name,focus=true){
   const on=key===name;$(view).hidden=!on;$(nav).className=on?'nav-current':'';$(nav).setAttribute?.('aria-current',on?'page':'false');
  }
  document.title=routes[name][2]+' · Doc Style Lens';
+ if(name==='review')paneLayout();
  if(name==='ai')aiRefresh();
  if(name==='coverage')statusPanel();
  if(name==='rules')rulesPanel();
@@ -45,6 +46,7 @@ let docMode='edit';
 function showPane(pane){
  $('viewReview').dataset.tab=pane;
  $('tabDocument').setAttribute?.('aria-selected',String(pane==='document'));$('tabFindings').setAttribute?.('aria-selected',String(pane==='findings'));
+ if(pane==='document')paneLayout();
 }
 $('tabDocument').onclick=()=>showPane('document');
 $('tabFindings').onclick=()=>showPane('findings');
@@ -52,19 +54,22 @@ $('tabFindings').onclick=()=>showPane('findings');
 // live formatted preview, and Compare shows the formatted comparison.
 let previewOn=false,previewTimer=0;
 function setDocMode(mode){
+ const places=editorPlaces(),was=docMode;
  docMode=['review','compare'].includes(mode)?mode:'edit';
+ if(docMode==='edit'&&was!=='edit')editorTab='write';
  const view=$('viewReview');view.dataset.mode=docMode;view.dataset.preview=String(previewOn);
  $('annotated').hidden=docMode!=='review'||previewOn;$('preview').hidden=!previewOn||docMode==='compare';$('compare').hidden=docMode!=='compare';src.hidden=docMode!=='edit';
- if($('documentPaper'))$('documentPaper').className='paper'+(previewOn&&docMode==='edit'?' is-split':'');
+ paneLayout();
  if(docMode!=='compare')closeComparePopover();
  for(const [id,name] of [['modeReview','review'],['modeEdit','edit'],['modeCompare','compare']])$(id).setAttribute?.('aria-pressed',String(docMode===name));
  $('previewToggle').setAttribute?.('aria-pressed',String(previewOn));
  if(docMode==='review')renderAnnotated();
  renderPreview(true);
  if(docMode==='compare')renderCompare();
- paperScroll();
+ paperScroll();restorePlaces(places);
 }
-function setPreview(on){previewOn=!!on;setDocMode(docMode)}
+// When only one pane fits, turning Preview on opens the Preview tab.
+function setPreview(on,tab='preview'){previewOn=!!on;editorTab=tab;setDocMode(docMode)}
 const previewFormat=()=>/\.txt$/i.test(filename)||imported?.format==='TXT'?'TXT':'Markdown';
 // Finding ranges for the formatted Review: the same quoted-text check as the annotated view, without overlaps.
 function previewFindingRanges(){
@@ -85,7 +90,7 @@ function renderPreview(now=false){
  const note=(format==='TXT'?'Plain text is shown without Markdown formatting.':(imported?.format==='DOCX'?'Preview of the Markdown review copy, not the Word page layout. ':'')+'Raw HTML and MDX appear as code. Remote images and relative links are not opened.')+(review?' Underlines show findings; turn off Preview to select text to rewrite.':' Updates as you type.');
  const render=t=>Preview.render(t,{format});
  const body=review&&result?Compare.markdown(src.value,previewFindingRanges(),render,(r,run)=>'<mark data-f="'+r.n+'" class="'+sevClass(r.f.severity)+(r.ignored?' is-ignored':'')+(findingKey(r.f)===activeKey?' is-active':'')+'" title="'+esc((db.rules[r.f.id]||{title:r.f.id}).title+': '+r.f.change)+'">'+run+'</mark>'):render(src.value);
- $('preview').innerHTML='<p class=preview-note>'+note+'</p>'+body;keyboardScroll($('preview'));
+ $('preview').innerHTML='<p class=preview-note>'+note+'</p>'+body;keyboardScroll($('preview'));previewUpdated();
 }
 // Code blocks and wide tables in Preview scroll inside their own box. When one overflows, it becomes a Tab stop so
 // keyboard users can scroll it with the arrow keys (WCAG 2.1.1). Boxes that fit get no extra Tab stop.
@@ -112,7 +117,7 @@ $('previewToggle').onclick=()=>setPreview(!previewOn);
 $('modeCompare').onclick=()=>setDocMode('compare');
 $('modeReview').onclick=()=>{if(!result&&src.value.trim())run();setDocMode('review')};
 $('modeEdit').onclick=()=>{
- setDocMode('edit');src.focus?.();
+ setDocMode('edit');focusSource();
  const f=activeFinding();if(!f)return;
  const pos=lineStarts()[f.line-1]+f.column-1;src.setSelectionRange?.(pos,pos+f.before.length);
 };
@@ -504,12 +509,12 @@ src.oninput=()=>{textEdited();if(pastingAll)keepText();pastingAll=false};
 globalThis.addEventListener?.('beforeunload',e=>{if(!hasUnexported())return;e.preventDefault();e.returnValue=true});
 // ---------- Copy, paste, and clear the review copy ----------
 // Copy exports the current review copy, including approved changes. Paste and Clear replace it, so they use the same confirmation as opening a file.
-function selectSource(){const was=src.hidden;src.hidden=false;src.focus?.();src.select?.();return was}
+function selectSource(){const pane=$('markdownPane'),was=[src.hidden,pane.hidden];src.hidden=pane.hidden=false;src.focus?.();src.select?.();return was}
 async function copyDocument(){
  const text=src.value;if(!text){toast('There is no text to copy.');return false}
  let copied=false;
  try{await navigator.clipboard.writeText(text);copied=true}
- catch{const was=selectSource();try{copied=!!document.execCommand?.('copy')}catch{}src.hidden=was;if(!copied){setDocMode('edit');selectSource()}}
+ catch{const was=selectSource();try{copied=!!document.execCommand?.('copy')}catch{}[src.hidden,$('markdownPane').hidden]=was;if(!copied){editorTab='write';setDocMode('edit');selectSource()}}
  if(copied)keepText(text);
  const applied=changeEvents.filter(e=>e.status==='Applied').length,words=text.trim()?text.trim().split(/\s+/).length:0;
  toast(copied?'Copied '+words+' words'+(applied?' with '+applied+' approved change'+(applied===1?'':'s'):'')+'.':'Your browser blocked copying. The text is selected. Press ⌘C or Ctrl+C.');
@@ -518,7 +523,7 @@ async function copyDocument(){
 async function pasteDocument(){
  let text=null;
  try{text=await navigator.clipboard.readText()}catch{}
- if(typeof text!=='string'){setDocMode('edit');selectSource();toast('Your browser blocked clipboard access. The text is selected. Press ⌘V or Ctrl+V to replace it.');return false}
+ if(typeof text!=='string'){editorTab='write';setDocMode('edit');selectSource();toast('Your browser blocked clipboard access. The text is selected. Press ⌘V or Ctrl+V to replace it.');return false}
  text=text.replace(/\r\n?/g,'\n');
  if(!text.trim()){toast('The clipboard has no text to paste.');return false}
  if(!replaceText(text))return false;
@@ -528,7 +533,8 @@ async function pasteDocument(){
 const docLabel=()=>!src.value?'No document':src.value===example?'Sample document':'Pasted text';
 function showEmptyDocument(){
  setDocMode('edit');
- setCards('<div class=start-empty><h3>Start a review</h3><p>Paste or type your content in the document, then click <b>Review content</b>. You can also:</p>'+
+ setCards('<div class=start-empty><h3>Start a review</h3><p>Paste or type your content in the document, then click <b>Review content</b>. To see the formatted page while you write Markdown, use the live preview.</p>'+
+  '<p class=start-actions><button data-start=write>Write with live preview</button></p><p>You can also:</p>'+
   '<p class=start-actions><button data-start=open>Open file…</button><button data-start=paste>Paste text</button><button class=quiet data-start=sample>Load sample document</button></p>'+
   '<p class=muted>Word, Markdown, MDX, and text files are supported. Reviews run in your browser.</p></div>');
  $('notice').textContent='No content to review.';$('heading').textContent='Findings';
@@ -536,6 +542,7 @@ function showEmptyDocument(){
  $('cards').onclick=e=>{const t=e.target.closest?.('[data-start]')||e.target,kind=t.dataset?.start;if(kind)return startAction(kind)};
 }
 function startAction(kind){
+ if(kind==='write'){showPane('document');setPreview(true,'write');focusSource();return}
  if(kind==='open')return $('openFile').onclick();
  if(kind==='paste')return pasteDocument();
  if(kind==='sample')return replaceText(example);
@@ -545,7 +552,7 @@ function clearDocument(){
  if((changeEvents.length||src.value!==example&&src.value.trim())&&!confirm('Clear the review copy? Its approved changes and comparison with the original are cleared. Copy or export the text first if you need it.'))return false;
  wordSession=null;changeHistory=[];changeEvents=[];changeSequence=0;clearIgnored();
  src.value='';keepText();comparison=null;imported=null;filename='';sourceKey='';showDocument();reset();showEmptyDocument();
- src.focus?.();toast('Cleared. Paste or type content, or open a file.');return true;
+ focusSource();toast('Cleared. Paste or type content, or open a file.');return true;
 }
 $('docCopy').onclick=()=>copyDocument();
 $('docPaste').onclick=()=>{closePopovers();return pasteDocument()};
@@ -558,7 +565,7 @@ function settingsSummary(){
  const profile=['Software documentation','Microsoft only'][$('profile').selectedIndex]||'Software documentation',audience=$('audience').value==='general'?'General':'Technical',cloud=$('vendor').value&&$('vendor').value!=='All'?$('vendor').value:'All clouds';
  const text=profile+' · '+audience+' · '+cloud;$('settingsSummary').textContent=text;$('settingsButton').title='Review settings: '+text;return text;
 }
-const popovers=[['settingsButton','settingsPanel'],['openMenuButton','openMenu'],['exportShortcut','exportMenu'],['moreMenuButton','moreMenu'],['libDownload','libDownloadMenu']];
+const popovers=[['settingsButton','settingsPanel'],['openMenuButton','openMenu'],['exportShortcut','exportMenu'],['moreMenuButton','moreMenu'],['libDownload','libDownloadMenu'],['headingButton','headingMenu']];
 function openPopover(){return popovers.find(([,panel])=>$(panel).hidden===false)}
 function closePopovers(focusButton=false){
  for(const [button,panel] of popovers)if($(panel).hidden===false){$(panel).hidden=true;$(button).setAttribute?.('aria-expanded','false');if(focusButton)$(button).focus?.()}
@@ -571,7 +578,7 @@ for(const [button,panel] of popovers)$(button).onclick=e=>{e?.stopPropagation?.(
 document.addEventListener?.('click',e=>{if(openPopover()&&!e.target?.closest?.('.menu-wrap'))closePopovers()});
 $('settingsLink').onclick=()=>closePopovers();
 // Arrow keys move through the items of each document menu; choosing an item closes its menu.
-for(const id of ['openMenu','exportMenu','moreMenu','libDownloadMenu']){
+for(const id of ['openMenu','exportMenu','moreMenu','libDownloadMenu','headingMenu']){
  $(id).onkeydown=e=>{
   if(e.key!=='ArrowDown'&&e.key!=='ArrowUp')return;e.preventDefault?.();
   const items=[...($(id).querySelectorAll?.('button:not([hidden])')||[])],at=items.indexOf(document.activeElement);

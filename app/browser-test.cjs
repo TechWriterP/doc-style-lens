@@ -67,7 +67,7 @@ async function launch(){
    for(const type of ['mousePressed','mouseReleased'])await send('Input.dispatchMouseEvent',{type,x:box.x,y:box.y,button:'left',clickCount:1});await sleep(120);
   },
   async type(text){await send('Input.insertText',{text});await sleep(120)},
-  async key(key,modifiers=0){const code=key.length===1?'Key'+key.toUpperCase():key,vk={Tab:9,Enter:13,Escape:27,End:35,ArrowRight:39,ArrowDown:40}[key]||key.toUpperCase().charCodeAt(0);
+  async key(key,modifiers=0){const code=key.length===1?'Key'+key.toUpperCase():key,vk={Tab:9,Enter:13,Escape:27,End:35,ArrowLeft:37,ArrowRight:39,ArrowDown:40,Home:36}[key]||key.toUpperCase().charCodeAt(0);
    for(const type of ['keyDown','keyUp'])await send('Input.dispatchKeyEvent',{type,key,code,windowsVirtualKeyCode:vk,modifiers});await sleep(120)},
   async files(selector,list){const {root}=await send('DOM.getDocument');const {nodeId}=await send('DOM.querySelector',{nodeId:root.nodeId,selector});await send('DOM.setFileInputFiles',{nodeId,files:list})},
   close(){try{ws.close();bws.close()}catch{}proc.kill();for(const dir of [profile,downloads])try{fs.rmSync(dir,{recursive:true,force:true})}catch{}},
@@ -207,6 +207,118 @@ async function scenario(b,name,fn){
    await set('Open the web site.');
    assert.deepEqual(await b.q(state),[false,null,'region','Text that will be sent']);
    await b.click('#navWorkspace');
+  });
+  // ---------- Markdown editor ----------
+  const clear=async()=>{await b.click('#modeEdit');await b.q("if($('source').value){confirm=()=>true;clearDocument()}setPreview(false);return 1");await b.waitFor("!!document.querySelector('#cards [data-start=write]')",'the start panel')};
+  const select=(from,to)=>b.q(`const s=$('source'),a=s.value.indexOf(${JSON.stringify(from)});s.focus();s.setSelectionRange(a,a+${JSON.stringify(to??from)}.length);return a`);
+  const picked=()=>b.q("const s=$('source');return [s.value.slice(s.selectionStart,s.selectionEnd),document.activeElement.id]");
+  await scenario(b,'Editor: write with a live preview from the start panel, with typing, input methods, incomplete Markdown, and Undo',async()=>{
+   await clear();await b.click('#cards [data-start=write]');
+   assert.deepEqual(await b.q("return [document.activeElement.id,$('previewToggle').getAttribute('aria-pressed'),$('markdownLabel').textContent,$('previewLabel').querySelector('span').textContent,$('paneTabs').hidden]"),['source','true','Markdown','Preview',true]);
+   const [left,right]=await b.q("return [$('markdownPane'),$('previewPane')].map(x=>x.getBoundingClientRect().x)");assert(left<right,'the Markdown is on the left');
+   await b.type('# Guide\n\nSome ~~old~~ text');await b.waitFor("$('preview').querySelector('h1')?.textContent==='Guide'&&!!$('preview').querySelector('del')",'the preview to follow typing');
+   // Text from an input method shows while it is composed. Ctrl+B leaves the composition alone.
+   await b.send('Input.imeSetComposition',{text:'にほ',selectionStart:2,selectionEnd:2});await b.waitFor("$('preview').textContent.includes('にほ')",'the composed text');
+   await b.q("$('source').dispatchEvent(new KeyboardEvent('keydown',{key:'b',ctrlKey:true,isComposing:true,bubbles:true,cancelable:true}));return 1");assert(!(await b.eval("$('source').value")).includes('**'));
+   await b.type('日本');assert.equal(await b.eval("$('source').value"),'# Guide\n\nSome ~~old~~ text日本');
+   // Incomplete Markdown keeps every character.
+   await b.type('\n\n**open [link](\n\n| a |\n|--\n\n```\nnever closed');await b.waitFor("$('preview').querySelector('pre')?.textContent.includes('never closed')",'the unfinished code block');
+   assert.match(await b.eval("$('source').value"),/\*\*open \[link\]\(\n\n\| a \|\n\|--\n\n```\nnever closed$/);
+  });
+  await scenario(b,'Editor: toolbar and shortcuts change the Markdown, return focus, and can be undone',async()=>{
+   await clear();await b.click('#cards [data-start=write]');
+   await b.click('[data-format=bold]');assert.deepEqual(await picked(),['bold text','source']);await b.type('Save');assert.equal(await b.eval("$('source').value"),'**Save**');
+   await b.waitFor("$('preview').querySelector('strong')?.textContent==='Save'",'bold text in the preview');
+   await select('Save');await b.key('b',2);assert.equal(await b.eval("$('source').value"),'Save');await b.key('i',4);assert.equal(await b.eval("$('source').value"),'*Save*');assert.deepEqual(await picked(),['Save','source']);
+   // The browser's own Undo reverses a toolbar change.
+   await b.send('Input.dispatchKeyEvent',{type:'keyDown',key:'z',code:'KeyZ',windowsVirtualKeyCode:90,modifiers:4,commands:['undo']});assert.equal(await b.eval("$('source').value"),'Save');
+   await b.waitFor("!$('preview').querySelector('em')",'the preview after Undo');
+   await b.eval("$('source').select()");await b.type('One\nTwo');await b.eval("$('source').select()");await b.click('[data-format=task]');
+   await b.waitFor("$('preview').querySelectorAll('li input[type=checkbox]:disabled').length===2",'two read-only check boxes');assert.equal(await b.eval("$('source').value"),'- [ ] One\n- [ ] Two');assert.equal(await b.eval("$('preview').querySelector('li input').getAttribute('aria-label')"),'Open task');
+   // Heading level from the menu by keyboard, and arrow keys between toolbar buttons with one Tab stop.
+   await select('One','');await b.eval("$('headingButton').focus()");await b.key('ArrowDown');await b.key('ArrowDown');await b.eval("document.activeElement.click()");
+   assert.equal(await b.eval("$('source').value"),'## One\n- [ ] Two');assert.deepEqual(await b.q("return [document.activeElement.id,$('headingMenu').hidden]"),['source',true]);
+   await b.eval("$('headingButton').focus()");await b.key('ArrowRight');await b.key('ArrowRight');
+   assert.deepEqual(await b.q("return [document.activeElement.dataset.format,document.querySelectorAll('#formatBar [data-format]:not([role])[tabindex=\"0\"],#headingButton[tabindex=\"0\"]').length]"),['italic',1]);
+   assert.equal(await b.eval("[...document.querySelectorAll('#formatBar button')].filter(x=>!(x.getAttribute('aria-label')||x.textContent.trim())||!x.title&&x.getAttribute('role')!=='menuitem').length"),0);
+  });
+  await scenario(b,'Editor: a toolbar change is a typed edit in Compare, marks the review, and doesn’t rerun it',async()=>{
+   await b.q("setPreview(true);return 1");await b.click('#openMenuButton');await b.click('#sample');await b.waitFor(findings(17),'17 findings');await b.click('#modeEdit');
+   await b.q("window.runs=0;const old=OrganizationProfiles.run;OrganizationProfiles.run=(...a)=>{runs++;return old(...a)};return 1");
+   await select('web site');await b.click('[data-format=italic]');
+   assert.deepEqual(await b.q("return [runs,$('reviewStale').hidden,$('csv').disabled,changeEvents.length,$('compareCount').textContent]"),[0,false,true,0,'2']);
+   await b.click('#modeCompare');assert.match(await b.eval("$('compareSummary').textContent"),/2 changes · 0 approved · 2 typed/);
+   await b.click('#modeEdit');await b.waitFor("$('preview').querySelector('em')?.textContent==='web site'",'the change in the preview');
+   // Approving and undoing a correction update the preview too.
+   await b.click('#rerunFromReview');await b.click(await pickFinding(b,'[data-accept]'));await b.waitFor("$('preview').querySelector('h1').textContent.includes('multicloud')",'the approved change in the preview');
+   await b.click('#toastUndo');await b.waitFor("$('preview').querySelector('h1').textContent.includes('multi-cloud')",'the undone change in the preview');
+  });
+  await scenario(b,'Editor: the divider moves by mouse and keyboard, keeps minimum widths, and is remembered',async()=>{
+   await b.size(1440,900);const widths=()=>b.q("return [$('markdownPane').clientWidth,$('previewPane').clientWidth,Number($('splitDivider').getAttribute('aria-valuenow'))]");
+   const box=await b.q("const r=$('splitDivider').getBoundingClientRect();return {x:r.x+r.width/2,y:r.y+200}"),before=await widths();
+   const mouse=(type,x)=>b.send('Input.dispatchMouseEvent',{type,x,y:box.y,button:'left',buttons:1,clickCount:1});
+   await mouse('mousePressed',box.x);await mouse('mouseMoved',box.x+60);await mouse('mouseMoved',box.x+100);await mouse('mouseReleased',box.x+100);
+   let now=await widths();assert(now[0]>before[0]+80&&now[1]<before[1]-80,'the divider follows the mouse: '+[before,now]);
+   await mouse('mouseMoved',box.x);assert.deepEqual(await widths(),now,'the divider stops when the button is released');
+   await mouse('mousePressed',box.x+100);await mouse('mouseMoved',box.x+900);await mouse('mouseReleased',box.x+900);now=await widths();assert(now[1]>=205,'the preview keeps its minimum width: '+now);
+   await b.eval("$('splitDivider').focus()");await b.key('Home');now=await widths();assert(now[0]>=210,'the Markdown keeps its minimum width: '+now);
+   assert.deepEqual(await b.q("const d=$('splitDivider');return [d.getAttribute('role'),d.getAttribute('aria-orientation'),d.getAttribute('aria-valuenow')===d.getAttribute('aria-valuemin'),!!d.getAttribute('aria-label')]"),['separator','vertical',true,true]);
+   await b.key('ArrowRight');assert.equal((await widths())[2],now[2]+2);await b.key('ArrowLeft');assert.equal((await widths())[2],now[2]);
+   assert.equal(await b.eval("JSON.parse(localStorage.getItem('docstylelens.settings')).splitPercent"),now[2]);await b.q("setSplit(50);saveSettings();return 1");
+  });
+  const long=Array.from({length:14},(_,i)=>'## Part '+(i+1)+'\n\n'+'Open the job and check the status of every region before you continue. '.repeat(3)+'\n\n- One\n- Two\n').join('\n')+'\n## Code\n\n```sh\n'+Array.from({length:70},(_,i)=>'echo line '+i).join('\n')+'\n```\n\n## Table\n\n| N | Value |\n| --- | --- |\n'+Array.from({length:50},(_,i)=>'| '+i+' | row '+i+' |').join('\n')+'\n\n## End\n\n'+'Last text.\n\n'.repeat(30);
+  await scenario(b,'Editor: synchronized scrolling matches headings, code, and tables, and stops when it is off',async()=>{
+   await b.q('$("source").value='+JSON.stringify(long)+';$("source").oninput();$("source").setSelectionRange(5,9);$("source").focus();return 1');await b.waitFor("$('preview').querySelectorAll('h2').length===17",'the long preview');
+   if(await b.eval("$('syncScroll').checked"))await b.click('#syncScroll');await b.eval("$('source').scrollTop=0;$('preview').scrollTop=0");await sleep(120);
+   await b.eval("$('source').scrollTop=900");await sleep(150);assert.equal(await b.eval("$('preview').scrollTop"),0);
+   await b.eval("$('preview').scrollTop=300");await sleep(150);assert.equal(await b.eval("$('source').scrollTop"),900);
+   await b.click('#syncScroll');await b.eval("$('source').focus()");
+   // Scroll the source to a line; the same content must be near the top of the preview.
+   const at=async(line,find)=>{const y=await b.q('const l=src.value.split("\\n").indexOf('+JSON.stringify(line)+');src.scrollTop=sourceTops([l])[0];return l');await sleep(160);return b.q('const e='+find+',r=document.createRange();const p=$("preview").getBoundingClientRect().top;return e.getBoundingClientRect().top-p')};
+   for(const [line,find] of [['## Part 6',"[...$('preview').querySelectorAll('h2')][5]"],['## Code',"[...$('preview').querySelectorAll('h2')][14]"],['## Table',"[...$('preview').querySelectorAll('h2')][15]"],['| 20 | row 20 |',"$('preview').querySelectorAll('tr')[21]"]]){const off=await at(line,find);assert(Math.abs(off-18)<=12,line+' is '+off+' px from the top of the preview')}
+   // Inside a long code block the position is estimated from the start and end of the block.
+   await at('echo line 35',"$('preview').querySelector('pre')");const code=await b.q("const r=$('preview').querySelector('pre').getBoundingClientRect(),p=$('preview').getBoundingClientRect().top;return (p-r.top)/r.height");assert(Math.abs(code-.5)<.06,'the middle of the code block, at '+code);
+   // The preview scrolls the source too, both ends meet, and the panes come to rest.
+   await b.eval("$('preview').scrollTop=[...$('preview').querySelectorAll('h2')][9].offsetTop-$('preview').offsetTop");await sleep(200);
+   const rest=await b.q("return [src.scrollTop,$('preview').scrollTop]");await sleep(300);assert.deepEqual(await b.q("return [src.scrollTop,$('preview').scrollTop]"),rest,'the panes keep moving');
+   const off=await b.q("const l=src.value.split('\\n').indexOf('## Part 10');return src.scrollTop-sourceTops([l])[0]");assert(Math.abs(off)<30,'the source is '+off+' px from Part 10');
+   await b.eval("src.scrollTop=src.scrollHeight");await sleep(200);assert(await b.eval("$('preview').scrollHeight-$('preview').clientHeight-$('preview').scrollTop")<=2,'both panes reach the end');
+   assert.deepEqual(await b.q("return [src.selectionStart,src.selectionEnd,document.activeElement.id]"),[5,9,'source']);
+  });
+  await scenario(b,'Editor: layout changes keep the cursor, the selection, and the scroll position',async()=>{
+   if(await b.eval("$('syncScroll').checked"))await b.click('#syncScroll');
+   const line="(()=>{const t=sourceTops([...src.value.split('\\n').keys()]);return t.findLastIndex(y=>y<=src.scrollTop+2)})()";
+   await b.q("src.scrollTop=sourceTops([src.value.split('\\n').indexOf('## Part 8')])[0];$('preview').scrollTop=400;return 1");await sleep(150);const top=await b.eval(line);
+   const same=async what=>assert.deepEqual(await b.q("return [src.selectionStart,src.selectionEnd,"+line+"]"),[5,9,top],what);
+   await b.click('#previewToggle');await same('source only');await b.click('#previewToggle');await same('split again');assert.equal(await b.eval("$('preview').scrollTop"),400);
+   await b.click('#modeCompare');await b.eval("setDocMode('edit')");await same('after Compare');
+   await b.q("setSplit(35);return 1");await same('narrower Markdown');await b.q("setSplit(50);return 1");
+   await b.click('#previewToggle');await b.click('#previewToggle');await b.size(700,900);await sleep(200);await same('tabs');await b.click('#tabPreview');await b.click('#tabWrite');await same('after the Preview tab');await b.size(1440,900);await sleep(200);await same('wide again');
+  });
+  await scenario(b,'Editor: narrow screens have Write and Preview tabs',async()=>{
+   await b.size(390,844);await sleep(150);
+   const state=()=>b.q("return [$('paneTabs').hidden,$('markdownPane').hidden,$('previewPane').hidden,$('splitDivider').hidden,$('previewLabel').hidden,$('tabWrite').getAttribute('aria-selected'),$('tabPreview').getAttribute('aria-selected'),document.documentElement.scrollWidth-innerWidth]");
+   assert.deepEqual(await state(),[false,false,true,true,true,'true','false',0]);
+   await b.eval("$('tabWrite').focus()");await b.key('ArrowRight');assert.deepEqual(await state(),[false,true,false,true,true,'false','true',0]);
+   assert.deepEqual(await b.q("return [document.activeElement.id,$('previewPane').getAttribute('role'),$('previewPane').getAttribute('aria-labelledby'),$('preview').querySelectorAll('h2').length]"),['tabPreview','tabpanel','tabPreview',17]);
+   await b.click('#tabFindings');assert.equal(await b.eval("$('documentPanel').clientWidth"),0);await b.click('#tabDocument');
+   // Edit returns to the text box, and turning Preview off and on opens the Preview tab.
+   await b.click('#modeEdit');assert.deepEqual(await b.q("return [document.activeElement.id,$('markdownPane').hidden]"),['source',false]);
+   await b.click('#previewToggle');assert.equal(await b.eval("$('paneTabs').hidden"),true);await b.click('#previewToggle');assert.equal(await b.eval("$('previewPane').hidden"),false);
+   await b.size(1440,900);await sleep(150);assert.deepEqual((await state()).slice(0,5),[true,false,false,false,false]);
+  });
+  await scenario(b,'Editor: scripts, event attributes, dangerous links, and remote images stay inactive in the live preview',async()=>{
+   await b.q("window.pwned=0;src.focus();src.select();return 1");
+   await b.type('<script>window.pwned=1</script>\n\n<img src=x onerror="window.pwned=1">\n\n[x](javascript:window.pwned=1) ![r](https://remote.invalid/a.png)\n\nimport A from "https://remote.invalid/a.js"\n\n<A onClick={window.pwned=1}>MDX</A>\n\n<iframe src="https://remote.invalid"></iframe>\n\n| '+'wide column | '.repeat(14)+'\n|'+'---|'.repeat(14)+'\n\n    '+'code '.repeat(80));
+   await b.waitFor("!!$('preview').querySelector('.preview-image')",'the image placeholder');await sleep(200);
+   assert.deepEqual(await b.q("const p=$('preview');return [window.pwned,p.querySelectorAll('script,iframe,img,style,form').length,[...p.querySelectorAll('*')].filter(e=>[...e.attributes].some(a=>/^on/i.test(a.name))).length,[...p.querySelectorAll('a[href]')].filter(a=>!/^https:/.test(a.href)||a.target!=='_blank'||a.rel!=='noopener noreferrer').length,[...p.querySelectorAll('a')].some(a=>a.textContent==='x')]"),[0,0,0,0,false]);
+   // Wide tables and code scroll inside their own boxes, which the keyboard can reach.
+   assert.deepEqual(await b.q("const p=$('preview');return [p.scrollWidth-p.clientWidth<=0,document.documentElement.scrollWidth-innerWidth,p.querySelector('table').tabIndex,[...p.querySelectorAll('pre')].at(-1).tabIndex]"),[true,0,0,0]);
+  });
+  await scenario(b,'Editor: a long document stays responsive',async()=>{
+   await b.q("src.value=Array.from({length:1200},(_,i)=>'## Part '+i+'\\n\\nOpen the **job** and check it.\\n').join('\\n');src.oninput();src.focus();src.setSelectionRange(0,0);return 1");await b.waitFor("$('preview').querySelectorAll('h2').length===1200",'the long preview');
+   const ms=await b.q("const t=performance.now();renderPreview(true);const a=performance.now();syncMap=buildSyncMap();const c=performance.now();formatText('bold');const d=performance.now();return [a-t,c-a,d-c].map(Math.round)");
+   assert(Math.max(...ms)<1500,'preview, scroll map, and toolbar take '+ms+' ms');console.log('Long document (4,800 lines): preview '+ms[0]+' ms, scroll map '+ms[1]+' ms, toolbar change '+ms[2]+' ms');await clear();
   });
   await scenario(b,'Narrow window: no sideways scrolling',async()=>{
    await b.size(760,1000);

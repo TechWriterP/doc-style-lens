@@ -84,7 +84,7 @@ pre:empty{display:none}
 .export-menu{position:absolute;top:calc(100% + 8px);right:0;z-index:40;width:330px;padding:6px;border:1px solid var(--line);border-radius:12px;background:var(--card);color:var(--ink);box-shadow:0 14px 40px rgba(0,0,0,.22)}
 .export-menu[hidden]{display:none}
 /* The ID outranks the toolbar's inline-flex button rule. */
-#exportMenu button,#openMenu button,#moreMenu button{display:grid;align-items:start;grid-template-columns:1fr auto;gap:1px 8px;width:100%;text-align:left;border:0;background:none;border-radius:8px;padding:8px 10px;color:inherit}
+#exportMenu button,#openMenu button,#moreMenu button,#headingMenu button{display:grid;align-items:start;grid-template-columns:1fr auto;gap:1px 8px;width:100%;text-align:left;border:0;background:none;border-radius:8px;padding:8px 10px;color:inherit}
 .export-menu button[hidden]{display:none}
 .export-menu button:hover,.export-menu button:focus-visible{background:var(--raised)}
 .export-menu b{font-size:13.5px}
@@ -226,10 +226,32 @@ del{color:var(--del);text-decoration:line-through}
 .preview-toggle{display:inline-flex;align-items:center;gap:6px;margin-left:6px;padding:6px 12px;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--muted);font-weight:600;font-size:13px}
 .preview-toggle[aria-pressed=true]{background:var(--teal-soft);border-color:var(--teal);color:var(--teal)}
 .preview-toggle svg{flex:none}
+/* Edit mode: formatting toolbar, and the Markdown and Preview panes with a divider, or as tabs when only one fits. */
+.format-bar{flex:none;display:flex;flex-wrap:wrap;align-items:center;gap:2px;width:100%;max-width:880px;margin:0 auto 8px}
+#viewReview[data-preview=true] .format-bar{max-width:none}
+.format-bar button[data-format]:not([role]),#headingButton{display:inline-flex;align-items:center;justify-content:center;gap:4px;min-width:30px;height:30px;padding:0 6px;border-color:transparent;background:none}
+.format-bar button[data-format]:not([role]):hover,#headingButton:hover{background:var(--raised);border-color:var(--line)}
+.format-bar button>b,.format-bar button>i{font-size:15px;line-height:1}.format-bar button>i{font-family:Georgia,"Times New Roman",serif}
+.format-sep{width:1px;height:18px;margin:0 4px;background:var(--line)}
+#headingMenu{left:0;right:auto;width:200px}#headingMenu button{padding:5px 10px}#headingMenu small{grid-column:2;font-family:var(--mono);align-self:center}#headingMenu button:first-child b{color:inherit}
+#viewReview[data-mode=edit] #markdownPane:not([hidden]){flex:1 1 auto;display:flex;flex-direction:column;min-width:0;min-height:0}
+.pane-label{flex:none;display:flex;align-items:center;justify-content:space-between;gap:4px 12px;flex-wrap:wrap;min-height:32px;padding:3px 14px 3px 22px;border-bottom:1px solid var(--line);background:var(--raised);font-size:12px;font-weight:700;color:var(--muted)}
+.pane-label .check{margin:0;gap:6px;font-weight:500}
+.pane-tabs{flex:none;display:flex;gap:4px;padding:4px 8px 0;border-bottom:1px solid var(--line);background:var(--raised);border-radius:12px 12px 0 0}
+.pane-tabs button{border:0;border-bottom:2px solid transparent;border-radius:0;background:none;padding:6px 14px;color:var(--muted)}
+.pane-tabs button[aria-selected=true]{color:var(--teal);border-bottom-color:var(--teal)}
+.split-divider{position:relative;cursor:col-resize;-webkit-user-select:none;user-select:none;touch-action:none;background:var(--raised);border-left:1px solid var(--line);border-right:1px solid var(--line)}
+.split-divider::after{content:"";position:absolute;left:50%;top:50%;width:3px;height:34px;margin:-17px 0 0 -1.5px;border-radius:3px;background:var(--faint)}
+.split-divider:hover,.split-divider.is-dragging{background:var(--teal-soft)}.split-divider:focus-visible{outline-offset:-2px}
+/* Copy of the text box that measures where each source line starts. It is filled only while measuring. */
+.source-mirror{position:fixed;top:0;left:-20000px;height:auto;visibility:hidden;pointer-events:none;box-sizing:border-box;border:0;white-space:pre-wrap;overflow-wrap:break-word}
 @media(max-width:1250px){.preview-toggle{padding:6px 9px;margin-left:0}.preview-toggle .button-label{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}}
-.paper.is-split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);overflow:hidden;max-width:none}
-.paper.is-split>#source{order:-1;border-right:1px solid var(--line);border-radius:12px 0 0 12px;overflow:auto;min-height:0}
-.paper.is-split>#preview{overflow:auto;min-height:0;padding:18px 22px;font-size:14px}
+@media(max-width:900px){#viewReview[data-mode=edit] .preview-toggle .button-label{position:static;width:auto;height:auto;clip:auto}}
+.paper.is-split{display:grid;grid-template-columns:minmax(0,var(--split,50%)) 11px minmax(0,1fr);grid-template-rows:minmax(0,1fr);overflow:hidden;max-width:none}
+.paper.is-tabs{overflow:hidden;max-width:none}
+:is(.is-split,.is-tabs)>#previewPane{display:flex;flex:1 1 auto;flex-direction:column;min-width:0;min-height:0}
+:is(.is-split,.is-tabs) #source{border-radius:0;overflow:auto;min-height:0}
+:is(.is-split,.is-tabs) #preview{flex:1 1 auto;overflow:auto;overscroll-behavior:contain;min-height:0;padding:18px 22px;font-size:14px}
 .compare-bar .mini-seg button:disabled{opacity:.5;cursor:default}
 .mode-count{display:inline-block;min-width:18px;margin-left:6px;padding:0 6px;border-radius:999px;background:var(--teal);color:#fff;font-size:11px;font-weight:700;line-height:17px;text-align:center}
 .mode-count[hidden]{display:none}
@@ -277,7 +299,6 @@ del{color:var(--del);text-decoration:line-through}
 .cmp-formatted .cmp-empty{font-size:.8em;opacity:.7}
 .compare-bar input:disabled+*,.compare-bar label:has(input:disabled){opacity:.5}
 @media(max-width:900px){.export-options,.export-reports{grid-template-columns:1fr}
-.paper.is-split{grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,1fr) minmax(0,1fr)}.paper.is-split>#source{border-right:0;border-bottom:1px solid var(--line);border-radius:12px 12px 0 0}
 .cmp-formatted{grid-template-columns:minmax(0,1fr)}.cmp-formatted .cmp-col{border-right:0;border-bottom:1px solid var(--line)}}
 .compare-legend{display:none;align-items:center;flex-wrap:wrap;gap:4px 14px;font-size:12px;color:var(--muted)}
 .compare-legend>span{display:inline-flex;align-items:center;gap:5px}
@@ -452,7 +473,8 @@ dialog .tools{justify-content:flex-end;margin-bottom:0}
  .view:not(#viewReview){padding:18px 16px 40px}
  .doc-column{overflow:visible;display:block}
  .paper{overflow:visible;display:block}
- #source{min-height:60vh;resize:vertical}
+ #source,.is-tabs #source{min-height:60vh;resize:vertical}
+ .is-tabs #preview{height:60vh}
 }
 @media(max-width:600px){
  .toolbar{padding:8px 12px}
@@ -460,6 +482,7 @@ dialog .tools{justify-content:flex-end;margin-bottom:0}
  .ln{grid-template-columns:36px minmax(0,1fr)}
  .ln-no{padding-right:8px}
  .annotated,#source{font-size:13px}
+ .format-sep{display:none}
  .preview{padding:16px 16px 22px;font-size:14px}
  .rail button span{font-size:9.5px}
 }
@@ -929,14 +952,19 @@ dialog .tools{justify-content:flex-end;margin-bottom:0}
 </div>
 <div id="boot" role="status" style="padding:12px 16px;background:#d8f3eb;color:#103f39;border-radius:8px;margin-bottom:14px">If the controls are inactive, download or extract this HTML file and open it in Chrome or Safari with JavaScript enabled. File previews may show only the sample. If this message remains in the browser, startup did not complete.</div>
 <div id=docState role=status></div>
+<div id=formatBar class=format-bar role=toolbar aria-label="Markdown formatting" aria-controls=source hidden><span class=menu-wrap><button id=headingButton aria-haspopup=menu aria-expanded=false aria-controls=headingMenu aria-label="Heading level" title="Heading level">Heading<svg class=caret aria-hidden=true viewBox="0 0 24 24" width=12 height=12 fill=none stroke=currentColor stroke-width=2.5 stroke-linecap=round stroke-linejoin=round><path d="M6 9l6 6 6-6"/></svg></button><div id=headingMenu class="export-menu doc-menu" role=menu aria-label="Heading level" hidden><button role=menuitem data-format=heading1><b>Heading 1</b><small>#</small></button><button role=menuitem data-format=heading2><b>Heading 2</b><small>##</small></button><button role=menuitem data-format=heading3><b>Heading 3</b><small>###</small></button><button role=menuitem data-format=heading4><b>Heading 4</b><small>####</small></button><button role=menuitem data-format=heading5><b>Heading 5</b><small>#####</small></button><button role=menuitem data-format=heading6><b>Heading 6</b><small>######</small></button><button role=menuitem data-format=heading0><b>Normal text</b></button></div></span><button data-format=bold aria-label="Bold" title="Bold (⌘ or Ctrl+B)" aria-keyshortcuts="Meta+B Control+B"><b aria-hidden=true>B</b></button><button data-format=italic aria-label="Italic" title="Italic (⌘ or Ctrl+I)" aria-keyshortcuts="Meta+I Control+I"><i aria-hidden=true>I</i></button><button data-format=code aria-label="Inline code" title="Inline code"><svg aria-hidden=true viewBox="0 0 24 24" width=17 height=17 fill=none stroke=currentColor stroke-width=2 stroke-linecap=round stroke-linejoin=round><path d="M8 7l-5 5 5 5M16 7l5 5-5 5"/></svg></button><button data-format=codeblock aria-label="Code block" title="Code block"><svg aria-hidden=true viewBox="0 0 24 24" width=17 height=17 fill=none stroke=currentColor stroke-width=2 stroke-linecap=round stroke-linejoin=round><rect x=3 y=4 width=18 height=16 rx=2 /><path d="M9 9l-3 3 3 3M15 9l3 3-3 3"/></svg></button><span class=format-sep aria-hidden=true></span><button data-format=bullet aria-label="Bulleted list" title="Bulleted list"><svg aria-hidden=true viewBox="0 0 24 24" width=17 height=17 fill=none stroke=currentColor stroke-width=2 stroke-linecap=round stroke-linejoin=round><path d="M9 6h11M9 12h11M9 18h11"/><path d="M4 6h.01M4 12h.01M4 18h.01" stroke-width=3.5 /></svg></button><button data-format=number aria-label="Numbered list" title="Numbered list"><svg aria-hidden=true viewBox="0 0 24 24" width=17 height=17 fill=none stroke=currentColor stroke-width=2 stroke-linecap=round stroke-linejoin=round><path d="M10 6h10M10 12h10M10 18h10"/><path d="M3 5l1.5-1v4.5M3 15.2c.4-1 2.6-1 2.6.3 0 1-2.6 1.7-2.6 3.5h2.8" stroke-width=1.6 /></svg></button><button data-format=task aria-label="Task list" title="Task list"><svg aria-hidden=true viewBox="0 0 24 24" width=17 height=17 fill=none stroke=currentColor stroke-width=2 stroke-linecap=round stroke-linejoin=round><rect x=3 y=4 width=6 height=6 rx=1 /><path d="M4 17l2 2 3.5-4M13 7h8M13 17h8"/></svg></button><button data-format=quote aria-label="Block quote" title="Block quote"><svg aria-hidden=true viewBox="0 0 24 24" width=17 height=17 fill=none stroke=currentColor stroke-width=2 stroke-linecap=round stroke-linejoin=round><path d="M4 5v14M9 7h11M9 12h11M9 17h7"/></svg></button><span class=format-sep aria-hidden=true></span><button data-format=link aria-label="Link" title="Link"><svg aria-hidden=true viewBox="0 0 24 24" width=17 height=17 fill=none stroke=currentColor stroke-width=2 stroke-linecap=round stroke-linejoin=round><path d="M10 14a4 4 0 0 0 5.7 0l3.6-3.6a4 4 0 0 0-5.7-5.7L12 6.3M14 10a4 4 0 0 0-5.7 0l-3.6 3.6a4 4 0 0 0 5.7 5.7L12 17.7"/></svg></button><button data-format=table aria-label="Table" title="Table"><svg aria-hidden=true viewBox="0 0 24 24" width=17 height=17 fill=none stroke=currentColor stroke-width=2 stroke-linecap=round stroke-linejoin=round><rect x=3 y=4 width=18 height=16 rx=2 /><path d="M3 10h18M3 15h18M10 4v16"/></svg></button></div>
 <div class=paper id=documentPaper>
 <div id=annotated class=annotated role=region aria-label="Annotated review copy. Select an underlined passage to open its finding." hidden></div>
-<div id=preview data-scroll-box class=preview role=region aria-label="Formatted preview of the review copy" hidden></div>
 <div id=compare class=compare hidden>
 <div class=compare-bar><span id=compareSummary role=status aria-live=polite>No changes yet.</span><span class=toolbar-grow></span><span class=mini-seg role=group aria-label="Comparison layout"><button id=compareInline aria-pressed=true>Inline</button><button id=compareSide aria-pressed=false>Side by side</button></span><label class=check><input id=compareOnly type=checkbox>Changed lines only</label><span class=compare-nav><button id=comparePrev class="quiet icon-tool" aria-label="Previous change" title="Previous change (Shift+N)">↑</button><button id=compareNext class="quiet icon-tool" aria-label="Next change" title="Next change (N)">↓</button><span id=comparePos></span></span></div>
 <div id=compareBody class=compare-body role=region aria-label="Comparison with the original text. Select a change for details and Undo."></div>
 </div>
-<textarea id=source aria-label="Text or Markdown" spellcheck=false placeholder="Paste or type text or Markdown here, or open a Word, Markdown, MDX, or text file."></textarea>
+<div id=paneTabs class=pane-tabs role=tablist aria-label="Editor panes" hidden><button id=tabWrite role=tab aria-selected=true aria-controls=markdownPane>Write</button><button id=tabPreview role=tab aria-selected=false aria-controls=previewPane tabindex=-1>Preview</button></div>
+<div id=markdownPane class=pane><div id=markdownLabel class=pane-label hidden>Markdown</div>
+<textarea id=source aria-label="Text or Markdown" spellcheck=false placeholder="Paste or type text or Markdown here, or open a Word, Markdown, MDX, or text file. Select Preview to see it formatted as you type."></textarea></div>
+<div id=splitDivider class=split-divider role=separator tabindex=0 aria-orientation=vertical aria-label="Resize the Markdown and Preview panes" aria-controls="markdownPane previewPane" aria-valuemin=30 aria-valuemax=70 aria-valuenow=50 title="Drag, or press the left and right arrow keys, to resize. Double-click to make the panes equal." hidden></div>
+<div id=previewPane class=pane hidden><div id=previewLabel class=pane-label hidden><span>Preview</span><label class=check title="Scroll the Markdown and the preview together"><input id=syncScroll type=checkbox>Sync scrolling</label></div>
+<div id=preview data-scroll-box class=preview role=region aria-label="Formatted preview of the review copy" hidden></div></div>
 </div>
 <div class=editor-footer><span class=doc-id title="Current document"><b id=documentLabel>Sample document</b><small id=stats></small></span><span class=legend aria-label="Legend"><span><i class=sev-Major></i>Major</span><span><i class=sev-Minor></i>Minor</span><span><i class=sev-Suggestion></i>Suggestion</span><span><ins>approved</ins></span><span><i class=hatch></i>protected</span></span><span class=compare-legend aria-label="Compare legend"><span><ins>inserted</ins> <del>deleted</del> approved</span><span class=cmp-typed><ins>inserted</ins> <del>deleted</del> typed</span></span><small><kbd>⌘</kbd>/<kbd>Ctrl</kbd>+<kbd>Enter</kbd> to review</small><small class=footer-note>Working copy only. Your original file stays unchanged. Hatched lines are protected and not reviewed.</small></div>
 <p id=error role=alert></p>
@@ -1096,7 +1124,7 @@ dialog .tools{justify-content:flex-end;margin-bottom:0}
 <div class=view-card><h2>Importing Word files</h2>
 <label class=set-opt><span class=set-switch><input id=extras type=checkbox aria-describedby=extrasHelp><i></i></span><b>Include headers, footers, footnotes, and endnotes</b><small id=extrasHelp>Applies the next time you import a file. The current document isn’t affected.</small></label></div>
 <div class=view-card id=deviceCard><h2>Saved on this device</h2>
-<label class=set-opt><span class=set-switch><input id=rememberSettings type=checkbox checked aria-describedby=rememberHelp><i></i></span><b>Remember settings on this device</b><small id=rememberHelp>Keeps the review profile, review options, theme, and saved team profiles in this browser when you close the page. Document text, findings, and names added for this session only are never saved. Turn this off on a shared computer; turning it off removes the saved settings.</small></label>
+<label class=set-opt><span class=set-switch><input id=rememberSettings type=checkbox checked aria-describedby=rememberHelp><i></i></span><b>Remember settings on this device</b><small id=rememberHelp>Keeps the review profile, review options, theme, editor layout, and saved team profiles in this browser when you close the page. Document text, findings, and names added for this session only are never saved. Turn this off on a shared computer; turning it off removes the saved settings.</small></label>
 <p class=set-note id=rememberState role=status></p>
 <p class=set-install><button id=installApp hidden>Install as an app</button></p></div>
 <div class="view-card set-about" id=aboutCard><h2>About Doc Style Lens</h2>
@@ -1133,6 +1161,7 @@ dialog .tools{justify-content:flex-end;margin-bottom:0}
 <tr><td>Search findings</td><td><kbd>/</kbd></td></tr>
 <tr><td>Switch between Review and Edit</td><td><kbd>E</kbd></td></tr>
 <tr><td>Turn the formatted preview on or off in Review, Edit, or Compare</td><td><kbd>P</kbd></td></tr>
+<tr><td>Bold or italic, while you type in Edit mode</td><td><kbd>⌘</kbd>/<kbd>Ctrl</kbd> <kbd>B</kbd> <kbd>I</kbd></td></tr>
 <tr><td>Compare with the original text</td><td><kbd>C</kbd></td></tr>
 <tr><td>Next or previous change in Compare</td><td><kbd>N</kbd> <kbd>Shift</kbd> <kbd>N</kbd></td></tr>
 <tr><td>Review content</td><td><kbd>⌘</kbd>/<kbd>Ctrl</kbd> <kbd>Enter</kbd></td></tr>
@@ -4579,7 +4608,7 @@ const Preview=(()=>{
    if(el.tagName==='A'&&!webLink.test(el.getAttribute('href')||''))el.removeAttribute('href');
    if(el.tagName==='IMG'&&!localImage.test(el.getAttribute('src')||''))el.replaceWith(doc.createTextNode('Image: '+(el.getAttribute('alt')||'')));
    if(el.tagName==='INPUT'&&el.getAttribute('type')!=='checkbox')el.remove();
-   else if(el.tagName==='INPUT')el.setAttribute('disabled','');
+   else if(el.tagName==='INPUT'){el.setAttribute('disabled','');el.setAttribute('aria-label',el.hasAttribute('checked')?'Completed task':'Open task')}
   }
   return doc.body.innerHTML;
  }
@@ -4588,12 +4617,277 @@ const Preview=(()=>{
   if(!source.trim())return '<p class="preview-empty">Nothing to preview. Enter text or open a file.</p>';
   if(format==='TXT')return '<pre class="preview-text">'+esc(source)+'</pre>';
   const {meta,body}=frontMatter(source);
-  const html=(meta?'<section class="preview-front-matter"><span class="preview-label">Front matter</span><pre><code>'+esc(meta)+'</code></pre></section>\n':'')+md.parse(body);
+  const html=(meta?'<section class="preview-front-matter"><span class="preview-label">Front matter</span><pre><code>'+esc(meta)+'</code></pre></section>\n':'')+parse(body);
   return sanitize(html);
  }
- return {render,sanitize};
+ // Text that the parser can't handle, such as thousands of nested quotations, is shown unformatted instead of failing.
+ function parse(body){try{return md.parse(body)}catch{return '<pre class="preview-text">'+esc(body)+'</pre>\n'}}
+ // Source lines (from 0) of the top-level blocks, in the order that render() outputs their elements. Synchronized
+ // scrolling matches the two lists by position, so the preview HTML needs no position attributes.
+ // end is the line after the block; rows lists the first line of each list item or table row.
+ function blocks(text,{format='Markdown'}={}){
+  const source=String(text||'').replace(/\r\n?/g,'\n'),count=s=>s.split('\n').length-1;
+  if(!source.trim())return [];
+  if(format==='TXT')return [{line:0,end:count(source)+1,rows:[]}];
+  const {meta,body}=frontMatter(source),out=[];let line=count(source)-count(body);
+  if(meta)out.push({line:0,end:line,rows:[]});
+  let tokens;try{tokens=md.lexer(body)}catch{return []}
+  for(const t of tokens){
+   if(t.type!=='space'&&t.type!=='def'){
+    let rows=[];
+    if(t.type==='list'){let at=line;rows=t.items.map(x=>{const start=at;at+=count(x.raw);return start})}
+    if(t.type==='table')rows=[line,...t.rows.map((_,i)=>line+2+i)];
+    out.push({line,end:line+count(t.raw.replace(/\n+$/,''))+1,rows});
+   }
+   line+=count(t.raw);
+  }
+  return out;
+ }
+ return {render,sanitize,blocks};
 })();
 if(typeof module!=='undefined')module.exports=Preview;
+
+'use strict';
+// Formatting commands for the Markdown editor. Each command reads the text and the selection and returns one edit:
+// {start,end,text,selStart,selEnd}, where text replaces start–end and selStart–selEnd is the selection afterward.
+// {selStart,selEnd,message} without text means that nothing needs to change. No DOM access: the editor applies the edit
+// as typing. The bundled Markdown parser finds existing formatting, so a command removes markers instead of doubling them.
+const MarkdownEdit=(()=>{
+ const parser=typeof marked!=='undefined'?marked:require('./marked');
+ const inline={bold:{type:'strong',mark:'**',hint:'bold text'},italic:{type:'em',mark:'*',hint:'italic text'},code:{type:'codespan',mark:'`',hint:'code'},link:{type:'link',hint:'link text'}};
+ const URL_HINT='https://example.com';
+ const list=/^(\s*(?:>\s?)*)(?:([-+*])[ \t]+\[([ xX])\](?:[ \t]+|$)|([-+*])(?:[ \t]+|$)|(\d{1,9})[.)](?:[ \t]+|$))/;
+ const lead=/^(?:\s*(?:>|[-+*][ \t]+\[[ xX]\](?=\s)|[-+*](?=[ \t])|\d{1,9}[.)](?=[ \t])|#{1,6}(?=[ \t])))*\s*/;
+ const fence=/^(?:\s*>)*\s*(`{3,}|~{3,})(.*)$/;
+ const rule=/^\s*(?:(?:-[ \t]*){3,}|(?:\*[ \t]*){3,}|(?:_[ \t]*){3,})$/;
+ const delimiter=/^\s*(?:>\s*)*\|?\s*:?-+:?\s*(?:\|\s*:?-+:?\s*)*\|?\s*$/;
+
+ // ---------- Lines ----------
+ function lineRange(text,start,end){
+  // A selection that ends at the start of a line doesn't include that line.
+  if(end>start&&text[end-1]==='\n')end--;
+  const from=text.lastIndexOf('\n',start-1)+1,to=text.indexOf('\n',end);
+  return [from,to<0?text.length:to];
+ }
+ // Replaces from–to and keeps the edit small: unchanged text at both ends stays out of it, so Compare and Undo show only
+ // what changed. The selection is given as offsets in the new text of the whole range.
+ function edit(text,from,to,next,a,b=a){
+  const old=text.slice(from,to);let p=0,q=0;
+  while(p<old.length&&p<next.length&&old[p]===next[p])p++;
+  while(q<old.length-p&&q<next.length-p&&old[old.length-1-q]===next[next.length-1-q])q++;
+  // Keep characters outside the Basic Multilingual Plane whole.
+  if(p&&/[\uD800-\uDBFF]/.test(old[p-1]))p--;if(q&&/[\uDC00-\uDFFF]/.test(old[old.length-q]))q--;
+  if(old===next)return {selStart:from+a,selEnd:from+b};
+  return {start:from+p,end:to-q,text:next.slice(p,next.length-q),selStart:from+a,selEnd:from+b};
+ }
+
+ // ---------- Inline formatting ----------
+ // Existing formatting on one line: [{type,start,end,open,close}], where open and close are the marker lengths.
+ function spans(line){
+  const found=[];
+  const walk=(tokens,at)=>{for(const t of tokens){
+   const inner=t.tokens?.map(x=>x.raw).join('');
+   if(t.type==='codespan'){const n=/^`+/.exec(t.raw)[0].length,pad=/^ .*[^ ].* $/.test(t.raw.slice(n,-n))?1:0;found.push({type:t.type,start:at,end:at+t.raw.length,open:n+pad,close:n+pad})}
+   else if(inner!==undefined){
+    const open=t.raw.indexOf(inner);
+    // A web address without brackets is a link with no markers.
+    if(open>=0){if(t.type!=='text'&&open)found.push({type:t.type,start:at,end:at+t.raw.length,open,close:t.raw.length-open-inner.length});walk(t.tokens,at+open)}
+   }
+   at+=t.raw.length;
+  }};
+  try{walk(parser.Lexer.lexInline(line),0)}catch{}
+  return found;
+ }
+ // The parts of the selection that can take inline formatting: one per line, without list, quote, and heading markers,
+ // and one per cell in a table row. Fences, rules, and table delimiter rows are left alone.
+ function segments(text,start,end){
+  const out=[];
+  for(let from=text.lastIndexOf('\n',start-1)+1;from<=end&&from<=text.length;){
+   const stop=text.indexOf('\n',from),to=stop<0?text.length:stop,line=text.slice(from,to);
+   if(!fence.test(line)&&!rule.test(line)&&!(delimiter.test(line)&&line.includes('-'))){
+    const begin=from+lead.exec(line)[0].length,s=Math.max(start,Math.min(begin,to)),e=Math.min(end,to);
+    const cells=/^\s*(?:>\s*)*\|/.test(line)&&/(?<!\\)\|/.test(text.slice(s,e))?[...text.slice(s,e).matchAll(/(?:\\.|[^|\\])+/g)].map(m=>[s+m.index,s+m.index+m[0].length]):[[s,e]];
+    for(let [a,b] of cells){while(a<b&&/\s/.test(text[a]))a++;while(b>a&&/\s/.test(text[b-1]))b--;if(b>a)out.push({a,b,from,line})}
+   }
+   if(stop<0)break;from=stop+1;
+  }
+  return out;
+ }
+ // Escape brackets that don't pair up, because they would end the link text early.
+ function linkLabel(s){let depth=0,ok=true;for(const c of s.replace(/\\./g,'')){if(c==='[')depth++;if(c===']'&&--depth<0)ok=false}return ok&&!depth?s:s.replace(/(?<!\\)[[\]]/g,'\\$&')}
+ function wrap(kind,body){
+  if(kind==='link')return ['[',linkLabel(body),']('+URL_HINT+')'];
+  if(kind!=='code')return [inline[kind].mark,body,inline[kind].mark];
+  // The marker must be longer than any run of backticks inside.
+  const runs=(body.match(/`+/g)||[]).map(x=>x.length);if(!runs.length)return ['`',body,'`'];
+  let n=1;while(runs.includes(n))n++;
+  return ['`'.repeat(n)+' ',body,' '+'`'.repeat(n)];
+ }
+ function formatInline(kind,text,start,end){
+  const {type,hint}=inline[kind];
+  // An empty selection, or one with only spaces: remove the formatting around the cursor, or insert a placeholder.
+  if(!text.slice(start,end).trim()){
+   const from=text.lastIndexOf('\n',start-1)+1,stop=text.indexOf('\n',start),to=stop<0?text.length:stop,c=start-from;
+   const inside=spans(text.slice(from,to)).filter(s=>s.type===type&&c>=s.start+s.open&&c<=s.end-s.close).at(-1);
+   if(inside)return kind==='link'?linkTarget(text,from,inside):unwrap(text,from,inside,start,start);
+   const [open,body,close]=wrap(kind,hint);
+   return edit(text,start,start,open+body+close,open.length,open.length+body.length);
+  }
+  const parts=segments(text,start,end);
+  if(!parts.length)return {selStart:start,selEnd:end,message:'Select text to format. Code fences, rules, and table borders can’t be formatted.'};
+  for(const p of parts){
+   p.spans=spans(p.line).map(s=>({...s,start:s.start+p.from,end:s.end+p.from}));
+   p.inside=p.spans.filter(s=>s.type===type&&s.start<=p.a&&p.b<=s.end).at(-1);
+  }
+  if(parts.every(p=>p.inside)){
+   if(parts.length===1)return kind==='link'?linkTarget(text,0,parts[0].inside):unwrap(text,0,parts[0].inside,parts[0].a,parts[0].b);
+   if(kind==='link')return {selStart:start,selEnd:end,message:'The selected text is already linked.'};
+  }
+  const remove=parts.every(p=>p.inside),changes=new Map();
+  for(const p of parts){
+   if(p.inside){if(remove)changes.set(p.inside.start,[p.inside.start,p.inside.end,'',text.slice(p.inside.start+p.inside.open,p.inside.end-p.inside.close),'']);continue}
+   // Take in formatting that the selection cuts through, so that markers never cross.
+   let {a,b}=p,grew=true;
+   while(grew){grew=false;for(const s of p.spans){
+    if(s.start>=b||s.end<=a||s.start>=a&&s.end<=b)continue;
+    const within=s.start+s.open<=a&&b<=s.end-s.close;
+    if(within&&s.type!=='codespan')continue;
+    if(s.type==='codespan'&&kind==='link'&&within)continue;
+    a=Math.min(a,s.start);b=Math.max(b,s.end);grew=true;
+   }}
+   // Existing markers of the same kind inside the selection are replaced by the new outer ones.
+   let body='',at=a;
+   for(const s of p.spans.filter(s=>s.type===type&&s.start>=a&&s.end<=b).sort((x,y)=>x.start-y.start)){
+    if(s.start<at)continue;body+=text.slice(at,s.start)+text.slice(s.start+s.open,s.end-s.close);at=s.end;
+   }
+   body+=text.slice(at,b);
+   if(kind==='link'&&parts.length===1&&/^(?:https?:\/\/|mailto:)[^\s<>]+$/i.test(body)){
+    return edit(text,a,b,'['+hint+']('+body+')',1,1+hint.length);
+   }
+   changes.set(a,[a,b,...wrap(kind,body)]);
+  }
+  const list=[...changes.values()].sort((x,y)=>x[0]-y[0]),from=list[0][0],to=list.at(-1)[1];
+  let next='',at=from;for(const [a,b,open,body,close] of list){if(a<at)continue;next+=text.slice(at,a)+open+body+close;at=b}
+  if(list.length===1){
+   const [,,open,body,close]=list[0];
+   return kind==='link'?edit(text,from,to,next,next.length-1-URL_HINT.length,next.length-1):edit(text,from,to,next,open.length,open.length+body.length);
+  }
+  return edit(text,from,to,next,0,next.length);
+ }
+ function unwrap(text,offset,s,a,b){
+  const start=s.start+offset,end=s.end+offset,body=text.slice(start+s.open,end-s.close),clamp=x=>Math.max(0,Math.min(body.length,x-start-s.open));
+  return edit(text,start,end,body,clamp(a),clamp(b));
+ }
+ // The text is already a link: select its address so that the writer can replace it.
+ function linkTarget(text,offset,s){
+  const start=s.start+offset,end=s.end+offset,raw=text.slice(start,end),m=/^\]\(\s*<?([^\s>)]*)/.exec(raw.slice(raw.length-s.close));
+  if(!m)return {selStart:start,selEnd:end,message:'This text is already a link.'};
+  const at=end-s.close+m[0].length-m[1].length;
+  return {selStart:at,selEnd:at+m[1].length,message:'This text is already a link. Its address is selected.'};
+ }
+
+ // ---------- Block formatting ----------
+ // Rewrites the selected lines. An empty line gets a placeholder; a cursor without a selection stays at the same text.
+ function formatLines(text,start,end,change,hint){
+  let [from,to]=lineRange(text,start,end);const old=text.slice(from,to);
+  if(!old.trim()){
+   const made=change([''])[0],at=made.length;
+   return edit(text,from,to,made+hint,at,at+hint.length);
+  }
+  const next=change(old.split('\n')).join('\n');
+  if(start!==end)return edit(text,from,to,next,0,next.length);
+  const caret=Math.max(0,Math.min(next.length,next.length-(to-start)));
+  return edit(text,from,to,next,caret);
+ }
+ const headingMark=/^(\s*(?:>\s?)*)(#{1,6})(?:[ \t]+|$)/;
+ function heading(level,text,start,end){
+  // An underlined heading has its marker on the next line. Include that line, so that changing the level removes it.
+  let [from,to]=lineRange(text,start,end);const next=/^\n {0,3}(=+|-+)[ \t]*(?=\n|$)/.exec(text.slice(to)),last=text.slice(text.lastIndexOf('\n',to-1)+1,to);
+  if(next&&last.trim()&&!list.test(last)&&!headingMark.test(last)&&!last.includes('|')&&!fence.test(last)&&!rule.test(last)){
+   const caret=start===end?start:null,body=text.slice(from,to),made=headLines(level,body.split('\n')).join('\n');
+   return edit(text,from,to+next[0].length,made,caret===null?0:Math.max(0,made.length-(to-caret)),caret===null?made.length:Math.max(0,made.length-(to-caret)));
+  }
+  return formatLines(text,start,end,lines=>headLines(level,lines),level?'Heading':'');
+ }
+ function headLines(level,lines){
+  return lines.map(line=>{
+   if(!line.trim()&&lines.length>1)return line;
+   const m=headingMark.exec(line);let quote=m?m[1]:/^\s*(?:>\s?)*/.exec(line)[0],body=line.slice(m?m[0].length:quote.length);
+   if(!m&&level){const item=list.exec(line);if(item){quote=item[1];body=line.slice(item[0].length)}}
+   if(level)quote=quote.replace(/^\s+/,'');
+   return quote+(level?'#'.repeat(level)+' ':'')+body;
+  });
+ }
+ const listKind=line=>{const m=list.exec(line);return !m||rule.test(line)?'':m[2]?'task':m[4]?'bullet':'number'};
+ function listLines(kind,lines){
+  const used=lines.filter(x=>x.trim()),remove=used.length>0&&used.every(x=>listKind(x)===kind),counts=new Map();
+  return lines.map(line=>{
+   if(!line.trim()&&lines.length>1)return line;
+   const m=rule.test(line)?null:list.exec(line),head=headingMark.exec(line),quote=m?m[1]:head?head[1]:/^\s*(?:>\s?)*/.exec(line)[0],body=line.slice((m||head||[quote])[0].length);
+   if(remove)return quote+body;
+   if(kind==='bullet')return quote+(m?.[4]||m?.[2]||'-')+' '+body;
+   if(kind==='task')return quote+(m?.[2]||m?.[4]||'-')+' ['+(m?.[3]||' ')+'] '+body;
+   // Numbers restart in each nested list and continue after it.
+   for(const depth of [...counts.keys()])if(depth>quote.length)counts.delete(depth);
+   const n=(counts.get(quote.length)||0)+1;counts.set(quote.length,n);return quote+n+'. '+body;
+  });
+ }
+ function quoteLines(lines){
+  const used=lines.filter(x=>x.trim()),remove=used.length>0&&used.every(x=>/^\s*>/.test(x));
+  return lines.map(x=>remove?x.replace(/^(\s*)> ?/,'$1'):x.trim()||lines.length===1?'> '+x:'>');
+ }
+ // Fenced code blocks as line numbers: [{open,close}], with close null while the closing fence is missing.
+ function fences(lines){
+  const found=[];let current=null,mark='';
+  lines.forEach((line,i)=>{
+   const m=fence.exec(line);if(!m)return;
+   if(!current){if(m[1][0]==='`'&&m[2].includes('`'))return;current={open:i,close:null};mark=m[1];found.push(current)}
+   else if(m[1][0]===mark[0]&&m[1].length>=mark.length&&!m[2].trim()){current.close=i;current=null}
+  });
+  return found;
+ }
+ function codeBlock(text,start,end){
+  const [from,to]=lineRange(text,start,end),old=text.slice(from,to),lines=text.split('\n'),first=text.slice(0,from).split('\n').length-1,last=first+old.split('\n').length-1;
+  const block=fences(lines).find(b=>first>=b.open&&last<=(b.close??lines.length-1));
+  if(block){
+   const close=block.close??lines.length,at=lines.slice(0,block.open).reduce((n,x)=>n+x.length+1,0),body=lines.slice(block.open+1,close).join('\n'),whole=lines.slice(block.open,close+1).join('\n');
+   const shift=lines[block.open].length+1,clamp=x=>Math.max(0,Math.min(body.length,x-at-shift));
+   return edit(text,at,at+whole.length,body,clamp(start),clamp(end));
+  }
+  const body=old.trim()?old:'code',indent=old.trim()?old.split('\n').filter(x=>x.trim()).map(x=>/^[ \t]*/.exec(x)[0]).reduce((a,b)=>a.length<=b.length?a:b):'';
+  const mark='`'.repeat(Math.max(3,...(old.match(/^\s*`{3,}/gm)||[]).map(x=>x.trim().length+1))),open=indent+mark+'\n';
+  return edit(text,from,to,open+body+'\n'+indent+mark,open.length,open.length+body.length);
+ }
+ function table(text,start,end){
+  let [from,to]=lineRange(text,start,end);const old=text.slice(from,to),lines=text.split('\n'),row=text.slice(0,start).split('\n').length-1;
+  let a=row,b=row;while(a>0&&lines[a-1].includes('|'))a--;while(b<lines.length-1&&lines[b+1].includes('|'))b++;
+  if(lines[row].includes('|')&&lines.slice(a,b+1).some((x,i)=>i&&x.includes('-')&&delimiter.test(x)))return {selStart:start,selEnd:end,message:'The cursor is already in a table.'};
+  let rows=[['Column 1','Column 2'],['Value','Value']];
+  if(start!==end&&old.trim()){
+   // Selected lines become rows. Tabs, as copied from a spreadsheet, separate the cells.
+   rows=old.split('\n').filter(x=>x.trim()).map(x=>x.split('\t').map(c=>c.trim().replace(/(?<!\\)\|/g,'\\|')));
+   const width=Math.max(...rows.map(r=>r.length));rows.forEach(r=>{while(r.length<width)r.push('')});
+   if(rows.length===1)rows.push(rows[0].map(()=>'Value'));
+  }else if(old.trim())from=to;
+  const line=r=>'| '+r.join(' | ')+' |',made=[line(rows[0]),line(rows[0].map(()=>'---')),...rows.slice(1).map(line)].join('\n');
+  // A table needs an empty line on both sides, or the text around it joins the table.
+  const above=text.slice(0,from),below=text.slice(to),gap=!above.trim()?'':from===to&&old.trim()?'\n\n':/\n[ \t]*\n$/.test(above)?'':'\n',tail=!below.trim()||/^\n[ \t]*\n/.test(below)?'':'\n';
+  return edit(text,from,to,gap+made+tail,gap.length+2,gap.length+2+rows[0][0].length);
+ }
+
+ function apply(action,text,start,end){
+  if(inline[action])return formatInline(action,text,start,end);
+  const level=/^heading([0-6])$/.exec(action);
+  if(level)return heading(Number(level[1]),text,start,end);
+  if(action==='bullet'||action==='number'||action==='task')return formatLines(text,start,end,lines=>listLines(action,lines),action==='task'?'Task':'List item');
+  if(action==='quote')return formatLines(text,start,end,quoteLines,'Quote');
+  if(action==='codeblock')return codeBlock(text,start,end);
+  if(action==='table')return table(text,start,end);
+  throw Error('Unknown formatting command: '+action);
+ }
+ return {apply};
+})();
+if(typeof module!=='undefined')module.exports=MarkdownEdit;
 
 // Suggested drafts for findings that have no fixed replacement.
 // Drafts are proposals only. They start the change editor with improved wording, but the writer must preview and approve them.
@@ -5041,14 +5335,14 @@ function render(){
   if(d.askrule!==undefined){askRuleKey=findingKey(a[Number(d.askrule)]);render();document.querySelector?.('#cards [data-ignorerule]')?.focus?.();return}
   if(d.cancelrule!==undefined){askRuleKey='';render();return}
   if(d.openrule!==undefined){openRule(d.openrule);return}if(d.copyid!==undefined){const id=a[Number(d.copyid)].id;navigator.clipboard?.writeText?.(id)?.catch?.(()=>{});toast('Copied '+id+'.');return}
-  if(d.related!==undefined){const f=a[Number(d.related)],lines=src.value.split('\n'),start=Math.min(...f.relatedLines)-1,end=Math.max(...f.relatedLines)-1;showRelated(f.relatedLines);if(docMode==='edit')src.focus();src.setSelectionRange(lines.slice(0,start).reduce((n,s)=>n+s.length+1,0),lines.slice(0,end+1).join('\n').length);return}
+  if(d.related!==undefined){const f=a[Number(d.related)],lines=src.value.split('\n'),start=Math.min(...f.relatedLines)-1,end=Math.max(...f.relatedLines)-1;showRelated(f.relatedLines);if(docMode==='edit')focusSource();src.setSelectionRange(lines.slice(0,start).reduce((n,s)=>n+s.length+1,0),lines.slice(0,end+1).join('\n').length);return}
   if(d.change!==undefined){selectFinding(a[Number(d.change)]);proposeFinding(a[Number(d.change)]);return}
   if(d.accept!==undefined){acceptFinding(a[Number(d.accept)]);return}
   if(d.ignore!==undefined){ignoreFindings([a[Number(d.ignore)]]);return}
   if(d.ignorerule!==undefined){const id=a[Number(d.ignorerule)].id;askRuleKey='';ignoreFindings(result.findings.filter(x=>x.id===id));return}
   if(d.restore!==undefined){restoreFindings([a[Number(d.restore)]]);return}
   if(d.pick!==undefined){selectFinding(a[Number(d.pick)],{scrollDocument:true});return}
-  if(d.i===undefined)return;let f=a[d.i];if(docMode==='compare')setDocMode('review');selectFinding(f,{scrollDocument:true});if(docMode==='review')return;let pos=src.value.split('\n').slice(0,f.line-1).reduce((n,s)=>n+s.length+1,0)+f.column-1;src.focus();src.setSelectionRange(pos,pos+f.before.length);src.scrollTop=Math.max(0,(f.line-4)*24)}
+  if(d.i===undefined)return;let f=a[d.i];if(docMode==='compare')setDocMode('review');selectFinding(f,{scrollDocument:true});if(docMode==='review')return;let pos=src.value.split('\n').slice(0,f.line-1).reduce((n,s)=>n+s.length+1,0)+f.column-1;focusSource();src.setSelectionRange(pos,pos+f.before.length);src.scrollTop=Math.max(0,(f.line-4)*24)}
 }
 function run(){reset();if(!src.value.trim()){$('error').textContent='Enter content first.';return}if(!comparison)comparison=Compare.create(src.value);result=OrganizationProfiles.run(src.value,db,{organizationProfile:organizationActive(),documentInfo:imported,layout:evidence,audience:$('audience').value||"technical",team:!$('profile').selectedIndex,provider:$('vendor').value,history:$('historyMode').checked,protectedTerms:sessionTerms});autoContext();pruneFindingFilter();rememberReviewBase();render();$('csv').disabled=$('json').disabled=false;
  aiReady();$('audit').disabled=false;layoutForm();statusPanel();wordStatus();editorialControls();editorialPanel();settingsPanel()}
@@ -5059,7 +5353,7 @@ function replaceText(t,doc=null,name=''){if((changeEvents.length||src.value!==ex
 $('file').onchange=async e=>{let f=e.target.files[0];if(!f)return;e.target.value='';$('openFile').disabled=true;$('error').textContent='Reading file…';
 try{if(f.size>33554432)throw Error('Choose a file smaller than 32 MiB.');const bytes=await f.arrayBuffer();let doc=await importFile(f.name,bytes,{extras:$('extras').checked});$('error').textContent='';if(replaceText(doc.text,doc,f.name)&&doc.format==='DOCX'){wordSession={bytes:new Uint8Array(bytes).slice(),doc};wordStatus()}}
 catch(err){$('error').textContent='Could not review this file. '+err.message}finally{$('openFile').disabled=false}};
-$('sample').onclick=()=>{closePopovers();return replaceText(example)};$('run').onclick=()=>whileReviewing(()=>{run();if(result)setDocMode('review')});src.onkeydown=e=>{if(e.key==='Enter'&&(e.ctrlKey||e.metaKey)){e.preventDefault();$('run').onclick()}};
+$('sample').onclick=()=>{closePopovers();return replaceText(example)};$('run').onclick=()=>whileReviewing(()=>{run();if(result)setDocMode('review')});src.onkeydown=e=>{if(e.key==='Enter'&&(e.ctrlKey||e.metaKey)){e.preventDefault();$('run').onclick()}else editorKey(e)};
 // AI second opinion: a guided, manual round trip with an approved AI chat. Nothing is sent automatically.
 let sectionNumber=0,packet=null,aiFocus='',aiStep=1;
 // Sensitive items are masked unless the writer chooses to send them as written. Choices reset when another document opens.
@@ -6375,6 +6669,7 @@ function showRoute(name,focus=true){
   const on=key===name;$(view).hidden=!on;$(nav).className=on?'nav-current':'';$(nav).setAttribute?.('aria-current',on?'page':'false');
  }
  document.title=routes[name][2]+' · Doc Style Lens';
+ if(name==='review')paneLayout();
  if(name==='ai')aiRefresh();
  if(name==='coverage')statusPanel();
  if(name==='rules')rulesPanel();
@@ -6398,6 +6693,7 @@ let docMode='edit';
 function showPane(pane){
  $('viewReview').dataset.tab=pane;
  $('tabDocument').setAttribute?.('aria-selected',String(pane==='document'));$('tabFindings').setAttribute?.('aria-selected',String(pane==='findings'));
+ if(pane==='document')paneLayout();
 }
 $('tabDocument').onclick=()=>showPane('document');
 $('tabFindings').onclick=()=>showPane('findings');
@@ -6405,19 +6701,22 @@ $('tabFindings').onclick=()=>showPane('findings');
 // live formatted preview, and Compare shows the formatted comparison.
 let previewOn=false,previewTimer=0;
 function setDocMode(mode){
+ const places=editorPlaces(),was=docMode;
  docMode=['review','compare'].includes(mode)?mode:'edit';
+ if(docMode==='edit'&&was!=='edit')editorTab='write';
  const view=$('viewReview');view.dataset.mode=docMode;view.dataset.preview=String(previewOn);
  $('annotated').hidden=docMode!=='review'||previewOn;$('preview').hidden=!previewOn||docMode==='compare';$('compare').hidden=docMode!=='compare';src.hidden=docMode!=='edit';
- if($('documentPaper'))$('documentPaper').className='paper'+(previewOn&&docMode==='edit'?' is-split':'');
+ paneLayout();
  if(docMode!=='compare')closeComparePopover();
  for(const [id,name] of [['modeReview','review'],['modeEdit','edit'],['modeCompare','compare']])$(id).setAttribute?.('aria-pressed',String(docMode===name));
  $('previewToggle').setAttribute?.('aria-pressed',String(previewOn));
  if(docMode==='review')renderAnnotated();
  renderPreview(true);
  if(docMode==='compare')renderCompare();
- paperScroll();
+ paperScroll();restorePlaces(places);
 }
-function setPreview(on){previewOn=!!on;setDocMode(docMode)}
+// When only one pane fits, turning Preview on opens the Preview tab.
+function setPreview(on,tab='preview'){previewOn=!!on;editorTab=tab;setDocMode(docMode)}
 const previewFormat=()=>/\.txt$/i.test(filename)||imported?.format==='TXT'?'TXT':'Markdown';
 // Finding ranges for the formatted Review: the same quoted-text check as the annotated view, without overlaps.
 function previewFindingRanges(){
@@ -6438,7 +6737,7 @@ function renderPreview(now=false){
  const note=(format==='TXT'?'Plain text is shown without Markdown formatting.':(imported?.format==='DOCX'?'Preview of the Markdown review copy, not the Word page layout. ':'')+'Raw HTML and MDX appear as code. Remote images and relative links are not opened.')+(review?' Underlines show findings; turn off Preview to select text to rewrite.':' Updates as you type.');
  const render=t=>Preview.render(t,{format});
  const body=review&&result?Compare.markdown(src.value,previewFindingRanges(),render,(r,run)=>'<mark data-f="'+r.n+'" class="'+sevClass(r.f.severity)+(r.ignored?' is-ignored':'')+(findingKey(r.f)===activeKey?' is-active':'')+'" title="'+esc((db.rules[r.f.id]||{title:r.f.id}).title+': '+r.f.change)+'">'+run+'</mark>'):render(src.value);
- $('preview').innerHTML='<p class=preview-note>'+note+'</p>'+body;keyboardScroll($('preview'));
+ $('preview').innerHTML='<p class=preview-note>'+note+'</p>'+body;keyboardScroll($('preview'));previewUpdated();
 }
 // Code blocks and wide tables in Preview scroll inside their own box. When one overflows, it becomes a Tab stop so
 // keyboard users can scroll it with the arrow keys (WCAG 2.1.1). Boxes that fit get no extra Tab stop.
@@ -6465,7 +6764,7 @@ $('previewToggle').onclick=()=>setPreview(!previewOn);
 $('modeCompare').onclick=()=>setDocMode('compare');
 $('modeReview').onclick=()=>{if(!result&&src.value.trim())run();setDocMode('review')};
 $('modeEdit').onclick=()=>{
- setDocMode('edit');src.focus?.();
+ setDocMode('edit');focusSource();
  const f=activeFinding();if(!f)return;
  const pos=lineStarts()[f.line-1]+f.column-1;src.setSelectionRange?.(pos,pos+f.before.length);
 };
@@ -6857,12 +7156,12 @@ src.oninput=()=>{textEdited();if(pastingAll)keepText();pastingAll=false};
 globalThis.addEventListener?.('beforeunload',e=>{if(!hasUnexported())return;e.preventDefault();e.returnValue=true});
 // ---------- Copy, paste, and clear the review copy ----------
 // Copy exports the current review copy, including approved changes. Paste and Clear replace it, so they use the same confirmation as opening a file.
-function selectSource(){const was=src.hidden;src.hidden=false;src.focus?.();src.select?.();return was}
+function selectSource(){const pane=$('markdownPane'),was=[src.hidden,pane.hidden];src.hidden=pane.hidden=false;src.focus?.();src.select?.();return was}
 async function copyDocument(){
  const text=src.value;if(!text){toast('There is no text to copy.');return false}
  let copied=false;
  try{await navigator.clipboard.writeText(text);copied=true}
- catch{const was=selectSource();try{copied=!!document.execCommand?.('copy')}catch{}src.hidden=was;if(!copied){setDocMode('edit');selectSource()}}
+ catch{const was=selectSource();try{copied=!!document.execCommand?.('copy')}catch{}[src.hidden,$('markdownPane').hidden]=was;if(!copied){editorTab='write';setDocMode('edit');selectSource()}}
  if(copied)keepText(text);
  const applied=changeEvents.filter(e=>e.status==='Applied').length,words=text.trim()?text.trim().split(/\s+/).length:0;
  toast(copied?'Copied '+words+' words'+(applied?' with '+applied+' approved change'+(applied===1?'':'s'):'')+'.':'Your browser blocked copying. The text is selected. Press ⌘C or Ctrl+C.');
@@ -6871,7 +7170,7 @@ async function copyDocument(){
 async function pasteDocument(){
  let text=null;
  try{text=await navigator.clipboard.readText()}catch{}
- if(typeof text!=='string'){setDocMode('edit');selectSource();toast('Your browser blocked clipboard access. The text is selected. Press ⌘V or Ctrl+V to replace it.');return false}
+ if(typeof text!=='string'){editorTab='write';setDocMode('edit');selectSource();toast('Your browser blocked clipboard access. The text is selected. Press ⌘V or Ctrl+V to replace it.');return false}
  text=text.replace(/\r\n?/g,'\n');
  if(!text.trim()){toast('The clipboard has no text to paste.');return false}
  if(!replaceText(text))return false;
@@ -6881,7 +7180,8 @@ async function pasteDocument(){
 const docLabel=()=>!src.value?'No document':src.value===example?'Sample document':'Pasted text';
 function showEmptyDocument(){
  setDocMode('edit');
- setCards('<div class=start-empty><h3>Start a review</h3><p>Paste or type your content in the document, then click <b>Review content</b>. You can also:</p>'+
+ setCards('<div class=start-empty><h3>Start a review</h3><p>Paste or type your content in the document, then click <b>Review content</b>. To see the formatted page while you write Markdown, use the live preview.</p>'+
+  '<p class=start-actions><button data-start=write>Write with live preview</button></p><p>You can also:</p>'+
   '<p class=start-actions><button data-start=open>Open file…</button><button data-start=paste>Paste text</button><button class=quiet data-start=sample>Load sample document</button></p>'+
   '<p class=muted>Word, Markdown, MDX, and text files are supported. Reviews run in your browser.</p></div>');
  $('notice').textContent='No content to review.';$('heading').textContent='Findings';
@@ -6889,6 +7189,7 @@ function showEmptyDocument(){
  $('cards').onclick=e=>{const t=e.target.closest?.('[data-start]')||e.target,kind=t.dataset?.start;if(kind)return startAction(kind)};
 }
 function startAction(kind){
+ if(kind==='write'){showPane('document');setPreview(true,'write');focusSource();return}
  if(kind==='open')return $('openFile').onclick();
  if(kind==='paste')return pasteDocument();
  if(kind==='sample')return replaceText(example);
@@ -6898,7 +7199,7 @@ function clearDocument(){
  if((changeEvents.length||src.value!==example&&src.value.trim())&&!confirm('Clear the review copy? Its approved changes and comparison with the original are cleared. Copy or export the text first if you need it.'))return false;
  wordSession=null;changeHistory=[];changeEvents=[];changeSequence=0;clearIgnored();
  src.value='';keepText();comparison=null;imported=null;filename='';sourceKey='';showDocument();reset();showEmptyDocument();
- src.focus?.();toast('Cleared. Paste or type content, or open a file.');return true;
+ focusSource();toast('Cleared. Paste or type content, or open a file.');return true;
 }
 $('docCopy').onclick=()=>copyDocument();
 $('docPaste').onclick=()=>{closePopovers();return pasteDocument()};
@@ -6911,7 +7212,7 @@ function settingsSummary(){
  const profile=['Software documentation','Microsoft only'][$('profile').selectedIndex]||'Software documentation',audience=$('audience').value==='general'?'General':'Technical',cloud=$('vendor').value&&$('vendor').value!=='All'?$('vendor').value:'All clouds';
  const text=profile+' · '+audience+' · '+cloud;$('settingsSummary').textContent=text;$('settingsButton').title='Review settings: '+text;return text;
 }
-const popovers=[['settingsButton','settingsPanel'],['openMenuButton','openMenu'],['exportShortcut','exportMenu'],['moreMenuButton','moreMenu'],['libDownload','libDownloadMenu']];
+const popovers=[['settingsButton','settingsPanel'],['openMenuButton','openMenu'],['exportShortcut','exportMenu'],['moreMenuButton','moreMenu'],['libDownload','libDownloadMenu'],['headingButton','headingMenu']];
 function openPopover(){return popovers.find(([,panel])=>$(panel).hidden===false)}
 function closePopovers(focusButton=false){
  for(const [button,panel] of popovers)if($(panel).hidden===false){$(panel).hidden=true;$(button).setAttribute?.('aria-expanded','false');if(focusButton)$(button).focus?.()}
@@ -6924,7 +7225,7 @@ for(const [button,panel] of popovers)$(button).onclick=e=>{e?.stopPropagation?.(
 document.addEventListener?.('click',e=>{if(openPopover()&&!e.target?.closest?.('.menu-wrap'))closePopovers()});
 $('settingsLink').onclick=()=>closePopovers();
 // Arrow keys move through the items of each document menu; choosing an item closes its menu.
-for(const id of ['openMenu','exportMenu','moreMenu','libDownloadMenu']){
+for(const id of ['openMenu','exportMenu','moreMenu','libDownloadMenu','headingMenu']){
  $(id).onkeydown=e=>{
   if(e.key!=='ArrowDown'&&e.key!=='ArrowUp')return;e.preventDefault?.();
   const items=[...($(id).querySelectorAll?.('button:not([hidden])')||[])],at=items.indexOf(document.activeElement);
@@ -6969,9 +7270,206 @@ function workspaceKey(e){
 $('findingSearch').oninput=render;
 $('clearSearch').onclick=()=>{$('findingSearch').value='';findingFilter=new Set();render();$('findingSearch').focus?.()};
 
+// Edit mode: the Markdown and Preview panes, the formatting toolbar, and synchronized scrolling.
+// The text box holds the review copy. The toolbar changes it as typing does, so Compare, findings, proposals, AI requests,
+// Word export, and the question about unexported changes all treat a formatting change as a typed edit.
+// DOM methods are optional-chained because the automated suites run this script against plain objects.
+const PANE_MIN=220,PANES_MIN=560,SPLIT_LIMIT=20;
+let editorTab='write',onlyOnePane=false,splitPercent=50,syncOn=false,syncMap=null,syncMoved=null;
+const splitShown=()=>previewOn&&docMode==='edit'&&!onlyOnePane;
+
+// ---------- Panes ----------
+// The panes are side by side when both fit. Otherwise Write and Preview are tabs. A hidden view has no width, so the
+// layout stays as it was until the view is shown.
+function paneLayout(){
+ const paper=$('documentPaper');if(!paper)return;
+ const edit=docMode==='edit',both=edit&&previewOn,panel=$('documentPanel'),room=paper.clientWidth?panel.clientWidth-parseFloat(getComputedStyle(panel).paddingLeft)*2:0,tabsBefore=onlyOnePane;
+ if(room)onlyOnePane=room<PANES_MIN||globalThis.innerWidth<=900;
+ // When the page gets too narrow for both, keep the pane that the writer is using.
+ if(both&&onlyOnePane&&!tabsBefore)editorTab=$('preview').contains?.(document.activeElement)?'preview':'write';
+ const tabs=both&&onlyOnePane,split=both&&!onlyOnePane,text=previewFormat()==='TXT';
+ paper.className='paper'+(split?' is-split':tabs?' is-tabs':'');
+ $('markdownPane').hidden=tabs&&editorTab==='preview';$('previewPane').hidden=$('preview').hidden||tabs&&editorTab==='write';
+ $('paneTabs').hidden=!tabs;$('splitDivider').hidden=$('markdownLabel').hidden=$('previewLabel').hidden=!split;
+ $('markdownLabel').textContent=text?'Text':'Markdown';
+ // Markdown markers would be literal characters in a plain-text file, so the toolbar is for Markdown only.
+ $('formatBar').hidden=!edit||text||tabs&&editorTab==='preview';
+ for(const [tab,pane,name] of [['tabWrite','markdownPane','write'],['tabPreview','previewPane','preview']]){
+  $(tab).setAttribute?.('aria-selected',String(editorTab===name));$(tab).tabIndex=editorTab===name?0:-1;
+  if(tabs){$(pane).setAttribute?.('role','tabpanel');$(pane).setAttribute?.('aria-labelledby',tab)}else{$(pane).removeAttribute?.('role');$(pane).removeAttribute?.('aria-labelledby')}
+ }
+ if(split)showSplit();
+ syncMap=null;
+}
+function showEditorTab(name){if(editorTab===name)return;editorTab=name;setDocMode('edit')}
+// Moves to the text box, and opens the Write tab first when the Preview tab hides it.
+function focusSource(){if(docMode==='edit'&&$('markdownPane').hidden)showEditorTab('write');src.focus?.()}
+$('tabWrite').onclick=()=>showEditorTab('write');
+$('tabPreview').onclick=()=>showEditorTab('preview');
+$('paneTabs').onkeydown=e=>{
+ if(!['ArrowLeft','ArrowRight','Home','End'].includes(e.key))return;e.preventDefault?.();
+ const next=e.key==='Home'?'write':e.key==='End'?'preview':editorTab==='write'?'preview':'write';
+ showEditorTab(next);$(next==='write'?'tabWrite':'tabPreview').focus?.();
+};
+// By the time a resize is reported, the text has wrapped again, so the place comes from the layout before it.
+globalThis.addEventListener?.('resize',()=>{if(docMode==='edit'&&currentRoute==='review'){const places=editorPlaces(sourceLook);paneLayout();restorePlaces(places)}});
+
+// ---------- Divider ----------
+// The writer's choice is kept in splitPercent. On a smaller page, each pane still keeps its minimum width.
+function splitBounds(){const width=$('documentPaper').clientWidth||0,least=width?Math.min(50,Math.max(SPLIT_LIMIT,Math.ceil(PANE_MIN/width*100))):SPLIT_LIMIT;return [least,100-least]}
+function showSplit(){
+ const [min,max]=splitBounds(),now=Math.round(Math.max(min,Math.min(max,splitPercent))),divider=$('splitDivider');
+ $('documentPaper').style?.setProperty('--split',now+'%');
+ for(const [name,value] of [['valuemin',min],['valuemax',max],['valuenow',now],['valuetext','Markdown '+now+'%, Preview '+(100-now)+'%']])divider.setAttribute?.('aria-'+name,String(value));
+ return now;
+}
+function setSplit(percent,places=editorPlaces()){
+ const [min,max]=splitBounds();splitPercent=Math.max(min,Math.min(max,percent));showSplit();syncMap=null;restorePlaces(places);
+}
+let dragging=null;
+$('splitDivider').onpointerdown=e=>{
+ if(e.button)return;
+ $('splitDivider').setPointerCapture?.(e.pointerId);dragging=editorPlaces();$('splitDivider').classList?.add('is-dragging');
+};
+$('splitDivider').onpointermove=e=>{
+ if(!dragging)return;const box=$('documentPaper').getBoundingClientRect();
+ if(box.width)setSplit((e.clientX-box.left)/box.width*100,dragging);
+};
+$('splitDivider').onpointerup=$('splitDivider').onpointercancel=()=>{if(!dragging)return;dragging=null;$('splitDivider').classList?.remove('is-dragging');saveSettings()};
+$('splitDivider').ondblclick=()=>{setSplit(50);saveSettings()};
+$('splitDivider').onkeydown=e=>{
+ const [min,max]=splitBounds(),now=Math.max(min,Math.min(max,splitPercent)),to={ArrowLeft:now-2,ArrowRight:now+2,PageDown:now-10,PageUp:now+10,Home:min,End:max}[e.key];
+ if(to===undefined||e.metaKey||e.ctrlKey||e.altKey)return;
+ e.preventDefault?.();setSplit(to);saveSettings();
+};
+
+// ---------- Scroll positions ----------
+// Where each given source line starts in the text box, in pixels. A text box doesn't report this, so the text is laid out
+// in a hidden copy with the same font and width.
+const LOOK=['font','letterSpacing','tabSize','padding'];
+function lookOf(){const style=getComputedStyle(src),look={width:src.clientWidth,top:src.scrollTop};for(const name of LOOK)look[name]=style[name];return look}
+function sourceTops(lines,look=lookOf()){
+ const starts=lineStarts(),mirror=document.createElement('div'),marks=[];
+ mirror.className='source-mirror';mirror.setAttribute('aria-hidden','true');
+ for(const name of LOOK)mirror.style[name]=look[name];
+ mirror.style.width=look.width+'px';
+ let at=0;
+ for(const line of lines){const start=starts[line]??src.value.length;mirror.append(src.value.slice(at,start));const mark=document.createElement('span');mirror.append(mark);marks.push(mark);at=start}
+ // The character after the last mark decides which row it is on.
+ mirror.append(src.value.slice(at,starts[(lines.at(-1)??0)+1]??src.value.length)||'\u200b');
+ document.body.append(mirror);
+ const top=mirror.getBoundingClientRect().top+parseFloat(look.padding),tops=marks.map(m=>m.getBoundingClientRect().top-top);
+ mirror.remove();return tops;
+}
+// The source line at the top of the text box. It keeps the writer's place when the width, and so the wrapping, changes.
+// sourceLook is the layout and scroll position that the text box had last.
+let sourcePlace={line:0,part:0},previewTop=0,sourceLook=null;
+function editorPlaces(look=null){
+ if(src.clientHeight){
+  look=look?.width?look:lookOf();
+  if(!look.top)sourcePlace={line:0,part:0};
+  else{
+   const count=lineStarts().length,tops=sourceTops([...Array(count+1).keys()],look);let a=0,b=count-1;
+   while(a<b){const m=(a+b+1)>>1;if(tops[m]<=look.top+1)a=m;else b=m-1}
+   sourcePlace={line:a,part:Math.max(0,(look.top-tops[a])/Math.max(1,tops[a+1]-tops[a]||src.scrollHeight)),width:look.width,top:look.top};
+  }
+ }
+ if(docMode==='edit'&&$('preview').clientHeight)previewTop=$('preview').scrollTop||0;
+ return {source:sourcePlace,preview:previewTop};
+}
+function restorePlaces({source,preview}){
+ if(docMode!=='edit')return;
+ if(src.clientHeight){
+  let top=0;
+  if(source.width===src.clientWidth&&source.top!==undefined)top=source.top;
+  else if(source.line||source.part){const [a,b]=sourceTops([source.line,source.line+1]);top=a+source.part*Math.max(0,b-a)}
+  if(Math.abs(src.scrollTop-top)>1){src.scrollTop=top;sourceMoved()}
+  sourceLook=lookOf();
+ }
+ if($('preview').clientHeight){if(syncOn&&splitShown())syncFrom(src);else $('preview').scrollTop=preview}
+}
+// A scroll that the app makes to keep the writer's place must not scroll the preview when it reports back.
+function sourceMoved(){syncMoved={el:src,top:src.scrollTop}}
+
+// ---------- Synchronized scrolling ----------
+// Matching points in both panes: the start and end of each block, and the start of each list item and table row.
+// Between two points, the position is estimated, so long wrapped paragraphs and code can be a few lines apart.
+function buildSyncMap(){
+ const pane=$('preview'),blocks=Preview.blocks(src.value,{format:previewFormat()}),nodes=[...pane.children].filter(x=>!x.matches('.preview-note')),pairs=[];
+ const base=pane.getBoundingClientRect().top-pane.scrollTop+parseFloat(getComputedStyle(pane).paddingTop),y=box=>box-base;
+ if(blocks.length===nodes.length)blocks.forEach((block,i)=>{
+  const node=nodes[i],box=node.getBoundingClientRect();pairs.push([block.line,y(box.top)]);
+  const rows=block.rows.length?[...node.tagName==='TABLE'?node.querySelectorAll('tr'):node.children]:[];
+  if(rows.length===block.rows.length)rows.forEach((row,n)=>{if(n)pairs.push([block.rows[n],y(row.getBoundingClientRect().top)])});
+  pairs.push([block.end,y(box.bottom)]);
+ });
+ const tops=sourceTops(pairs.map(p=>p[0])),maxSource=Math.max(0,src.scrollHeight-src.clientHeight),maxPreview=Math.max(0,pane.scrollHeight-pane.clientHeight),points=[[0,0]];
+ // Points only move forward, and both panes reach their ends together.
+ pairs.forEach(([,b],i)=>{const a=tops[i],last=points.at(-1);if(a>last[0]&&b>last[1]&&a<maxSource&&b<maxPreview)points.push([a,b])});
+ points.push([maxSource,maxPreview]);return points;
+}
+function syncTarget(points,from,value){
+ const to=1-from;let i=1;while(i<points.length-1&&points[i][from]<value)i++;
+ const a=points[i-1],b=points[i],size=b[from]-a[from];
+ return size>0?a[to]+Math.max(0,Math.min(1,(value-a[from])/size))*(b[to]-a[to]):a[to];
+}
+// Scrolls the other pane to the same place. It changes scroll positions only, never the focus or the selection.
+function syncFrom(el){
+ const other=el===src?$('preview'):src;syncMap??=buildSyncMap();
+ const before=other.scrollTop;other.scrollTop=syncTarget(syncMap,el===src?0:1,el.scrollTop);
+ // The browser reports this scroll later. Remember it, so that it isn't taken for the writer's own scroll.
+ if(other.scrollTop!==before)syncMoved={el:other,top:other.scrollTop};
+}
+function paneScrolled(el){
+ const own=syncMoved?.el===el&&Math.abs(syncMoved.top-el.scrollTop)<=1;if(syncMoved?.el===el)syncMoved=null;
+ if(!own&&syncOn&&splitShown())syncFrom(el);
+}
+src.onscroll=()=>{if(sourceLook)sourceLook.top=src.scrollTop;paneScrolled(src)};
+$('preview').onscroll=()=>paneScrolled($('preview'));
+$('preview').addEventListener?.('load',()=>{syncMap=null},true);
+function previewUpdated(){syncMap=null;if(syncOn&&splitShown()&&src.clientHeight)syncFrom(src)}
+$('syncScroll').onchange=e=>{syncOn=!!e.target.checked;if(syncOn&&splitShown()&&src.clientHeight)syncFrom(src);saveSettings()};
+
+// ---------- Formatting toolbar ----------
+// The browser's own insert command keeps the text box's undo history and reports the change as typing.
+function replaceInSource({start,end,text}){
+ const next=src.value.slice(0,start)+text+src.value.slice(end),top=src.scrollTop,selected=src.selectionStart!==src.selectionEnd;
+ src.setSelectionRange?.(start,end);
+ let done=false;try{done=!!document.execCommand?.(text?'insertText':'delete',false,text)}catch{}
+ if(!done||src.value!==next){src.value=next;src.oninput()}
+ if(selected)src.scrollTop=top;
+}
+function formatText(action){
+ if(docMode!=='edit'||previewFormat()==='TXT')return;
+ focusSource();
+ const edit=MarkdownEdit.apply(action,src.value,src.selectionStart,src.selectionEnd);
+ if(edit.text!==undefined)replaceInSource(edit);
+ src.setSelectionRange?.(edit.selStart,edit.selEnd);
+ if(edit.message)toast(edit.message);
+}
+$('formatBar').onclick=e=>{const button=e.target.closest?.('[data-format]')||e.target,action=button.dataset?.format;if(!action)return;closePopovers();formatText(action)};
+// One Tab stop for the toolbar; the arrow keys move between its buttons.
+const formatButtons=()=>[...($('formatBar').querySelectorAll?.('#headingButton,button[data-format]:not([role])')||[])];
+function formatStop(button){for(const b of formatButtons())b.tabIndex=b===button?0:-1}
+formatStop(formatButtons()[0]);
+$('formatBar').addEventListener?.('focusin',e=>{if(formatButtons().includes(e.target))formatStop(e.target)});
+$('formatBar').onkeydown=e=>{
+ const buttons=formatButtons(),at=buttons.indexOf(e.target);if(at<0)return;
+ if(e.key==='ArrowDown'&&e.target.id==='headingButton'){e.preventDefault();if($('headingMenu').hidden)togglePopover('headingButton','headingMenu');return}
+ const to={ArrowRight:(at+1)%buttons.length,ArrowLeft:(at-1+buttons.length)%buttons.length,Home:0,End:buttons.length-1}[e.key];
+ if(to===undefined||e.metaKey||e.ctrlKey||e.altKey)return;e.preventDefault();buttons[to].focus();
+};
+// Shortcuts in the text box. Keys that belong to an input method, such as for Japanese, are left alone.
+function editorKey(e){
+ if(e.isComposing||e.keyCode===229||!(e.metaKey||e.ctrlKey)||e.altKey||e.shiftKey)return;
+ const action={b:'bold',i:'italic'}[String(e.key).toLowerCase()];
+ if(!action||docMode!=='edit'||previewFormat()==='TXT')return;
+ e.preventDefault?.();formatText(action);
+}
+
 // ---------- Remembered settings and the installable web app ----------
 // Settings can be kept in this browser's local storage so that they survive a reload. Only settings are stored:
-// the review profile, audience, cloud provider, review options, theme, and saved team profiles. Document text,
+// the review profile, audience, cloud provider, review options, theme, editor layout, and saved team profiles. Document text,
 // findings, decisions, and names added for this session only are never stored. Stored values are untrusted data:
 // each value is checked, and anything unknown or invalid is ignored.
 const STORE_KEY='docstylelens.settings',STORE_VERSION=1,STORE_VENDORS=['All','AWS','Azure','Google Cloud','VMware'];
@@ -6988,6 +7486,7 @@ function storeSnapshot(){
   profile:isMicrosoftOnly()?'microsoft':'software',audience:$('audience').value==='general'?'general':'technical',
   vendor:STORE_VENDORS.includes($('vendor').value)?$('vendor').value:'All',
   formerNames:!!$('historyMode').checked,contextChecks:!!contextChecks,wordExtras:!!$('extras').checked,
+  splitPercent:Math.round(splitPercent),syncScrolling:syncOn,
   teamProfiles:organizationProfiles.slice(1),activeTeamProfile:organizationIndex?organizationProfiles[organizationIndex].name:''};
 }
 // Saves after every settings change. Unsaved convention edits stay in this session until they are saved as a profile.
@@ -7015,6 +7514,8 @@ function restoreSettings(){
  if(typeof v.formerNames==='boolean')$('historyMode').checked=v.formerNames;
  if(typeof v.contextChecks==='boolean'){contextChecks=v.contextChecks;$('contextAuto').checked=v.contextChecks}
  if(typeof v.wordExtras==='boolean')$('extras').checked=v.wordExtras;
+ if(Number.isInteger(v.splitPercent)&&v.splitPercent>=SPLIT_LIMIT&&v.splitPercent<=100-SPLIT_LIMIT)splitPercent=v.splitPercent;
+ if(typeof v.syncScrolling==='boolean')$('syncScroll').checked=syncOn=v.syncScrolling;
  // Team profiles pass the same checks as an imported profile file. The built-in name and duplicates are skipped.
  const names=new Set([OrganizationProfiles.defaultName.toLowerCase()]);
  for(const p of Array.isArray(v.teamProfiles)?v.teamProfiles.slice(0,20):[]){

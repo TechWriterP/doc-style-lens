@@ -20,7 +20,7 @@ Typing keeps the findings. After you edit the text in Edit mode, findings move w
 **Preview** is a toggle, separate from the mode switch. It stays on or off as you change modes, and P turns it on or off:
 
 - **Review** with Preview shows the formatted document with findings underlined by severity. Select an underline to open its finding. When findings overlap, the formatted view underlines the first; turn off Preview to see every underline and the hatching for protected lines.
-- **Edit** with Preview shows the source text and a live formatted preview side by side. The preview updates as you type. On narrow screens, the preview appears below the editor.
+- **Edit** with Preview shows the Markdown source on the left and a live formatted preview on the right. On narrow screens, **Write** and **Preview** tabs replace the two panes. See [Write Markdown with a live preview](#write-markdown-with-a-live-preview).
 - **Compare** with Preview shows the original and the current text formatted side by side, with every change highlighted. Inline, Side by side, and Changed lines only apply when Preview is off.
 
 To rewrite a passage, select it in Review with Preview off, or in Edit. Preview is read-only and shows the current review copy, including approved changes. It treats the source as data. Raw HTML and MDX components appear as code and are never run. Web and email links open in a new tab, while relative, anchor, and other links are not opened. Images from the web or from relative paths are not loaded and appear as labeled placeholders; only embedded PNG, GIF, JPEG, and WebP data images are displayed. Front matter appears as a labeled block. Plain-text files appear without Markdown formatting, and Word imports show the Markdown review copy rather than the Word page layout. Findings remain in the list.
@@ -44,11 +44,38 @@ Click Review content after review-option changes. Rule results are in the Covera
 | Search findings | / |
 | Switch between Review and Edit | E |
 | Turn Preview on or off in Review, Edit, or Compare | P |
+| Bold or italic, while you type in Edit mode | Command+B or Ctrl+B, Command+I or Ctrl+I |
 | Show all shortcuts | ? |
 | Review content | Command+Enter or Ctrl+Enter |
 | Export the main copy for the open file | Command+S or Ctrl+S |
 
 J and K also move keyboard focus to the finding, so Tab goes to its buttons next. After you accept, ignore, or cancel, focus moves to the selected finding. Shortcuts are inactive while you type in a field. Press Esc to leave the field. On screens narrower than 900 pixels, the navigation moves to the bottom of the window and Document and Findings tabs replace the side-by-side layout. The theme follows the system setting; use the theme button to switch between light and dark. In short windows, such as at 200% zoom, the bars are smaller, and the team profile bar in Settings scrolls with the page.
+
+## Write Markdown with a live preview
+
+To start from an empty document, click **Write with live preview** in the **Start a review** panel. In an open document, switch to **Edit** and turn on **Preview**. Turn off **Preview** to see only the source.
+
+The preview updates a moment after you type, paste, use the toolbar, approve a correction, or undo a change. It doesn't rerun the review: after an edit, the bar above the findings tells you to rerun it. Task list check boxes in the preview are read-only. A wide table or code block scrolls inside its own box; press Tab to reach the box and use the arrow keys to scroll it.
+
+**Resize the panes.** Drag the divider, or press Tab to reach it and use these keys: Left Arrow and Right Arrow for small steps, Page Up and Page Down for large steps, and Home and End for the smallest and largest Markdown pane. Double-click the divider to make the panes equal. Your cursor, selection, and place in the text stay the same when the layout changes.
+
+**Use one pane at a time.** When the window is 900 pixels wide or less, or the document area is too narrow for two panes, **Write** and **Preview** tabs replace the panes. The **Document** and **Findings** tabs work as before.
+
+**Scroll both panes together.** Select **Sync scrolling** above the preview. It's off by default and is available when both panes show. The app matches the start and end of each block, and each list item and table row. Between those points, the position is an estimate, so a long wrapped paragraph or code block can be a few lines apart. Plain-text files and content that can't be matched scroll in proportion to their length.
+
+**Format with the toolbar.** The toolbar in Edit mode has a heading level menu and buttons for bold, italic, inline code, a code block, bulleted, numbered, and task lists, a block quote, a link, and a table.
+
+- Bold, italic, inline code, and links apply to the selected text. If you select several lines or table cells, each one is formatted. If nothing is selected, the app inserts a placeholder and selects it, so you can type over it.
+- Headings, lists, block quotes, and code blocks apply to every selected line, or to the current line.
+- If the text already has the format, the button removes it, so markers don't pile up. For an existing link, **Link** selects the address.
+- **Table** inserts a table with placeholders. If lines are selected, they become rows, and tabs separate the cells.
+- The toolbar is one Tab stop. Use the arrow keys to move between its buttons.
+
+A toolbar change is the same as typing. Compare shows it as a typed edit, exports include it, and it's never recorded as an approved correction. Use your browser's Undo command in the text box to reverse it.
+
+Plain-text (.txt) files have no toolbar, because Markdown markers would show as ordinary characters. For a Word file, the preview shows the Markdown review copy, not the Word page layout. Editing it removes the Word locations from the findings, as any other edit does.
+
+If **Remember settings on this device** is on, the pane sizes and the **Sync scrolling** choice are remembered. The document text is never saved.
 
 ## Change review settings
 

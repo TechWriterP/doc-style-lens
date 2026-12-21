@@ -42,7 +42,7 @@ const Preview=(()=>{
    if(el.tagName==='A'&&!webLink.test(el.getAttribute('href')||''))el.removeAttribute('href');
    if(el.tagName==='IMG'&&!localImage.test(el.getAttribute('src')||''))el.replaceWith(doc.createTextNode('Image: '+(el.getAttribute('alt')||'')));
    if(el.tagName==='INPUT'&&el.getAttribute('type')!=='checkbox')el.remove();
-   else if(el.tagName==='INPUT')el.setAttribute('disabled','');
+   else if(el.tagName==='INPUT'){el.setAttribute('disabled','');el.setAttribute('aria-label',el.hasAttribute('checked')?'Completed task':'Open task')}
   }
   return doc.body.innerHTML;
  }
@@ -51,9 +51,32 @@ const Preview=(()=>{
   if(!source.trim())return '<p class="preview-empty">Nothing to preview. Enter text or open a file.</p>';
   if(format==='TXT')return '<pre class="preview-text">'+esc(source)+'</pre>';
   const {meta,body}=frontMatter(source);
-  const html=(meta?'<section class="preview-front-matter"><span class="preview-label">Front matter</span><pre><code>'+esc(meta)+'</code></pre></section>\n':'')+md.parse(body);
+  const html=(meta?'<section class="preview-front-matter"><span class="preview-label">Front matter</span><pre><code>'+esc(meta)+'</code></pre></section>\n':'')+parse(body);
   return sanitize(html);
  }
- return {render,sanitize};
+ // Text that the parser can't handle, such as thousands of nested quotations, is shown unformatted instead of failing.
+ function parse(body){try{return md.parse(body)}catch{return '<pre class="preview-text">'+esc(body)+'</pre>\n'}}
+ // Source lines (from 0) of the top-level blocks, in the order that render() outputs their elements. Synchronized
+ // scrolling matches the two lists by position, so the preview HTML needs no position attributes.
+ // end is the line after the block; rows lists the first line of each list item or table row.
+ function blocks(text,{format='Markdown'}={}){
+  const source=String(text||'').replace(/\r\n?/g,'\n'),count=s=>s.split('\n').length-1;
+  if(!source.trim())return [];
+  if(format==='TXT')return [{line:0,end:count(source)+1,rows:[]}];
+  const {meta,body}=frontMatter(source),out=[];let line=count(source)-count(body);
+  if(meta)out.push({line:0,end:line,rows:[]});
+  let tokens;try{tokens=md.lexer(body)}catch{return []}
+  for(const t of tokens){
+   if(t.type!=='space'&&t.type!=='def'){
+    let rows=[];
+    if(t.type==='list'){let at=line;rows=t.items.map(x=>{const start=at;at+=count(x.raw);return start})}
+    if(t.type==='table')rows=[line,...t.rows.map((_,i)=>line+2+i)];
+    out.push({line,end:line+count(t.raw.replace(/\n+$/,''))+1,rows});
+   }
+   line+=count(t.raw);
+  }
+  return out;
+ }
+ return {render,sanitize,blocks};
 })();
 if(typeof module!=='undefined')module.exports=Preview;

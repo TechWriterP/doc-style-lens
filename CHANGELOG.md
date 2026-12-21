@@ -1,5 +1,18 @@
 # Development history
 
+## Write Markdown with a live preview
+
+Edit mode is now a Markdown editor with a live formatted preview.
+
+- **Two panes:** with **Preview** on, the Markdown is on the left and the preview is on the right. Drag the divider or use the arrow keys to resize the panes. On narrow screens, **Write** and **Preview** tabs replace the panes; before, the preview appeared below the editor. The cursor, the selection, and the place in the text stay the same when the layout changes.
+- **Start panel:** **Write with live preview** opens the editor with both panes.
+- **Formatting toolbar:** heading level, bold, italic, inline code, code block, bulleted, numbered, and task lists, block quote, link, and table. Command+B or Ctrl+B and Command+I or Ctrl+I work in the text box. A button removes formatting that is already there. Toolbar changes are typed edits, so Compare shows them, and they aren't recorded as approved corrections.
+- **Sync scrolling:** an optional setting that scrolls both panes together. It's off by default.
+- **Remembered layout:** **Remember settings on this device** now also keeps the pane sizes and the **Sync scrolling** choice.
+- **Preview fixes:** task list check boxes now have names for screen readers, and Markdown that the parser can't handle appears as plain text instead of causing an error.
+
+The rules, findings, profiles, reports, Word export, and command-line tool are unchanged. markdown-edit-test.cjs and markdown-edit-ui-test.cjs are new and run with python3 verify.py. browser-test.cjs has 9 new scenarios.
+
 ## Sensitive items are masked by default in AI requests
 
 IP addresses, host names, keys, secret values, and IDs that Doc Style Lens finds are now sent as placeholders, such as IP-1, unless the writer chooses otherwise. Before, the writer had to select **Mask**. **Send as written** sends one item unmasked, and **Send all as written** sends them all. Opening another document masks everything again. Suggestions still come back with the original text. The check can't find every sensitive fact, so read each request before you copy it.

@@ -1,6 +1,6 @@
 // ---------- Remembered settings and the installable web app ----------
 // Settings can be kept in this browser's local storage so that they survive a reload. Only settings are stored:
-// the review profile, audience, cloud provider, review options, theme, and saved team profiles. Document text,
+// the review profile, audience, cloud provider, review options, theme, editor layout, and saved team profiles. Document text,
 // findings, decisions, and names added for this session only are never stored. Stored values are untrusted data:
 // each value is checked, and anything unknown or invalid is ignored.
 const STORE_KEY='docstylelens.settings',STORE_VERSION=1,STORE_VENDORS=['All','AWS','Azure','Google Cloud','VMware'];
@@ -17,6 +17,7 @@ function storeSnapshot(){
   profile:isMicrosoftOnly()?'microsoft':'software',audience:$('audience').value==='general'?'general':'technical',
   vendor:STORE_VENDORS.includes($('vendor').value)?$('vendor').value:'All',
   formerNames:!!$('historyMode').checked,contextChecks:!!contextChecks,wordExtras:!!$('extras').checked,
+  splitPercent:Math.round(splitPercent),syncScrolling:syncOn,
   teamProfiles:organizationProfiles.slice(1),activeTeamProfile:organizationIndex?organizationProfiles[organizationIndex].name:''};
 }
 // Saves after every settings change. Unsaved convention edits stay in this session until they are saved as a profile.
@@ -44,6 +45,8 @@ function restoreSettings(){
  if(typeof v.formerNames==='boolean')$('historyMode').checked=v.formerNames;
  if(typeof v.contextChecks==='boolean'){contextChecks=v.contextChecks;$('contextAuto').checked=v.contextChecks}
  if(typeof v.wordExtras==='boolean')$('extras').checked=v.wordExtras;
+ if(Number.isInteger(v.splitPercent)&&v.splitPercent>=SPLIT_LIMIT&&v.splitPercent<=100-SPLIT_LIMIT)splitPercent=v.splitPercent;
+ if(typeof v.syncScrolling==='boolean')$('syncScroll').checked=syncOn=v.syncScrolling;
  // Team profiles pass the same checks as an imported profile file. The built-in name and duplicates are skipped.
  const names=new Set([OrganizationProfiles.defaultName.toLowerCase()]);
  for(const p of Array.isArray(v.teamProfiles)?v.teamProfiles.slice(0,20):[]){

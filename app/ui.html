@@ -43,14 +43,19 @@
 </div>
 <div id="boot" role="status" style="padding:12px 16px;background:#d8f3eb;color:#103f39;border-radius:8px;margin-bottom:14px">If the controls are inactive, download or extract this HTML file and open it in Chrome or Safari with JavaScript enabled. File previews may show only the sample. If this message remains in the browser, startup did not complete.</div>
 <div id=docState role=status></div>
+<div id=formatBar class=format-bar role=toolbar aria-label="Markdown formatting" aria-controls=source hidden><span class=menu-wrap><button id=headingButton aria-haspopup=menu aria-expanded=false aria-controls=headingMenu aria-label="Heading level" title="Heading level">Heading<svg class=caret aria-hidden=true viewBox="0 0 24 24" width=12 height=12 fill=none stroke=currentColor stroke-width=2.5 stroke-linecap=round stroke-linejoin=round><path d="M6 9l6 6 6-6"/></svg></button><div id=headingMenu class="export-menu doc-menu" role=menu aria-label="Heading level" hidden><button role=menuitem data-format=heading1><b>Heading 1</b><small>#</small></button><button role=menuitem data-format=heading2><b>Heading 2</b><small>##</small></button><button role=menuitem data-format=heading3><b>Heading 3</b><small>###</small></button><button role=menuitem data-format=heading4><b>Heading 4</b><small>####</small></button><button role=menuitem data-format=heading5><b>Heading 5</b><small>#####</small></button><button role=menuitem data-format=heading6><b>Heading 6</b><small>######</small></button><button role=menuitem data-format=heading0><b>Normal text</b></button></div></span><button data-format=bold aria-label="Bold" title="Bold (⌘ or Ctrl+B)" aria-keyshortcuts="Meta+B Control+B"><b aria-hidden=true>B</b></button><button data-format=italic aria-label="Italic" title="Italic (⌘ or Ctrl+I)" aria-keyshortcuts="Meta+I Control+I"><i aria-hidden=true>I</i></button><button data-format=code aria-label="Inline code" title="Inline code"><svg aria-hidden=true viewBox="0 0 24 24" width=17 height=17 fill=none stroke=currentColor stroke-width=2 stroke-linecap=round stroke-linejoin=round><path d="M8 7l-5 5 5 5M16 7l5 5-5 5"/></svg></button><button data-format=codeblock aria-label="Code block" title="Code block"><svg aria-hidden=true viewBox="0 0 24 24" width=17 height=17 fill=none stroke=currentColor stroke-width=2 stroke-linecap=round stroke-linejoin=round><rect x=3 y=4 width=18 height=16 rx=2 /><path d="M9 9l-3 3 3 3M15 9l3 3-3 3"/></svg></button><span class=format-sep aria-hidden=true></span><button data-format=bullet aria-label="Bulleted list" title="Bulleted list"><svg aria-hidden=true viewBox="0 0 24 24" width=17 height=17 fill=none stroke=currentColor stroke-width=2 stroke-linecap=round stroke-linejoin=round><path d="M9 6h11M9 12h11M9 18h11"/><path d="M4 6h.01M4 12h.01M4 18h.01" stroke-width=3.5 /></svg></button><button data-format=number aria-label="Numbered list" title="Numbered list"><svg aria-hidden=true viewBox="0 0 24 24" width=17 height=17 fill=none stroke=currentColor stroke-width=2 stroke-linecap=round stroke-linejoin=round><path d="M10 6h10M10 12h10M10 18h10"/><path d="M3 5l1.5-1v4.5M3 15.2c.4-1 2.6-1 2.6.3 0 1-2.6 1.7-2.6 3.5h2.8" stroke-width=1.6 /></svg></button><button data-format=task aria-label="Task list" title="Task list"><svg aria-hidden=true viewBox="0 0 24 24" width=17 height=17 fill=none stroke=currentColor stroke-width=2 stroke-linecap=round stroke-linejoin=round><rect x=3 y=4 width=6 height=6 rx=1 /><path d="M4 17l2 2 3.5-4M13 7h8M13 17h8"/></svg></button><button data-format=quote aria-label="Block quote" title="Block quote"><svg aria-hidden=true viewBox="0 0 24 24" width=17 height=17 fill=none stroke=currentColor stroke-width=2 stroke-linecap=round stroke-linejoin=round><path d="M4 5v14M9 7h11M9 12h11M9 17h7"/></svg></button><span class=format-sep aria-hidden=true></span><button data-format=link aria-label="Link" title="Link"><svg aria-hidden=true viewBox="0 0 24 24" width=17 height=17 fill=none stroke=currentColor stroke-width=2 stroke-linecap=round stroke-linejoin=round><path d="M10 14a4 4 0 0 0 5.7 0l3.6-3.6a4 4 0 0 0-5.7-5.7L12 6.3M14 10a4 4 0 0 0-5.7 0l-3.6 3.6a4 4 0 0 0 5.7 5.7L12 17.7"/></svg></button><button data-format=table aria-label="Table" title="Table"><svg aria-hidden=true viewBox="0 0 24 24" width=17 height=17 fill=none stroke=currentColor stroke-width=2 stroke-linecap=round stroke-linejoin=round><rect x=3 y=4 width=18 height=16 rx=2 /><path d="M3 10h18M3 15h18M10 4v16"/></svg></button></div>
 <div class=paper id=documentPaper>
 <div id=annotated class=annotated role=region aria-label="Annotated review copy. Select an underlined passage to open its finding." hidden></div>
-<div id=preview data-scroll-box class=preview role=region aria-label="Formatted preview of the review copy" hidden></div>
 <div id=compare class=compare hidden>
 <div class=compare-bar><span id=compareSummary role=status aria-live=polite>No changes yet.</span><span class=toolbar-grow></span><span class=mini-seg role=group aria-label="Comparison layout"><button id=compareInline aria-pressed=true>Inline</button><button id=compareSide aria-pressed=false>Side by side</button></span><label class=check><input id=compareOnly type=checkbox>Changed lines only</label><span class=compare-nav><button id=comparePrev class="quiet icon-tool" aria-label="Previous change" title="Previous change (Shift+N)">↑</button><button id=compareNext class="quiet icon-tool" aria-label="Next change" title="Next change (N)">↓</button><span id=comparePos></span></span></div>
 <div id=compareBody class=compare-body role=region aria-label="Comparison with the original text. Select a change for details and Undo."></div>
 </div>
-<textarea id=source aria-label="Text or Markdown" spellcheck=false placeholder="Paste or type text or Markdown here, or open a Word, Markdown, MDX, or text file."></textarea>
+<div id=paneTabs class=pane-tabs role=tablist aria-label="Editor panes" hidden><button id=tabWrite role=tab aria-selected=true aria-controls=markdownPane>Write</button><button id=tabPreview role=tab aria-selected=false aria-controls=previewPane tabindex=-1>Preview</button></div>
+<div id=markdownPane class=pane><div id=markdownLabel class=pane-label hidden>Markdown</div>
+<textarea id=source aria-label="Text or Markdown" spellcheck=false placeholder="Paste or type text or Markdown here, or open a Word, Markdown, MDX, or text file. Select Preview to see it formatted as you type."></textarea></div>
+<div id=splitDivider class=split-divider role=separator tabindex=0 aria-orientation=vertical aria-label="Resize the Markdown and Preview panes" aria-controls="markdownPane previewPane" aria-valuemin=30 aria-valuemax=70 aria-valuenow=50 title="Drag, or press the left and right arrow keys, to resize. Double-click to make the panes equal." hidden></div>
+<div id=previewPane class=pane hidden><div id=previewLabel class=pane-label hidden><span>Preview</span><label class=check title="Scroll the Markdown and the preview together"><input id=syncScroll type=checkbox>Sync scrolling</label></div>
+<div id=preview data-scroll-box class=preview role=region aria-label="Formatted preview of the review copy" hidden></div></div>
 </div>
 <div class=editor-footer><span class=doc-id title="Current document"><b id=documentLabel>Sample document</b><small id=stats></small></span><span class=legend aria-label="Legend"><span><i class=sev-Major></i>Major</span><span><i class=sev-Minor></i>Minor</span><span><i class=sev-Suggestion></i>Suggestion</span><span><ins>approved</ins></span><span><i class=hatch></i>protected</span></span><span class=compare-legend aria-label="Compare legend"><span><ins>inserted</ins> <del>deleted</del> approved</span><span class=cmp-typed><ins>inserted</ins> <del>deleted</del> typed</span></span><small><kbd>⌘</kbd>/<kbd>Ctrl</kbd>+<kbd>Enter</kbd> to review</small><small class=footer-note>Working copy only. Your original file stays unchanged. Hatched lines are protected and not reviewed.</small></div>
 <p id=error role=alert></p>
@@ -210,7 +215,7 @@
 <div class=view-card><h2>Importing Word files</h2>
 <label class=set-opt><span class=set-switch><input id=extras type=checkbox aria-describedby=extrasHelp><i></i></span><b>Include headers, footers, footnotes, and endnotes</b><small id=extrasHelp>Applies the next time you import a file. The current document isn’t affected.</small></label></div>
 <div class=view-card id=deviceCard><h2>Saved on this device</h2>
-<label class=set-opt><span class=set-switch><input id=rememberSettings type=checkbox checked aria-describedby=rememberHelp><i></i></span><b>Remember settings on this device</b><small id=rememberHelp>Keeps the review profile, review options, theme, and saved team profiles in this browser when you close the page. Document text, findings, and names added for this session only are never saved. Turn this off on a shared computer; turning it off removes the saved settings.</small></label>
+<label class=set-opt><span class=set-switch><input id=rememberSettings type=checkbox checked aria-describedby=rememberHelp><i></i></span><b>Remember settings on this device</b><small id=rememberHelp>Keeps the review profile, review options, theme, editor layout, and saved team profiles in this browser when you close the page. Document text, findings, and names added for this session only are never saved. Turn this off on a shared computer; turning it off removes the saved settings.</small></label>
 <p class=set-note id=rememberState role=status></p>
 <p class=set-install><button id=installApp hidden>Install as an app</button></p></div>
 <div class="view-card set-about" id=aboutCard><h2>About Doc Style Lens</h2>
@@ -247,6 +252,7 @@
 <tr><td>Search findings</td><td><kbd>/</kbd></td></tr>
 <tr><td>Switch between Review and Edit</td><td><kbd>E</kbd></td></tr>
 <tr><td>Turn the formatted preview on or off in Review, Edit, or Compare</td><td><kbd>P</kbd></td></tr>
+<tr><td>Bold or italic, while you type in Edit mode</td><td><kbd>⌘</kbd>/<kbd>Ctrl</kbd> <kbd>B</kbd> <kbd>I</kbd></td></tr>
 <tr><td>Compare with the original text</td><td><kbd>C</kbd></td></tr>
 <tr><td>Next or previous change in Compare</td><td><kbd>N</kbd> <kbd>Shift</kbd> <kbd>N</kbd></td></tr>
 <tr><td>Review content</td><td><kbd>⌘</kbd>/<kbd>Ctrl</kbd> <kbd>Enter</kbd></td></tr>
@@ -261,6 +267,7 @@ CONTEXT_CODE
 EDITORIAL_CODE
 CHANGES_CODE
 PREVIEW_CODE
+MARKDOWN_EDIT_CODE
 DRAFTS_CODE
 WORD_EXPORT_CODE
 const $=id=>document.getElementById(id),src=$('source'),esc=v=>String(v).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');
@@ -293,14 +300,14 @@ function render(){
   if(d.askrule!==undefined){askRuleKey=findingKey(a[Number(d.askrule)]);render();document.querySelector?.('#cards [data-ignorerule]')?.focus?.();return}
   if(d.cancelrule!==undefined){askRuleKey='';render();return}
   if(d.openrule!==undefined){openRule(d.openrule);return}if(d.copyid!==undefined){const id=a[Number(d.copyid)].id;navigator.clipboard?.writeText?.(id)?.catch?.(()=>{});toast('Copied '+id+'.');return}
-  if(d.related!==undefined){const f=a[Number(d.related)],lines=src.value.split('\n'),start=Math.min(...f.relatedLines)-1,end=Math.max(...f.relatedLines)-1;showRelated(f.relatedLines);if(docMode==='edit')src.focus();src.setSelectionRange(lines.slice(0,start).reduce((n,s)=>n+s.length+1,0),lines.slice(0,end+1).join('\n').length);return}
+  if(d.related!==undefined){const f=a[Number(d.related)],lines=src.value.split('\n'),start=Math.min(...f.relatedLines)-1,end=Math.max(...f.relatedLines)-1;showRelated(f.relatedLines);if(docMode==='edit')focusSource();src.setSelectionRange(lines.slice(0,start).reduce((n,s)=>n+s.length+1,0),lines.slice(0,end+1).join('\n').length);return}
   if(d.change!==undefined){selectFinding(a[Number(d.change)]);proposeFinding(a[Number(d.change)]);return}
   if(d.accept!==undefined){acceptFinding(a[Number(d.accept)]);return}
   if(d.ignore!==undefined){ignoreFindings([a[Number(d.ignore)]]);return}
   if(d.ignorerule!==undefined){const id=a[Number(d.ignorerule)].id;askRuleKey='';ignoreFindings(result.findings.filter(x=>x.id===id));return}
   if(d.restore!==undefined){restoreFindings([a[Number(d.restore)]]);return}
   if(d.pick!==undefined){selectFinding(a[Number(d.pick)],{scrollDocument:true});return}
-  if(d.i===undefined)return;let f=a[d.i];if(docMode==='compare')setDocMode('review');selectFinding(f,{scrollDocument:true});if(docMode==='review')return;let pos=src.value.split('\n').slice(0,f.line-1).reduce((n,s)=>n+s.length+1,0)+f.column-1;src.focus();src.setSelectionRange(pos,pos+f.before.length);src.scrollTop=Math.max(0,(f.line-4)*24)}
+  if(d.i===undefined)return;let f=a[d.i];if(docMode==='compare')setDocMode('review');selectFinding(f,{scrollDocument:true});if(docMode==='review')return;let pos=src.value.split('\n').slice(0,f.line-1).reduce((n,s)=>n+s.length+1,0)+f.column-1;focusSource();src.setSelectionRange(pos,pos+f.before.length);src.scrollTop=Math.max(0,(f.line-4)*24)}
 }
 function run(){reset();if(!src.value.trim()){$('error').textContent='Enter content first.';return}if(!comparison)comparison=Compare.create(src.value);result=OrganizationProfiles.run(src.value,db,{organizationProfile:organizationActive(),documentInfo:imported,layout:evidence,audience:$('audience').value||"technical",team:!$('profile').selectedIndex,provider:$('vendor').value,history:$('historyMode').checked,protectedTerms:sessionTerms});autoContext();pruneFindingFilter();rememberReviewBase();render();$('csv').disabled=$('json').disabled=false;
  aiReady();$('audit').disabled=false;layoutForm();statusPanel();wordStatus();editorialControls();editorialPanel();settingsPanel()}
@@ -311,7 +318,7 @@ function replaceText(t,doc=null,name=''){if((changeEvents.length||src.value!==ex
 $('file').onchange=async e=>{let f=e.target.files[0];if(!f)return;e.target.value='';$('openFile').disabled=true;$('error').textContent='Reading file…';
 try{if(f.size>33554432)throw Error('Choose a file smaller than 32 MiB.');const bytes=await f.arrayBuffer();let doc=await importFile(f.name,bytes,{extras:$('extras').checked});$('error').textContent='';if(replaceText(doc.text,doc,f.name)&&doc.format==='DOCX'){wordSession={bytes:new Uint8Array(bytes).slice(),doc};wordStatus()}}
 catch(err){$('error').textContent='Could not review this file. '+err.message}finally{$('openFile').disabled=false}};
-$('sample').onclick=()=>{closePopovers();return replaceText(example)};$('run').onclick=()=>whileReviewing(()=>{run();if(result)setDocMode('review')});src.onkeydown=e=>{if(e.key==='Enter'&&(e.ctrlKey||e.metaKey)){e.preventDefault();$('run').onclick()}};
+$('sample').onclick=()=>{closePopovers();return replaceText(example)};$('run').onclick=()=>whileReviewing(()=>{run();if(result)setDocMode('review')});src.onkeydown=e=>{if(e.key==='Enter'&&(e.ctrlKey||e.metaKey)){e.preventDefault();$('run').onclick()}else editorKey(e)};
 AI_UI_CODE
 DASHBOARD_CODE
 WRITER_UI_CODE
@@ -321,6 +328,7 @@ PROFILES_UI_CODE
 COMPARE_UI_CODE
 RULES_UI_CODE
 WORKSPACE_UI_CODE
+MARKDOWN_EDIT_UI_CODE
 DEVICE_UI_CODE
 $('json').onclick=()=>exportFile(true);$('csv').onclick=()=>exportFile(false);reset();
 // The app opens with an empty document, ready for the writer's own content. The sample loads from Open.

@@ -662,10 +662,39 @@ Requested in the independent quality assessment of December 20, 2026 (recommenda
 - Not tested: a request in a live AI chat.
 - python3 verify.py passed on Node.js 24.18.0.
 
+## Write Markdown with a live preview
+
+Requested by the project owner on December 21, 2026. Validated on December 21, 2026, on macOS 27.2.1.
+
+- Change: Edit mode has labeled Markdown and Preview panes with a divider, Write and Preview tabs when only one pane fits, a formatting toolbar, and optional synchronized scrolling. New modules: markdown-edit.js and markdown-edit-ui.js. preview.js has a new blocks function, a plain-text fallback, and names for task list check boxes.
+- Unchanged: the 150-millisecond preview delay, rule detection, inventory.json, profiles, exports, and the CLI.
+- Simulated checks: markdown-edit-test.cjs (86 checks) and markdown-edit-ui-test.cjs (20 scenarios). These run in Node.js without a browser layout.
+
+Actual browser observations (automated). All browsers ran without a visible window and opened docstylelens.html through the file URL:
+
+| Check | Browser | Observed result |
+|---|---|---|
+| Start panel, typing, and toolbar | Chrome 159.0.8154.110 | **Write with live preview** opened both panes with the cursor in the text box. The preview followed typing, composed Japanese text, toolbar changes, and Undo. |
+| Clipboard paste with the keyboard | Playwright Chromium 161.0.8219.4 and WebKit 27.2 | Pasted Markdown appeared in the text box and the preview. |
+| Divider | Chrome 159 | It followed the mouse and the arrow keys, stopped at the minimum pane widths, and saved its position. |
+| Sync scrolling | Chrome 159 | Headings and a table row were within 12 pixels of the matching place at the top of the preview, and the middle of a 70-line code block was within 6% of the block height. Both panes reached their ends together and came to rest. With the setting off, each pane scrolled alone. |
+| Cursor, selection, and place in the text | Chrome 159 | They stayed the same after turning Preview off and on, using Compare, moving the divider, and changing between 1440 and 700 pixels. |
+| Untrusted content | Chrome 159 | Script, event attribute, javascript: link, remote image, iframe, and MDX samples stayed inactive. No network requests. |
+| 4,800-line document | Chrome 159 | Preview 20 ms, scroll map 17 ms, and one toolbar change 7 ms. |
+| Light and dark themes at 1440 × 900, 390 × 844, 720 × 450, and 960 × 540 | Chromium 161 and WebKit 27.2 | No sideways scrolling at the three smaller sizes and no script errors or console warnings. axe-core WCAG 2.1 A and AA scans of 9 states in each theme found no violations. The first scan found 60 check boxes without names in the preview; they now have names. |
+
+720 × 450 stands for a 1440 × 900 window at 200% zoom. The browser's zoom command itself wasn't used.
+
+Editorial judgment, from screenshots: the panes, labels, toolbar, tabs, and heading menu are legible and aligned in both themes. **Sync scrolling** is off by default, and .txt files have no toolbar, because Markdown markers would be literal characters.
+
+- Known limits: positions between matched points are estimates. Formatting that starts on one line and ends on another isn't recognized as existing formatting. In WebKit automation, Undo cleared all earlier typing in one step; a plain text box without the app did the same.
+- Not tested: Firefox, because the installed test build didn't start; desktop Safari; Windows; touch devices; a real input method; screen readers; and Microsoft Word.
+- python3 verify.py passed on Node.js 20.20.2.
+
 ## Current release
 
-- docstylelens.html: 1,246,198 bytes; SHA-256 `a263f16067971bbe3f22f56aae4f2d11fc6498b9820fdad242447f75edc9e627`.
-- docstylelens.zip: 216,856 bytes; SHA-256 `b73fadab05daa1569b4b0aa3f27a454139ef2543637d8552a69b76488ed1a5c9`. It contains the HTML and both parser licenses.
-- site/index.html: 1,246,379 bytes; SHA-256 `be8a7537d99cdf0bcaaee33c86e9fbfbd7aaf3c382fc8a7a3e78b2364f716c4b`. The site folder also contains the manifest, four icons, sw.js, and both parser licenses.
+- docstylelens.html: 1,285,438 bytes; SHA-256 `9d2ea262a8401c34710be89412f69b717f6f74c95d0a3dc0ecf0f600be1e3c09`.
+- docstylelens.zip: 228,810 bytes; SHA-256 `4bd0121ee7f82ff120684695d7e02370178f7cd9a202b2dee9660447d8e17569`. It contains the HTML and both parser licenses.
+- site/index.html: 1,285,619 bytes; SHA-256 `30392e17a50d11ab26bed16b33e4acc45fba34ed5669c8322ea474a9886a998f`. The site folder also contains the manifest, four icons, sw.js, and both parser licenses.
 
 The release contains the full 753-record catalog and all 245 rule IDs.

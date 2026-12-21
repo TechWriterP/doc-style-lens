@@ -28,6 +28,7 @@ def render(inventory,site=False):
     replacements={
         'STYLES_CODE':P('ui.css').read_text(),
         'WORKSPACE_UI_CODE':P('workspace-ui.js').read_text(),
+        'MARKDOWN_EDIT_UI_CODE':P('markdown-edit-ui.js').read_text(),
         'DEVICE_UI_CODE':P('device-ui.js').read_text(),
         # Only the online build links its web app manifest; the standalone file stays one self-contained page.
         'SITE_HEAD':SITE_HEAD if site else '',
@@ -41,6 +42,7 @@ def render(inventory,site=False):
         'EDITORIAL_UI_CODE':P('editorial-ui.js').read_text(),
         'CHANGES_CODE':P('changes.js').read_text(),
         'PREVIEW_CODE':P('preview.js').read_text(),
+        'MARKDOWN_EDIT_CODE':P('markdown-edit.js').read_text(),
         'DRAFTS_CODE':P('drafts.js').read_text(),
         'COMPARE_CODE':P('compare.js').read_text(),
         'COMPARE_UI_CODE':P('compare-ui.js').read_text(),
