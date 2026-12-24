@@ -62,7 +62,9 @@ async function launch(){
   // A hard reload (ignoreCache) bypasses the service worker, so the online-version scenario uses a normal reload.
   async reload(hard=true){await send('Page.reload',{ignoreCache:hard});await sleep(300);await b.waitFor("document.readyState==='complete'&&document.getElementById('boot')?.textContent==='Ready.'",'the app to restart',15000)},
   async click(selector){
-   const box=await b.eval(`(()=>{const e=document.querySelector(${JSON.stringify(selector)});if(!e)return null;e.scrollIntoView({block:'center'});const r=e.getBoundingClientRect();return r.width&&r.height?{x:r.x+r.width/2,y:r.y+r.height/2}:null})()`);
+   const box=await b.eval(`(()=>{const e=document.querySelector(${JSON.stringify(selector)});if(!e)return null;e.scrollIntoView({block:'center'});
+    // A link that wraps has a bounding box whose middle can fall between its two lines, so click its first line box.
+    const r=[...e.getClientRects()].find(r=>r.width&&r.height)||e.getBoundingClientRect();return r.width&&r.height?{x:r.x+r.width/2,y:r.y+r.height/2}:null})()`);
    if(!box)throw Error('No visible element '+selector);
    for(const type of ['mousePressed','mouseReleased'])await send('Input.dispatchMouseEvent',{type,x:box.x,y:box.y,button:'left',clickCount:1});await sleep(120);
   },
