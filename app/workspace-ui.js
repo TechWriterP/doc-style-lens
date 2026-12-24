@@ -42,9 +42,12 @@ function showRoute(name,focus=true){
  if(name==='rules')rulesPanel();
  if(name==='help')Help.show(helpPath,focus);
  if(focus&&name!=='review'&&!(name==='help'&&helpPath.length))$(routes[name][1]).focus?.({preventScroll:true});
+ // A link to one part of a view moves there once the view is shown.
+ if(afterRoute){const then=afterRoute;afterRoute=null;then()}
  return true;
 }
-function goRoute(name){
+let afterRoute=null;
+function goRoute(name,then=null){afterRoute=then;
  if(typeof location!=='undefined'&&location.hash!=='#'+name){location.hash=name;return}
  showRoute(name);
 }
@@ -240,6 +243,7 @@ function renderFindings(a,matched){
  $('progressText').textContent=approved+' approved · '+allIgnored+' ignored · '+remaining+' open';
  $('progressBar').max=Math.max(1,approved+allIgnored+remaining);$('progressBar').value=approved+allIgnored;
  $('tabFindings').textContent='Findings ('+remaining+')';
+ selfLink();
  const bulk=bulkCandidates(a);$('bulkAccept').disabled=!bulk.length;$('bulkAccept').textContent=bulk.length?'Accept all ('+bulk.length+')':'Accept all';
  // Nothing is selected until the writer picks a finding. After a finding is resolved or hidden, the next one is selected.
  if(activeKey&&!a.some(f=>findingKey(f)===activeKey)){const next=a.slice(Math.min(activePos,a.length-1)).find(f=>!ignoredFindings.has(keys.get(f)))||a.find(f=>!ignoredFindings.has(keys.get(f)));activeKey=next?findingKey(next):''}
@@ -350,6 +354,13 @@ $('findingFilters').onclick=e=>{
  else if(d.ignored!==undefined){showIgnored=!showIgnored;render()}
 };
 $('whatChecked').onclick=()=>goRoute('coverage');
+// Checks that need the writer's judgment stay in view while findings are open, and lead to Coverage.
+function selfLink(){
+ const n=result&&typeof selfCheckCount==='function'?selfCheckCount():0;
+ $('selfLinkWrap').hidden=!n;$('selfLink').textContent=n?'Check '+n+' yourself':'';
+ $('selfLink').title=n?n+(n===1?' check depends':' checks depend')+' on your judgment. Answer '+(n===1?'it':'them')+' in Coverage.':'';
+}
+$('selfLink').onclick=()=>goRoute('coverage',()=>{const card=$('selfCard');card.scrollIntoView?.({block:'start'});const h=card.querySelector?.('h2');if(h){h.tabIndex=-1;h.focus?.({preventScroll:true})}});
 $('rerunFromReview').onclick=()=>whileReviewing(()=>{run();if(result)toast('Review updated.')});
 // The review runs in one step, so the page can't repaint until it ends. For a long document, show "Reviewing…" first.
 const LONG_DOCUMENT=100000;let reviewing=false;
@@ -545,7 +556,10 @@ async function pasteDocument(){
  toast('Pasted and reviewed '+text.trim().split(/\s+/).length+' words.');return true;
 }
 // Empty document: Edit mode with the text box ready, and a start panel in place of the findings.
-const docLabel=()=>!src.value?'No document':src.value===example?'Sample document':'Pasted text';
+// The sample keeps its name through approved changes and edits, until none of its lines of 20 or more characters remain.
+const sampleLines=new Set(example.split('\n').filter(l=>l.trim().length>=20));
+const fromSample=()=>docOrigin==='sample'&&src.value.split('\n').some(l=>sampleLines.has(l));
+const docLabel=()=>!src.value?'No document':fromSample()?'Sample document':'Pasted text';
 function showEmptyDocument(){
  setDocMode('edit');
  setCards('<div class=start-empty><h3>Start a review</h3><p>Paste or type your content in the document, then click <b>Review content</b>. To see the formatted page while you write Markdown, use the live preview.</p>'+
@@ -571,7 +585,7 @@ function clearDocument(){
  if(!src.value&&!imported)return false;
  if((changeEvents.length||src.value!==example&&src.value.trim())&&!confirm('Clear the review copy? Its approved changes and comparison with the original are cleared. Copy or export the text first if you need it.'))return false;
  wordSession=null;changeHistory=[];changeEvents=[];changeSequence=0;clearIgnored();
- src.value='';keepText();comparison=null;imported=null;filename='';sourceKey='';showDocument();reset();showEmptyDocument();
+ src.value='';keepText();comparison=null;imported=null;filename='';docOrigin='';sourceKey='';showDocument();reset();showEmptyDocument();
  focusSource();toast('Cleared. Paste or type content, or open a file.');return true;
 }
 $('docCopy').onclick=()=>copyDocument();

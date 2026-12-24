@@ -103,7 +103,7 @@ function rulesPanel(){
  libStartFixes();
  $('libStats').innerHTML='<span><b>'+rules.length+'</b> rules from '+withRules.length+(withRules.length===1?' source':' sources')+'</span>'+withRules.map(g=>'<span>'+libTag(g.id)+' '+rules.filter(r=>r.guide===g.id).length+'</span>').join('')+
   (found?'<span class=muted>·</span><span>Last review: '+result.findings.length+(result.findings.length===1?' finding':' findings')+' from '+found.size+(found.size===1?' rule':' rules')+'</span>':'<span class=muted>·</span><span class=muted>'+(result?'Re-run the review to see which rules found issues.':'Review a document to see which rules found issues.')+'</span>');
- $('libProfile').innerHTML='<span class=muted>Your review profile checks</span> <b>'+esc(guideById('msft').name)+'</b>'+(isMicrosoftOnly()?' <span class=muted>only</span>':' <span class=muted>+</span> <b>Team conventions</b>')+' <button class=link-button data-libsettings>Change in Settings</button>';
+ $('libProfile').innerHTML='<span class=muted>This review type checks</span> <b>'+esc(guideById('msft').name)+'</b>'+(isMicrosoftOnly()?' <span class=muted>only</span>':' <span class=muted>+</span> <b>Team conventions</b>')+' <button class=link-button data-libsettings>Change in Settings</button>';
  $('libCountRules').textContent=rules.length;$('libCountGuides').textContent=STYLE_GUIDES.length;$('libCountNames').textContent=libProductNames().length;
  for(const b of document.querySelectorAll?.('[data-libtab]')||[])b.setAttribute('aria-selected',String(b.dataset.libtab===libTab));
  for(const [tab,id] of [['rules','libRules'],['guides','libGuides'],['compare','libCompare'],['names','libNames'],['other','libOther']])$(id).hidden=libTab!==tab;

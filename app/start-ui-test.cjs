@@ -29,6 +29,16 @@ const e=elements,state=n=>vm.runInThisContext(n),start=kind=>e.cards.onclick({ta
  // Load sample document reviews the sample: Ready, 17 findings, in Review mode.
  start('sample');assert.equal(e.source.value,state('example'));assert.equal(state('result.findings.length'),17);assert.equal(state('docMode'),'review');
  assert.equal(e.documentLabel.textContent,'Sample document');assert.equal(e.stats.textContent,'92 words · 23 lines');
+ // An edit keeps the sample's name while one of its lines remains. Negative: replacing every line makes it pasted text.
+ e.source.value=state('example').replace('web site','website');e.source.oninput();assert.equal(e.documentLabel.textContent,'Sample document');
+ e.source.value='Click **Save**.';e.source.oninput();assert.equal(e.documentLabel.textContent,'Pasted text');
+ // Exception: emptying the document forgets the sample, so typed text afterward isn't called the sample.
+ e.source.value='';e.source.oninput();assert.equal(e.documentLabel.textContent,'No document');
+ e.source.value=state('example');e.source.oninput();assert.equal(e.documentLabel.textContent,'Pasted text');
+ start('sample');
+ // The judgment-check link appears with a review and stays after a re-run.
+ assert.equal(e.selfLinkWrap.hidden,false);assert.match(e.selfLink.textContent,/^Check \d+ yourself$/);
+ e.source.value=e.source.value+' ';e.source.oninput();e.run.onclick();assert.equal(e.selfLinkWrap.hidden,false);
  // Clear returns to the start panel.
  e.docClear.onclick();assert.equal(e.source.value,'');assert.match(e.cards.innerHTML,/Start a review/);assert.equal(state('docMode'),'edit');
  // Paste text reviews the clipboard text.

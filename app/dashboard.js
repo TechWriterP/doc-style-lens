@@ -18,8 +18,8 @@ const plainReasons={
  'No supported table':'This document has no tables.',
  'No Markdown image':'This document has no images.',
  'Profile or provider excluded':'Turned off by the profile or cloud provider in Review settings.',
- 'Different audience or profile':'Turned off for the selected audience or profile.',
- 'Organization profile excluded':'Turned off in the organization profile.',
+ 'Different audience or profile':'Turned off for the selected audience or review type.',
+ 'Organization profile excluded':'Turned off in the team profile.',
  'No reviewable content':'There’s no text to review.',
  'Missing layout observations':'Needs your answers about the published table, in Check these yourself.',
  'No match in scanned content':'No issues found in the reviewed text.'
@@ -37,7 +37,7 @@ function coverageReason(x){
 function coverageLines(type){return (result.blocks||[]).filter(b=>b.type===type)}
 function coverageRange(b){return b.line===b.end?'line '+b.line:'lines '+b.line+'–'+b.end}
 function coverageClear(){
- $('summary').hidden=true;$('summary').innerHTML='';$('coverageEmpty').hidden=false;$('coverageEmpty').innerHTML='Click <b>Review content</b> to see what the review covered.';
+ $('summary').hidden=true;$('summary').innerHTML='';$('coverageLive').textContent='';$('coverageEmpty').hidden=false;$('coverageEmpty').innerHTML='Click <b>Review content</b> to see what the review covered.';
  for(const id of ['selfCard','rulesCard','skippedCard'])$(id).hidden=true;
  $('layoutInputs').innerHTML='';$('selfChecks').innerHTML='';$('ruleTable').innerHTML='';$('skippedList').innerHTML='';
 }
@@ -117,8 +117,10 @@ function statusPanel(){
  layoutForm();selfChecks();const counts=ruleTable();skippedContent();
  const total=counts.all,found=counts.found||0,input=counts.input||0,na=counts.na||0,ok=counts.ok||0,high=result.execution.filter(x=>x.status==='Failed').length,findings=result.findings.length;
  const replied=new Set((result.contextReview||[]).map(x=>x.section)).size,sections=contextSections(result).length;
- const sub={found:findings+(findings===1?' finding':' findings')+(high?' · '+high+' high confidence':''),input:input?'Answer them in Check these yourself':'Nothing needed',na:'Wrong content type, audience, or profile',ok:'No match in the reviewed text'};
+ const sub={found:findings+(findings===1?' finding':' findings')+(high?' · '+high+' high confidence':''),input:input?'Answer them in Check these yourself':'Nothing needed',na:'Wrong content type, audience, or review type',ok:'No match in the reviewed text'};
  const n={found,input,na,ok};
+ // Screen readers hear one sentence, not the whole summary card.
+ $('coverageLive').textContent=total+' rules checked. '+findings+(findings===1?' finding':' findings')+'. '+(input?input+(input===1?' rule needs':' rules need')+' your input.':'Nothing needs your input.');
  $('summary').innerHTML='<p class=cov-answer-line><b>'+total+' rules checked</b> <span>· '+found+(found===1?' rule':' rules')+' found '+findings+(findings===1?' issue':' issues')+' · '+ok+' found nothing · '+(input+na)+' not checked'+(input+na?(input?': '+input+' need your input, '+na+' don’t apply':': they don’t apply to this document'):'')+'</span></p>'+
   '<div class=cov-bar aria-hidden=true>'+Object.keys(n).map(k=>n[k]?'<i class="'+coverageGroups[k][1]+'" style="width:'+(n[k]/total*100).toFixed(2)+'%"></i>':'').join('')+'</div>'+
   '<div class=cov-groups role=group aria-label="Filter rules by result">'+Object.entries(coverageGroups).map(([k,[label,cls]])=>'<button data-group="'+k+'"><strong>'+n[k]+'</strong><b><span class="cov-swatch '+cls+'"></span>'+label+'</b><small>'+sub[k]+'</small></button>').join('')+'</div>'+

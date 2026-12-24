@@ -1,5 +1,15 @@
 # Development history
 
+## Fix five issues from the design evaluation
+
+- **Sample name.** The document label under the editor keeps **Sample document** after approved changes and edits, as long as one of the sample's lines of 20 or more characters remains. Before, any change made it **Pasted text**. Replacing every line, or clearing the document, still ends the sample.
+- **Checks that need your judgment.** When a review has checks that depend on the writer's judgment, such as table layout, a **Check N yourself** link appears beside **What was checked** in the findings list. It opens Coverage, scrolls to **Check these yourself**, and moves focus to its heading. Before, these checks were visible only in Coverage or after every finding was handled.
+- **Terms.** The Software documentation or Microsoft only choice is now called **Review type**, and its Settings card is called **Review settings**, as in the top bar, so "profile" means only a team profile. The Compare change card says **Team**, not **Organization**, for a team convention, and Coverage reasons say "team profile". The CLI, its options, and the JSON and CSV fields are unchanged.
+- **Narrow windows.** The findings pane takes 36% of the window, from 360 to 490 pixels, so at 1024 pixels the document is about 120 pixels wider. The layout is unchanged from about 1360 pixels up. In a narrow pane, the progress counts wrap instead of being cut off, and the shortcut bar hides the ignore hint, which is still listed under **All shortcuts**.
+- **Accessibility.** Filter chips, **Ln** buttons, rule ID buttons, **Exceptions**, and the findings-header links are at least 24 pixels high (WCAG 2.2 target size). Coverage announces one sentence, such as "245 rules checked. 2 findings. 3 rules need your input.", in place of the whole summary card. The **Compare** button's accessible name is "Compare, 15 changes", not "Compare15".
+
+start-ui-test.cjs checks the sample label after an edit, after replacing every line, and after emptying the document, and checks the judgment link. bulk-ui-test.cjs checks the label and the link after Accept all. ui-test.js checks the Coverage announcement. Observed in HeadlessChrome 159 through Playwright, from a local server at 127.0.0.1, at 1024 by 768 and 1440 by 900 pixels: the label after Accept all, the link's scroll and focus, the Compare name, 24-pixel targets, and the wrapped progress counts.
+
 ## Move each view's Tour button to the bottom, as in Review
 
 Every view now has one **Tour** button, at the bottom right, that looks the same as the one in the Review shortcut bar: the same icon, label, size, and color. On Create, Export, AI, Coverage, Rules, and Settings, it replaces both the **Tour** button under the view's title and the **View tours** footer list. The button opens the tour picker with the open view's tour chosen, as before. The picker now lines up with the right edge of its button. **View tours** on the Help home page still starts a tour in one click. The Get started page describes the new place.

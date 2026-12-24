@@ -12,6 +12,8 @@ const compareLookup=seq=>{const e=changeEvents.find(x=>x.sequence===seq&&x.statu
 function renderCompare(){
  compareHunks=comparison?(syncComparison(),Compare.hunks(comparison,compareLookup)):[];
  const n=compareHunks.length;$('compareCount').textContent=n?String(n):'';$('compareCount').hidden=!n;
+ // Without a label, the count joins the button name as "Compare14".
+ if(n)$('modeCompare').setAttribute?.('aria-label','Compare, '+n+(n===1?' change':' changes'));else $('modeCompare').removeAttribute?.('aria-label');
  $('modeCompare').title='Compare with the original text (C)'+(n?' · '+n+(n===1?' change':' changes'):'');
  if(docMode!=='compare')return;
  if(!comparison){$('compareSummary').textContent='Nothing to compare yet. Review content first.';$('compareBody').innerHTML='';$('comparePos').textContent='';return}
@@ -50,7 +52,7 @@ function openCompareCard(i,anchor){
  compareAt=i;markChange();compareCard={h,anchor};
  const e=compareEvent(h),rule=e?.rule?db.rules[e.rule]:null,visible=t=>esc(t).replace(/ {2,}/g,m=>'·'.repeat(m.length)).replaceAll('\n','↵');
  $('compareCardTitle').textContent=h.kind==='typed'?'Typed edit':h.kind==='mixed'?'Combined change':rule?rule.title:e?.kind==='Rewrite'?'Passage rewrite':'Approved change';
- $('compareCardMeta').textContent=h.kind==='typed'?'Typed in Edit mode · not linked to a rule':h.kind==='mixed'?'Approved changes and typing in the same passage':[e?.rule,e?.rule?(e.rule.startsWith('ORG-')?'Organization':rule?.authority):'',e?'Approved with '+(e.approval==='Preview and approve'?'preview and approve':e.approval||'approval'):''].filter(Boolean).join(' · ');
+ $('compareCardMeta').textContent=h.kind==='typed'?'Typed in Edit mode · not linked to a rule':h.kind==='mixed'?'Approved changes and typing in the same passage':[e?.rule,e?.rule?(e.rule.startsWith('ORG-')?'Team':rule?.authority):'',e?'Approved with '+(e.approval==='Preview and approve'?'preview and approve':e.approval||'approval'):''].filter(Boolean).join(' · ');
  $('compareCardSwap').className='compare-swap'+(h.kind==='approved'?'':' cmp-'+h.kind);$('compareCardSwap').innerHTML='<del>'+(h.del?visible(h.del):'∅')+'</del> → <ins>'+(h.ins?visible(h.ins):'[removed]')+'</ins>';
  $('compareCardWhy').textContent=h.kind==='approved'?rule?.guidance||'':h.kind==='typed'&&wordSession?'Typed edits cannot become Word tracked changes.':'';
  let label='Undo this change',note='',blocked='';

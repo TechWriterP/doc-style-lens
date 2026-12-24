@@ -6,7 +6,7 @@ Change review settings, protect product names and labels, choose team convention
 
 The **Settings** view shows every setting in one place. The **Reviewing as** line summarizes the settings in effect.
 
-- **Review profile**. Choose the profile, audience, and cloud provider. These are the same choices as **Review settings** in the top bar.
+- **Review settings**. Choose the review type, audience, and cloud provider. These are the same choices as **Review settings** in the top bar.
 - **Review options**. Turn on **Don't flag former product names** for release notes and history pages, where an old product name is correct. **Context checks** runs the context checks with every review.
 - **Importing Word files**. Turn on **Include headers, footers, footnotes, and endnotes** to review those parts the next time you open a Word file.
 
@@ -24,7 +24,7 @@ Protected names are never flagged or changed.
 
 ## Choose team conventions
 
-With the **Software documentation** profile, Doc Style Lens checks your team conventions and the Microsoft Writing Style Guide. In **Settings**, under **Team conventions**, each convention shows its guidance, an example, and how many findings it produced in the last review.
+With the **Software documentation** review type, Doc Style Lens checks your team conventions and the Microsoft Writing Style Guide. In **Settings**, under **Team conventions**, each convention shows its guidance, an example, and how many findings it produced in the last review.
 
 - Turn a convention on or off with its switch. The change applies at once.
 - Click a findings count to open the findings for that convention in **Review**.
@@ -44,6 +44,6 @@ The built-in profile, Approved software conventions, can't be changed or removed
 
 ## Remember settings on this device
 
-**Remember settings on this device** is on by default. It keeps your review profile, review options, theme, editor layout, and saved team profiles in this browser, so they're available the next time you open Doc Style Lens. It also remembers whether you've seen the tour.
+**Remember settings on this device** is on by default. It keeps your review type, review options, theme, editor layout, and saved team profiles in this browser, so they're available the next time you open Doc Style Lens. It also remembers whether you've seen the tour.
 
 Your documents, findings, and decisions are never stored. Turn off the setting to remove the saved settings from this browser.

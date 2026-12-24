@@ -6,7 +6,7 @@ Choose review settings, bring in your content, and read the findings.
 
 Before you review, check the settings in the top bar. **Review settings** shows the settings in effect, for example, Software documentation · Technical · All clouds. To change them, click **Review settings**. [Show me](#show/settings)
 
-- **Profile**. Choose **Software documentation** to check the Microsoft Writing Style Guide together with your team conventions. Choose **Microsoft only** to check the style guide alone.
+- **Review type**. Choose **Software documentation** to check the Microsoft Writing Style Guide together with your team conventions. Choose **Microsoft only** to check the style guide alone.
 - **Audience**. Choose **Technical** or **General**.
 - **Cloud provider**. Choose a provider to check its product names, or keep **All**.
 
@@ -51,6 +51,7 @@ After a review, the findings list shows each finding, and the document underline
 - **Details**. Select a finding to see the passage, the reason, and the rule. **Guidance ↗** opens the published style guide. The source shows whether the rule comes from the Microsoft Writing Style Guide or a team convention.
 - **Filters**. Use the filter chips above the list to show only certain severities, sources, or origins. Chips in the same group widen the list. Chips in different groups narrow it. To find a word or rule ID, enter it in **Search findings**. **Clear filters** shows every finding again.
 - **What was checked**. This link opens **Coverage**, which lists the rules that were checked and the checks you need to do yourself.
+- **Check N yourself**. When some checks depend on your judgment, such as table layout, this link shows how many there are. It opens **Check these yourself** in **Coverage**.
 
 Filters change only the visible list. The count and every export keep all findings.
 
