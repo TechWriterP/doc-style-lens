@@ -164,7 +164,7 @@ async function scenario(b,name,fn){
    await b.click('#openMenuButton');await b.click('#sample');await b.waitFor(findings(17),'17 findings');
    await b.click('#modeCompare');await b.waitFor("document.getElementById('viewReview').dataset.mode==='compare'",'Compare mode');
    await b.click('#modeReview');await b.click('#previewToggle');await b.waitFor("!document.getElementById('preview').hidden",'the preview');await b.click('#previewToggle');
-   for(const [nav,view] of [['navWord','viewWord'],['navAI','viewAI'],['navCoverage','viewCoverage'],['navRules','viewRules'],['navSettings','viewSettings'],['navWorkspace','viewReview']]){
+   for(const [nav,view] of [['navWord','viewWord'],['navAI','viewAI'],['navCoverage','viewCoverage'],['navRules','viewRules'],['navSettings','viewSettings'],['navHelp','viewHelp'],['navWorkspace','viewReview']]){
     await b.click('#'+nav);await b.waitFor(`!document.getElementById('${view}')?.hidden`,view);
    }
    await b.click('#navCoverage');await b.waitFor("document.querySelectorAll('#ruleTable tr').length>10",'the Coverage rule table');
@@ -323,7 +323,7 @@ async function scenario(b,name,fn){
   });
   await scenario(b,'Narrow window: no sideways scrolling',async()=>{
    await b.size(760,1000);
-   for(const nav of ['navWorkspace','navWord','navAI','navCoverage','navRules','navSettings']){
+   for(const nav of ['navWorkspace','navWord','navAI','navCoverage','navRules','navSettings','navHelp']){
     await b.click('#'+nav);await sleep(150);const over=await b.eval('document.documentElement.scrollWidth-innerWidth');assert(over<=0,nav+' scrolls sideways by '+over+' px');
    }
    await b.click('#navWorkspace');await b.size(1440,900);
@@ -354,7 +354,7 @@ async function scenario(b,name,fn){
   await scenario(b,'Lists: every list item is in a list, and Coverage answers keep keyboard focus',async()=>{
    // The document has a table, so Coverage shows its table layout questions.
    await b.q("$('source').value='## Regions\\n\\nUse these regions.\\n\\n| Region | Code |\\n| --- | --- |\\n| East | 1 |\\n\\n1. Open the job.\\n2. Run it.';$('source').oninput();$('run').click();return 1");
-   for(const nav of ['navWorkspace','navWord','navAI','navRules','navSettings','navCoverage']){
+   for(const nav of ['navWorkspace','navWord','navAI','navRules','navSettings','navHelp','navCoverage']){
     await b.click('#'+nav);await sleep(100);
     assert.deepEqual(await b.q("return [...document.querySelectorAll('li')].filter(e=>!e.parentElement.matches('ul,ol,menu')).map(e=>e.parentElement.id||e.parentElement.className)"),[],nav+' has list items outside a list');
    }
@@ -369,7 +369,7 @@ async function scenario(b,name,fn){
    // 640 by 360 is a 1280 by 720 window at 200% zoom. 320 by 256 is 1280 by 1024 at 400%.
    for(const [w,h,least] of [[640,360,.78],[720,450,.82],[960,540,.9],[320,256,.65]]){
     await b.size(w,h);
-    for(const nav of ['navWorkspace','navWord','navAI','navCoverage','navRules','navSettings']){
+    for(const nav of ['navWorkspace','navWord','navAI','navCoverage','navRules','navSettings','navHelp']){
      await b.click('#'+nav);await sleep(100);
      const [share,over]=await b.q("const m=document.getElementById('workspace').getBoundingClientRect(),s=document.querySelector('.set-savebar'),r=s.getBoundingClientRect();return [(m.height-(getComputedStyle(s).position==='sticky'?r.height:0))/innerHeight,document.documentElement.scrollWidth-innerWidth]");
      assert(share>=least,nav+' at '+w+' by '+h+' keeps only '+Math.round(share*100)+'% of the height');assert(over<=0,nav+' at '+w+' by '+h+' scrolls sideways by '+over+' px');
@@ -499,6 +499,61 @@ async function scenario(b,name,fn){
    await b.click('#composeReview');await b.waitFor("currentRoute==='review'",'Review handoff');assert.equal(await b.eval('src.value'),expected);assert.equal(await b.eval("$('composeMarkdown').value"),expected);
    const downloaded=path.join(b.downloads,'document.md');const end=Date.now()+5000;while(!fs.existsSync(downloaded)&&Date.now()<end)await sleep(50);assert.equal(fs.readFileSync(downloaded,'utf8'),expected);
    await b.reload();
+  });
+  await scenario(b,'Help and tour: offer, highlight placement, modal page, keyboard, restore, and the Help guide',async()=>{
+   await b.open(fileUrl);
+   await b.click('#navWorkspace');await b.q("confirm=()=>true;if($('source').value)clearDocument();setPreview(false);return 1");
+   await b.waitFor("!!document.querySelector('#cards [data-start=tour]')",'the tour offer in the start panel');
+   assert.equal(await b.eval("document.getElementById('tourDialog').open"),false,'the tour never starts by itself');
+   // Each step: the ring surrounds every visible target, and the card is inside the window and beside the ring.
+   // The ring and card glide between steps unless reduced motion is on, so placement is read after the movement.
+   const settle=()=>sleep(320);
+   const place=`const d=document.getElementById('tourDialog'),ring=document.getElementById('tourRing').getBoundingClientRect(),card=document.getElementById('tourCard').getBoundingClientRect();
+    const inside=card.left>=0&&card.top>=0&&card.right<=innerWidth+1&&card.bottom<=innerHeight+1,overlap=!(card.right<=ring.left||card.left>=ring.right||card.bottom<=ring.top||card.top>=ring.bottom);
+    return {open:d.open,title:document.getElementById('tourTitle').textContent,center:d.classList.contains('tour-center'),ring:[ring.left,ring.top,ring.right,ring.bottom],inside,overlap,focus:!!document.activeElement.closest('#tourDialog')}`;
+   const around=sel=>b.q(`const ring=document.getElementById('tourRing').getBoundingClientRect();return [...document.querySelectorAll(${JSON.stringify(sel)})].slice(0,1).every(e=>{const r=e.getBoundingClientRect(),l=Math.max(r.left,4),t=Math.max(r.top,4),rt=Math.min(r.right,innerWidth-4),bt=Math.min(r.bottom,innerHeight-4);return l>=ring.left-1&&t>=ring.top-1&&rt<=ring.right+1&&bt<=ring.bottom+1})`);
+   await b.click('#cards [data-start=tour]');await b.waitFor("document.getElementById('tourDialog').open",'the tour');
+   await b.waitFor(findings(17),'the sample findings for the tour');
+   await settle();let s=await b.q(place);assert.equal(s.title,'Find your way around');assert(s.inside&&!s.overlap&&s.focus,'step 1 placement: '+JSON.stringify(s));assert(await around('.rail'),'the ring surrounds the rail');
+   // The page behind the tour can't be used: a click on Settings does nothing.
+   await b.click('#navSettings').catch(()=>{});assert.equal(await b.eval("document.getElementById('viewSettings').hidden"),true,'the page is inert during the tour');
+   const targets=[null,'.doc-tools','#settingsButton','#documentPaper mark[data-f]','#cards article.is-active','.doc-head .segmented','#exportShortcut'];
+   for(let i=1;i<7;i++){
+    await b.key('ArrowRight');await settle();s=await b.q(place);
+    assert(s.inside&&!s.overlap&&s.focus,'step '+(i+1)+' placement: '+JSON.stringify(s));assert(await around(targets[i]),'step '+(i+1)+' ring surrounds '+targets[i]);
+   }
+   await b.key('ArrowRight');await settle();s=await b.q(place);assert.equal(s.title,'You’re ready');assert(s.center&&s.inside,'the last step is centered');
+   await b.key('ArrowLeft');assert.equal((await b.q(place)).title,'Save your work');
+   // Escape ends the tour, clears the sample, and remembers that the tour was seen.
+   await b.key('Escape');await b.waitFor("!document.getElementById('tourDialog').open",'the tour to close');
+   assert.deepEqual(await b.q("return [$('source').value,!!document.querySelector('#cards [data-start=tour]'),JSON.parse(localStorage.getItem('docstylelens.settings')).tourSeen,getComputedStyle(document.getElementById('tourRing')).display]"),['',false,true,'none']);
+   // A writer's document is never replaced: the tour runs on it and leaves it as it was.
+   await b.q("$('source').value='Click on the Save button.';$('source').oninput();$('run').click();setDocMode('edit');return 1");
+   await b.click('#showShortcuts').catch(async()=>{await b.key('?')});await b.click('#shortcutTour');await b.waitFor("document.getElementById('tourDialog').open",'the tour from the shortcuts list');
+   for(let i=0;i<4;i++)await b.click('#tourNext');await settle();assert(await around('#cards article.is-active'),'the tour selects a finding in the writer document');
+   await b.click('#tourSkip');await b.waitFor("!document.getElementById('tourDialog').open",'Skip tour');
+   assert.deepEqual(await b.q("return [$('source').value,document.getElementById('viewReview').dataset.mode]"),['Click on the Save button.','edit']);
+   // Help: the rail opens the guide; page and topic links work, including a second click on the same topic.
+   await b.click('#navHelp');await b.waitFor("!document.getElementById('viewHelp').hidden&&/Get started/.test(document.getElementById('helpPage').textContent)",'Help');
+   await b.click('#helpNav a[href="#help/fix-findings"]');await b.waitFor("location.hash==='#help/fix-findings'&&/Fix findings/.test(document.querySelector('#helpPage h2').textContent)",'the Fix findings page');
+   await b.click('#helpNav a[href="#help/fix-findings/compare-with-the-original-text"]');
+   const topicTop="Math.round(document.getElementById('help-fix-findings-compare-with-the-original-text').getBoundingClientRect().top)";
+   // The topic is near the end of its page, so it may stop below the top of the window when the page can't scroll further.
+   const topicVisible=`${topicTop}>=0&&${topicTop}<innerHeight-120`;
+   await b.waitFor(topicVisible,'the topic scrolled into view');
+   await b.q("document.getElementById('workspace').scrollTop=0;scrollTo(0,0);return 1");assert.equal(await b.eval(topicVisible),false,'the topic is out of view before the second click');
+   await b.click('#helpNav a[href="#help/fix-findings/compare-with-the-original-text"]');await b.waitFor(topicVisible,'the same topic again');
+   await b.click('#helpPager a[href="#help/review-a-document"]');await b.waitFor("location.hash==='#help/review-a-document'",'the previous page link');
+   await b.click('#helpPage a[href="#help/reference/keyboard-shortcuts"]');await b.waitFor("location.hash==='#help/reference/keyboard-shortcuts'&&/Reference/.test(document.querySelector('#helpPage h2').textContent)",'a link inside a guide page');
+   // The tour from Help returns to the same Help page when it ends.
+   await b.click('#helpTour');await b.waitFor("document.getElementById('tourDialog').open",'the tour from Help');await b.key('Escape');
+   await b.waitFor("!document.getElementById('viewHelp').hidden&&location.hash==='#help/reference/keyboard-shortcuts'",'Help after the tour');
+   // Narrow window: Help stacks without sideways scrolling, and the tour card stays inside the window.
+   await b.size(390,844);await sleep(150);assert(await b.eval('document.documentElement.scrollWidth-innerWidth')<=0,'Help scrolls sideways at 390 px');
+   await b.click('#helpTour');await b.waitFor("document.getElementById('tourDialog').open",'the tour on a narrow screen');
+   for(let i=0;i<7;i++){await settle();s=await b.q(place);assert(s.inside,'narrow step '+(i+1)+' card is outside the window: '+JSON.stringify(s));await b.key('ArrowRight')}
+   await b.key('Escape');await b.size(1440,900);
+   await b.q("confirm=()=>true;clearDocument();return 1");await b.click('#navWorkspace');
   });
   await scenario(b,'Remembered settings across a reload',async()=>{
    await b.click('#navSettings');

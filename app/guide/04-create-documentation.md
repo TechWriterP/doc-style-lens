@@ -1,0 +1,27 @@
+# Create documentation
+
+## Write a draft
+
+Use the **Create** view to write a new document. The Markdown editor and the rich text editor appear side by side, and each one updates as you type in the other. On a narrow screen, use the **Markdown** and **Rich text** tabs.
+
+The draft stays in the **Create** view when you switch to other views. It's separate from the document in **Review**.
+
+## Format the draft
+
+Use the formatting toolbar to add headings, bold, italic, code, lists, quotes, links, and tables. The toolbar acts on the editor that you used last, so click in that editor first.
+
+**Undo** and **Redo** work across both editors. You can also press Ctrl+Z and Ctrl+Shift+Z (Command+Z and Command+Shift+Z on a Mac).
+
+Some Markdown, such as front matter, HTML, MDX, and images, can't be edited as rich text. These blocks are labeled **Edit in Markdown**; change them in the Markdown editor.
+
+## Open, save, and review a draft
+
+- **Open Markdown…** opens a Markdown, MDX, or text file as the draft.
+- **New draft** starts an empty draft.
+- **Copy Markdown** places the draft on the clipboard.
+- **Export Markdown** saves the draft as a file. You can also press Ctrl+S (Command+S on a Mac) while the **Create** view is open.
+- **Review draft** sends a copy of the draft to **Review** and checks it.
+
+The draft isn't saved in the browser. Export it before you close the page. Doc Style Lens asks before it replaces a draft that you haven't exported.
+
+Corrections that you approve in **Review** don't change the draft. Export the reviewed copy from **Review**.

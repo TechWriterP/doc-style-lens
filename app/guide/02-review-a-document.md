@@ -1,0 +1,60 @@
+# Review a document
+
+## Choose review settings
+
+Before you review, check the settings in the top bar. **Review settings** shows the settings in effect, for example Software documentation · Technical · All clouds. Click it to change them.
+
+- **Profile**. Choose **Software documentation** to check the Microsoft Writing Style Guide together with your team conventions. Choose **Microsoft only** to check the style guide alone.
+- **Audience**. Choose **Technical** or **General**.
+- **Cloud provider**. Choose a provider to check its product names, or keep **All**.
+
+Changing a setting marks the review out of date. Click **Review content** to review again with the new settings. For more options, see [Customize reviews](#help/customize-reviews).
+
+## Open, paste, or type content
+
+Doc Style Lens opens with an empty document, ready for your content. Use the document header above the text:
+
+- **Open** opens a menu with **Open file…**, **Paste text**, and **Load sample document**.
+- **Copy** places the review copy, with every approved change, on the clipboard.
+- **Export** saves the review copy or a Word copy. See [Save and export](#help/save-and-export).
+- **More** (⋯) contains **Rewrite selection…** and **Clear document…**.
+- **Review content** checks the current text.
+
+You can also type or paste directly into the document. Pasted content is treated as text: scripts, markup, and embedded instructions are never run or followed.
+
+Opening a file or pasting text replaces the current review copy. If the copy has approved changes, Doc Style Lens asks before it replaces them.
+
+## Review a Word file
+
+1. If you want the review to include headers, footers, footnotes, and endnotes, turn on that option in **Settings** under **Importing Word files** before you open the file.
+2. Click **Open**, and then click **Open file**.
+3. Choose a .docx file. The review starts automatically.
+4. Read the summary above the document. It counts the paragraphs, headings, tables, and images that were imported, and lists anything that was left out.
+5. To find a passage in the Word document, use the location on the finding, such as a paragraph number or table cell.
+
+Doc Style Lens reviews a Markdown copy of the Word file. To get your changes back into Word, export a Word copy with tracked changes. See [Export a Word copy with tracked changes](#help/save-and-export/export-a-word-copy-with-tracked-changes).
+
+## Review Markdown, MDX, and text
+
+Open a .md, .markdown, .mdx, or .txt file that uses UTF-8 encoding, or paste the text. If a file uses another encoding, save it as UTF-8 and open it again.
+
+Doc Style Lens understands Markdown structure, such as headings, lists, tables, links, and front matter. Code, link targets, and MDX components are protected: they're never reviewed, changed, or run. Hatched lines in the document are protected and not reviewed.
+
+## Read the findings
+
+After a review, the findings list shows each issue, and the document underlines it.
+
+- **Severity**. Each underline has a style and color that shows its severity. Major findings have a thick underline, Minor findings a thin underline, and Suggestions a dashed underline. The legend under the document explains the markers.
+- **Details**. Click a finding to see the passage, the reason, the rule, and a **Guidance ↗** link to the published style guide. The source shows whether the rule comes from the Microsoft Writing Style Guide or a team convention.
+- **Filters**. Use the chips above the list to show only certain severities, sources, or origins. Chips in the same group widen the list; chips in different groups narrow it. Type in **Search findings** to find a word or rule ID. **Clear filters** shows every finding again.
+- **What was checked**. This link opens **Coverage**, which lists the rules that were checked and the checks you need to do yourself.
+
+Filters change only the visible list. The count and every export keep all findings.
+
+To move between findings with the keyboard, press J and K. See [Keyboard shortcuts](#help/reference/keyboard-shortcuts).
+
+## Edit after a review
+
+To type in the document, click **Edit** in the document header, or press E. Your findings stay in place and move with their lines.
+
+After you change a line, its findings show **Text changed**, and a bar above the list offers **Re-run review**. Findings on other lines still apply. Until you review again, reports and the Word export wait for the new results.
