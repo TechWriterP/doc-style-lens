@@ -13,6 +13,15 @@ const routes={
  settings:['navSettings','viewSettings','Settings'],
  help:['navHelp','viewHelp','Help']
 };
+// Help for this view: the guide page and topic that the top bar's help link opens for each view. Help itself has none.
+const VIEW_HELP={review:'review-a-document',create:'create-documentation',export:'save-and-export',ai:'go-further/ask-ai-for-a-second-opinion',
+ coverage:'go-further/see-what-was-checked',rules:'go-further/browse-the-rule-library',settings:'customize-reviews'};
+function contextHelp(name){
+ const link=$('contextHelp'),path=VIEW_HELP[name];if(!link)return;
+ link.hidden=!path;if(!path)return;
+ const [page,topic]=path.split('/'),p=Help.pages.find(x=>x.slug===page),t=topic&&p&&Help.topics(p).find(x=>x.id===topic);
+ link.setAttribute?.('href','#help/'+path);link.setAttribute?.('aria-label','Help for this view: '+(t?.title||p?.title||'user guide'));
+}
 let currentRoute='review';
 function showRoute(name,focus=true){
  // The Context and Changes views were removed; old links open the Review view, and #changes opens Compare.
@@ -26,7 +35,7 @@ function showRoute(name,focus=true){
  for(const [key,[nav,view]] of Object.entries(routes)){
   const on=key===name;$(view).hidden=!on;$(nav).className=on?'nav-current':'';$(nav).setAttribute?.('aria-current',on?'page':'false');
  }
- document.title=routes[name][2]+' · Doc Style Lens';
+ document.title=routes[name][2]+' · Doc Style Lens';contextHelp(name);
  if(name==='review')paneLayout();
  if(name==='ai')aiRefresh();
  if(name==='coverage')statusPanel();

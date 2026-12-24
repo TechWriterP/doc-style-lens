@@ -85,6 +85,22 @@ function load({store}={}){
  // Help leaves the review alone.
  e.navWorkspace.onclick();assert.equal(e.viewHelp.hidden,true);assert.equal(e.viewReview.hidden,false);
 }
+// Help for this view: the top bar's help link opens the guide topic for the open view, and every view but Help has one.
+{const p=load(),{e,run}=p;
+ const known=new Set(run('Help.pages.flatMap(x=>[x.slug,...Help.topics(x).map(t=>x.slug+"/"+t.id)])'));
+ const views=Object.keys(run('routes')).filter(v=>v!=='help');
+ // Positive: each view points to an existing page or topic, named in the link's label.
+ for(const v of views){run(`showRoute('${v}')`);
+  const href=e.contextHelp.getAttribute('href');assert.equal(e.contextHelp.hidden,false,v+' has a help link');
+  assert(href.startsWith('#help/')&&known.has(href.slice(6)),v+' help link points to a guide place: '+href);
+  assert.match(e.contextHelp.getAttribute('aria-label'),/^Help for this view: \S/);
+ }
+ run("showRoute('coverage')");assert.equal(e.contextHelp.getAttribute('href'),'#help/go-further/see-what-was-checked');assert.equal(e.contextHelp.getAttribute('aria-label'),'Help for this view: See what was checked');
+ run("showRoute('review')");assert.equal(e.contextHelp.getAttribute('aria-label'),'Help for this view: Review a document');
+ // Exception: Help itself has no link to itself. Negative: an unknown route leaves the link as it was.
+ run("showRoute('help')");assert.equal(e.contextHelp.hidden,true);
+ run("showRoute('settings')");run("showRoute('no-such-view')");assert.equal(e.contextHelp.getAttribute('href'),'#help/customize-reviews');assert.equal(e.contextHelp.hidden,false);
+}
 // Show me: opens the Review view with one control highlighted, changes nothing, and returns to the same Help page.
 {const store=memoryStore(),p=load({store}),{e,run}=p;
  run("showRoute('help/save-and-export')");const from={dataset:{show:'export'},focus(){this.focused=true}};
@@ -166,4 +182,4 @@ function load({store}={}){
 // Exception: a stored value that isn't true or false is ignored, so the offer still appears.
 {const store=memoryStore(JSON.stringify({version:1,remember:true,tourSeen:'yes'}));assert.match(load({store}).e.cards.innerHTML,/data-start=tour/)}
 assert(html.includes('<dialog id=tourDialog class=tour aria-labelledby=tourTitle aria-describedby=tourText>'));assert(!html.includes('HELP_PAGES')&&!html.includes('TOUR_UI_CODE'));
-console.log('Help view, Help home, search, callouts, keycaps, Show me, guide links and safety, guide style, tour offer, steps, restore, shortcuts pause, and remembered tour checks passed.');
+console.log('Help view, Help home, search, callouts, keycaps, Show me, Help for this view, guide links and safety, guide style, tour offer, steps, restore, shortcuts pause, and remembered tour checks passed.');

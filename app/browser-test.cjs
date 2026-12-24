@@ -569,11 +569,20 @@ async function scenario(b,name,fn){
    // The tour from Help home returns to Help home when it ends.
    await b.click('#helpTour');await b.waitFor("document.getElementById('tourDialog').open",'the tour from Help');await b.key('Escape');
    await b.waitFor("!document.getElementById('viewHelp').hidden&&location.hash==='#help'&&!document.getElementById('helpHome').hidden",'Help after the tour');
+   // Help for this view: the top bar's help link opens the topic for the open view.
+   await b.click('#navCoverage');await b.click('#contextHelp');
+   await b.waitFor("location.hash==='#help/go-further/see-what-was-checked'&&!document.getElementById('helpArticle').hidden&&document.getElementById('contextHelp').hidden",'the Coverage help topic');
+   const coverTop="Math.round(document.getElementById('help-go-further-see-what-was-checked').getBoundingClientRect().top)";
+   await b.waitFor(`${coverTop}>=0&&${coverTop}<innerHeight-120`,'the Coverage help topic in view');
+   await b.q("location.hash='#help';return 1");await b.waitFor("!document.getElementById('helpHome').hidden",'Help home again');
    // Narrow window: Help stacks without sideways scrolling, and the tour card stays inside the window.
    await b.q("location.hash='#help/reference/keyboard-shortcuts';return 1");await b.waitFor("!document.getElementById('helpArticle').hidden",'the Reference page again');
    await b.size(390,844);await sleep(150);assert(await b.eval('document.documentElement.scrollWidth-innerWidth')<=0,'a Help page scrolls sideways at 390 px');
    await b.q("location.hash='#help';return 1");await b.waitFor("!document.getElementById('helpHome').hidden",'Help home on a narrow screen');await sleep(150);
    assert(await b.eval('document.documentElement.scrollWidth-innerWidth')<=0,'Help home scrolls sideways at 390 px');
+   await b.click('#navRules');assert(await b.eval("(()=>{const r=document.getElementById('contextHelp').getBoundingClientRect();return r.width>=34&&r.right<=innerWidth&&r.top>=0})()"),'Help for this view fits the narrow top bar');
+   assert(await b.eval('document.documentElement.scrollWidth-innerWidth')<=0,'the top bar with the help link scrolls sideways at 390 px');
+   await b.q("location.hash='#help';return 1");await b.waitFor("!document.getElementById('helpHome').hidden",'Help home on a narrow screen again');
    await b.click('#helpTour');await b.waitFor("document.getElementById('tourDialog').open",'the tour on a narrow screen');
    for(let i=0;i<7;i++){await settle();s=await b.q(place);assert(s.inside,'narrow step '+(i+1)+' card is outside the window: '+JSON.stringify(s));await b.key('ArrowRight')}
    await b.key('Escape');await b.size(1440,900);

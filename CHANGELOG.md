@@ -1,5 +1,9 @@
 # Development history
 
+## Add Help for this view to the top bar
+
+The top bar has a **Help for this view** link (**?**) beside the theme button. It opens the guide topic for the open view: Review a document, Create documentation, Save and export, Ask AI for a second opinion, See what was checked, Browse the rule library, or Customize reviews. Its accessible name includes the topic, such as "Help for this view: See what was checked". It is hidden in the Help view. The Get started page describes it. help-tour-ui-test.cjs checks that every view except Help links to an existing guide page or topic, and browser-test.cjs checks the link from Coverage and its fit in the top bar at 390 pixels.
+
 ## Redesign the Help view with a home page, search, and Show me
 
 **Help** now opens on a home page with a search box, a task card for each guide page, and popular topics. Search runs in the page over the embedded guide text and never sends anything. It matches topic titles and text, requires every word, ranks title and whole-word matches first, and marks the matched words in a short snippet. Enter opens the first result. Markup typed in the search box is shown as text.
