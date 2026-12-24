@@ -624,6 +624,15 @@ async function scenario(b,name,fn){
    await b.click('#viewCoverage .view-foot [data-view-tour=rules]');await b.waitFor("document.getElementById('tourDialog').open&&currentRoute==='rules'",'the Rules tour from the Coverage footer');
    await b.key('Escape');await b.waitFor("!document.getElementById('tourDialog').open&&currentRoute==='coverage'",'Coverage after the tour');
    assert.equal(await b.eval("document.activeElement.closest('.view-foot')&&document.activeElement.dataset.viewTour"),'rules','focus returns to the footer button');
+   // Review in a footer starts the main tour and returns to the view where it started.
+   await b.click('#viewCoverage .view-foot [data-view-tour=review]');await b.waitFor("document.getElementById('tourDialog').open&&currentRoute==='review'&&$('tourCount').textContent==='Step 1 of 8'",'the main tour from the Coverage footer');
+   await b.key('Escape');await b.waitFor("!document.getElementById('tourDialog').open&&currentRoute==='coverage'",'Coverage after the main tour');
+   assert.equal(await b.eval("document.activeElement.closest('.view-foot')&&document.activeElement.dataset.viewTour"),'review','focus returns to the Review footer button');
+   // Tour this view in Review's shortcut bar starts the main tour.
+   await b.click('#navWorkspace');
+   assert(await b.eval("document.querySelector('.shortcut-bar').getBoundingClientRect().height<44&&getComputedStyle(document.querySelector('.bar-undo')).display!=='none'"),'the shortcut bar keeps every hint and both links on one row at 1440 px');
+   await b.click('#reviewTour');await b.waitFor("document.getElementById('tourDialog').open&&$('tourCount').textContent==='Step 1 of 8'",'the main tour from Review');
+   await b.key('Escape');await b.waitFor("!document.getElementById('tourDialog').open&&currentRoute==='review'",'Review after the tour');
    // From Help home, a view tour opens its view and Esc returns to Help home.
    await b.q("location.hash='#help';return 1");await b.waitFor("!document.getElementById('helpHome').hidden",'Help home');
    await b.click('.help-view-tours [data-view-tour=rules]');await b.waitFor("document.getElementById('tourDialog').open&&currentRoute==='rules'",'the Rules tour from Help home');
