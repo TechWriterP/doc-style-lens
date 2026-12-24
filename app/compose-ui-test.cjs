@@ -10,6 +10,10 @@ vm.runInContext(html.split('<script>')[1].split('</script>')[0],context);const r
 const asks=()=>{const event={prevented:false,preventDefault(){this.prevented=true}};handlers.beforeunload.forEach(fn=>fn(event));return event.prevented};
 let n=0;const check=async(name,fn)=>{try{await fn();n++}catch(error){error.message=name+': '+error.message;throw error}};
 const type=s=>{e.composeMarkdown.value=s;e.composeMarkdown.oninput()};
+// The formatting controls are icons: each button has an accessible name and a tooltip, and no visible word label.
+{const bar=html.match(/<div id=composeToolbar[^>]*>([\s\S]*?)<\/div>/)[1],buttons=[...bar.matchAll(/<button ([^>]*)>([\s\S]*?)<\/button>/g)];
+ assert.deepEqual(buttons.map(b=>b[1].match(/aria-label="([^"]+)"/)?.[1]),['Bold','Italic','Inline code','Code block','Bulleted list','Numbered list','Block quote','Link','Table','Undo','Redo']);
+ for(const [,attrs,body] of buttons){assert.match(attrs,/title="[^"]+"/);assert.equal(body.replace(/<svg[\s\S]*?<\/svg>/g,'').replace(/<(b|i) aria-hidden=true>[BI]<\/\1>/,'').trim(),'',attrs)}}
 (async()=>{
  await check('separate empty draft and route',()=>{run("showRoute('create')");assert.equal(e.viewCreate.hidden,false);assert.equal(e.viewReview.hidden,true);assert.equal(e.composeMarkdown.value,'');assert.equal(e.composeReview.disabled,true);assert.equal(asks(),false)});
  await check('Markdown changes rich text without running review',()=>{type('# Title');run('composeFlush()');assert.match(e.composeRich.innerHTML,/<h1>Title<\/h1>/);assert.equal(e.source.value,'');assert.equal(run('result'),null);assert.equal(asks(),true)});

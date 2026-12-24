@@ -10,9 +10,9 @@ The draft stays in the **Create** view when you switch to other views. It's sepa
 
 ## Format the draft
 
-Use the formatting toolbar to add headings, bold, italic, code, lists, quotes, links, and tables. The toolbar acts on the editor that you used last, so click in that editor first.
+Use the formatting toolbar to add headings, bold, italic, code, lists, quotes, links, and tables. The toolbar uses the same icons as the Review editor; point to an icon to see its name. The toolbar acts on the editor that you used last, so click in that editor first.
 
-**Undo** and **Redo** work across both editors. You can also press ++Ctrl+Z++ to undo and ++Ctrl+Shift+Z++ to redo (++Command+Z++ and ++Command+Shift+Z++ on a Mac).
+The **Undo** and **Redo** icons, at the end of the toolbar, work across both editors. You can also press ++Ctrl+Z++ to undo and ++Ctrl+Shift+Z++ to redo (++Command+Z++ and ++Command+Shift+Z++ on a Mac).
 
 Some Markdown, such as front matter, HTML, MDX, and images, can't be edited as rich text. These blocks are labeled **Edit in Markdown**. Change them in the Markdown editor.
 

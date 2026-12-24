@@ -1,5 +1,11 @@
 # Development history
 
+## Show the Create formatting controls as icons
+
+The Create formatting toolbar now uses icons instead of word labels, the same icons and size as the Review editor's toolbar: bold, italic, inline code, code block, bulleted list, numbered list, block quote, link, table, undo, and redo. Separators group them as in Review. Each icon has an accessible name and a tooltip, and the bold, italic, undo, and redo tooltips list their shortcuts. The **Style** list is unchanged. Each button is 32 by 32 pixels. At 390 pixels wide, the toolbar fits on two rows without sideways scrolling. The Create guide page describes the icons.
+
+compose-ui-test.cjs checks the order of the buttons, that each has an accessible name and a tooltip, and that none has a visible word label. Observed in HeadlessChrome 159 through Playwright, from a local server, at 1440 by 900 pixels in the light and dark themes and at 390 by 844 pixels.
+
 ## Fix eight issues from the design evaluation
 
 - **Sample name.** The document label under the editor keeps **Sample document** after approved changes and edits, as long as one of the sample's lines of 20 or more characters remains. Before, any change made it **Pasted text**. Replacing every line, or clearing the document, still ends the sample.
