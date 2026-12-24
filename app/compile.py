@@ -1,4 +1,4 @@
-import html,json,re,pathlib,zipfile
+import base64,hashlib,html,json,re,pathlib,zipfile
 P=pathlib.Path
 def read(f):return json.loads(P('baseline/'+f+'.json').read_text())
 s=read('sources')['sources'];b={x['id']:x for x in read('evidence')}
@@ -72,7 +72,15 @@ def render(inventory,site=False):
     }
     # Substitute template tokens once, without interpreting inserted source as tokens.
     template=re.sub('|'.join(replacements),lambda m:replacements[m[0]],template)
-    return template.replace('<script>','<!-- Bundled parser licenses\n'+licenses+'\n-->\n<script>')
+    return pin_script(template.replace('<script>','<!-- Bundled parser licenses\n'+licenses+'\n-->\n<script>'))
+
+def pin_script(page):
+    # Allow only the page's own script, by its hash. Injected markup can then never run code, even an inline event handler.
+    scripts=re.findall(r'<script>(.*?)</script>',page,re.S)
+    assert len(scripts)==1 and page.count('<script')==1,'The page must contain exactly one inline script.'
+    digest=base64.b64encode(hashlib.sha256(scripts[0].encode()).digest()).decode()
+    assert page.count("script-src 'unsafe-inline'")==1
+    return page.replace("script-src 'unsafe-inline'","script-src 'sha256-"+digest+"'",1)
 
 SITE_HEAD='<link rel=manifest href=manifest.webmanifest><link rel=icon href=icon.svg type="image/svg+xml"><link rel=apple-touch-icon href=icon-192.png><meta name=theme-color content="#102c43">'
 

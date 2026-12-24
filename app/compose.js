@@ -4,7 +4,7 @@
 const Compose=(()=>{
  const parser=typeof marked!=='undefined'?marked:require('./marked');
  const preview=typeof Preview!=='undefined'?Preview:require('./preview');
- const esc=s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');
+ const esc=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#39;');
  // Escape a character only where Markdown would read it as syntax. Needless backslashes would hide text from the review
  // and clutter the export. Unknown neighbors, at the edge of a text run, count as syntax.
  const word=/[\p{L}\p{N}]/u;

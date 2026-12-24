@@ -128,7 +128,7 @@ async function wordImport(bytes,options={}){
       if(one(prop,'gridSpan')||one(prop,'vMerge')||one(cell,'tbl'))warn('Merged cells use physical column order. Nested tables are excluded.');
       tally.nestedTables+=all(cell,'tbl').length;
       if(one(cell,'sdt'))warn('Wrapped cell content may be omitted.');
-      let value=all(cell,'p').map(p=>{paragraph++;const {content}=paragraphInfo(p);if(content.trim())tally.tableParagraphs++;return content}).join(' ').replace(/\|/g,'\\|');
+      let value=all(cell,'p').map(p=>{paragraph++;const {content}=paragraphInfo(p);if(content.trim())tally.tableParagraphs++;return content}).join(' ').replace(/(\\*)\|/g,(m,slashes)=>slashes+slashes+'\\|');
       ranges.push({start:row.length+1,end:row.length+value.length+1,column:k+1});row+=value+' | '
      }
      push(row.trimEnd(),section+' · Table '+no+' · Row '+(i+1),{cells:ranges});

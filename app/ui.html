@@ -318,7 +318,7 @@ MARKDOWN_EDIT_CODE
 COMPOSE_CODE
 DRAFTS_CODE
 WORD_EXPORT_CODE
-const $=id=>document.getElementById(id),src=$('source'),esc=v=>String(v).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');
+const $=id=>document.getElementById(id),src=$('source'),esc=v=>String(v).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#39;');
 let result=null,imported=null,filename='',reviewRevision=0,settingsStale='';
 // Says what came through from a Word file and what was left out, so writers can compare it with the original.
 function wordSummary(s){

@@ -43,7 +43,7 @@ function settingsPanel(){
 function conventionList(){
  const ms=isMicrosoftOnly(),ids=conventionIds(),rows=result?new Map(result.execution.map(x=>[x.id,x])):new Map();
  const groups=[['Writing',ids.filter(id=>!/terminology/i.test(db.rules[id].title))],['Cloud terminology',ids.filter(id=>/terminology/i.test(db.rules[id].title))]];
- $('conventionList').innerHTML=groups.filter(g=>g[1].length).map(([name,list])=>'<li class=set-group>'+name+'</li>'+list.map(id=>{
+ $('conventionList').innerHTML=groups.filter(g=>g[1].length).map(([name,list])=>'<li class=set-group>'+esc(name)+'</li>'+list.map(id=>{
   const r=db.rules[id],on=organizationDraft.enabledRules.includes(id),row=rows.get(id),count=result?result.findings.filter(f=>f.id===id).length:0;
   const skipped=!ms&&on&&row&&row.status.startsWith('Not ')&&row.reason==='Profile or provider excluded';
   const status=!result||ms||!on?'<span class=muted>—</span>':skipped?'<span class=muted>Not checked</span>':count?'<button class=link data-rule="'+esc(id)+'" title="Show these findings in Review">'+count+(count===1?' finding':' findings')+'</button>':'<span class=muted>No findings</span>';

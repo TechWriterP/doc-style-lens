@@ -2,6 +2,15 @@
 
 Doc Style Lens uses [semantic versioning](https://semver.org/), starting with version 1.0.0. The version is shown at the bottom of the **Help** view.
 
+## Unreleased
+
+### Security
+
+- The Content Security Policy now allows only the page's own script, identified by its SHA-256 hash, instead of any inline script. Markup that reaches the page can no longer run an event handler.
+- The HTML escaping helper also escapes apostrophes, and team convention group names are escaped like all other text.
+- A pipe after a backslash in a Word table cell no longer starts a new column in the imported Markdown.
+- CodeQL now scans the sources once, using an advanced setup that skips the built pages, the bundled parsers, and the test files.
+
 ## 1.0.0 (December 25, 2026)
 
 The first stable release. Doc Style Lens reviews Word, Markdown, MDX, and text documents against 245 rules, 235 from the Microsoft Writing Style Guide and 10 team conventions, offline in the browser or from the command line.

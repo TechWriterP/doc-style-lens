@@ -3,7 +3,7 @@
 // links are restricted to safe schemes, and remote images are never requested.
 const Preview=(()=>{
  const parser=typeof marked!=='undefined'?marked:require('./marked');
- const esc=v=>String(v).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');
+ const esc=v=>String(v).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#39;');
  const webLink=/^(?:https?:\/\/|mailto:)/i,localImage=/^data:image\/(?:png|gif|jpe?g|webp);base64,[a-z0-9+/=\s]+$/i;
  const md=new parser.Marked({gfm:true,breaks:false,async:false});
  md.use({renderer:{

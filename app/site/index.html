@@ -1,4 +1,4 @@
-<!doctype html><html lang=en><head><meta charset=utf-8><meta http-equiv=Content-Security-Policy content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src 'self' data: blob:; font-src data:; connect-src 'none'; media-src 'none'; object-src 'none'; frame-src 'none'; worker-src 'self'; manifest-src 'self'; base-uri 'none'; form-action 'none'"><meta name=viewport content="width=device-width,initial-scale=1"><meta name=color-scheme content="light dark"><title>Document review · Doc Style Lens</title><link rel=manifest href=manifest.webmanifest><link rel=icon href=icon.svg type="image/svg+xml"><link rel=apple-touch-icon href=icon-192.png><meta name=theme-color content="#102c43">
+<!doctype html><html lang=en><head><meta charset=utf-8><meta http-equiv=Content-Security-Policy content="default-src 'none'; script-src 'sha256-v0MjUBylVtXQMZ0kMertjoDPIaai1SJtlmA4wzL15HU='; style-src 'unsafe-inline'; img-src 'self' data: blob:; font-src data:; connect-src 'none'; media-src 'none'; object-src 'none'; frame-src 'none'; worker-src 'self'; manifest-src 'self'; base-uri 'none'; form-action 'none'"><meta name=viewport content="width=device-width,initial-scale=1"><meta name=color-scheme content="light dark"><title>Document review · Doc Style Lens</title><link rel=manifest href=manifest.webmanifest><link rel=icon href=icon.svg type="image/svg+xml"><link rel=apple-touch-icon href=icon-192.png><meta name=theme-color content="#102c43">
 <style>/* Doc Style Lens workspace. Self-contained: no external fonts or assets. */
 :root{color-scheme:light;--typed:#6d3fc0;--typed-bg:#efe8fb;--del-bg:#fde8e6;--ink:#1c3046;--muted:#5d6b80;--faint:#67717e;--teal:#08786d;--teal-ink:#fff;--teal-soft:#e3f3f0;--navy:#102c43;--rail-ink:#a9bccd;--toast-link:#7ee0cf;
 --line:#e0e7ec;--canvas:#f5f7fa;--card:#fff;--raised:#f8fafc;--focus:#2679ce;--shadow:0 1px 2px rgba(16,44,67,.06),0 4px 16px rgba(16,44,67,.04);
@@ -3559,7 +3559,7 @@ async function wordImport(bytes,options={}){
       if(one(prop,'gridSpan')||one(prop,'vMerge')||one(cell,'tbl'))warn('Merged cells use physical column order. Nested tables are excluded.');
       tally.nestedTables+=all(cell,'tbl').length;
       if(one(cell,'sdt'))warn('Wrapped cell content may be omitted.');
-      let value=all(cell,'p').map(p=>{paragraph++;const {content}=paragraphInfo(p);if(content.trim())tally.tableParagraphs++;return content}).join(' ').replace(/\|/g,'\\|');
+      let value=all(cell,'p').map(p=>{paragraph++;const {content}=paragraphInfo(p);if(content.trim())tally.tableParagraphs++;return content}).join(' ').replace(/(\\*)\|/g,(m,slashes)=>slashes+slashes+'\\|');
       ranges.push({start:row.length+1,end:row.length+value.length+1,column:k+1});row+=value+' | '
      }
      push(row.trimEnd(),section+' · Table '+no+' · Row '+(i+1),{cells:ranges});
@@ -4216,7 +4216,7 @@ const Compare=(()=>{
  }
 
  // ---------- Rendering ----------
- const esc=v=>String(v).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');
+ const esc=v=>String(v).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#39;');
  // Inside a change, runs of spaces and tabs are shown; a change of only whitespace shows every space.
  const visible=t=>esc(t).replace(t.trim()?/ {2,}/g:/ +/g,m=>'<span class=cmp-ws>'+'·'.repeat(m.length)+'</span>').replace(/\t/g,'<span class=cmp-ws>→</span>');
  // Builds numbered lines from runs. Change runs are wrapped per line so a change can span lines.
@@ -4784,7 +4784,7 @@ if(typeof module!=='undefined')module.exports={findingRange,protectedRanges,plan
 // links are restricted to safe schemes, and remote images are never requested.
 const Preview=(()=>{
  const parser=typeof marked!=='undefined'?marked:require('./marked');
- const esc=v=>String(v).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');
+ const esc=v=>String(v).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#39;');
  const webLink=/^(?:https?:\/\/|mailto:)/i,localImage=/^data:image\/(?:png|gif|jpe?g|webp);base64,[a-z0-9+/=\s]+$/i;
  const md=new parser.Marked({gfm:true,breaks:false,async:false});
  md.use({renderer:{
@@ -5110,7 +5110,7 @@ if(typeof module!=='undefined')module.exports=MarkdownEdit;
 const Compose=(()=>{
  const parser=typeof marked!=='undefined'?marked:require('./marked');
  const preview=typeof Preview!=='undefined'?Preview:require('./preview');
- const esc=s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');
+ const esc=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#39;');
  // Escape a character only where Markdown would read it as syntax. Needless backslashes would hide text from the review
  // and clutter the export. Unknown neighbors, at the edge of a text run, count as syntax.
  const word=/[\p{L}\p{N}]/u;
@@ -5719,7 +5719,7 @@ const WordExport=(()=>{
 })();
 if(typeof module!=='undefined')module.exports=WordExport;
 
-const $=id=>document.getElementById(id),src=$('source'),esc=v=>String(v).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');
+const $=id=>document.getElementById(id),src=$('source'),esc=v=>String(v).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#39;');
 let result=null,imported=null,filename='',reviewRevision=0,settingsStale='';
 // Says what came through from a Word file and what was left out, so writers can compare it with the original.
 function wordSummary(s){
@@ -6390,7 +6390,7 @@ function settingsPanel(){
 function conventionList(){
  const ms=isMicrosoftOnly(),ids=conventionIds(),rows=result?new Map(result.execution.map(x=>[x.id,x])):new Map();
  const groups=[['Writing',ids.filter(id=>!/terminology/i.test(db.rules[id].title))],['Cloud terminology',ids.filter(id=>/terminology/i.test(db.rules[id].title))]];
- $('conventionList').innerHTML=groups.filter(g=>g[1].length).map(([name,list])=>'<li class=set-group>'+name+'</li>'+list.map(id=>{
+ $('conventionList').innerHTML=groups.filter(g=>g[1].length).map(([name,list])=>'<li class=set-group>'+esc(name)+'</li>'+list.map(id=>{
   const r=db.rules[id],on=organizationDraft.enabledRules.includes(id),row=rows.get(id),count=result?result.findings.filter(f=>f.id===id).length:0;
   const skipped=!ms&&on&&row&&row.status.startsWith('Not ')&&row.reason==='Profile or provider excluded';
   const status=!result||ms||!on?'<span class=muted>—</span>':skipped?'<span class=muted>Not checked</span>':count?'<button class=link data-rule="'+esc(id)+'" title="Show these findings in Review">'+count+(count===1?' finding':' findings')+'</button>':'<span class=muted>No findings</span>';
