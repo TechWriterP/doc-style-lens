@@ -62,7 +62,9 @@ async function launch(){
   // A hard reload (ignoreCache) bypasses the service worker, so the online-version scenario uses a normal reload.
   async reload(hard=true){await send('Page.reload',{ignoreCache:hard});await sleep(300);await b.waitFor("document.readyState==='complete'&&document.getElementById('boot')?.textContent==='Ready.'",'the app to restart',15000)},
   async click(selector){
-   const box=await b.eval(`(()=>{const e=document.querySelector(${JSON.stringify(selector)});if(!e)return null;e.scrollIntoView({block:'center'});const r=e.getBoundingClientRect();return r.width&&r.height?{x:r.x+r.width/2,y:r.y+r.height/2}:null})()`);
+   const box=await b.eval(`(()=>{const e=document.querySelector(${JSON.stringify(selector)});if(!e)return null;e.scrollIntoView({block:'center'});
+    // A link that wraps has a bounding box whose middle can fall between its two lines, so click its first line box.
+    const r=[...e.getClientRects()].find(r=>r.width&&r.height)||e.getBoundingClientRect();return r.width&&r.height?{x:r.x+r.width/2,y:r.y+r.height/2}:null})()`);
    if(!box)throw Error('No visible element '+selector);
    for(const type of ['mousePressed','mouseReleased'])await send('Input.dispatchMouseEvent',{type,x:box.x,y:box.y,button:'left',clickCount:1});await sleep(120);
   },
@@ -561,7 +563,7 @@ async function scenario(b,name,fn){
    await b.waitFor(topicVisible,'the topic scrolled into view');
    await b.q("document.getElementById('workspace').scrollTop=0;scrollTo(0,0);return 1");assert.equal(await b.eval(topicVisible),false,'the topic is out of view before the second click');
    await b.click('#helpToc a[href="#help/fix-findings/compare-with-the-original-text"]');await b.waitFor(topicVisible,'the same topic again');
-   await b.click('#helpPager a[href="#help/review-a-document"]');await b.waitFor("location.hash==='#help/review-a-document'",'the previous page link');
+   await b.click('#helpPager a[href="#help/review-a-document"]');await b.waitFor("location.hash==='#help/review-a-document'&&/Review a document/.test(document.querySelector('#helpPage h1')?.textContent)",'the previous page link');
    await b.click('#helpPage a[href="#help/reference/keyboard-shortcuts"]');await b.waitFor("location.hash==='#help/reference/keyboard-shortcuts'&&/Reference/.test(document.querySelector('#helpPage h1').textContent)",'a link inside a guide page');
    await b.click('#helpPage .help-crumbs a[href="#help"]');await b.waitFor("location.hash==='#help'&&!document.getElementById('helpHome').hidden",'the breadcrumb back to Help home');
    // The tour from Help home returns to Help home when it ends.
