@@ -20,6 +20,15 @@ data=dict(rules={x['id']:x for x in w+t+o['entries']},cloud=o['cloud_terms'],new
 P('inventory.json').write_text(json.dumps(data,ensure_ascii=False))
 print(len(w),len(t),len(o['entries']),len(data['new']))
 js=lambda x:json.dumps(x,ensure_ascii=False).replace('</','<\\/')
+# The user guide: one page per Markdown file in guide/, in file-name order. The number prefix sets the order and is
+# left out of the page address, so 02-review-a-document.md opens at #help/review-a-document.
+def guide_pages():
+    pages=[]
+    for f in sorted(P('guide').glob('*.md')):
+        text=f.read_text();first=text.split('\n',1)[0]
+        assert first.startswith('# '),f'{f} must start with a level-1 heading'
+        pages.append(dict(slug=re.sub(r'^\d+-','',f.stem),title=first[2:].strip(),markdown=text))
+    return pages
 def render(inventory,site=False):
     template=P('ui.html').read_text()
     licenses=(P('SAX-LICENSE.md').read_text()+'\n'+P('MARKED-LICENSE.md').read_text()).replace('--','—')
@@ -54,6 +63,9 @@ def render(inventory,site=False):
         'WRITER_UI_CODE':P('writer-ui.js').read_text(),
         'AI_UI_CODE':P('ai-ui.js').read_text(),
         'DASHBOARD_CODE':P('dashboard.js').read_text(),
+        'HELP_PAGES':js(guide_pages()),
+        'HELP_UI_CODE':P('help-ui.js').read_text(),
+        'TOUR_UI_CODE':P('tour-ui.js').read_text(),
     }
     # Substitute template tokens once, without interpreting inserted source as tokens.
     template=re.sub('|'.join(replacements),lambda m:replacements[m[0]],template)

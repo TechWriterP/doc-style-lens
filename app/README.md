@@ -1,10 +1,16 @@
 # Doc Style Lens · Editorial workspace
 
-Extract docstylelens.zip, then open docstylelens.html in a recent browser that supports DecompressionStream with deflate-raw. It includes the parser libraries and rule inventory. No installation or network access is needed for local checks. The reference links open external websites. Before interaction, expect Ready, the sample text, and 17 findings. Finder previews show the static sample and startup instructions. See [current workspace validation](WORKSPACE_VALIDATION.md).
+Extract docstylelens.zip, then open docstylelens.html in a recent browser that supports DecompressionStream with deflate-raw. It includes the parser libraries and rule inventory. No installation or network access is needed for local checks. The reference links open external websites. Before interaction, expect Ready and an empty document; **Load sample document** shows the sample text and 17 findings. Finder previews show the static sample and startup instructions. See [current workspace validation](WORKSPACE_VALIDATION.md).
 
 ## Find your way around
 
-The navigation rail opens seven views: Review, Create, Export, AI, Coverage, Rules, and Settings. Each view has its own address, such as #review, #create, or #export, so the browser Back and Forward buttons work. Switching views does not reload the page or change the review. The top bar is available on every view. From left to right, it shows the product name, **Review settings**, the **Private** badge, and the theme switch. The Private badge means reviews run in your browser and documents are never sent to a service. The name of the current document and its word and line counts appear in the footer under the text in the Review view, like a status bar, for example Sample document · 92 words · 23 lines.
+The navigation rail opens eight views: Review, Create, Export, AI, Coverage, Rules, Settings, and Help. Each view has its own address, such as #review, #create, or #export, so the browser Back and Forward buttons work. Switching views does not reload the page or change the review. The top bar is available on every view. From left to right, it shows the product name, **Review settings**, the **Private** badge, and the theme switch. The Private badge means reviews run in your browser and documents are never sent to a service. The name of the current document and its word and line counts appear in the footer under the text in the Review view, like a status bar, for example Sample document · 92 words · 23 lines.
+
+## Help and the tour
+
+**Help** opens the user guide. Its eight pages cover getting started, reviewing, fixing findings, creating documentation, exporting, context checks and AI, customizing reviews, and reference material. Select a page or topic in the contents. Each has its own address, such as #help/fix-findings or #help/fix-findings/accept-a-suggestion. The guide source is in guide/, one Markdown file per page.
+
+The tour points out the main parts of the Review view in eight steps. The start panel of an empty document offers it once; **Not now** hides the offer. To replay it, select **Take the tour** in Help or in the keyboard shortcuts list. Press Esc to close it, and use the Left Arrow and Right Arrow keys to move between steps. Page shortcuts are paused while it runs. For an empty document, the tour uses the sample and clears it at the end. It never replaces a document that has content, and it restores the view and selection when it ends.
 
 ## Create documentation
 

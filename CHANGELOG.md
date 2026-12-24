@@ -1,5 +1,15 @@
 # Development history
 
+## Add a Help view and an on-screen tour
+
+The navigation rail has a **Help** view with the user guide. The guide has eight pages: Get started, Review a document, Fix findings, Create documentation, Save and export, Go further, Customize reviews, and Reference. It's part of the page, so it works offline in the standalone file, the ZIP, and the installed app. Each page and topic has its own address, such as #help/fix-findings/accept-a-suggestion. The guide source is one Markdown file per page in app/guide/, embedded by compile.py. Every page passes this app's own review with the default software profile.
+
+An eight-step tour points out the main parts of the Review view: the navigation rail, the document actions, review settings and the Private badge, the underlined findings, the finding actions, the Review, Edit, and Compare switch with Preview, and Export. The start panel of an empty document offers the tour once, with **Take the tour** and **Not now**. The tour never starts by itself. **Take the tour** in Help and in the keyboard shortcuts list replays it. The tour is a modal dialog: page shortcuts and controls wait until it closes. Esc closes it, and the Left Arrow and Right Arrow keys move between steps. Step changes are announced to screen readers, and the highlight moves without animation when reduced motion is on.
+
+For an empty document, the tour loads the sample so that it can point at real findings, and clears the sample when it ends. A document with content is never replaced; the tour restores its view, mode, Preview, pane, and selected finding. Whether the tour was seen is remembered with the other settings when **Remember settings on this device** is on, as the optional tourSeen value; otherwise it lasts for the page session. The guide renders its Markdown with the bundled parser: raw HTML appears as code, and only in-app and HTTPS links are live.
+
+Rules, findings, severity, evidence, profiles, the CLI, and exports are unchanged. help-tour-ui-test.cjs covers the guide, its links and safety, and the tour, and browser-test.cjs checks the highlight placement, the modal page, the keyboard, and the narrow layout in Chrome.
+
 ## Keep MDX file names and start from a blank draft
 
 In the **Create** view, **Export Markdown** keeps the name of an opened .md, .markdown, or .mdx file. Before, an MDX file was exported with the .md extension. Text files and new drafts are still exported as .md.

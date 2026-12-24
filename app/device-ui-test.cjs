@@ -46,7 +46,7 @@ const store=memoryStore();
  assert.deepEqual(v.teamProfiles.map(t=>[t.name,t.protectedTerms]),[['Docs team',['Contoso Cloud']]]);
  // Negative: no session-only names, document text, or findings are stored.
  const raw=store.getItem(KEY);assert(!raw.includes('Session Secret'));assert(!raw.includes('multi-cloud'));assert(!raw.includes('findings'));
- assert.deepEqual(Object.keys(v).sort(),['activeTeamProfile','audience','contextChecks','formerNames','profile','remember','splitPercent','syncScrolling','teamProfiles','theme','vendor','version','wordExtras']);
+ assert.deepEqual(Object.keys(v).sort(),['activeTeamProfile','audience','contextChecks','formerNames','profile','remember','splitPercent','syncScrolling','teamProfiles','theme','tourSeen','vendor','version','wordExtras']);
  p.run("organizationMessage='';organizationBar()");assert.match(p.e.organizationState.innerHTML,/Profiles are kept on this device/)}
 
 // Reload: the saved settings apply before the first review.

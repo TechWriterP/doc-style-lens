@@ -1,0 +1,63 @@
+# Reference
+
+## Keyboard shortcuts
+
+These shortcuts work in the **Review** view when you aren’t typing in a field. Press Esc to leave a field. On a Mac, use Command instead of Ctrl.
+
+| Action | Shortcut |
+|---|---|
+| Next or previous finding | J or K |
+| Accept the suggested wording | A |
+| Ignore or restore the finding | I |
+| Edit the change before approving it | Enter |
+| Review and accept all suggested wording | Shift+A |
+| Undo the last accept or ignore | Ctrl+Z |
+| Search findings | / |
+| Switch between Review and Edit | E |
+| Turn Preview on or off | P |
+| Compare with the original text | C |
+| Next or previous change in Compare | N or Shift+N |
+| Show all shortcuts | ? |
+
+These shortcuts work in every view.
+
+| Action | Shortcut |
+|---|---|
+| Review content | Ctrl+Enter |
+| Export the main copy of the open file, or the draft in Create | Ctrl+S |
+| Bold or italic while you type | Ctrl+B or Ctrl+I |
+
+## Supported files and limits
+
+| File type | What to know |
+|---|---|
+| Word (.docx) | Up to 32 MiB. Encrypted, signed, and macro-enabled files aren't supported. Doc Style Lens reviews a Markdown copy of the text. |
+| Markdown (.md, .markdown) | UTF-8 encoding. Code, link targets, and HTML are protected and not reviewed. |
+| MDX (.mdx) | UTF-8 encoding. Components and expressions are protected and never run. |
+| Text (.txt) | UTF-8 encoding. |
+
+Rules match patterns, not meaning. A review can miss problems, and some findings need your judgment. Check the items under **Check these yourself** in **Coverage**.
+
+## Troubleshooting
+
+**The controls don't respond.** Open the file in a recent version of Chrome, Edge, or Safari with JavaScript turned on. A file preview, such as in Finder, shows only a static page.
+
+**A text file doesn't open.** Save it with UTF-8 encoding, and open it again.
+
+**Paste or Copy doesn't work.** If the browser blocks the clipboard, Doc Style Lens selects the text. Press Ctrl+V to paste or Ctrl+C to copy (Command+V or Command+C on a Mac).
+
+**Accept or the export is unavailable.** The text changed after the review. Click **Re-run review** or **Review content**.
+
+**My settings are gone after I reopen the page.** Make sure that **Remember settings on this device** is on in **Settings**. Some browsers don't allow saving in private windows.
+
+## Privacy
+
+Reviews run in your browser. Doc Style Lens makes no network requests: it blocks connections to other websites in both the file and the online version. Remembered settings stay in this browser and contain no document text.
+
+Exports can contain your document text, so store and share them as you would the document. If you use the **AI** view, read each request before you copy it to an approved AI chat.
+
+## Independence and trademarks
+
+Doc Style Lens is an independent tool. It isn't affiliated with, sponsored by, or endorsed by Microsoft or by any other style guide publisher. The rules summarize the Microsoft Writing Style Guide in this tool's own words and link to the published guide, which remains the authoritative source.
+
+Microsoft, Azure, and other Microsoft product names are trademarks of the Microsoft group of companies. AWS, Google Cloud, VMware, and other product and company names are trademarks of their respective owners.

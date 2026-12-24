@@ -11,6 +11,7 @@
 <button id=navCoverage data-route=coverage title="Rule coverage"><svg viewBox="0 0 24 24" aria-hidden=true><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg><span>Coverage</span></button>
 <button id=navRules data-route=rules title="Rule library"><svg viewBox="0 0 24 24" aria-hidden=true><path d="M5 4.5A1.5 1.5 0 0 1 6.5 3H19v15H6.5A1.5 1.5 0 0 0 5 19.5z"/><path d="M5 19.5A1.5 1.5 0 0 0 6.5 21H19M9 7h6M9 11h4"/></svg><span>Rules</span></button>
 <button id=navSettings data-route=settings title="Settings and organization profiles"><svg viewBox="0 0 24 24" aria-hidden=true><circle cx=12 cy=12 r=3 /><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M5 19l2-2M17 7l2-2"/></svg><span>Settings</span></button>
+<button id=navHelp data-route=help title="Help and user guide"><svg viewBox="0 0 24 24" aria-hidden=true><circle cx=12 cy=12 r=9 /><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.7.3-1 .9-1 1.7M12 17h0"/></svg><span>Help</span></button>
 </nav>
 <div class=app-main>
 <header class=toolbar>
@@ -232,7 +233,7 @@
 <div class=view-card><h2>Importing Word files</h2>
 <label class=set-opt><span class=set-switch><input id=extras type=checkbox aria-describedby=extrasHelp><i></i></span><b>Include headers, footers, footnotes, and endnotes</b><small id=extrasHelp>Applies the next time you import a file. The current document isn’t affected.</small></label></div>
 <div class=view-card id=deviceCard><h2>Saved on this device</h2>
-<label class=set-opt><span class=set-switch><input id=rememberSettings type=checkbox checked aria-describedby=rememberHelp><i></i></span><b>Remember settings on this device</b><small id=rememberHelp>Keeps the review profile, review options, theme, editor layout, and saved team profiles in this browser when you close the page. Document text, findings, and names added for this session only are never saved. Turn this off on a shared computer; turning it off removes the saved settings.</small></label>
+<label class=set-opt><span class=set-switch><input id=rememberSettings type=checkbox checked aria-describedby=rememberHelp><i></i></span><b>Remember settings on this device</b><small id=rememberHelp>Keeps the review profile, review options, theme, editor layout, and saved team profiles in this browser when you close the page, and whether you’ve seen the tour. Document text, findings, and names added for this session only are never saved. Turn this off on a shared computer; turning it off removes the saved settings.</small></label>
 <p class=set-note id=rememberState role=status></p>
 <p class=set-install><button id=installApp hidden>Install as an app</button></p></div>
 <div class="view-card set-about" id=aboutCard><h2>About Doc Style Lens</h2>
@@ -242,6 +243,12 @@
 <div class=set-savebar role=region aria-label="Team profile"><span class=set-dot id=organizationDot></span><span id=organizationState role=status aria-live=polite></span>
 <span class=set-name id=organizationNameForm hidden><label for=organizationName>Profile name</label><input id=organizationName autocomplete=off maxlength=80 placeholder="Example: Product documentation"><button id=confirmSaveOrganization class=primary>Save</button><button id=cancelSaveOrganization>Cancel</button></span>
 <button id=discardOrganization hidden>Discard changes</button><button id=removeOrganization hidden>Remove profile</button><button id=saveOrganization class=primary>Save as profile…</button><button id=exportOrganization>Export</button><button id=importOrganization>Import</button><input id=organizationFile type=file accept=".json,application/json" hidden></div>
+</section>
+<section id=viewHelp class="view help-view" aria-label="Help" tabindex=-1 hidden>
+<div class=view-head><p class=eyebrow>Help</p><h1>User guide</h1><p>Learn how to review, fix, and export documentation with Doc Style Lens. The guide is part of the app, so it works offline.</p>
+<p class=help-actions><button id=helpTour class=primary>Take the tour</button><span class=muted>Eight short steps through the Review view.</span></p></div>
+<div class=help-layout><nav id=helpNav class="view-card help-nav" aria-label="Guide contents"></nav>
+<div class=help-main><article id=helpPage class="view-card help-page"></article><nav id=helpPager class=help-pager aria-label="Guide pages"></nav></div></div>
 </section>
 </main></div>
 <dialog id=bulkDialog aria-labelledby=bulkTitle><h2 id=bulkTitle>Accept all suggested wording</h2>
@@ -274,9 +281,13 @@
 <tr><td>Next or previous change in Compare</td><td><kbd>N</kbd> <kbd>Shift</kbd> <kbd>N</kbd></td></tr>
 <tr><td>Review content</td><td><kbd>⌘</kbd>/<kbd>Ctrl</kbd> <kbd>Enter</kbd></td></tr>
 <tr><td>Export the main copy for the open file</td><td><kbd>⌘</kbd>/<kbd>Ctrl</kbd> <kbd>S</kbd></td></tr>
-</table><div class=tools><button id=closeShortcuts>Close</button></div></dialog>
+</table><div class=tools><button id=shortcutTour>Take the tour</button><button id=closeShortcuts>Close</button></div></dialog>
+<dialog id=tourDialog class=tour aria-labelledby=tourTitle aria-describedby=tourText><div id=tourRing class=tour-ring hidden></div>
+<div id=tourCard class=tour-card><p id=tourCount class=tour-count></p><h2 id=tourTitle>Tour</h2><p id=tourText></p>
+<div class=tools><button id=tourSkip class=link-button>Skip tour</button><span class=toolbar-grow></span><button id=tourBack>Back</button><button id=tourHelp hidden>Open Help</button><button id=tourNext class=primary>Next</button></div>
+<p id=tourLive class=visually-hidden role=status aria-live=polite></p></div></dialog>
 <script>
-const db=INVENTORY,example=SAMPLE_TEXT;
+const db=INVENTORY,example=SAMPLE_TEXT,helpPages=HELP_PAGES;
 ENGINE_CODE
 COMPARE_CODE
 PROFILES_CODE
@@ -349,6 +360,8 @@ WORKSPACE_UI_CODE
 MARKDOWN_EDIT_UI_CODE
 COMPOSE_UI_CODE
 DEVICE_UI_CODE
+HELP_UI_CODE
+TOUR_UI_CODE
 $('json').onclick=()=>exportFile(true);$('csv').onclick=()=>exportFile(false);reset();
 // The app opens with an empty document, ready for the writer's own content. The sample loads from Open.
 showEmptyDocument();

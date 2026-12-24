@@ -10,13 +10,17 @@ const routes={
  ai:['navAI','viewAI','AI assistance'],
  coverage:['navCoverage','viewCoverage','Rule coverage'],
  rules:['navRules','viewRules','Rule library'],
- settings:['navSettings','viewSettings','Settings']
+ settings:['navSettings','viewSettings','Settings'],
+ help:['navHelp','viewHelp','Help']
 };
 let currentRoute='review';
 function showRoute(name,focus=true){
  // The Context and Changes views were removed; old links open the Review view, and #changes opens Compare.
  if(name==='context')return showRoute('review',focus);
  if(name==='changes'){showRoute('review',focus);setDocMode('compare');return true}
+ // Help addresses carry a page and a topic: #help/<page>/<topic>.
+ const helpPath=String(name).startsWith('help/')?String(name).split('/').slice(1):[];
+ if(helpPath.length)name='help';
  if(!routes[name])return false;
  currentRoute=name;if(name!=='review')$('toast').hidden=true;
  for(const [key,[nav,view]] of Object.entries(routes)){
@@ -27,7 +31,8 @@ function showRoute(name,focus=true){
  if(name==='ai')aiRefresh();
  if(name==='coverage')statusPanel();
  if(name==='rules')rulesPanel();
- if(focus&&name!=='review')$(routes[name][1]).focus?.({preventScroll:true});
+ if(name==='help')Help.show(helpPath,focus);
+ if(focus&&name!=='review'&&!(name==='help'&&helpPath.length))$(routes[name][1]).focus?.({preventScroll:true});
  return true;
 }
 function goRoute(name){
@@ -537,7 +542,10 @@ function showEmptyDocument(){
  setCards('<div class=start-empty><h3>Start a review</h3><p>Paste or type your content in the document, then click <b>Review content</b>. To see the formatted page while you write Markdown, use the live preview.</p>'+
   '<p class=start-actions><button data-start=write>Write with live preview</button></p><p>You can also:</p>'+
   '<p class=start-actions><button data-start=open>Open file…</button><button data-start=paste>Paste text</button><button class=quiet data-start=sample>Load sample document</button></p>'+
-  '<p class=muted>Word, Markdown, MDX, and text files are supported. Reviews run in your browser.</p></div>');
+  '<p class=muted>Word, Markdown, MDX, and text files are supported. Reviews run in your browser.</p>'+
+  // Offered once. Not now, or finishing the tour, hides it; Help and the shortcuts list can still start the tour.
+  (tourSeen?'':'<div class=tour-offer><p><b>New to Doc Style Lens?</b> Take a two-minute tour of the main features. You can take it again from Help.</p>'+
+  '<p class=start-actions><button class=primary data-start=tour>Take the tour</button><button class=quiet data-start=notour>Not now</button></p></div>')+'</div>');
  $('notice').textContent='No content to review.';$('heading').textContent='Findings';
  // The findings list sets its own click handler when it renders, so the start panel sets one too.
  $('cards').onclick=e=>{const t=e.target.closest?.('[data-start]')||e.target,kind=t.dataset?.start;if(kind)return startAction(kind)};
@@ -547,6 +555,8 @@ function startAction(kind){
  if(kind==='open')return $('openFile').onclick();
  if(kind==='paste')return pasteDocument();
  if(kind==='sample')return replaceText(example);
+ if(kind==='tour')return startTour();
+ if(kind==='notour'){tourSeen=true;saveSettings();showEmptyDocument();$('cards').focus?.();return true}
 }
 function clearDocument(){
  if(!src.value&&!imported)return false;
@@ -598,6 +608,8 @@ $('showShortcuts').onclick=()=>$('shortcutHelp').showModal?.();
 $('closeShortcuts').onclick=()=>$('shortcutHelp').close?.();
 function workspaceKey(e){
  const target=e.target||{},tag=target.tagName||'',typing=/^(INPUT|TEXTAREA|SELECT)$/.test(tag)||target.isContentEditable;
+ // The tour is modal: its dialog handles its own keys, and page shortcuts wait until it closes.
+ if(tourActive()){if((e.metaKey||e.ctrlKey)&&/^[sz]$/i.test(e.key))e.preventDefault?.();return}
  if(e.key==='Escape'&&openPopover()){e.preventDefault?.();closePopovers(true);return}
  if(e.key==='Escape'&&$('comparePopover').hidden===false){e.preventDefault?.();closeComparePopover(true);return}
  // Escape in a search box clears the text and its results together. Browsers differ: Chrome clears only the text, and Safari clears nothing.
