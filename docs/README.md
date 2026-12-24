@@ -1,6 +1,6 @@
 # Project documentation
 
-These documents are for people who build, test, or maintain Doc Style Lens. To learn how to use the app, open **Help** in the app, or read the [user guide](../app/guide/).
+These documents are for people who build, test, or maintain Doc Style Lens. To learn how to use the app, open **Help** in the app, or read the [user guide](https://techwriterp.github.io/doc-style-lens/#help) online. Its source pages are in [app/guide](../app/guide/).
 
 ## Development
 

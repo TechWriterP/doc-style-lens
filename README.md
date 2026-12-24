@@ -9,7 +9,7 @@
 [![License: PolyForm Noncommercial 1.0.0](https://img.shields.io/badge/license-PolyForm%20Noncommercial-1c3046)](LICENSE.md)
 [![Works offline](https://img.shields.io/badge/works-offline-0f7a4f)](#privacy-and-security)
 
-[**Open the app**](https://techwriterp.github.io/doc-style-lens/) · [Download](#get-started) · [User guide](app/guide/) · [What's new](CHANGELOG.md)
+[**Open the app**](https://techwriterp.github.io/doc-style-lens/) · [Download](#get-started) · [User guide](https://techwriterp.github.io/doc-style-lens/#help) · [What's new](CHANGELOG.md)
 
 <img src="docs/images/review.png" alt="The Review view: a sample document with underlined findings on the left, and a findings list on the right with one finding expanded to show a suggested draft, its rule ID, and a link to the guidance.">
 
@@ -118,7 +118,7 @@ node cli.js --help                               # Every option
 
 | For | Read |
 | --- | --- |
-| Writers | The built-in **Help** view, also available as Markdown in [`app/guide/`](app/guide/) |
+| Writers | The [user guide](https://techwriterp.github.io/doc-style-lens/#help), which is also the **Help** view in the app. Its source pages are Markdown files in [`app/guide/`](app/guide/). |
 | Formats, exports, and every feature in detail | [`app/README.md`](app/README.md) |
 | Team profiles | [`app/ORGANIZATION_PROFILES.md`](app/ORGANIZATION_PROFILES.md) |
 | Context checks | [`app/CONTEXT_REVIEW.md`](app/CONTEXT_REVIEW.md) |
