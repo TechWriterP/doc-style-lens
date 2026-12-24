@@ -1,0 +1,14 @@
+# Keeps the GitHub Actions in .github/workflows up to date. Dependabot opens a pull request when a new version is
+# released, and the Verify and publish checks run on it before it can be merged.
+# The app has no package manager dependencies: the bundled Marked and sax libraries are updated by hand.
+version: 2
+updates:
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly
+    groups:
+      actions:
+        patterns: ['*']
+    commit-message:
+      prefix: Update
