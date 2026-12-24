@@ -443,7 +443,7 @@ progress::-moz-progress-bar{background:var(--teal)}
  .compose-tabs [aria-selected=true]{background:var(--teal-soft);color:var(--teal);border-color:var(--teal)}
  .compose-panes{grid-template-columns:minmax(0,1fr)}
  .compose-panes[data-editor=markdown] #composeRichPane,.compose-panes[data-editor=rich] #composeMarkdownPane{display:none}
- #viewCreate .view-head h1{font-size:20px}#viewCreate .view-head p:not(.eyebrow){display:none}
+ #viewCreate .view-head h1{font-size:20px}#viewCreate .view-head p:not(.eyebrow):not(.view-tour){display:none}
 }
 @media(max-height:600px){#viewCreate{height:auto;min-height:100%}.compose-panes{flex:none;height:55vh;min-height:200px}}
 .view-head{margin-bottom:16px}
@@ -958,6 +958,11 @@ dialog .tools{justify-content:flex-end;margin-bottom:0}
 .help-popular ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:8px}
 .help-popular a{display:inline-block;padding:6px 12px;border-radius:999px;background:var(--teal-soft);color:var(--ink);text-decoration:none;font-size:13px}
 .help-popular a:hover{text-decoration:underline}
+.help-view-tours{margin-top:12px}
+.help-popular button{padding:5px 12px;border-radius:999px;font-weight:500;font-size:13px}
+/* Tour this view: a quiet link under each view's description. */
+.view-tour{margin:6px 0 0!important}
+.view-tour button{display:inline-flex;align-items:center;gap:6px;padding:2px 0;font-weight:600;font-size:13px}
 .help-results{padding:8px}.help-count{margin:6px 10px 8px;color:var(--muted);font-size:13px}
 .help-result-list{list-style:none;margin:0;padding:0}
 .help-result-list a{display:block;padding:10px;border-radius:8px;color:var(--ink);text-decoration:none}

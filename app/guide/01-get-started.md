@@ -56,4 +56,6 @@ The tour points out the main parts of the screen in eight short steps. If your d
 
 To start the tour, go to the [Help home page](#help) and click **Take the tour**. You can also press ++?++ in the **Review** view. In the **Keyboard shortcuts** dialog box, click **Take the tour**.
 
-To move between steps, press ++Left arrow++ and ++Right arrow++. To close the tour at any time, press ++Esc++.
+Each of the other views has a short tour of its own. Click **Tour this view** under the view's title, or click a view under **View tours** on the Help home page. The **AI** and **Coverage** tours explain the last review. If your document is empty, they use the sample document. If your document hasn't been reviewed, they ask you to review it first.
+
+To move between steps, press ++Left arrow++ and ++Right arrow++. To close the tour at any time, press ++Esc++. These keys work in every tour.
