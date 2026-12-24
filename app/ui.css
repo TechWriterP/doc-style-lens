@@ -55,8 +55,8 @@ pre:empty{display:none}
 /* Navigation rail */
 .rail{background:var(--navy);display:flex;flex-direction:column;align-items:center;gap:4px;padding:14px 0;height:100vh;overflow-y:auto}
 .brand{margin-bottom:14px;text-decoration:none}
-.brand-mark{position:relative;width:38px;height:38px;border-radius:10px;background:#d9f2ec;color:#102c43;font-weight:800;font-size:18px;display:grid;place-items:center}
-.brand-mark span{position:absolute;right:-5px;bottom:-5px;width:17px;height:17px;border-radius:50%;background:#f2b84b;color:#102c43;font-size:10px;display:grid;place-items:center;border:2px solid var(--navy)}
+.brand-mark{width:38px;height:38px;display:grid;place-items:center}
+.rail .brand-mark svg{display:block;width:38px;height:38px;stroke:none}
 .rail button{width:58px;border:0;border-radius:10px;background:none;color:var(--rail-ink);display:flex;flex-direction:column;align-items:center;gap:3px;padding:8px 2px;font-size:10.5px;font-weight:600}
 .rail button:hover{background:rgba(255,255,255,.08);color:#fff}
 .rail button.nav-current{background:rgba(255,255,255,.13);color:#fff;box-shadow:inset 3px 0 0 #5fd3bd}

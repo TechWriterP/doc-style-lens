@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128">
+<rect width="128" height="128" fill="#102c43"/>
+<g transform="translate(64.0 64.0) scale(0.66) translate(-64.0 -64.0)"><path d="M25.24 35.38L62.75 13.72L74.49 41.53Z" fill="#14a394" stroke="#14a394" stroke-width="1.6" stroke-linejoin="round"/>
+<path d="M46.25 23.25L62.75 13.72L74.49 41.53Z" fill="#087c70" stroke="#087c70" stroke-width="1.6" stroke-linejoin="round"/>
+<path d="M69.41 16.12L106.92 37.78L88.71 61.84Z" fill="#2fcf96" stroke="#2fcf96" stroke-width="1.6" stroke-linejoin="round"/>
+<path d="M90.41 28.25L106.92 37.78L88.71 61.84Z" fill="#10b981" stroke="#10b981" stroke-width="1.6" stroke-linejoin="round"/>
+<path d="M108.17 44.74L108.17 88.06L78.22 84.32Z" fill="#f8ac2a" stroke="#f8ac2a" stroke-width="1.6" stroke-linejoin="round"/>
+<path d="M108.17 69.00L108.17 88.06L78.22 84.32Z" fill="#f97360" stroke="#f97360" stroke-width="1.6" stroke-linejoin="round"/>
+<path d="M102.76 92.62L65.25 114.28L53.51 86.47Z" fill="#8f63f7" stroke="#8f63f7" stroke-width="1.6" stroke-linejoin="round"/>
+<path d="M81.75 104.75L65.25 114.28L53.51 86.47Z" fill="#6d3fe0" stroke="#6d3fe0" stroke-width="1.6" stroke-linejoin="round"/>
+<path d="M58.59 111.88L21.08 90.22L39.29 66.16Z" fill="#4a7df2" stroke="#4a7df2" stroke-width="1.6" stroke-linejoin="round"/>
+<path d="M37.59 99.75L21.08 90.22L39.29 66.16Z" fill="#2563eb" stroke="#2563eb" stroke-width="1.6" stroke-linejoin="round"/>
+<path d="M19.83 83.26L19.83 39.94L49.78 43.68Z" fill="#2cc8e3" stroke="#2cc8e3" stroke-width="1.6" stroke-linejoin="round"/>
+<path d="M19.83 59.00L19.83 39.94L49.78 43.68Z" fill="#0ea5c6" stroke="#0ea5c6" stroke-width="1.6" stroke-linejoin="round"/>
+<g><path d="M64.0 64.0L53.09 57.70A12.60 12.60 0 0 1 64.00 51.40Z" fill="#087c70"/><path d="M64.0 64.0L64.00 51.40A12.60 12.60 0 0 1 74.91 57.70Z" fill="#10b981"/><path d="M64.0 64.0L74.91 57.70A12.60 12.60 0 0 1 74.91 70.30Z" fill="#f97360"/><path d="M64.0 64.0L74.91 70.30A12.60 12.60 0 0 1 64.00 76.60Z" fill="#6d3fe0"/><path d="M64.0 64.0L64.00 76.60A12.60 12.60 0 0 1 53.09 70.30Z" fill="#2563eb"/><path d="M64.0 64.0L53.09 70.30A12.60 12.60 0 0 1 53.09 57.70Z" fill="#0ea5c6"/></g><circle cx="64.0" cy="64.0" r="7.81" fill="none" stroke="#fff" stroke-width="1.6" opacity=".7"/><circle cx="64.0" cy="64.0" r="12.60" fill="none" stroke="#fff" stroke-width="1.2" opacity=".35"/></g>
+</svg>

@@ -13,6 +13,7 @@ These documents are for people who build, test, or maintain Doc Style Lens. To l
 
 - [Design mockups](design/): the approved static mockups for each view. They aren't part of the build.
 - [UI and UX audit](design/UX_AUDIT.md): the December 2026 audit of the workspace.
+- [Brand concept sheet](design/brand-sheet-overview.png) and [logo preview](design/logo-preview.html): the logo concept, and a page that shows the logo files in [app/brand](../app/brand/) at every size on light and dark backgrounds. Open the preview through a local web server.
 
 ## History
 

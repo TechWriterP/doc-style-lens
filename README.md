@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="app/site/icon.svg" alt="" width="88" height="88">
+<img src="app/brand/symbol.svg" alt="" width="96" height="96">
 
 # Doc Style Lens
 
@@ -150,6 +150,7 @@ python3 verify.py
 
 ```text
 app/                The application: sources, rules, tests, and the built releases
+  brand/            The logo, app icons, and the script that draws them
   guide/            The user guide shown in Help, one Markdown file per page
   site/             The online version published to GitHub Pages (generated)
   docstylelens.html The standalone app (generated)

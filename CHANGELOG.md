@@ -19,6 +19,7 @@ The first stable release. Doc Style Lens reviews Word, Markdown, MDX, and text d
 
 ### Changes in this release
 
+- A new logo: an aperture of six colored blades around a lens. It replaces the magnifier in the top bar, the browser tab icon, the installed app icons, and the README. `app/brand/make_logo.py` draws the logo and renders the PNG icons, and `app/compile.py` copies them into the online version. Usage and colors are described in [app/brand/README.md](app/brand/README.md).
 - The version, 1.0.0, is shown at the bottom of the **Help** view. It's set once in `app/compile.py`, and help-tour-ui-test.cjs checks that the page shows it.
 - The project is licensed under the [PolyForm Noncommercial License 1.0.0](LICENSE.md). The bundled Marked and sax libraries keep their own licenses.
 - The README is rewritten for users and contributors, with screenshots, and [CONTRIBUTING.md](CONTRIBUTING.md), [SECURITY.md](SECURITY.md), a [code of conduct](CODE_OF_CONDUCT.md), issue templates, and a pull request template are added.
