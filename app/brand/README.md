@@ -11,6 +11,7 @@ The Doc Style Lens logo is an aperture: six blades that swirl around a lens. It 
 | `icon.svg` | The mark on a rounded navy tile. The browser tab and the installed app use it. |
 | `icon-maskable.svg` | The mark on a full navy square, inside the area that devices don't crop. |
 | `icon-192.png`, `icon-512.png`, `icon-maskable-512.png` | PNG versions of the app icons for devices that don't use SVG icons. |
+| `social-preview.png` | The 1280 × 640 pixel image that GitHub shows when someone shares the repository link. |
 | `make_logo.py` | Draws every file in this folder. |
 
 ## Change the logo
@@ -23,7 +24,11 @@ python3 app/compile.py
 python3 verify.py
 ```
 
-`make_logo.py` needs Google Chrome to render the PNG files. Set `CHROME_PATH` if Chrome isn't in its default location. `app/compile.py` copies the files into `app/site/` and doesn't need Chrome, so every build produces the same output.
+`make_logo.py` needs Google Chrome to render the PNG files. The social preview uses Avenir Next, which comes with macOS, and falls back to Segoe UI or Helvetica Neue on other systems. Set `CHROME_PATH` if Chrome isn't in its default location. `app/compile.py` copies the files into `app/site/` and doesn't need Chrome, so every build produces the same output.
+
+## Update the social preview
+
+GitHub doesn't read the social preview from the repository. After you change it, upload `social-preview.png` in the repository's **Settings**, under **General** > **Social preview**.
 
 ## Colors
 

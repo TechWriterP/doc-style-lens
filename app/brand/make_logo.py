@@ -98,15 +98,37 @@ def chrome():
             return c
     raise SystemExit('Chrome was not found. Set CHROME_PATH to render the PNG icons.')
 
-def render(svg_name, size, out):
+def shoot(html, width, height, out):
     with tempfile.TemporaryDirectory() as tmp:
-        page = pathlib.Path(tmp, 'icon.html')
-        page.write_text(f'<!DOCTYPE html><style>html,body{{margin:0;background:transparent}}img{{display:block}}</style>'
-                        f'<img src="{(OUT / svg_name).as_uri()}" width="{size}" height="{size}">')
+        page = pathlib.Path(tmp, 'page.html')
+        page.write_text(html)
         subprocess.run([chrome(), '--headless=new', '--disable-gpu', '--hide-scrollbars', '--force-device-scale-factor=1',
                         f'--user-data-dir={tmp}/profile', '--default-background-color=00000000',
-                        f'--window-size={size},{size}', f'--screenshot={out}', page.as_uri()],
+                        f'--window-size={width},{height}', f'--screenshot={out}', page.as_uri()],
                        check=True, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+
+def render(svg_name, size, out):
+    shoot(f'<!DOCTYPE html><style>html,body{{margin:0;background:transparent}}img{{display:block}}</style>'
+          f'<img src="{(OUT / svg_name).as_uri()}" width="{size}" height="{size}">', size, size, out)
+
+# The name in the social preview runs through the blade colours, starting beside the amber and coral blades.
+GRADIENT = '#f8ac2a 0%, #f97360 22%, #8f63f7 48%, #4a7df2 70%, #2cc8e3 86%, #2fcf96 100%'
+
+# The image GitHub shows when someone shares the repository link. GitHub crops the edges in some places,
+# so everything sits well inside the frame. Upload it in the repository's Settings > General > Social preview.
+SOCIAL = f'''<!DOCTYPE html><meta charset="utf-8"><style>
+html,body{{margin:0;width:1280px;height:640px;overflow:hidden}}
+body{{background:{NAVY};display:flex;flex-direction:column;align-items:center;justify-content:center;
+ font-family:"Avenir Next","Segoe UI","Helvetica Neue",Arial,sans-serif;color:#fff;text-align:center}}
+.lockup{{display:flex;align-items:center;gap:2px}}
+img{{flex:none;display:block}}
+h1{{margin:0;font-size:100px;font-weight:700;letter-spacing:-.025em;line-height:1;padding:6px 0 10px;white-space:nowrap;
+ background:linear-gradient(90deg,{GRADIENT});-webkit-background-clip:text;background-clip:text;color:transparent}}
+p{{margin:44px 0 0;font-size:32px;line-height:1.35;color:#c5d3df}}
+small{{display:block;margin-top:14px;font-size:23px;font-weight:500;color:#8a9db0}}
+</style><div class="lockup"><img src="{(OUT / 'symbol.svg').as_uri()}" width="210" height="210" alt=""><h1>Doc Style Lens</h1></div>
+<p>Style review for technical documentation, in your browser.</p>
+<small>Works offline. Your documents never leave your computer.</small>'''
 
 if __name__ == '__main__':
     for name, text in files.items():
@@ -115,3 +137,5 @@ if __name__ == '__main__':
     for name, (svg_name, size) in PNGS.items():
         render(svg_name, size, OUT / name)
         print('rendered', name)
+    shoot(SOCIAL, 1280, 640, OUT / 'social-preview.png')
+    print('rendered social-preview.png')
