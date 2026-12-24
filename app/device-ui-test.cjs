@@ -100,7 +100,17 @@ assert.deepEqual(load(siteHtml,{store:memoryStore(),protocol:'https:'}).register
 for(const page of [html,siteHtml]){
  const csp=page.match(/<meta http-equiv=Content-Security-Policy content="([^"]+)">/)?.[1];assert(csp);
  for(const part of ["default-src 'none'","connect-src 'none'","object-src 'none'","frame-src 'none'","form-action 'none'","base-uri 'none'","img-src 'self' data: blob:"])assert(csp.includes(part),part);
- assert(!/https?:/.test(csp));assert(page.indexOf('Content-Security-Policy')<page.indexOf('<style>'))}
+ assert(!/https?:/.test(csp));assert(page.indexOf('Content-Security-Policy')<page.indexOf('<style>'));
+ // Scripts: only the page's one inline script runs, pinned by its SHA-256 hash, so injected markup can't run an event handler.
+ const scripts=[...page.matchAll(/<script>([\s\S]*?)<\/script>/g)].map(m=>m[1]);assert.equal(scripts.length,1);assert.equal(page.split('<script').length,2);
+ const hash="'sha256-"+require('node:crypto').createHash('sha256').update(scripts[0]).digest('base64')+"'";
+ assert.equal(csp.match(/script-src ([^;]+)/)[1],hash,'script-src allows only the bundled script');assert(!/unsafe-(inline|eval)|strict-dynamic/.test(csp.match(/script-src ([^;]+)/)[1]))}
+// Negative: a page with a second script, or one without the policy placeholder, doesn't build.
+{const run=page=>require('node:child_process').spawnSync('python3',['-c','import sys;s=open("compile.py").read();exec("import base64,hashlib,re\\n"+s[s.index("def pin_script"):s.index("\\nSITE_HEAD=")]);print(pin_script(sys.stdin.read()))'],{input:page,cwd:__dirname,encoding:'utf8'});
+ const ok=run("<meta content=\"script-src 'unsafe-inline'; x\"><script>a()</script>");assert.equal(ok.status,0,ok.stderr);assert.match(ok.stdout,/script-src 'sha256-[A-Za-z0-9+/]+=*'; x/);
+ assert.notEqual(run("<meta content=\"script-src 'unsafe-inline'\"><script>a()</script><script>b()</script>").status,0);
+ assert.notEqual(run("<meta content=\"script-src 'self'\"><script>a()</script>").status,0);
+ assert.notEqual(run("<meta content=\"script-src 'unsafe-inline'\"><script>a()</script><SCRIPT type=module>b()</SCRIPT >").status,0)}
 
 // Online site files: the page differs from the standalone file only by its manifest and icon links.
 const head='<link rel=manifest href=manifest.webmanifest><link rel=icon href=icon.svg type="image/svg+xml"><link rel=apple-touch-icon href=icon-192.png><meta name=theme-color content="#102c43">';

@@ -104,6 +104,18 @@ async function scenario(b,name,fn){
    assert.deepEqual(s,{text:'',mode:'edit',panel:true,label:'No document',focus:'source'});
    await b.click('#run');assert.equal(await b.eval("document.getElementById('error').textContent"),'Enter content first.');
   });
+  await scenario(b,'Content Security Policy: injected markup can’t run code',async()=>{
+   // The policy pins the page's own script by hash, so an event handler that reaches the page, however it got there, never runs.
+   await b.open(fileUrl);const before=b.problems.length;
+   await b.q(`const d=document.createElement('div');d.id='cspProbe';d.innerHTML='<img src="data:," onerror="window.cspRan=1"><a href="#" onclick="window.cspRan=2">x</a>';document.body.append(d);d.querySelector('a').click();`);
+   await sleep(300);
+   const seen=b.problems.splice(before);
+   // Negative: neither handler ran, and Chrome reported the blocked inline handlers as policy violations.
+   assert.equal(await b.eval('window.cspRan??null'),null,'an injected handler ran');
+   assert(seen.length>0&&seen.every(p=>/^Console error: CSP violation: script-src-attr/.test(p)),'unexpected browser problems: '+seen.join(' | '));
+   // Positive: the app's own script still runs.
+   await b.q(`document.getElementById('cspProbe').remove()`);await b.click('#run');assert.equal(await b.eval("document.getElementById('error').textContent"),'Enter content first.');
+  });
   await scenario(b,'Type and review',async()=>{
    await b.click('#source');await b.type('In order to start, open the web site.');
    await b.click('#run');await b.waitFor(findings(2),'2 findings');

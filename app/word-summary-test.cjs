@@ -52,5 +52,14 @@ let count=0;const has=(s,want,why)=>{for(const [k,v] of Object.entries(want))ass
  s=await open('plain.docx',word(p(r('One.'))));assert.match(s,/imported 1 paragraph, 0 tables, and 0 images<p>No tracked changes\.<\/p><details>/);assert(!s.includes('Left out'));count++;
  elements.source.value='One. More.';elements.source.oninput();elements.run.onclick();assert.match(elements.docState.textContent,/Edited copy/);count++;
  s=await open('notes.md',Buffer.from('# Notes'));assert.equal(s,'<b>notes.md</b> · Markdown');count++;
+ // Table cells: a pipe in Word text stays inside its cell, even after a backslash (CodeQL js/incomplete-sanitization).
+ const marked=require('./marked'),cells=async(...texts)=>{const d=await importFile('t.docx',word('<w:tbl><w:tr>'+texts.map(cell).join('')+'</w:tr></w:tbl>'));const t=marked.lexer(d.text).find(x=>x.type==='table');return {text:d.text,header:t?.header.map(c=>marked.parseInline(c.text))}};
+ // Positive: a plain pipe and a pipe after a backslash keep three columns with the original text.
+ let t=await cells('a|b','a\\|b','c');assert.deepEqual(t.header,['a|b','a\\|b','c']);count++;
+ t=await cells('a\\\\|b','x');assert.deepEqual(t.header,['a\\\\|b','x']);count++;
+ // Negative: backslashes that aren't before a pipe are left alone, so paths read as they do in Word.
+ t=await cells('C:\\Temp\\new','b');assert.match(t.text,/\| C:\\Temp\\new \| b \|/);assert.deepEqual(t.header,['C:\\Temp\\new','b']);count++;
+ // Exception: a cell with no pipe or backslash is unchanged.
+ t=await cells('Plain','Text');assert.match(t.text,/^\| Plain \| Text \|$/m);count++;
  console.log(count+' Word import summary scenarios passed');
 })().catch(e=>{console.error(e);process.exitCode=1});

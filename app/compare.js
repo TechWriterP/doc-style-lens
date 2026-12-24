@@ -121,7 +121,7 @@ const Compare=(()=>{
  }
 
  // ---------- Rendering ----------
- const esc=v=>String(v).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');
+ const esc=v=>String(v).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#39;');
  // Inside a change, runs of spaces and tabs are shown; a change of only whitespace shows every space.
  const visible=t=>esc(t).replace(t.trim()?/ {2,}/g:/ +/g,m=>'<span class=cmp-ws>'+'·'.repeat(m.length)+'</span>').replace(/\t/g,'<span class=cmp-ws>→</span>');
  // Builds numbered lines from runs. Change runs are wrapped per line so a change can span lines.

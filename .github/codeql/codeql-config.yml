@@ -1,0 +1,12 @@
+name: Doc Style Lens CodeQL configuration
+
+# Scan the sources once. The built pages repeat the sources, and the vendored parsers
+# and test files are not part of the shipped behavior that CodeQL can judge.
+paths-ignore:
+  - app/docstylelens.html
+  - app/site/**
+  - app/marked.js
+  - app/sax.js
+  - app/*test*.js
+  - app/*test*.cjs
+  - archive/**
