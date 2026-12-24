@@ -95,7 +95,7 @@ const Help=(()=>{
    (x.text?'<span class=help-result-text>'+snippet(x.text,words)+'</span>':'')+'</a></li>').join('');
  }
  function home(){
-  $('helpCards').innerHTML=pages.map((p,i)=>'<li><a href="#help/'+esc(p.slug)+'"><span class=help-card-n>Page '+(i+1)+'</span><strong>'+esc(p.title)+'</strong><span>'+esc(lead(p))+'</span></a></li>').join('');
+  $('helpCards').innerHTML=pages.map(p=>'<li><a href="#help/'+esc(p.slug)+'"><strong>'+esc(p.title)+'</strong><span>'+esc(lead(p))+'</span></a></li>').join('');
   $('helpPopular').innerHTML=HELP_POPULAR.map(path=>{
    const [page,topic]=path.split('/'),p=pages.find(x=>x.slug===page),t=p&&topics(p).find(x=>x.id===topic);
    return t?'<li><a href="#help/'+esc(path)+'">'+esc(t.title)+'</a></li>':'';
