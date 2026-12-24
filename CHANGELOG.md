@@ -1,5 +1,15 @@
 # Development history
 
+## Redesign the Help view with a home page, search, and Show me
+
+**Help** now opens on a home page with a search box, a task card for each guide page, and popular topics. Search runs in the page over the embedded guide text and never sends anything. It matches topic titles and text, requires every word, ranks title and whole-word matches first, and marks the matched words in a short snippet. Enter opens the first result. Markup typed in the search box is shown as text.
+
+Each guide page opens with a breadcrumb, its title, and a one-sentence lead that also describes the page on its task card. The contents list shows only the pages and a link back to Help home. **On this page** lists the page's topics beside the article on wide screens, above it on narrower screens, and marks the topic being read as you scroll. The pager labels its links **Previous** and **Next**. The page title is now the view's h1, and topics are h2.
+
+The guide Markdown adds three conventions, rendered by help-ui.js: `> [!NOTE]`, `> [!TIP]`, and `> [!IMPORTANT]` start a callout; `++Ctrl+S++` draws keys as keycaps; and `[Show me](#show/<control>)` adds a **Show me** button. **Show me** opens the Review view and highlights one control (Review settings, Open, Review content, Export, the Review, Edit, and Compare switch, or Preview) with the tour's highlight and a one-step card. **Back to Help** or Esc returns to the same place in Help with focus on the button. Show me changes nothing, never loads the sample, and isn't recorded as taking the tour. An unknown control name or callout type is shown as text.
+
+The guide pages gained leads, eight callouts, keycaps for every shortcut, and six **Show me** buttons. **Take the tour** is on the Help home page, and the Get started page links to it. Every page still passes this app's own review and the style-guide scan with no findings. Rules, findings, severity, evidence, profiles, the CLI, and exports are unchanged.
+
 ## Add a Help view and an on-screen tour
 
 The navigation rail has a **Help** view with the user guide. The guide has eight pages: Get started, Review a document, Fix findings, Create documentation, Save and export, Advanced checks and rules, Customize reviews, and Reference. It's part of the page, so it works offline in the standalone file, the ZIP, and the installed app. Each page and topic has its own address, such as #help/fix-findings/accept-a-suggestion. The guide source is one Markdown file per page in app/guide/, embedded by compile.py. Every page passes this app's own review with the default software profile. The pages were also reviewed against the Microsoft Writing Style Guide checklist and the team conventions.

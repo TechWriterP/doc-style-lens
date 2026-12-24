@@ -1,6 +1,9 @@
 # Save and export
 
-Doc Style Lens doesn't save your document in the browser. Copy or export your work before you close or reload the page. Most browsers ask first when you have changes that you haven't exported or copied.
+Copy your reviewed text, export a review copy or a Word copy with tracked changes, and save reports of the review.
+
+> [!IMPORTANT]
+> Doc Style Lens doesn't save your document in the browser. Copy or export your work before you close or reload the page. Most browsers ask first when you have changes that you haven't exported or copied.
 
 ## Copy the text
 
@@ -8,12 +11,12 @@ Click **Copy** in the document header to place the review copy, with every appro
 
 ## Export the review copy
 
-To save the main copy of the open file, press Ctrl+S (Command+S on a Mac). The main copy depends on the file:
+To save the main copy of the open file, press ++Ctrl+S++ (++Command+S++ on a Mac). The main copy depends on the file:
 
 - For Markdown, MDX, or pasted text, the main copy is a Markdown review copy. A plain-text file exports as text.
 - For a Word file, the main copy is a Word copy with tracked changes and comments.
 
-You can also click **Export** in the document header. The menu lists the main copy first, and then the other copy, **Copy text**, and **Reports and options…**, which opens the **Export** view.
+You can also click **Export** in the document header. The menu lists the main copy first, and then the other copy, **Copy text**, and **Reports and options…**, which opens the **Export** view. [Show me](#show/export)
 
 ## Export a Word copy with tracked changes
 
@@ -25,7 +28,8 @@ You can also click **Export** in the document header. The menu lists the main co
    - **Don't export; let me fix it first** lists the changes so that you can undo them in **Compare**.
 5. Click **Export Word copy**. The browser saves a separate file, with "-reviewed" added to the file name.
 
-In Word, check the comments and tracked changes before you accept or reject them. The original Word file stays unchanged.
+> [!NOTE]
+> In Word, check the comments and tracked changes before you accept or reject them. The original Word file stays unchanged.
 
 ## Export reports
 

@@ -23,13 +23,23 @@ const TOUR_STEPS=[
  {title:'You’re ready',target:()=>[],
   text:()=>'That’s the basics. Press <b>?</b> in the Review view for keyboard shortcuts, or open <b>Help</b> for step-by-step guides. You can take this tour again from Help.'+(tourState?.sample?' The sample document closes when you finish.':' Your document is just as you left it.')}
 ];
-let tourStep=-1,tourState=null,tourFrame=0;
+// Show me: a guide link that opens the Review view and highlights one control with the tour's ring and a one-step card.
+// It changes nothing, isn't counted as taking the tour, and returns to the same place in Help.
+const SHOW_ME={
+ settings:{title:'Review settings',target:()=>['#settingsButton'],text:'Click <b>Review settings</b> to choose the profile, audience, and cloud provider.'},
+ open:{title:'Open',target:()=>['#openMenuButton'],prepare:()=>showPane('document'),text:'Click <b>Open</b> to open a Word, Markdown, MDX, or text file, paste text, or load the sample document.'},
+ review:{title:'Review content',target:()=>['#run'],prepare:()=>showPane('document'),text:'Click <b>Review content</b> to check the current text.'},
+ export:{title:'Export',target:()=>['#exportShortcut'],prepare:()=>showPane('document'),text:'Click <b>Export</b> to save the review copy or a Word copy, or to copy the text. CSV and JSON reports are in the <b>Export</b> view.'},
+ compare:{title:'Review, Edit, and Compare',target:()=>['.doc-head .segmented'],prepare:()=>showPane('document'),text:'Click <b>Review</b> to read the findings, <b>Edit</b> to type in the document, or <b>Compare</b> to see every change against the original text.'},
+ preview:{title:'Preview',target:()=>['#previewToggle'],prepare:()=>showPane('document'),text:'Turn on <b>Preview</b> to see the formatted document.'}
+};
+let tourStep=-1,tourState=null,tourFrame=0,tourSteps=TOUR_STEPS;
 const tourActive=()=>tourStep>=0;
 const tourFindings=()=>!!result?.findings?.length&&!reviewOutdated?.();
 function startTour(){
  if(tourActive())return false;
  closePopovers?.();$('shortcutHelp').close?.();
- tourState={hash:typeof location!=='undefined'?location.hash:'',route:currentRoute,mode:docMode,preview:previewOn,editorTab,pane:$('viewReview').dataset.tab,active:activeKey,focus:document.activeElement,sample:false};
+ tourState=tourSnapshot(document.activeElement);tourSteps=TOUR_STEPS;
  showRoute('review',false);
  // An empty document gets the sample, so the steps can point at real findings. Nothing else is ever replaced.
  if(!src.value.trim()&&!changeEvents.length&&replaceText(example))tourState.sample=true;
@@ -37,20 +47,31 @@ function startTour(){
  $('tourNext').focus?.();
  return true;
 }
+const tourSnapshot=focus=>({hash:typeof location!=='undefined'?location.hash:'',route:currentRoute==='help'&&Help.current?'help/'+Help.current.slug:currentRoute,mode:docMode,preview:previewOn,editorTab,pane:$('viewReview').dataset.tab,active:activeKey,focus,sample:false,
+ scroll:[$('workspace').scrollTop||0,globalThis.scrollY||0]});
+function showMe(name,from){
+ const step=Object.hasOwn(SHOW_ME,name)&&SHOW_ME[name];if(!step||tourActive())return false;
+ closePopovers?.();
+ tourState={...tourSnapshot(from||document.activeElement),show:true};tourSteps=[step];
+ showRoute('review',false);
+ tourStep=0;$('tourDialog').showModal?.();tourShow();
+ $('tourNext').focus?.();
+ return true;
+}
 function tourShow(){
- const step=TOUR_STEPS[tourStep];if(!step)return;
+ const step=tourSteps[tourStep];if(!step)return;
  step.prepare?.();
- const last=tourStep===TOUR_STEPS.length-1,text=typeof step.text==='function'?step.text():step.text;
- $('tourCount').textContent='Step '+(tourStep+1)+' of '+TOUR_STEPS.length;
+ const show=!!tourState?.show,last=tourStep===tourSteps.length-1,text=typeof step.text==='function'?step.text():step.text;
+ $('tourCount').textContent=show?'Show me':'Step '+(tourStep+1)+' of '+tourSteps.length;
  $('tourTitle').textContent=step.title;$('tourText').innerHTML=text;
- $('tourBack').disabled=tourStep===0;$('tourNext').textContent=last?'Done':'Next';$('tourHelp').hidden=!last;$('tourSkip').hidden=last;
- $('tourLive').textContent='Step '+(tourStep+1)+' of '+TOUR_STEPS.length+'. '+step.title+'.';
+ $('tourBack').disabled=tourStep===0;$('tourBack').hidden=show;$('tourNext').textContent=show?'Back to Help':last?'Done':'Next';$('tourHelp').hidden=show||!last;$('tourSkip').hidden=show||last;
+ $('tourLive').textContent=show?'Showing '+step.title+'.':'Step '+(tourStep+1)+' of '+tourSteps.length+'. '+step.title+'.';
  const els=step.target().map(s=>document.querySelector?.(s)).filter(Boolean);
  els[0]?.scrollIntoView?.({block:'nearest',inline:'nearest'});
  tourPlace(els);
 }
 // Draws the highlight around the step's controls and places the card beside them, inside the window.
-function tourPlace(els=TOUR_STEPS[tourStep]?.target().map(s=>document.querySelector?.(s)).filter(Boolean)||[]){
+function tourPlace(els=tourSteps[tourStep]?.target().map(s=>document.querySelector?.(s)).filter(Boolean)||[]){
  const ring=$('tourRing'),card=$('tourCard');if(!ring?.style||!card?.style)return;
  const w=globalThis.innerWidth||1024,h=globalThis.innerHeight||768,gap=12,pad=6;
  const rects=els.map(e=>e.getBoundingClientRect?.()).filter(r=>r&&r.width>0&&r.height>0&&r.bottom>0&&r.top<h);
@@ -73,13 +94,22 @@ function tourPlace(els=TOUR_STEPS[tourStep]?.target().map(s=>document.querySelec
 }
 function tourGo(delta){
  const next=tourStep+delta;if(!tourActive()||next<0)return;
- if(next>=TOUR_STEPS.length){tourClose();return}
+ if(next>=tourSteps.length){tourClose();return}
  tourStep=next;tourShow();
 }
 function tourClose(then){
  if(!tourActive())return;
- const state=tourState;tourStep=-1;tourState=null;
+ const state=tourState;tourStep=-1;tourState=null;tourSteps=TOUR_STEPS;
  $('tourDialog').close?.();$('tourRing').hidden=true;
+ if(state.show){
+  // Show me returns to the same place in Help, with focus back on its button.
+  setDocMode(state.mode);if(previewOn!==state.preview)setPreview(state.preview,state.editorTab);showPane(state.pane||'document');
+  if(typeof location!=='undefined'&&location.hash!==state.hash)location.hash=state.hash;
+  showRoute(state.hash.slice(1)||state.route,false);
+  $('workspace').scrollTop=state.scroll[0];globalThis.scrollTo?.(0,state.scroll[1]);
+  state.focus?.focus?.({preventScroll:true});
+  return;
+ }
  tourSeen=true;saveSettings();
  if(state.sample&&src.value===example&&!changeEvents.length){clearDocument();$('toast').hidden=true}
  else{

@@ -8,9 +8,11 @@ The navigation rail opens eight views: Review, Create, Export, AI, Coverage, Rul
 
 ## Help and the tour
 
-**Help** opens the user guide. Its eight pages cover getting started, reviewing, fixing findings, creating documentation, exporting, context checks and AI, customizing reviews, and reference material. Select a page or topic in the contents. Each has its own address, such as #help/fix-findings or #help/fix-findings/accept-a-suggestion. The guide source is in guide/, one Markdown file per page.
+**Help** opens the user guide on its home page: a search box, a task card for each of the eight pages, and popular topics. The pages cover getting started, reviewing, fixing findings, creating documentation, exporting, context checks and AI, customizing reviews, and reference material. Search runs in the page and sends nothing. Each page has a breadcrumb, a lead, the page contents, and **On this page**, which marks the topic being read. Each page and topic has its own address, such as #help, #help/fix-findings, or #help/fix-findings/accept-a-suggestion. **Show me** buttons in a page open the Review view and highlight the control that the text describes.
 
-The tour points out the main parts of the Review view in eight steps. The start panel of an empty document offers it once; **Not now** hides the offer. To replay it, select **Take the tour** in Help or in the keyboard shortcuts list. Press Esc to close it, and use the Left Arrow and Right Arrow keys to move between steps. Page shortcuts are paused while it runs. For an empty document, the tour uses the sample and clears it at the end. It never replaces a document that has content, and it restores the view and selection when it ends.
+The guide source is in guide/, one Markdown file per page. The first paragraph under the title is the lead. Write `> [!NOTE]`, `> [!TIP]`, or `> [!IMPORTANT]` to start a callout, `++Ctrl+S++` for keys, and `[Show me](#show/export)` for a Show me button; the controls are listed in SHOW_ME in tour-ui.js. Raw HTML is shown as code.
+
+The tour points out the main parts of the Review view in eight steps. The start panel of an empty document offers it once; **Not now** hides the offer. To replay it, select **Take the tour** on the Help home page or in the keyboard shortcuts list. Press Esc to close it, and use the Left Arrow and Right Arrow keys to move between steps. Page shortcuts are paused while it runs. For an empty document, the tour uses the sample and clears it at the end. It never replaces a document that has content, and it restores the view and selection when it ends.
 
 ## Create documentation
 

@@ -1,7 +1,7 @@
 'use strict';
 // Help view and on-screen tour (simulated DOM). Help: the guide pages are embedded, every in-guide link resolves, page
-// and topic addresses open the right place, unknown addresses fall back to the first page, and Markdown in a guide page
-// can't inject markup or script links. Tour: it is offered once in the start panel, never starts by itself, uses the
+// and topic addresses open the right place, unknown addresses fall back to the Help home page, search finds topics
+// safely, callouts, keycaps, and Show me buttons render, and Markdown in a guide page can't inject markup or script links. Tour: it is offered once in the start panel, never starts by itself, uses the
 // sample only for an empty document and clears it afterward, never replaces a writer's document, pauses page
 // shortcuts while it runs, and remembers that it was seen only when settings are remembered.
 // Real-browser placement, focus, and keyboard checks are in browser-test.cjs.
@@ -21,36 +21,83 @@ function load({store}={}){
 
 // ---------- Help ----------
 {const p=load(),{e,run}=p;
- const pages=run('Help.pages.map(x=>({slug:x.slug,title:x.title,topics:Help.topics(x).map(t=>t.id)}))');
+ const pages=run('Help.pages.map(x=>({slug:x.slug,title:x.title,lead:Help.lead(x),topics:Help.topics(x).map(t=>t.id)}))');
  // Positive: the eight guide pages are embedded in file order, and the number prefix is left out of the address.
  assert.deepEqual(pages.map(x=>x.slug),['get-started','review-a-document','fix-findings','create-documentation','save-and-export','go-further','customize-reviews','reference']);
- for(const x of pages){assert(x.topics.length>=2,x.slug+' has topics');assert.equal(new Set(x.topics).size,x.topics.length,x.slug+' topic IDs are unique')}
- // The Help button in the rail opens the view on the first page, with its topics listed.
+ for(const x of pages){assert(x.topics.length>=2,x.slug+' has topics');assert.equal(new Set(x.topics).size,x.topics.length,x.slug+' topic IDs are unique');
+  assert(x.lead.length>20&&x.lead.length<160&&/\.$/.test(x.lead),x.slug+' starts with a one-sentence lead for its task card: '+x.lead)}
+ const known=new Set(pages.flatMap(x=>[x.slug,...x.topics.map(t=>x.slug+'/'+t)]));
+ // The Help button in the rail opens the Help home page: search, a task card for each page, and popular topics.
  e.navHelp.onclick();assert.equal(e.viewHelp.hidden,false);assert.equal(e.viewReview.hidden,true);assert.equal(e.navHelp.className,'nav-current');
- assert.match(e.helpPage.innerHTML,/<h2 class=help-title tabindex=-1>Get started<\/h2>/);assert.match(e.helpNav.innerHTML,/href="#help\/get-started" aria-current=page/);
- assert.match(e.helpNav.innerHTML,/href="#help\/get-started\/take-the-tour"/);assert.match(e.helpPager.innerHTML,/href="#help\/review-a-document"/);
- // Every in-guide link points to a view or to a page and topic that exist.
- const routes=Object.keys(run('routes')),known=new Set(pages.flatMap(x=>[x.slug,...x.topics.map(t=>x.slug+'/'+t)]));
+ assert.equal(e.helpHome.hidden,false);assert.equal(e.helpArticle.hidden,true);assert.equal(e.helpBrowse.hidden,false);assert.equal(e.helpResults.hidden,true);
+ assert.equal([...e.helpCards.innerHTML.matchAll(/<li><a href="#help\/([^"]+)">/g)].map(m=>m[1]).join(),pages.map(x=>x.slug).join());
+ assert(e.helpCards.innerHTML.includes(pages[4].lead.replaceAll("'",'&#39;').replaceAll('"','&quot;')),'cards show the page lead');
+ const popular=[...e.helpPopular.innerHTML.matchAll(/href="#help\/([^"]+)"/g)].map(m=>m[1]);
+ assert.equal(popular.length,4);for(const x of popular)assert(known.has(x),'popular topic exists: '+x);
+ // Search: matches topic titles and text, every word must match, and title matches come first.
+ const find=q=>{e.helpSearch.value=q;e.helpSearch.oninput();return [...e.helpResultList.innerHTML.matchAll(/<a href="#help\/([^"]+)"><strong>([^<]+)/g)].map(m=>m[1])};
+ let hits=find('word');assert.equal(e.helpBrowse.hidden,true);assert.equal(e.helpResults.hidden,false);
+ assert(hits.includes('save-and-export/export-a-word-copy-with-tracked-changes'));assert.match(e.helpCount.textContent,/^\d+ topics match\.$/);
+ hits=find('Tracked   CHANGES');assert.equal(hits[0],'save-and-export/export-a-word-copy-with-tracked-changes','title matches rank first, in any case');
+ assert.match(e.helpResultList.innerHTML,/<mark>tracked<\/mark>/i);for(const x of hits)assert(known.has(x),'result exists: '+x);
+ hits=find('keyboard shortcuts');assert.equal(hits[0],'reference/keyboard-shortcuts');
+ // Negative: no match says so; markup in the query is never inserted as markup.
+ assert.deepEqual(find('zzqx'),[]);assert.match(e.helpCount.textContent,/^No topics match/);
+ find('<img src=x onerror=alert(1)>');assert(!/<img/i.test(e.helpResultList.innerHTML));
+ hits=find('export <b>');assert(!/<b>/.test(e.helpResultList.innerHTML.replace(/<\/?(?:strong|span|mark|li|a)\b[^>]*>/g,'')));
+ // Exception: an empty or blank query shows the task cards again.
+ find('   ');assert.equal(e.helpBrowse.hidden,false);assert.equal(e.helpResults.hidden,true);assert.equal(e.helpCount.textContent,'');
+ // A page opens with a breadcrumb, its title as the only h1, a lead, the contents list, On this page, and the pager.
+ run("showRoute('help/get-started')");assert.equal(e.helpHome.hidden,true);assert.equal(e.helpArticle.hidden,false);
+ assert.match(e.helpPage.innerHTML,/^<nav class=help-crumbs aria-label=Breadcrumb><a href="#help">Help<\/a>/);
+ assert.match(e.helpPage.innerHTML,/<h1 class=help-title tabindex=-1>Get started<\/h1>\n<p class=help-lead>Learn what/);
+ assert.match(e.helpNav.innerHTML,/href="#help\/get-started" aria-current=page/);assert.match(e.helpNav.innerHTML,/href="#help">← Help home/);
+ assert.match(e.helpToc.innerHTML,/href="#help\/get-started\/take-the-tour" data-topic="take-the-tour"/);assert.match(e.helpPager.innerHTML,/href="#help\/review-a-document"><small>Next<\/small>/);
+ // Every in-guide link points to a view or to a page and topic that exist, and every Show me names a known control.
+ const routes=Object.keys(run('routes')),controls=Object.keys(run('SHOW_ME'));let shows=0;
  for(const x of pages){run(`Help.show(['${x.slug}'])`);
   for(const [,href] of e.helpPage.innerHTML.matchAll(/<a href="#([^"]+)"/g)){
    if(href.startsWith('help/'))assert(known.has(href.slice(5)),x.slug+' links to a missing guide place: #'+href);
    else assert(routes.includes(href),x.slug+' links to a missing view: #'+href);
   }
-  assert(!/<h1/.test(e.helpPage.innerHTML),'guide pages leave the h1 to the view');
+  for(const [,name] of e.helpPage.innerHTML.matchAll(/data-show="([^"]+)"/g)){shows++;assert(controls.includes(name),x.slug+' shows a missing control: '+name)}
+  assert.equal((e.helpPage.innerHTML.match(/<h1/g)||[]).length,1,'one h1 on '+x.slug);
+  assert(!/\+\+|\[!(NOTE|TIP|IMPORTANT)\]|#show\//.test(e.helpPage.innerHTML),x.slug+' has unrendered guide syntax');
  }
- // A page address and a topic address open that page; the topic heading gets an ID that the address names.
+ assert(shows>=5,'the guide has Show me buttons');
+ // Callouts and keycaps.
+ run("Help.show(['save-and-export'])");
+ assert.match(e.helpPage.innerHTML,/<div class="help-callout is-important" role=note><p class=help-callout-label><svg [^>]*>.*?<\/svg>Important<\/p><p>Doc Style Lens doesn/);
+ assert.match(e.helpPage.innerHTML,/<kbd>Ctrl<\/kbd>\+<kbd>S<\/kbd>/);assert.match(e.helpPage.innerHTML,/class="help-callout is-note"/);
+ assert.match(e.helpPage.innerHTML,/<button type=button class="link-button help-show" data-show="export">Show me<\/button>/);
+ // A topic address opens that page; the topic heading gets an ID that the address names, and On this page marks it.
  run("showRoute('help/fix-findings/accept-a-suggestion')");assert.equal(run('Help.current.slug'),'fix-findings');assert.equal(e.viewHelp.hidden,false);
- assert.match(e.helpPage.innerHTML,/<h3 id="help-fix-findings-accept-a-suggestion" tabindex=-1>Accept a suggestion<\/h3>/);
+ assert.match(e.helpPage.innerHTML,/<h2 id="help-fix-findings-accept-a-suggestion" tabindex=-1>Accept a suggestion<\/h2>/);
  assert.equal(run("document.title"),'Help · Doc Style Lens');
- // Exception: an unknown page opens the first page, and an unknown topic leaves the page at its top.
- run("showRoute('help/no-such-page')");assert.equal(run('Help.current.slug'),'get-started');
+ // Exception: an unknown page opens the Help home page, and an unknown topic leaves the page at its top.
+ run("showRoute('help/no-such-page')");assert.equal(run('Help.current'),null);assert.equal(e.helpHome.hidden,false);assert.equal(e.helpArticle.hidden,true);
  run("showRoute('help/reference/no-such-topic')");assert.equal(run('Help.current.slug'),'reference');
- // Negative: raw HTML and unsafe link schemes in a guide page are shown as text, never as markup or live links.
- run("Help.pages.push({slug:'unsafe',title:'Unsafe',markdown:'# Unsafe\\n\\n## Topic\\n\\n<script>alert(1)</script>\\n\\n[bad](javascript:alert(1)) [rel](other.md) ![img](https://example.org/x.png)'});Help.show(['unsafe'])");
+ // Negative: raw HTML, unsafe link schemes, unknown controls, and unknown callout types are shown as text.
+ run("Help.pages.push({slug:'unsafe',title:'Unsafe',markdown:'# Unsafe\\n\\n## Topic\\n\\n<script>alert(1)</script>\\n\\n[bad](javascript:alert(1)) [rel](other.md) ![img](https://example.org/x.png) [Show me](#show/nope) ++<b>x</b>++\\n\\n> [!WARNING]\\n> Plain quote'});Help.show(['unsafe'])");
  assert(!/<script/i.test(e.helpPage.innerHTML));assert(!/javascript:/i.test(e.helpPage.innerHTML));assert(!/<img/i.test(e.helpPage.innerHTML));assert(!/href="other\.md"/.test(e.helpPage.innerHTML));
- assert.match(e.helpPage.innerHTML,/&lt;script&gt;/);
+ assert.match(e.helpPage.innerHTML,/&lt;script&gt;/);assert(!/data-show/.test(e.helpPage.innerHTML),'unknown Show me control');assert(!/<b>/.test(e.helpPage.innerHTML));
+ assert.match(e.helpPage.innerHTML,/<blockquote>\n<p>\[!WARNING\]/);assert(!/help-callout/.test(e.helpPage.innerHTML));
  // Help leaves the review alone.
  e.navWorkspace.onclick();assert.equal(e.viewHelp.hidden,true);assert.equal(e.viewReview.hidden,false);
+}
+// Show me: opens the Review view with one control highlighted, changes nothing, and returns to the same Help page.
+{const store=memoryStore(),p=load({store}),{e,run}=p;
+ run("showRoute('help/save-and-export')");const from={dataset:{show:'export'},focus(){this.focused=true}};
+ e.helpPage.onclick({target:{closest:s=>s.startsWith('button')?from:null}});
+ assert.equal(run('tourActive()'),true);assert.equal(e.viewReview.hidden,false);assert.equal(e.tourDialog.open,true);
+ assert.deepEqual([e.tourCount.textContent,e.tourTitle.textContent,e.tourNext.textContent,e.tourBack.hidden,e.tourSkip.hidden,e.tourHelp.hidden],['Show me','Export','Back to Help',true,true,true]);
+ assert.equal(e.tourLive.textContent,'Showing Export.');assert.equal(run('src.value'),'','Show me never loads the sample');
+ e.tourNext.onclick();assert.equal(run('tourActive()'),false);assert.equal(e.viewHelp.hidden,false);assert.equal(run('Help.current.slug'),'save-and-export');assert.equal(from.focused,true);
+ assert.equal(run('tourSeen'),false,'Show me is not the tour');assert.equal(store.getItem(KEY),null);
+ // The real tour still runs normally afterward.
+ run('startTour()');assert.equal(e.tourCount.textContent,'Step 1 of 8');assert.equal(e.tourBack.hidden,false);assert.equal(run('showMe("export")'),false,'not during the tour');run('tourClose()');
+ // Negative: an unknown or inherited control name does nothing.
+ assert.equal(run('showMe("nope")'),false);assert.equal(run('showMe("constructor")'),false);assert.equal(run('tourActive()'),false);
 }
 // The guide is for writers: it has no developer instructions, and it describes the controls by their labels.
 {const guide=fs.readdirSync(path.join(__dirname,'guide')).filter(f=>f.endsWith('.md'));assert.equal(guide.length,8);
@@ -119,4 +166,4 @@ function load({store}={}){
 // Exception: a stored value that isn't true or false is ignored, so the offer still appears.
 {const store=memoryStore(JSON.stringify({version:1,remember:true,tourSeen:'yes'}));assert.match(load({store}).e.cards.innerHTML,/data-start=tour/)}
 assert(html.includes('<dialog id=tourDialog class=tour aria-labelledby=tourTitle aria-describedby=tourText>'));assert(!html.includes('HELP_PAGES')&&!html.includes('TOUR_UI_CODE'));
-console.log('Help view, guide links and safety, guide style, tour offer, steps, restore, shortcuts pause, and remembered tour checks passed.');
+console.log('Help view, Help home, search, callouts, keycaps, Show me, guide links and safety, guide style, tour offer, steps, restore, shortcuts pause, and remembered tour checks passed.');

@@ -500,7 +500,7 @@ async function scenario(b,name,fn){
    const downloaded=path.join(b.downloads,'document.md');const end=Date.now()+5000;while(!fs.existsSync(downloaded)&&Date.now()<end)await sleep(50);assert.equal(fs.readFileSync(downloaded,'utf8'),expected);
    await b.reload();
   });
-  await scenario(b,'Help and tour: offer, highlight placement, modal page, keyboard, restore, and the Help guide',async()=>{
+  await scenario(b,'Help and tour: offer, highlight placement, modal page, keyboard, restore, Help home, search, On this page, and Show me',async()=>{
    await b.open(fileUrl);
    await b.click('#navWorkspace');await b.q("confirm=()=>true;if($('source').value)clearDocument();setPreview(false);return 1");
    await b.waitFor("!!document.querySelector('#cards [data-start=tour]')",'the tour offer in the start panel');
@@ -533,23 +533,45 @@ async function scenario(b,name,fn){
    for(let i=0;i<4;i++)await b.click('#tourNext');await settle();assert(await around('#cards article.is-active'),'the tour selects a finding in the writer document');
    await b.click('#tourSkip');await b.waitFor("!document.getElementById('tourDialog').open",'Skip tour');
    assert.deepEqual(await b.q("return [$('source').value,document.getElementById('viewReview').dataset.mode]"),['Click on the Save button.','edit']);
-   // Help: the rail opens the guide; page and topic links work, including a second click on the same topic.
-   await b.click('#navHelp');await b.waitFor("!document.getElementById('viewHelp').hidden&&/Get started/.test(document.getElementById('helpPage').textContent)",'Help');
-   await b.click('#helpNav a[href="#help/fix-findings"]');await b.waitFor("location.hash==='#help/fix-findings'&&/Fix findings/.test(document.querySelector('#helpPage h2').textContent)",'the Fix findings page');
-   await b.click('#helpNav a[href="#help/fix-findings/compare-with-the-original-text"]');
+   // Help: the rail opens the Help home page, with a task card for each page.
+   await b.click('#navHelp');await b.waitFor("!document.getElementById('viewHelp').hidden&&!document.getElementById('helpHome').hidden&&document.querySelectorAll('#helpCards a').length===8",'the Help home page');
+   // Search filters the topics as you type, and Enter opens the first result at its topic, marked in On this page.
+   await b.click('#helpSearch');await b.type('tracked changes');
+   await b.waitFor("document.getElementById('helpBrowse').hidden&&document.querySelector('#helpResultList a')?.getAttribute('href')==='#help/save-and-export/export-a-word-copy-with-tracked-changes'",'search results');
+   await b.key('Enter');await b.waitFor("location.hash==='#help/save-and-export/export-a-word-copy-with-tracked-changes'&&!document.getElementById('helpArticle').hidden",'the first result');
+   const wordTop="Math.round(document.getElementById('help-save-and-export-export-a-word-copy-with-tracked-changes').getBoundingClientRect().top)";
+   await b.waitFor(`${wordTop}>=0&&${wordTop}<innerHeight-120&&document.querySelector('#helpToc a[aria-current=location]')?.dataset.topic==='export-a-word-copy-with-tracked-changes'`,'the topic in view and marked in On this page');
+   // On this page sits beside the article on a wide screen and follows the scrolling.
+   assert(await b.eval("document.getElementById('helpToc').getBoundingClientRect().left>document.getElementById('helpPage').getBoundingClientRect().right"),'On this page is to the right of the article');
+   await b.q("const w=document.getElementById('workspace');w.scrollTop=0;w.dispatchEvent(new Event('scroll'));return 1");
+   await b.waitFor("document.querySelector('#helpToc a[aria-current=location]')?.dataset.topic==='copy-the-text'",'the first topic marked at the top of the page');
+   assert.deepEqual(await b.q("const p=document.getElementById('helpPage');return [!!p.querySelector('.help-crumbs a[href=\"#help\"]'),!!p.querySelector('p.help-lead'),!!p.querySelector('.help-callout.is-important'),p.querySelectorAll('kbd').length>0]"),[true,true,true,true],'breadcrumb, lead, callout, and keycaps');
+   // Show me opens the Review view with the real control highlighted, and returns to the same place in Help.
+   await b.click('#helpPage button[data-show="export"]');await b.waitFor("document.getElementById('tourDialog').open&&!document.getElementById('viewReview').hidden",'Show me');
+   await settle();s=await b.q(place);assert.equal(s.title,'Export');assert(s.inside&&!s.overlap&&s.focus,'Show me placement: '+JSON.stringify(s));assert(await around('#exportShortcut'),'the ring surrounds Export');
+   assert.deepEqual(await b.q("return [$('tourCount').textContent,$('tourNext').textContent,$('tourBack').hidden,$('tourSkip').hidden]"),['Show me','Back to Help',true,true]);
+   await b.key('Escape');await b.waitFor("!document.getElementById('tourDialog').open&&!document.getElementById('viewHelp').hidden&&location.hash==='#help/save-and-export/export-a-word-copy-with-tracked-changes'",'Help after Show me');
+   assert.equal(await b.eval("document.activeElement.dataset.show"),'export','focus returns to Show me');
+   // Page and topic links work, including a second click on the same topic.
+   await b.click('#helpNav a[href="#help/fix-findings"]');await b.waitFor("location.hash==='#help/fix-findings'&&/Fix findings/.test(document.querySelector('#helpPage h1').textContent)",'the Fix findings page');
+   await b.click('#helpToc a[href="#help/fix-findings/compare-with-the-original-text"]');
    const topicTop="Math.round(document.getElementById('help-fix-findings-compare-with-the-original-text').getBoundingClientRect().top)";
    // The topic is near the end of its page, so it may stop below the top of the window when the page can't scroll further.
    const topicVisible=`${topicTop}>=0&&${topicTop}<innerHeight-120`;
    await b.waitFor(topicVisible,'the topic scrolled into view');
    await b.q("document.getElementById('workspace').scrollTop=0;scrollTo(0,0);return 1");assert.equal(await b.eval(topicVisible),false,'the topic is out of view before the second click');
-   await b.click('#helpNav a[href="#help/fix-findings/compare-with-the-original-text"]');await b.waitFor(topicVisible,'the same topic again');
+   await b.click('#helpToc a[href="#help/fix-findings/compare-with-the-original-text"]');await b.waitFor(topicVisible,'the same topic again');
    await b.click('#helpPager a[href="#help/review-a-document"]');await b.waitFor("location.hash==='#help/review-a-document'",'the previous page link');
-   await b.click('#helpPage a[href="#help/reference/keyboard-shortcuts"]');await b.waitFor("location.hash==='#help/reference/keyboard-shortcuts'&&/Reference/.test(document.querySelector('#helpPage h2').textContent)",'a link inside a guide page');
-   // The tour from Help returns to the same Help page when it ends.
+   await b.click('#helpPage a[href="#help/reference/keyboard-shortcuts"]');await b.waitFor("location.hash==='#help/reference/keyboard-shortcuts'&&/Reference/.test(document.querySelector('#helpPage h1').textContent)",'a link inside a guide page');
+   await b.click('#helpPage .help-crumbs a[href="#help"]');await b.waitFor("location.hash==='#help'&&!document.getElementById('helpHome').hidden",'the breadcrumb back to Help home');
+   // The tour from Help home returns to Help home when it ends.
    await b.click('#helpTour');await b.waitFor("document.getElementById('tourDialog').open",'the tour from Help');await b.key('Escape');
-   await b.waitFor("!document.getElementById('viewHelp').hidden&&location.hash==='#help/reference/keyboard-shortcuts'",'Help after the tour');
+   await b.waitFor("!document.getElementById('viewHelp').hidden&&location.hash==='#help'&&!document.getElementById('helpHome').hidden",'Help after the tour');
    // Narrow window: Help stacks without sideways scrolling, and the tour card stays inside the window.
-   await b.size(390,844);await sleep(150);assert(await b.eval('document.documentElement.scrollWidth-innerWidth')<=0,'Help scrolls sideways at 390 px');
+   await b.q("location.hash='#help/reference/keyboard-shortcuts';return 1");await b.waitFor("!document.getElementById('helpArticle').hidden",'the Reference page again');
+   await b.size(390,844);await sleep(150);assert(await b.eval('document.documentElement.scrollWidth-innerWidth')<=0,'a Help page scrolls sideways at 390 px');
+   await b.q("location.hash='#help';return 1");await b.waitFor("!document.getElementById('helpHome').hidden",'Help home on a narrow screen');await sleep(150);
+   assert(await b.eval('document.documentElement.scrollWidth-innerWidth')<=0,'Help home scrolls sideways at 390 px');
    await b.click('#helpTour');await b.waitFor("document.getElementById('tourDialog').open",'the tour on a narrow screen');
    for(let i=0;i<7;i++){await settle();s=await b.q(place);assert(s.inside,'narrow step '+(i+1)+' card is outside the window: '+JSON.stringify(s));await b.key('ArrowRight')}
    await b.key('Escape');await b.size(1440,900);

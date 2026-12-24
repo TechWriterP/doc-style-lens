@@ -1,31 +1,33 @@
 # Reference
 
+Find keyboard shortcuts, supported files and limits, troubleshooting steps, and privacy information.
+
 ## Keyboard shortcuts
 
-These shortcuts work in the **Review** view when you aren’t typing in a field. Press Esc to leave a field. On a Mac, use Command instead of Ctrl.
+These shortcuts work in the **Review** view when you aren’t typing in a field. Press ++Esc++ to leave a field. On a Mac, use Command instead of Ctrl.
 
 | Action | Shortcut |
 |---|---|
-| Next or previous finding | J or K |
-| Accept the suggested wording | A |
-| Ignore or restore the finding | I |
-| Edit the change before approving it | Enter |
-| Review and accept all suggested wording | Shift+A |
-| Undo the last accept or ignore | Ctrl+Z |
-| Search findings | / |
-| Switch between Review and Edit | E |
-| Turn Preview on or off | P |
-| Compare with the original text | C |
-| Next or previous change in Compare | N or Shift+N |
-| Show all shortcuts | ? |
+| Next or previous finding | ++J++ or ++K++ |
+| Accept the suggested wording | ++A++ |
+| Ignore or restore the finding | ++I++ |
+| Edit the change before approving it | ++Enter++ |
+| Review and accept all suggested wording | ++Shift+A++ |
+| Undo the last accept or ignore | ++Ctrl+Z++ |
+| Search findings | ++/++ |
+| Switch between Review and Edit | ++E++ |
+| Turn Preview on or off | ++P++ |
+| Compare with the original text | ++C++ |
+| Next or previous change in Compare | ++N++ or ++Shift+N++ |
+| Show all shortcuts | ++?++ |
 
 These shortcuts work in every view.
 
 | Action | Shortcut |
 |---|---|
-| Review content | Ctrl+Enter |
-| Export the main copy of the open file, or the draft in **Create** | Ctrl+S |
-| Bold or italic while you type | Ctrl+B or Ctrl+I |
+| Review content | ++Ctrl+Enter++ |
+| Export the main copy of the open file, or the draft in **Create** | ++Ctrl+S++ |
+| Bold or italic while you type | ++Ctrl+B++ or ++Ctrl+I++ |
 
 ## Supported files and limits
 
@@ -52,7 +54,7 @@ Save it with UTF-8 encoding, and open it again.
 
 ### Paste or Copy doesn't work
 
-If the browser blocks the clipboard, Doc Style Lens selects the text. Press Ctrl+V to paste or Ctrl+C to copy (Command+V or Command+C on a Mac).
+If the browser blocks the clipboard, Doc Style Lens selects the text. Press ++Ctrl+V++ to paste or ++Ctrl+C++ to copy (++Command+V++ or ++Command+C++ on a Mac).
 
 ### Accept or Export is unavailable
 

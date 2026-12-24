@@ -1,5 +1,7 @@
 # Advanced checks and rules
 
+Run context checks, ask an AI chat for an optional second opinion, see what was checked, and browse the rule library.
+
 ## Run context checks
 
 Context checks look across nearby lines for problems that a single rule can't see: repeated procedure introductions, repeated steps, list items phrased differently from the others, and steps that span two screens. They run with every review, and their findings are labeled **Context pattern**.
@@ -17,7 +19,8 @@ Use the optional **AI** view to ask an AI chat that your organization approves f
 5. Paste the whole reply under **Paste the reply**, and click **Add suggestions**.
 6. Click **Review N suggestions** to see them with the other findings. N is the number of suggestions.
 
-AI suggestions are never accepted in one click. Preview and approve each one, and check facts and meaning yourself. Read the text before you copy it: the check can't find every sensitive fact.
+> [!IMPORTANT]
+> AI suggestions are never accepted in one click. Preview and approve each one, and check facts and meaning yourself. Read the text before you copy it: the check can't find every sensitive fact.
 
 ## See what was checked
 
@@ -34,7 +37,7 @@ A clean review means that no pattern matched. It doesn't certify that the docume
 
 The **Rules** view lists every rule that Doc Style Lens checks.
 
-- Search by title, ID, guidance, or example, or use the filter chips to narrow the list. Press / to search.
+- Search by title, ID, guidance, or example, or use the filter chips to narrow the list. Press ++/++ to search.
 - Select a rule to see its guidance, a flagged and a correct example, when it doesn't apply, and what the check can miss. **Guidance ↗** opens the published guide.
 - The fix type shows what to expect: **One-click fix** applies the suggested wording, **Suggested draft** opens the change editor with a draft, and **Needs your judgment** leaves the wording to you.
 - **Download rule catalog** saves every rule as CSV or JSON.

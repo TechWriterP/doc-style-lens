@@ -1,5 +1,7 @@
 # Get started
 
+Learn what Doc Style Lens checks, open the app, and review your first document.
+
 ## What Doc Style Lens does
 
 Doc Style Lens reviews technical documentation against the Microsoft Writing Style Guide and your team's conventions. It underlines each issue in your document, explains why it matters, and suggests a fix. You decide which changes to make: nothing changes until you approve it.
@@ -8,7 +10,8 @@ Doc Style Lens reviews technical documentation against the Microsoft Writing Sty
 - **It's private**. Reviews run in your browser. Your documents are never sent to a service, and the app works without a network connection.
 - **AI is optional**. Rules find most issues. If your organization approves an AI chat, you can ask it for a second opinion, and you decide what to send. See [Ask AI for a second opinion](#help/go-further/ask-ai-for-a-second-opinion).
 
-Doc Style Lens is an independent tool. It isn't affiliated with or endorsed by Microsoft. The rules summarize the style guide in this tool's own words and link to the published guide, which remains the authoritative source.
+> [!NOTE]
+> Doc Style Lens is an independent tool. It isn't affiliated with or endorsed by Microsoft. The rules summarize the style guide in this tool's own words and link to the published guide, which remains the authoritative source.
 
 ## Open the app
 
@@ -31,7 +34,7 @@ The navigation rail on the left opens the views. On a narrow screen, the rail mo
 | **Coverage** | See which rules were checked and what to check yourself. |
 | **Rules** | Browse every rule, with examples and guidance links. |
 | **Settings** | Choose review options, protected names, and team conventions. |
-| **Help** | Read this guide and take the tour. |
+| **Help** | Search and read this guide, and take the tour. |
 
 The top bar appears in every view. **Review settings** in the top bar summarizes the profile, audience, and cloud provider. The **Private** badge is a reminder that reviews run in your browser. The theme button switches between light and dark themes.
 
@@ -40,10 +43,10 @@ Switching views never changes your review, so you can move between views at any 
 ## Review your first document
 
 1. In the **Review** view, paste or type your content, or click **Open** > **Open file**. To try the app first, click **Open** > **Load sample document**.
-2. Click **Review content**, or press Ctrl+Enter (Command+Enter on a Mac). The findings appear beside the document, and each one is underlined in the text.
+2. Click **Review content**, or press ++Ctrl+Enter++ (++Command+Enter++ on a Mac). The findings appear beside the document, and each one is underlined in the text.
 3. Select an underline or a finding to see what to change and why.
 4. Click **Accept** to apply a suggested replacement, or click **Edit** or **Write a fix** to preview your own wording before you approve it. Click **Ignore** to hide a finding that doesn't apply.
-5. Press Ctrl+S (Command+S on a Mac) to export the review copy. Export before you close the page, because the document isn't saved in the browser.
+5. Press ++Ctrl+S++ (++Command+S++ on a Mac) to export the review copy. Export before you close the page, because the document isn't saved in the browser.
 
 For details, see [Review a document](#help/review-a-document) and [Fix findings](#help/fix-findings).
 
@@ -51,6 +54,6 @@ For details, see [Review a document](#help/review-a-document) and [Fix findings]
 
 The tour points out the main parts of the screen in eight short steps. If your document is empty, the tour uses the sample document and closes it at the end. If your document has content, the tour leaves it unchanged.
 
-To start the tour, click **Take the tour** at the top of this page. You can also press ? in the **Review** view. In the **Keyboard shortcuts** dialog box, click **Take the tour**.
+To start the tour, go to the [Help home page](#help) and click **Take the tour**. You can also press ++?++ in the **Review** view. In the **Keyboard shortcuts** dialog box, click **Take the tour**.
 
-To move between steps, press the Left arrow and Right arrow keys. To close the tour at any time, press Esc.
+To move between steps, press ++Left arrow++ and ++Right arrow++. To close the tour at any time, press ++Esc++.
