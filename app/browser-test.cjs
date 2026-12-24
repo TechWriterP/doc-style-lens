@@ -596,11 +596,12 @@ async function scenario(b,name,fn){
     const around=!ring.hidden&&els.every(x=>Math.max(x.left,4)>=r.left-1&&Math.max(x.top,4)>=r.top-1&&Math.min(x.right,innerWidth-4)<=r.right+1&&Math.min(x.bottom,innerHeight-4)<=r.bottom+1);
     const inside=c.left>=0&&c.top>=0&&c.right<=innerWidth+1&&c.bottom<=innerHeight+1,overlap=!ring.hidden&&!(c.right<=r.left||c.left>=r.right||c.bottom<=r.top||c.top>=r.bottom);
     return {count:document.getElementById('tourCount').textContent,title:document.getElementById('tourTitle').textContent,targets:els.length,around,inside,overlap,center:d.classList.contains('tour-center'),focus:!!document.activeElement.closest('#tourDialog')}`;
-   // The Tour button opens the picker with this view's tour chosen and focused, inside the window; optionally choose another.
+   // The Tour button opens the picker with this view's tour chosen and focused, inside the window and lined up with the
+   // button's right edge; optionally choose another.
    const pick=async(sel,view,other)=>{
     await b.click(sel);await b.waitFor("document.getElementById('tourMenu').hidden===false",'the tour picker for '+view);
-    const m=await b.q(`const m=$('tourMenu').getBoundingClientRect(),c=$('tourMenu').querySelector('input:checked');return {checked:c&&c.value,focus:document.activeElement===c,expanded:document.querySelector('${sel}').getAttribute('aria-expanded'),inside:m.left>=0&&m.top>=0&&m.right<=innerWidth&&m.bottom<=innerHeight}`);
-    assert.deepEqual(m,{checked:view,focus:true,expanded:'true',inside:true},view+' picker: '+JSON.stringify(m));
+    const m=await b.q(`const m=$('tourMenu').getBoundingClientRect(),c=$('tourMenu').querySelector('input:checked');return {checked:c&&c.value,focus:document.activeElement===c,expanded:document.querySelector('${sel}').getAttribute('aria-expanded'),inside:m.left>=0&&m.top>=0&&m.right<=innerWidth&&m.bottom<=innerHeight,aligned:Math.abs(m.right-document.querySelector('${sel}').getBoundingClientRect().right)<=1}`);
+    assert.deepEqual(m,{checked:view,focus:true,expanded:'true',inside:true,aligned:true},view+' picker: '+JSON.stringify(m));
     if(other)await b.click(`#tourMenu input[value=${other}]`);
     await b.click('#tourMenuStart');
    };
@@ -619,7 +620,7 @@ async function scenario(b,name,fn){
    for(const [view,label] of [['create','Create'],['export','Export'],['ai','AI'],['coverage','Coverage'],['rules','Rules'],['settings','Settings']]){
     await b.q(`location.hash='#${view}';return 1`);await b.waitFor(`currentRoute==='${view}'`,'the '+label+' view');
     const seen=await b.eval("localStorage.getItem('docstylelens.settings')");
-    await pick(`#${await b.eval(`routes['${view}'][1]`)} .view-tour [data-tour-menu=${view}]`,view);
+    await pick(`#${await b.eval(`routes['${view}'][1]`)} .view-foot [data-tour-menu=${view}]`,view);
     const n=await walk(view,label);assert(n>=3,label+' has at least three steps');
     if(view==='coverage'||view==='ai')assert.equal(await b.eval("$('source').value===example"),true,label+' uses the sample for an empty document');
     // Done returns to the same view with focus on its Tour button, and clears the sample.
@@ -627,18 +628,24 @@ async function scenario(b,name,fn){
     assert.deepEqual(await b.q("return [document.activeElement.dataset.tourMenu,document.activeElement.getAttribute('aria-expanded'),$('tourMenu').hidden]"),[view,'false',true],label+' returns focus to its Tour button');
     assert.deepEqual(await b.q("return [$('source').value,localStorage.getItem('docstylelens.settings')]"),['',seen],label+' clears the sample and leaves the saved settings, including tourSeen, as they were');
    }
-   // The View tours footer at the bottom of a view starts any view tour and returns to that view, with focus on the button.
+   // From the Tour button at the bottom of a view, another tour opens its view and returns there, with focus on the button.
    await b.q("location.hash='#coverage';return 1");await b.waitFor("currentRoute==='coverage'",'Coverage');
-   await b.click('#viewCoverage .view-foot [data-view-tour=rules]');await b.waitFor("document.getElementById('tourDialog').open&&currentRoute==='rules'",'the Rules tour from the Coverage footer');
+   const coverageTour='#viewCoverage .view-foot [data-tour-menu=coverage]';
+   await pick(coverageTour,'coverage','rules');await b.waitFor("document.getElementById('tourDialog').open&&currentRoute==='rules'",'the Rules tour from Coverage');
    await b.key('Escape');await b.waitFor("!document.getElementById('tourDialog').open&&currentRoute==='coverage'",'Coverage after the tour');
-   assert.equal(await b.eval("document.activeElement.closest('.view-foot')&&document.activeElement.dataset.viewTour"),'rules','focus returns to the footer button');
-   // Review in a footer starts the main tour and returns to the view where it started.
-   await b.click('#viewCoverage .view-foot [data-view-tour=review]');await b.waitFor("document.getElementById('tourDialog').open&&currentRoute==='review'&&$('tourCount').textContent==='Step 1 of 8'",'the main tour from the Coverage footer');
+   assert.equal(await b.eval("document.activeElement.closest('.view-foot')&&document.activeElement.dataset.tourMenu"),'coverage','focus returns to the Tour button');
+   // Review in the picker starts the main tour and returns to the view where it started.
+   await pick(coverageTour,'coverage','review');await b.waitFor("document.getElementById('tourDialog').open&&currentRoute==='review'&&$('tourCount').textContent==='Step 1 of 8'",'the main tour from Coverage');
    await b.key('Escape');await b.waitFor("!document.getElementById('tourDialog').open&&currentRoute==='coverage'",'Coverage after the main tour');
-   assert.equal(await b.eval("document.activeElement.closest('.view-foot')&&document.activeElement.dataset.viewTour"),'review','focus returns to the Review footer button');
+   assert.equal(await b.eval("document.activeElement.closest('.view-foot')&&document.activeElement.dataset.tourMenu"),'coverage','focus returns to the Tour button after the main tour');
+   // Every Tour button looks the same as Review's, at the right end of its row.
+   const looks=sel=>b.q(`const t=document.querySelector('${sel}'),s=getComputedStyle(t),r=t.getBoundingClientRect(),row=t.parentElement.getBoundingClientRect();return {font:s.fontSize+' '+s.fontWeight+' '+s.color,h:Math.round(r.height),right:Math.abs(row.right-r.right)<=24}`);
+   const coverageLook=await looks(coverageTour);
    // Review's Tour button in the shortcut bar opens the picker above it with the main tour chosen.
    await b.click('#navWorkspace');
    assert(await b.eval("document.querySelector('.shortcut-bar').getBoundingClientRect().height<44&&getComputedStyle(document.querySelector('.bar-undo')).display!=='none'"),'the shortcut bar keeps every hint and both links on one row at 1440 px');
+   const reviewLook=await looks('#reviewTour');assert.deepEqual({...coverageLook,right:true},{...reviewLook,right:true},'the Coverage Tour button looks like Review\'s: '+JSON.stringify([coverageLook,reviewLook]));
+   assert(coverageLook.right,'the Coverage Tour button is at the right end of its footer');
    await pick('#reviewTour','review');await b.waitFor("document.getElementById('tourDialog').open&&$('tourCount').textContent==='Step 1 of 8'",'the main tour from Review');
    await b.key('Escape');await b.waitFor("!document.getElementById('tourDialog').open&&currentRoute==='review'",'Review after the tour');
    // Another tour from Review's picker opens that view and returns to Review, with focus on the Tour button.
@@ -657,7 +664,7 @@ async function scenario(b,name,fn){
    await b.key('Escape');await b.waitFor("!document.getElementById('tourDialog').open&&location.hash==='#help'&&!document.getElementById('helpHome').hidden",'Help home after the tour');
    // Exception: a document that hasn't been reviewed gets one centered step that says so, and the text stays.
    await b.q("location.hash='#coverage';$('source').value='Click on the Save button.';$('source').oninput();return 1");await b.waitFor("currentRoute==='coverage'",'Coverage');
-   await pick('#viewCoverage .view-tour [data-tour-menu=coverage]','coverage');await b.waitFor("document.getElementById('tourDialog').open",'the Coverage tour without a review');await settle();
+   await pick('#viewCoverage .view-foot [data-tour-menu=coverage]','coverage');await b.waitFor("document.getElementById('tourDialog').open",'the Coverage tour without a review');await settle();
    let s=await b.q(step);assert.deepEqual([s.title,s.count,s.center,s.inside],['Review your document first','Coverage · Step 1 of 1',true,true]);
    await b.key('Escape');await b.waitFor("!document.getElementById('tourDialog').open",'close');assert.equal(await b.eval("$('source').value"),'Click on the Save button.');
    await b.q("confirm=()=>true;clearDocument();return 1");
@@ -665,7 +672,7 @@ async function scenario(b,name,fn){
    await b.size(390,844);
    for(const [view,label] of [['settings','Settings'],['create','Create']]){
     await b.q(`location.hash='#${view}';return 1`);await b.waitFor(`currentRoute==='${view}'`,label);await sleep(150);
-    await pick(`#${await b.eval(`routes['${view}'][1]`)} .view-tour [data-tour-menu=${view}]`,view);await walk(view,label);await b.key('Escape');await b.waitFor("!document.getElementById('tourDialog').open",'close');
+    await pick(`#${await b.eval(`routes['${view}'][1]`)} .view-foot [data-tour-menu=${view}]`,view);await walk(view,label);await b.key('Escape');await b.waitFor("!document.getElementById('tourDialog').open",'close');
    }
    // Every footer wraps on a narrow screen without sideways scrolling.
    for(const view of ['create','export','ai','coverage','rules','settings']){

@@ -1,5 +1,11 @@
 # Development history
 
+## Move each view's Tour button to the bottom, as in Review
+
+Every view now has one **Tour** button, at the bottom right, that looks the same as the one in the Review shortcut bar: the same icon, label, size, and color. On Create, Export, AI, Coverage, Rules, and Settings, it replaces both the **Tour** button under the view's title and the **View tours** footer list. The button opens the tour picker with the open view's tour chosen, as before. The picker now lines up with the right edge of its button. **View tours** on the Help home page still starts a tour in one click. The Get started page describes the new place.
+
+help-tour-ui-test.cjs checks that each of the six views ends with a footer that holds only its **Tour** button, has no other tour button or list, and that all seven **Tour** buttons have the same markup. browser-test.cjs opens the picker from the bottom of every view, checks its alignment, starts the Rules tour and the main tour from the Coverage picker, and compares the Coverage and Review **Tour** buttons.
+
 ## Choose any tour from each view's Tour button
 
 **Tour this view** under each view's title is now a **Tour** button, like the one in the Review shortcut bar. Each one opens a tour picker that lists every tour, Review first, with the open view's tour already chosen. Click **Start tour** to take it, or choose another tour first. Cancel, Esc, the same button, or a click elsewhere closes the picker without starting a tour, and focus returns to the **Tour** button. The picker opens below its button, or above it when there isn't room, as in the Review shortcut bar, and follows the button when the window changes size or scrolls. When a tour ends, focus returns to the **Tour** button that opened the picker. The **View tours** footers and the list on Help home still start a tour in one click. The Get started page describes the picker.
