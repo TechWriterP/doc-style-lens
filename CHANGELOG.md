@@ -1,5 +1,11 @@
 # Development history
 
+## Remove the Help card page numbers and narrow the Check these yourself panels
+
+The **Browse by task** cards on Help home no longer show "Page 1" to "Page 8". Each card shows only the page title and its lead. In Coverage, the panels under **Check these yourself** stop at 56rem. Before, on a wide screen, each panel spanned the view, with a wide gap between the text and the location or answer buttons. Narrow screens are unchanged.
+
+No test checks for the absence of the page numbers or for the panel width. Observed in headless Chrome 159 at 1440 by 900 and 2400 by 1200 pixels in the dark theme, with the sample document in Coverage. The light theme and the Help home page weren't checked by eye.
+
 ## Show the Create draft actions as icons
 
 **New draft**, **Open Markdown…**, **Copy Markdown**, and **Export Markdown** in Create are now icons, like the Review document header: a new page, a folder, copy, and download. Each icon has an accessible name and a tooltip, and the Export Markdown tooltip lists Command+S or Ctrl+S. **Review draft**, the main action, keeps its label, after a separator. When the draft is empty and **Review draft** is unavailable, its tooltip says "Write or open a draft to review it". At 390 pixels wide, the actions fit on one row instead of three. The Create tour and guide page say to point to an icon to see its name.
