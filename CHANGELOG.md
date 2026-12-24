@@ -1,5 +1,13 @@
 # Development history
 
+## Add a tour for each view
+
+Each view other than Review and Help has a short tour of its own: Create (4 steps), Export (3), AI (5), Coverage (4), Rules (5), and Settings (4). Start one with **Tour this view** under the view's title, or under **View tours** on the Help home page. Review keeps the eight-step main tour.
+
+View tours use the same dialog, highlight, and keys as the main tour, and the step count names the view, such as "Create · Step 1 of 4". When a tour ends, the view is shown again with focus on the button that started it, or Help home if the tour started there. View tours never change the document. The AI and Coverage tours explain the last review: for an empty document they use the sample and clear it at the end, and for a document that hasn't been reviewed they show one step that asks for a review. View tours aren't recorded as taking the main tour.
+
+The Get started page describes view tours. help-tour-ui-test.cjs checks that every view except Review and Help has a tour and both buttons, that every step names controls that exist, and the sample, unreviewed, unknown-name, and overlapping-tour cases. browser-test.cjs walks every step of every view tour at 1440 by 900 pixels, and the Settings and Create tours at 390 by 844, checking that the highlight surrounds the step's controls and that the card stays inside the window without covering them.
+
 ## Add Help for this view to the top bar
 
 The top bar has a **Help for this view** link (**?**) beside the theme button. It opens the guide topic for the open view: Review a document, Create documentation, Save and export, Ask AI for a second opinion, See what was checked, Browse the rule library, or Customize reviews. Its accessible name includes the topic, such as "Help for this view: See what was checked". It is hidden in the Help view. The Get started page describes it. help-tour-ui-test.cjs checks that every view except Help links to an existing guide page or topic, and browser-test.cjs checks the link from Coverage and its fit in the top bar at 390 pixels.

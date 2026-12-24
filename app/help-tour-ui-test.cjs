@@ -101,6 +101,39 @@ function load({store}={}){
  run("showRoute('help')");assert.equal(e.contextHelp.hidden,true);
  run("showRoute('settings')");run("showRoute('no-such-view')");assert.equal(e.contextHelp.getAttribute('href'),'#help/customize-reviews');assert.equal(e.contextHelp.hidden,false);
 }
+// View tours: every view but Review (the main tour) and Help has one, with a button in the view and on Help home.
+{const store=memoryStore(),p=load({store}),{e,run}=p;
+ const views=Object.keys(run('routes')).filter(v=>v!=='review'&&v!=='help');
+ assert.deepEqual(Object.keys(run('VIEW_TOURS')).sort(),views.sort(),'each view has a tour');
+ for(const v of views){
+  const section=html.slice(html.indexOf('<section id='+run(`routes['${v}'][1]`)),html.indexOf('</section>',html.indexOf('<section id='+run(`routes['${v}'][1]`))));
+  assert(section.includes('data-view-tour='+v+'>'),v+' has Tour this view');
+  assert(html.includes('<li><button data-view-tour='+v+'>'),v+' is listed under View tours on Help home');
+  // Every selector that a step names exists in the page.
+  const sels=run(`VIEW_TOURS['${v}'].steps.flatMap(s=>s.target.toString().match(/'[#.][^']+'/g)||[]).map(x=>x.slice(1,-1))`);
+  assert(sels.length>=3,v+' names its targets');
+  for(const sel of sels)for(const [,kind,name] of sel.matchAll(/([#.])([\w-]+)/g))
+   assert(kind==='#'?new RegExp('\\bid='+name+'\\b').test(html):new RegExp('class=(?:"[^"]*\\b'+name+'\\b[^"]*"|'+name+'\\b)').test(html),v+' targets a missing '+kind+name);
+ }
+ // Positive: a view tour opens its view, counts its own steps, and Done ends it without counting as the main tour.
+ run("showRoute('create')");assert.equal(run("startTour('create')"),true);assert.equal(run('currentRoute'),'create');assert.equal(e.tourCount.textContent,'Create · Step 1 of 4');
+ assert.match(e.tourLive.textContent,/^Create tour\. Step 1 of 4\. /);assert.equal(e.tourHelp.hidden,true);
+ const titles=[e.tourTitle.textContent];for(let i=1;i<4;i++){e.tourNext.onclick();titles.push(e.tourTitle.textContent)}
+ assert.deepEqual(titles,['Start or open a draft','Format as you write','Markdown and rich text','Review the draft']);
+ assert.equal(e.tourNext.textContent,'Done');assert.equal(e.tourHelp.hidden,true,'Open Help is only for the main tour');
+ e.tourNext.onclick();assert.equal(run('tourActive()'),false);assert.equal(run('currentRoute'),'create');assert.equal(run('tourSeen'),false);assert.equal(store.getItem(KEY),null);
+ // Coverage and AI use the sample for an empty document and clear it at the end.
+ run("startTour('coverage')");assert.equal(run('src.value===example'),true);assert.equal(run('result.findings.length'),17);assert.equal(e.tourCount.textContent,'Coverage · Step 1 of 4');
+ run('tourClose()');assert.equal(run('src.value'),'');assert.equal(run('result'),null);
+ run("startTour('export')");assert.equal(run('src.value'),'','Export doesn’t need the sample');run('tourClose()');
+ // Exception: a document that hasn't been reviewed gets one step that says so, and the document stays.
+ run("src.value='Click on the Save button.\\n'");run("startTour('ai')");
+ assert.deepEqual([e.tourCount.textContent,e.tourTitle.textContent],['AI · Step 1 of 1','Review your document first']);assert.match(e.tourText.innerHTML,/The AI view works with the last review/);
+ assert.equal(run("startTour('rules')"),false,'not during another tour');run('tourClose()');assert.equal(run('src.value'),'Click on the Save button.\n');
+ // Negative: unknown or inherited names, and Review and Help, start nothing.
+ for(const name of ['nope','constructor','review','help'])assert.equal(run(`startTour('${name}')`),false,name);
+ assert.equal(run('tourActive()'),false);
+}
 // Show me: opens the Review view with one control highlighted, changes nothing, and returns to the same Help page.
 {const store=memoryStore(),p=load({store}),{e,run}=p;
  run("showRoute('help/save-and-export')");const from={dataset:{show:'export'},focus(){this.focused=true}};
@@ -182,4 +215,4 @@ function load({store}={}){
 // Exception: a stored value that isn't true or false is ignored, so the offer still appears.
 {const store=memoryStore(JSON.stringify({version:1,remember:true,tourSeen:'yes'}));assert.match(load({store}).e.cards.innerHTML,/data-start=tour/)}
 assert(html.includes('<dialog id=tourDialog class=tour aria-labelledby=tourTitle aria-describedby=tourText>'));assert(!html.includes('HELP_PAGES')&&!html.includes('TOUR_UI_CODE'));
-console.log('Help view, Help home, search, callouts, keycaps, Show me, Help for this view, guide links and safety, guide style, tour offer, steps, restore, shortcuts pause, and remembered tour checks passed.');
+console.log('Help view, Help home, search, callouts, keycaps, Show me, Help for this view, view tours, guide links and safety, guide style, tour offer, steps, restore, shortcuts pause, and remembered tour checks passed.');

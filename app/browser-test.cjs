@@ -588,6 +588,55 @@ async function scenario(b,name,fn){
    await b.key('Escape');await b.size(1440,900);
    await b.q("confirm=()=>true;clearDocument();return 1");await b.click('#navWorkspace');
   });
+  await scenario(b,'View tours: every step placed beside its controls, the sample for Coverage and AI, and the return',async()=>{
+   await b.open(fileUrl);await b.click('#navWorkspace');await b.q("confirm=()=>true;if($('source').value)clearDocument();setPreview(false);return 1");
+   const settle=()=>sleep(320);
+   const step=`const ring=document.getElementById('tourRing'),r=ring.getBoundingClientRect(),c=document.getElementById('tourCard').getBoundingClientRect(),d=document.getElementById('tourDialog');
+    const els=tourTargets(tourSteps[tourStep]).map(e=>e.getBoundingClientRect()).filter(x=>x.width&&x.height&&x.bottom>0&&x.top<innerHeight);
+    const around=!ring.hidden&&els.every(x=>Math.max(x.left,4)>=r.left-1&&Math.max(x.top,4)>=r.top-1&&Math.min(x.right,innerWidth-4)<=r.right+1&&Math.min(x.bottom,innerHeight-4)<=r.bottom+1);
+    const inside=c.left>=0&&c.top>=0&&c.right<=innerWidth+1&&c.bottom<=innerHeight+1,overlap=!ring.hidden&&!(c.right<=r.left||c.left>=r.right||c.bottom<=r.top||c.top>=r.bottom);
+    return {count:document.getElementById('tourCount').textContent,title:document.getElementById('tourTitle').textContent,targets:els.length,around,inside,overlap,center:d.classList.contains('tour-center'),focus:!!document.activeElement.closest('#tourDialog')}`;
+   const walk=async(view,label)=>{
+    await b.waitFor("document.getElementById('tourDialog').open",label+' tour');
+    const n=Number((await b.q(step)).count.match(/of (\d+)/)[1]);
+    for(let i=0;i<n;i++){
+     await settle();const s=await b.q(step);
+     assert(s.count.startsWith(label+' · Step '+(i+1)+' of '+n),label+' count: '+s.count);
+     assert(s.targets>0&&s.around,label+' step '+(i+1)+' ('+s.title+') highlight: '+JSON.stringify(s));
+     assert(s.inside&&!s.overlap&&s.focus,label+' step '+(i+1)+' ('+s.title+') card: '+JSON.stringify(s));
+     if(i<n-1)await b.key('ArrowRight');
+    }
+    return n;
+   };
+   for(const [view,label] of [['create','Create'],['export','Export'],['ai','AI'],['coverage','Coverage'],['rules','Rules'],['settings','Settings']]){
+    await b.q(`location.hash='#${view}';return 1`);await b.waitFor(`currentRoute==='${view}'`,'the '+label+' view');
+    const seen=await b.eval("localStorage.getItem('docstylelens.settings')");
+    await b.click(`[data-view-tour=${view}]`);
+    const n=await walk(view,label);assert(n>=3,label+' has at least three steps');
+    if(view==='coverage'||view==='ai')assert.equal(await b.eval("$('source').value===example"),true,label+' uses the sample for an empty document');
+    // Done returns to the same view with focus on its Tour this view button, and clears the sample.
+    await b.click('#tourNext');await b.waitFor(`!document.getElementById('tourDialog').open&&location.hash==='#${view}'&&currentRoute==='${view}'`,label+' after the tour');
+    assert.equal(await b.eval('document.activeElement.dataset.viewTour'),view,label+' returns focus to its button');
+    assert.deepEqual(await b.q("return [$('source').value,localStorage.getItem('docstylelens.settings')]"),['',seen],label+' clears the sample and leaves the saved settings, including tourSeen, as they were');
+   }
+   // From Help home, a view tour opens its view and Esc returns to Help home.
+   await b.q("location.hash='#help';return 1");await b.waitFor("!document.getElementById('helpHome').hidden",'Help home');
+   await b.click('.help-view-tours [data-view-tour=rules]');await b.waitFor("document.getElementById('tourDialog').open&&currentRoute==='rules'",'the Rules tour from Help home');
+   await b.key('Escape');await b.waitFor("!document.getElementById('tourDialog').open&&location.hash==='#help'&&!document.getElementById('helpHome').hidden",'Help home after the tour');
+   // Exception: a document that hasn't been reviewed gets one centered step that says so, and the text stays.
+   await b.q("location.hash='#coverage';$('source').value='Click on the Save button.';$('source').oninput();return 1");await b.waitFor("currentRoute==='coverage'",'Coverage');
+   await b.click('[data-view-tour=coverage]');await b.waitFor("document.getElementById('tourDialog').open",'the Coverage tour without a review');await settle();
+   let s=await b.q(step);assert.deepEqual([s.title,s.count,s.center,s.inside],['Review your document first','Coverage · Step 1 of 1',true,true]);
+   await b.key('Escape');await b.waitFor("!document.getElementById('tourDialog').open",'close');assert.equal(await b.eval("$('source').value"),'Click on the Save button.');
+   await b.q("confirm=()=>true;clearDocument();return 1");
+   // Narrow window: the Settings and Create cards stay inside the window.
+   await b.size(390,844);
+   for(const [view,label] of [['settings','Settings'],['create','Create']]){
+    await b.q(`location.hash='#${view}';return 1`);await b.waitFor(`currentRoute==='${view}'`,label);await sleep(150);
+    await b.click(`[data-view-tour=${view}]`);await walk(view,label);await b.key('Escape');await b.waitFor("!document.getElementById('tourDialog').open",'close');
+   }
+   await b.size(1440,900);await b.click('#navWorkspace');
+  });
   await scenario(b,'Remembered settings across a reload',async()=>{
    await b.click('#navSettings');
    await b.q("const a=document.getElementById('setAudience');a.value='general';a.dispatchEvent(new Event('change'));const v=document.getElementById('setVendor');v.value='Azure';v.dispatchEvent(new Event('change'));return 1");

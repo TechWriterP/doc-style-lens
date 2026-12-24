@@ -33,16 +33,84 @@ const SHOW_ME={
  compare:{title:'Review, Edit, and Compare',target:()=>['.doc-head .segmented'],prepare:()=>showPane('document'),text:'Click <b>Review</b> to read the findings, <b>Edit</b> to type in the document, or <b>Compare</b> to see every change against the original text.'},
  preview:{title:'Preview',target:()=>['#previewToggle'],prepare:()=>showPane('document'),text:'Turn on <b>Preview</b> to see the formatted document.'}
 };
+// View tours: a few steps for each of the other views, started from Tour this view in the view or from Help home.
+// Views that explain a review (AI and Coverage) use the sample for an empty document, as the main tour does, and
+// clear it at the end. With a document that hasn't been reviewed, they say so in one step instead. Targets can be
+// selectors or elements; a step whose targets aren't visible shows its card in the middle of the window.
+const tourCardOf=sel=>document.querySelector?.(sel)?.closest?.('.view-card')||sel;
+const VIEW_TOURS={
+ create:{name:'Create',steps:[
+  {title:'Start or open a draft',target:()=>['.compose-actions'],
+   text:'Click <b>New draft</b> to start, or <b>Open Markdown…</b> to open a Markdown, MDX, or text file. <b>Copy Markdown</b> and <b>Export Markdown</b> save your work. The draft isn’t saved in the browser, so export it before you close the page.'},
+  {title:'Format as you write',target:()=>['#composeToolbar'],
+   text:'Add headings, bold, italic, code, lists, quotes, links, and tables. The toolbar acts on the editor that you used last. <b>Undo</b> and <b>Redo</b> work across both editors.'},
+  {title:'Markdown and rich text',target:()=>['.compose-tabs','#composePanes'],
+   text:'Type in either editor, and the other one follows. Blocks such as front matter, HTML, and MDX are labeled <b>Edit in Markdown</b>. The draft stays here when you switch views.'},
+  {title:'Review the draft',target:()=>['#composeReview'],
+   text:'Click <b>Review draft</b> to send a copy of the draft to <b>Review</b> and check it. Corrections that you approve there don’t change this draft.'}]},
+ export:{name:'Export',steps:[
+  {title:'Save the main copy',target:()=>['.export-stack'],
+   text:'Save the review copy, with every approved change and your typing. For a Word file, export a Word copy instead: your changes become tracked changes, and open findings become comments. Your original file is never changed.'},
+  {title:'Export reports',target:()=>['.export-reports'],
+   text:'<b>Export CSV</b> saves one row per finding for a spreadsheet. <b>Export JSON</b> saves every finding, rule result, and setting in the same format as the command-line tool.'},
+  {title:'Choose what reports include',target:()=>['.report-ignored'],
+   text:'Ignored findings are left out of reports. Select <b>Include ignored findings</b> to add them.'}]},
+ ai:{name:'AI',review:true,steps:[
+  {title:'Choose a section',target:()=>['#aiSections','.ai-steps'],
+   text:'Choose the section to ask about. The steps are always the same: check what will be sent, copy the request, and paste the reply. Doc Style Lens never connects to an AI service.'},
+  {title:'Choose a focus',target:()=>['#aiFocusChips'],
+   text:'Ask for the suggested checks, or focus on clarity, procedures, lists and tables, headings, or <b>One rule…</b>.'},
+  {title:'Check what will be sent',target:()=>['#aiPreview','.ai-side'],
+   text:'Read the section as the AI will see it. UI labels, code, links, and protected names are sent as placeholders, and possible secrets are hidden by default. Read the text yourself, too: the check can’t find every sensitive fact.'},
+  {title:'Copy the request',target:()=>['#copy'],
+   text:'Click <b>Copy request</b>, and paste it into an AI chat that your organization approves.'},
+  {title:'Paste the reply',target:()=>[tourCardOf('#merge')],
+   text:'Paste the whole reply, and click <b>Add suggestions</b>. Each suggestion becomes a finding that you preview and approve. None is accepted in one click.'}]},
+ coverage:{name:'Coverage',review:true,steps:[
+  {title:'What the review covered',target:()=>['#summary'],
+   text:'The summary counts the rules that were checked, the rules that found issues, and the rules that weren’t checked, with the reason. A clean review doesn’t certify that the document follows the style guide.'},
+  {title:'Check these yourself',target:()=>['#selfCard > h2','#selfCard > p.muted','#layoutInputs'],
+   text:'No pattern can confirm these, because they depend on meaning, the published page, or how the product behaves. Only the items that apply to this document are listed.'},
+  {title:'Every rule and its result',target:()=>['#rulesCard .cov-head','#ruleChips','#ruleSearch'],
+   text:'<b>Rules</b> lists every rule with its result and a link to the guidance. Filter or search the list, and click <b>Export rule status</b> to save it.'},
+  {title:'Context checks and skipped content',target:()=>['#contextCard','#skippedCard'],
+   text:'Context checks compare related lines, such as an introduction and its heading. <b>Not reviewed</b> lists content that was skipped, such as code.'}]},
+ rules:{name:'Rules',steps:[
+  {title:'Rules, guides, and names',target:()=>['.lib-tabs'],
+   text:'Use the tabs for the rules, the style guides, a comparison of guides, the product names, and other checks.'},
+  {title:'Browse by guide and topic',target:()=>['.lib-side'],
+   text:'Show the rules from the Microsoft guide, your team conventions, or both, and choose a topic to narrow the list.'},
+  {title:'Search and filter',target:()=>['.lib-tools'],
+   text:'Search by title, ID, guidance, or example, or use the filter chips, such as severity, fix type, or <b>In this document</b>. Press <kbd>/</kbd> to search.'},
+  {title:'Read a rule',target:()=>['#libRows'],
+   text:'Select a rule to see its guidance, a flagged and a correct example, when it doesn’t apply, and what the check can miss. <b>Guidance ↗</b> opens the published guide.'},
+  {title:'Download the catalog',target:()=>['#libDownload'],
+   text:'<b>Download rule catalog</b> saves every rule as CSV or JSON.'}]},
+ settings:{name:'Settings',steps:[
+  {title:'Review profile',target:()=>[tourCardOf('#setProfileSoftware')],
+   text:'Choose the profile, audience, and cloud provider. These are the same choices as <b>Review settings</b> in the top bar. Changing a setting marks the review out of date.'},
+  {title:'Protected names',target:()=>[tourCardOf('#termInput')],
+   text:'Add product names, UI labels, and other exact text that the review must never flag or change. Keep them for this session, or save them with a team profile.'},
+  {title:'Team conventions',target:()=>['.set-convhead','#organization'],
+   text:'Choose a team profile, and turn conventions on or off. Team conventions are separate from Microsoft guidance: turning one off never changes a Microsoft rule.'},
+  {title:'Saved on this device',target:()=>['#deviceCard'],
+   text:'<b>Remember settings on this device</b> keeps your settings and team profiles in this browser. Your documents and findings are never stored. Turn it off on a shared computer.'}]}
+};
+const tourNoReview=tour=>({title:'Review your document first',target:()=>[],
+ text:'The '+tour.name+' view works with the last review, and this document hasn’t been reviewed. In the <b>Review</b> view, click <b>Review content</b>, and then take this tour again.'});
 let tourStep=-1,tourState=null,tourFrame=0,tourSteps=TOUR_STEPS;
 const tourActive=()=>tourStep>=0;
 const tourFindings=()=>!!result?.findings?.length&&!reviewOutdated?.();
-function startTour(){
- if(tourActive())return false;
+// Starts the main tour, or with a view name, that view's tour.
+function startTour(view){
+ const tour=view===undefined?null:Object.hasOwn(VIEW_TOURS,view)&&VIEW_TOURS[view];
+ if(tourActive()||tour===false)return false;
  closePopovers?.();$('shortcutHelp').close?.();
- tourState=tourSnapshot(document.activeElement);tourSteps=TOUR_STEPS;
- showRoute('review',false);
+ tourState={...tourSnapshot(document.activeElement),view:tour?view:''};tourSteps=tour?tour.steps:TOUR_STEPS;
  // An empty document gets the sample, so the steps can point at real findings. Nothing else is ever replaced.
- if(!src.value.trim()&&!changeEvents.length&&replaceText(example))tourState.sample=true;
+ if((!tour||tour.review)&&!src.value.trim()&&!changeEvents.length&&replaceText(example))tourState.sample=true;
+ if(tour?.review&&!(result&&!reviewOutdated?.()))tourSteps=[tourNoReview(tour)];
+ showRoute(tour?view:'review',false);
  tourStep=0;$('tourDialog').showModal?.();tourShow();
  $('tourNext').focus?.();
  return true;
@@ -61,17 +129,18 @@ function showMe(name,from){
 function tourShow(){
  const step=tourSteps[tourStep];if(!step)return;
  step.prepare?.();
- const show=!!tourState?.show,last=tourStep===tourSteps.length-1,text=typeof step.text==='function'?step.text():step.text;
- $('tourCount').textContent=show?'Show me':'Step '+(tourStep+1)+' of '+tourSteps.length;
+ const show=!!tourState?.show,view=VIEW_TOURS[tourState?.view]?.name,last=tourStep===tourSteps.length-1,text=typeof step.text==='function'?step.text():step.text;
+ $('tourCount').textContent=show?'Show me':(view?view+' · ':'')+'Step '+(tourStep+1)+' of '+tourSteps.length;
  $('tourTitle').textContent=step.title;$('tourText').innerHTML=text;
- $('tourBack').disabled=tourStep===0;$('tourBack').hidden=show;$('tourNext').textContent=show?'Back to Help':last?'Done':'Next';$('tourHelp').hidden=show||!last;$('tourSkip').hidden=show||last;
- $('tourLive').textContent=show?'Showing '+step.title+'.':'Step '+(tourStep+1)+' of '+tourSteps.length+'. '+step.title+'.';
- const els=step.target().map(s=>document.querySelector?.(s)).filter(Boolean);
+ $('tourBack').disabled=tourStep===0;$('tourBack').hidden=show;$('tourNext').textContent=show?'Back to Help':last?'Done':'Next';$('tourHelp').hidden=show||!!view||!last;$('tourSkip').hidden=show||last;
+ $('tourLive').textContent=show?'Showing '+step.title+'.':(view?view+' tour. ':'')+'Step '+(tourStep+1)+' of '+tourSteps.length+'. '+step.title+'.';
+ const els=tourTargets(step);
  els[0]?.scrollIntoView?.({block:'nearest',inline:'nearest'});
  tourPlace(els);
 }
 // Draws the highlight around the step's controls and places the card beside them, inside the window.
-function tourPlace(els=tourSteps[tourStep]?.target().map(s=>document.querySelector?.(s)).filter(Boolean)||[]){
+function tourTargets(step){return (step?.target()||[]).map(s=>typeof s==='string'?document.querySelector?.(s):s).filter(Boolean)}
+function tourPlace(els=tourTargets(tourSteps[tourStep])){
  const ring=$('tourRing'),card=$('tourCard');if(!ring?.style||!card?.style)return;
  const w=globalThis.innerWidth||1024,h=globalThis.innerHeight||768,gap=12,pad=6;
  const rects=els.map(e=>e.getBoundingClientRect?.()).filter(r=>r&&r.width>0&&r.height>0&&r.bottom>0&&r.top<h);
@@ -110,7 +179,7 @@ function tourClose(then){
   state.focus?.focus?.({preventScroll:true});
   return;
  }
- tourSeen=true;saveSettings();
+ if(!state.view){tourSeen=true;saveSettings()}
  if(state.sample&&src.value===example&&!changeEvents.length){clearDocument();$('toast').hidden=true}
  else{
   setDocMode(state.mode);if(previewOn!==state.preview)setPreview(state.preview,state.editorTab);showPane(state.pane||'document');
@@ -119,6 +188,7 @@ function tourClose(then){
  if(then==='help'){goRoute('help');return}
  if(typeof location!=='undefined'&&location.hash!==state.hash)location.hash=state.hash;
  else showRoute(state.hash.slice(1)||state.route,false);
+ if(state.view){state.focus?.focus?.({preventScroll:true});return}
  if(state.route==='review'&&!state.sample)state.focus?.focus?.();
  toast('Tour finished. You can take it again from Help.');
 }
@@ -136,4 +206,6 @@ const tourReflow=()=>{if(!tourActive())return;globalThis.cancelAnimationFrame?.(
 globalThis.addEventListener?.('resize',tourReflow);
 document.addEventListener?.('scroll',tourReflow,true);
 $('helpTour').onclick=()=>startTour();
+// Tour this view buttons in each view, and the View tours list on the Help home page.
+document.addEventListener?.('click',e=>{const b=e.target?.closest?.('button[data-view-tour]');if(b)startTour(b.dataset.viewTour)});
 $('shortcutTour').onclick=()=>startTour();
