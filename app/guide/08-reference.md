@@ -24,10 +24,12 @@ These shortcuts work in every view.
 | Action | Shortcut |
 |---|---|
 | Review content | Ctrl+Enter |
-| Export the main copy of the open file, or the draft in Create | Ctrl+S |
+| Export the main copy of the open file, or the draft in **Create** | Ctrl+S |
 | Bold or italic while you type | Ctrl+B or Ctrl+I |
 
 ## Supported files and limits
+
+Use the following table to check whether Doc Style Lens can open your file.
 
 | File type | What to know |
 |---|---|
@@ -40,15 +42,25 @@ Rules match patterns, not meaning. A review can miss problems, and some findings
 
 ## Troubleshooting
 
-**The controls don't respond.** Open the file in a recent version of Chrome, Edge, or Safari with JavaScript turned on. A file preview, such as in Finder, shows only a static page.
+### The controls don't respond
 
-**A text file doesn't open.** Save it with UTF-8 encoding, and open it again.
+Open the file in a recent version of Chrome, Edge, or Safari with JavaScript turned on. A file preview, such as in Finder, shows only a static page.
 
-**Paste or Copy doesn't work.** If the browser blocks the clipboard, Doc Style Lens selects the text. Press Ctrl+V to paste or Ctrl+C to copy (Command+V or Command+C on a Mac).
+### A text file doesn't open
 
-**Accept or the export is unavailable.** The text changed after the review. Click **Re-run review** or **Review content**.
+Save it with UTF-8 encoding, and open it again.
 
-**My settings are gone after I reopen the page.** Make sure that **Remember settings on this device** is on in **Settings**. Some browsers don't allow saving in private windows.
+### Paste or Copy doesn't work
+
+If the browser blocks the clipboard, Doc Style Lens selects the text. Press Ctrl+V to paste or Ctrl+C to copy (Command+V or Command+C on a Mac).
+
+### Accept or Export is unavailable
+
+The text changed after the review. Click **Re-run review** or **Review content**.
+
+### Settings are lost when you reopen the page
+
+Make sure that **Remember settings on this device** is on in **Settings**. Some browsers don't allow saving in private windows.
 
 ## Privacy
 

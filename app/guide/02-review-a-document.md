@@ -2,7 +2,7 @@
 
 ## Choose review settings
 
-Before you review, check the settings in the top bar. **Review settings** shows the settings in effect, for example Software documentation · Technical · All clouds. Click it to change them.
+Before you review, check the settings in the top bar. **Review settings** shows the settings in effect, for example, Software documentation · Technical · All clouds. To change them, click **Review settings**.
 
 - **Profile**. Choose **Software documentation** to check the Microsoft Writing Style Guide together with your team conventions. Choose **Microsoft only** to check the style guide alone.
 - **Audience**. Choose **Technical** or **General**.
@@ -26,8 +26,8 @@ Opening a file or pasting text replaces the current review copy. If the copy has
 
 ## Review a Word file
 
-1. If you want the review to include headers, footers, footnotes, and endnotes, turn on that option in **Settings** under **Importing Word files** before you open the file.
-2. Click **Open**, and then click **Open file**.
+1. If you want to review the headers, footers, footnotes, and endnotes, first go to **Settings**. Under **Importing Word files**, turn on **Include headers, footers, footnotes, and endnotes**.
+2. Click **Open** > **Open file**.
 3. Choose a .docx file. The review starts automatically.
 4. Read the summary above the document. It counts the paragraphs, headings, tables, and images that were imported, and lists anything that was left out.
 5. To find a passage in the Word document, use the location on the finding, such as a paragraph number or table cell.
@@ -42,11 +42,11 @@ Doc Style Lens understands Markdown structure, such as headings, lists, tables, 
 
 ## Read the findings
 
-After a review, the findings list shows each issue, and the document underlines it.
+After a review, the findings list shows each finding, and the document underlines the text that it applies to.
 
 - **Severity**. Each underline has a style and color that shows its severity. Major findings have a thick underline, Minor findings a thin underline, and Suggestions a dashed underline. The legend under the document explains the markers.
-- **Details**. Click a finding to see the passage, the reason, the rule, and a **Guidance ↗** link to the published style guide. The source shows whether the rule comes from the Microsoft Writing Style Guide or a team convention.
-- **Filters**. Use the chips above the list to show only certain severities, sources, or origins. Chips in the same group widen the list; chips in different groups narrow it. Type in **Search findings** to find a word or rule ID. **Clear filters** shows every finding again.
+- **Details**. Select a finding to see the passage, the reason, and the rule. **Guidance ↗** opens the published style guide. The source shows whether the rule comes from the Microsoft Writing Style Guide or a team convention.
+- **Filters**. Use the filter chips above the list to show only certain severities, sources, or origins. Chips in the same group widen the list. Chips in different groups narrow it. To find a word or rule ID, enter it in **Search findings**. **Clear filters** shows every finding again.
 - **What was checked**. This link opens **Coverage**, which lists the rules that were checked and the checks you need to do yourself.
 
 Filters change only the visible list. The count and every export keep all findings.
@@ -55,6 +55,6 @@ To move between findings with the keyboard, press J and K. See [Keyboard shortcu
 
 ## Edit after a review
 
-To type in the document, click **Edit** in the document header, or press E. Your findings stay in place and move with their lines.
+To type in the document, click **Edit** in the document header, or press E. Your findings remain, and each one moves with its line as you type.
 
-After you change a line, its findings show **Text changed**, and a bar above the list offers **Re-run review**. Findings on other lines still apply. Until you review again, reports and the Word export wait for the new results.
+After you change a line, its findings show **Text changed**, and a bar above the list offers **Re-run review**. Findings on other lines still apply. Reports and the Word export are unavailable until you review again.

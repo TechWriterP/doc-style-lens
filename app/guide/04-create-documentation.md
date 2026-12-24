@@ -10,9 +10,9 @@ The draft stays in the **Create** view when you switch to other views. It's sepa
 
 Use the formatting toolbar to add headings, bold, italic, code, lists, quotes, links, and tables. The toolbar acts on the editor that you used last, so click in that editor first.
 
-**Undo** and **Redo** work across both editors. You can also press Ctrl+Z and Ctrl+Shift+Z (Command+Z and Command+Shift+Z on a Mac).
+**Undo** and **Redo** work across both editors. You can also press Ctrl+Z to undo and Ctrl+Shift+Z to redo (Command+Z and Command+Shift+Z on a Mac).
 
-Some Markdown, such as front matter, HTML, MDX, and images, can't be edited as rich text. These blocks are labeled **Edit in Markdown**; change them in the Markdown editor.
+Some Markdown, such as front matter, HTML, MDX, and images, can't be edited as rich text. These blocks are labeled **Edit in Markdown**. Change them in the Markdown editor.
 
 ## Open, save, and review a draft
 
@@ -24,4 +24,4 @@ Some Markdown, such as front matter, HTML, MDX, and images, can't be edited as r
 
 The draft isn't saved in the browser. Export it before you close the page. Doc Style Lens asks before it replaces a draft that you haven't exported.
 
-Corrections that you approve in **Review** don't change the draft. Export the reviewed copy from **Review**.
+Corrections that you approve in **Review** don't change the draft. Export the review copy from **Review**.

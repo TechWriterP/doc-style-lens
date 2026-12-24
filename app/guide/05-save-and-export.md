@@ -8,22 +8,22 @@ Click **Copy** in the document header to place the review copy, with every appro
 
 ## Export the review copy
 
-Press Ctrl+S (Command+S on a Mac), or click **Export** in the document header, to save the main copy of the open file:
+To save the main copy of the open file, press Ctrl+S (Command+S on a Mac). The main copy depends on the file:
 
 - For Markdown, MDX, or pasted text, the main copy is a Markdown review copy. A plain-text file exports as text.
 - For a Word file, the main copy is a Word copy with tracked changes and comments.
 
-The **Export** menu also offers the other copy, **Copy text**, and **Reports and options…**, which opens the **Export** view.
+You can also click **Export** in the document header. The menu lists the main copy first, and then the other copy, **Copy text**, and **Reports and options…**, which opens the **Export** view.
 
 ## Export a Word copy with tracked changes
 
 1. Open a Word file and review it.
-2. Make your changes with **Accept**, **Accept all**, **Edit…**, **Write a fix…**, or **Rewrite selection…**, or type in **Edit** mode.
-3. In the **Export** view, under **Include**, choose **Your changes as tracked changes** and **Open findings as comments**. Enter a reviewer name, or keep Doc Style Lens.
+2. Make your changes with **Accept**, **Accept all**, **Edit**, **Write a fix**, or **Rewrite selection**, or type in **Edit** mode.
+3. In the **Export** view, under **Include**, select **Your changes as tracked changes** and **Open findings as comments**. Enter a reviewer name, or keep Doc Style Lens.
 4. Under **If Word can't track a change**, choose what happens to a change that Word can't record as a tracked change:
    - **Add it as a comment instead** exports the copy and describes the change in a comment.
    - **Don't export; let me fix it first** lists the changes so that you can undo them in **Compare**.
-5. Click **Export Word copy**. The browser saves a separate file with a reviewed suffix.
+5. Click **Export Word copy**. The browser saves a separate file, with "-reviewed" added to the file name.
 
 In Word, check the comments and tracked changes before you accept or reject them. The original Word file stays unchanged.
 
@@ -31,7 +31,7 @@ In Word, check the comments and tracked changes before you accept or reject them
 
 The **Export** view also saves reports of the review:
 
-- **CSV** lists the findings, for use in a spreadsheet.
-- **JSON** contains the findings, the settings used, and the document structure.
+- **Export CSV** saves the findings in a file that you can open in a spreadsheet.
+- **Export JSON** saves the findings, the settings used, and the document structure.
 
 Ignored findings are left out of reports unless you include them. The **Coverage** view exports the status of each rule. If the review is out of date, click **Review content** before you export a report.

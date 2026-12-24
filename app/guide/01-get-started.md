@@ -12,43 +12,45 @@ Doc Style Lens is an independent tool. It isn't affiliated with or endorsed by M
 
 ## Open the app
 
-You can use Doc Style Lens in three ways. All three work the same way.
+You can open Doc Style Lens in any of three ways. Each one has the same features:
 
 - **Online**. Open the online version in Chrome, Edge, or Safari. After the first visit, it also opens without a network connection.
 - **As an installed app**. In the online version, go to **Settings** and click **Install as an app**. The button appears when your browser supports installation.
-- **As a file**. Download the portable ZIP file, extract it, and open docstylelens.html in a recent browser. Nothing needs to be installed.
+- **As a file**. Download the portable ZIP file, extract it, and open **docstylelens.html** in a recent browser. You don't need to install anything.
 
 ## Find your way around
 
-The navigation rail on the left opens the views. On a narrow screen, the rail moves to the bottom of the window.
+The navigation rail on the left opens the views. On a narrow screen, the rail moves to the bottom of the window. Use the following table to find the view for each task.
 
-| View | Use it to |
+| View | Purpose |
 |---|---|
 | **Review** | Open, check, and fix a document. |
 | **Create** | Write a new draft in Markdown or rich text. |
-| **Export** | Save the reviewed copy, a Word copy with tracked changes, and reports. |
+| **Export** | Save the review copy, a Word copy with tracked changes, and reports. |
 | **AI** | Optionally ask an approved AI chat for a second opinion. |
 | **Coverage** | See which rules were checked and what to check yourself. |
 | **Rules** | Browse every rule, with examples and guidance links. |
 | **Settings** | Choose review options, protected names, and team conventions. |
 | **Help** | Read this guide and take the tour. |
 
-The top bar is available in every view. It shows **Review settings**, which summarizes the profile, audience, and cloud provider, and the **Private** badge. The theme button switches between light and dark themes.
+The top bar appears in every view. **Review settings** in the top bar summarizes the profile, audience, and cloud provider. The **Private** badge is a reminder that reviews run in your browser. The theme button switches between light and dark themes.
 
 Switching views never changes your review, so you can move between views at any time.
 
 ## Review your first document
 
-1. In the **Review** view, paste or type your content, or click **Open** and then **Open file…**. To try the app first, click **Open** and then **Load sample document**.
+1. In the **Review** view, paste or type your content, or click **Open** > **Open file**. To try the app first, click **Open** > **Load sample document**.
 2. Click **Review content**, or press Ctrl+Enter (Command+Enter on a Mac). The findings appear beside the document, and each one is underlined in the text.
 3. Select an underline or a finding to see what to change and why.
-4. Click **Accept** to apply a suggested replacement, or **Edit…** or **Write a fix…** to preview your own wording before you approve it. Click **Ignore** to hide a finding that doesn't apply.
-5. Press Ctrl+S (Command+S on a Mac) to export the reviewed copy. Export before you close the page, because the document isn't saved in the browser.
+4. Click **Accept** to apply a suggested replacement, or click **Edit** or **Write a fix** to preview your own wording before you approve it. Click **Ignore** to hide a finding that doesn't apply.
+5. Press Ctrl+S (Command+S on a Mac) to export the review copy. Export before you close the page, because the document isn't saved in the browser.
 
 For details, see [Review a document](#help/review-a-document) and [Fix findings](#help/fix-findings).
 
 ## Take the tour
 
-The tour points out the main parts of the screen in eight short steps. It uses the sample document when your document is empty, and it puts your work back the way it was when it ends.
+The tour points out the main parts of the screen in eight short steps. If your document is empty, the tour uses the sample document and closes it at the end. If your document has content, the tour leaves it unchanged.
 
-To start the tour, click **Take the tour** at the top of this page. You can also start it from the keyboard shortcuts list: press ? in the **Review** view. Press Esc to leave the tour at any time, and use the Left Arrow and Right Arrow keys to move between steps.
+To start the tour, click **Take the tour** at the top of this page. You can also press ? in the **Review** view. In the **Keyboard shortcuts** dialog box, click **Take the tour**.
+
+To move between steps, press the Left arrow and Right arrow keys. To close the tour at any time, press Esc.
