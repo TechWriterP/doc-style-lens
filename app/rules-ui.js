@@ -103,7 +103,7 @@ function rulesPanel(){
  libStartFixes();
  $('libStats').innerHTML='<span><b>'+rules.length+'</b> rules from '+withRules.length+(withRules.length===1?' source':' sources')+'</span>'+withRules.map(g=>'<span>'+libTag(g.id)+' '+rules.filter(r=>r.guide===g.id).length+'</span>').join('')+
   (found?'<span class=muted>·</span><span>Last review: '+result.findings.length+(result.findings.length===1?' finding':' findings')+' from '+found.size+(found.size===1?' rule':' rules')+'</span>':'<span class=muted>·</span><span class=muted>'+(result?'Re-run the review to see which rules found issues.':'Review a document to see which rules found issues.')+'</span>');
- $('libProfile').innerHTML='<span class=muted>Your review profile checks</span> <b>'+esc(guideById('msft').name)+'</b>'+(isMicrosoftOnly()?' <span class=muted>only</span>':' <span class=muted>+</span> <b>Team conventions</b>')+' <button class=link-button data-libsettings>Change in Settings</button>';
+ $('libProfile').innerHTML='<span class=muted>This review type checks</span> <b>'+esc(guideById('msft').name)+'</b>'+(isMicrosoftOnly()?' <span class=muted>only</span>':' <span class=muted>+</span> <b>Team conventions</b>')+' <button class=link-button data-libsettings>Change in Settings</button>';
  $('libCountRules').textContent=rules.length;$('libCountGuides').textContent=STYLE_GUIDES.length;$('libCountNames').textContent=libProductNames().length;
  for(const b of document.querySelectorAll?.('[data-libtab]')||[])b.setAttribute('aria-selected',String(b.dataset.libtab===libTab));
  for(const [tab,id] of [['rules','libRules'],['guides','libGuides'],['compare','libCompare'],['names','libNames'],['other','libOther']])$(id).hidden=libTab!==tab;
@@ -144,8 +144,12 @@ function libEvidence(r){
  const ev=r.evidence.length?r.evidence.map(e=>[e.source,[...new Set(e.pages||[])].join('–')]):r.sources.map(s=>[s,r.page?String(r.page):'']);
  return ev.filter(e=>e[0]).map(([s,p])=>esc(s)+(p?' · '+(p.includes('–')?'pages '+esc(p).replace('–',' to '):'page '+esc(p)):'')).join('; ');
 }
+// Screen readers hear one sentence when the shown rule changes, not the whole panel, and nothing while a search keeps the same rule.
+let libAnnounced='';
+function libAnnounce(text){if(text===libAnnounced)return;libAnnounced=text;$('libLive').textContent=text}
 function libDetail(rules,found){
  const r=rules.find(x=>x.id===libSelected),box=$('libDetail');
+ libAnnounce(r?'Showing '+r.title+', '+r.id+'.':libShownIds.size?'':'No rule matches the current search and filters.');
  if(!r){box.innerHTML='<p class=lib-empty>'+(libShownIds.size?'Select a rule to see what it checks.':'No rule matches the current search and filters.')+'</p>';return}
  const g=guideById(r.guide),n=found?.get(r.id)||0,fix=libFixes?.get(r.id),rel=libRelations(r,rules),topic=(LIB_TOPICS.find(t=>t[0]===r.topic)||['',''])[1],note=libProfileNote(r),pages=libEvidence(r),limit=ruleLimit(r.id);
  const sentence=s=>s.charAt(0).toUpperCase()+s.slice(1);

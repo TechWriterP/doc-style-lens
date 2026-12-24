@@ -152,7 +152,8 @@ main:focus{outline:none}
 /* Review view */
 #viewReview{height:100%;display:flex;flex-direction:column}
 .review-tabs{display:none}
-.review-grid{flex:1;min-height:0;display:grid;grid-template-columns:minmax(0,1fr) minmax(380px,490px)}
+/* The findings pane is 36% of the window, from 360 to 490 pixels, so the document keeps most of the width on narrow laptops. */
+.review-grid{flex:1;min-height:0;display:grid;grid-template-columns:minmax(0,1fr) clamp(360px,36vw,490px)}
 .doc-column{display:flex;flex-direction:column;min-height:0;overflow:hidden;padding:16px 26px 14px;min-width:0}
 .doc-head,.editor-footer,#boot,#docState{flex:none;width:100%}
 .doc-column:focus{outline:none}
@@ -411,6 +412,8 @@ progress::-moz-progress-bar{background:var(--teal)}
 .shortcut-bar .link-button{font-size:11.5px;font-weight:500;margin-left:auto}.shortcut-bar .link-button+.link-button{margin-left:0}
 /* In a narrow findings pane, the undo hint (also under All shortcuts) gives way so Tour and All shortcuts share a row. */
 @container (max-width:444px){.shortcut-bar .bar-undo{display:none}}
+/* In the narrowest findings pane, the ignore hint is hidden too, so Tour and All shortcuts stay on one row. Both are listed under All shortcuts. */
+@container (max-width:360px){.shortcut-bar .bar-ignore{display:none}}
 
 /* Change editor */
 .change-editor{flex:0 1 auto;min-height:0;overflow:auto;margin:12px 14px 4px;padding:14px 16px;border:1px solid var(--teal);border-radius:12px;background:var(--raised);box-shadow:var(--shadow)}
@@ -742,6 +745,9 @@ dialog .tools{justify-content:flex-end;margin-bottom:0}
 .findings-progress progress{height:5px}
 #findingFilters{padding:0;gap:3px}
 #findingFilters .chip-filter{padding:2px 7px;gap:5px}
+/* WCAG 2.2 target size: findings-pane controls are at least 24 pixels high. */
+#findingFilters .chip-filter,.findings-meta .link-button,.finding .loc,.finding .meta .link-button,.finding details>summary{min-height:24px}
+.finding .loc{min-width:24px}
 #findingFilters .chip-sep{margin:0 2px}
 #findingFilters .dot{transform-origin:center}
 #findingFilters .dot.sev-Major{width:13px;height:13px}
@@ -751,6 +757,9 @@ dialog .tools{justify-content:flex-end;margin-bottom:0}
 .findings-head .finding-search{min-width:0}
 .findings-meta{margin:0;font-size:12px;color:var(--muted)}
 .findings-meta .link-button{font-size:12px}
+#selfLinkWrap{white-space:nowrap}
+/* A narrow findings pane wraps the progress counts instead of cutting them off. */
+@media(min-width:901px) and (max-width:1250px){.findings-progress span{white-space:normal}}
 .review-stale{flex:none;display:flex;gap:8px 10px;align-items:center;flex-wrap:wrap;padding:8px 18px;background:var(--minor-bg);border-top:1px solid var(--minor);font-size:13px}
 .review-stale[hidden]{display:none}
 .review-stale>span{flex:1;min-width:200px}

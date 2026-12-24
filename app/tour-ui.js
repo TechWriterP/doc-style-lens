@@ -88,8 +88,8 @@ const VIEW_TOURS={
   {title:'Download the catalog',target:()=>['#libDownload'],
    text:'<b>Download rule catalog</b> saves every rule as CSV or JSON.'}]},
  settings:{name:'Settings',steps:[
-  {title:'Review profile',target:()=>[tourCardOf('#setProfileSoftware')],
-   text:'Choose the profile, audience, and cloud provider. These are the same choices as <b>Review settings</b> in the top bar. Changing a setting marks the review out of date.'},
+  {title:'Review settings',target:()=>[tourCardOf('#setProfileSoftware')],
+   text:'Choose the review type, audience, and cloud provider. These are the same choices as <b>Review settings</b> in the top bar. Changing a setting marks the review out of date.'},
   {title:'Protected names',target:()=>[tourCardOf('#termInput')],
    text:'Add product names, UI labels, and other exact text that the review must never flag or change. Keep them for this session, or save them with a team profile.'},
   {title:'Team conventions',target:()=>['.set-convhead','#organization'],

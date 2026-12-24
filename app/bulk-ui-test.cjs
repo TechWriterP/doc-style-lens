@@ -30,6 +30,9 @@ assert.equal(e.source.value,sample);
 e.bulkApply.onclick();
 assert.equal(e.heading.textContent,'2 findings');assert.deepEqual(findings().map(f=>f.id).sort(),['MSWSG-RULE-0043','ORG-005']);
 assert.match(e.toastMessage.textContent,/^Applied 15 changes\.$/);assert.equal(e.toastUndo.hidden,false);
+// Positive: the sample keeps its name after approved changes, and the judgment checks stay linked from the findings list.
+assert.equal(e.documentLabel.textContent,'Sample document');
+assert.equal(e.selfLinkWrap.hidden,false);assert.equal(e.selfLink.textContent,'Check '+state('selfCheckCount()')+' yourself');assert(state('selfCheckCount()')>0);
 assert(e.source.value.includes('To start, open the website. Click **Save**.'));assert(e.source.value.includes('Use Amazon EC2 and VMware for this example.'));
 // Protected code, inline code, and link destinations are unchanged.
 assert(e.source.value.includes('echo "AWS EC2 and multi-cloud"'));assert(e.source.value.includes('Keep `SAAS` and [this link](https://example.org/SAAS) intact.'));
