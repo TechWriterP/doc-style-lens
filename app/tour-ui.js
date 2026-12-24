@@ -33,7 +33,8 @@ const SHOW_ME={
  compare:{title:'Review, Edit, and Compare',target:()=>['.doc-head .segmented'],prepare:()=>showPane('document'),text:'Click <b>Review</b> to read the findings, <b>Edit</b> to type in the document, or <b>Compare</b> to see every change against the original text.'},
  preview:{title:'Preview',target:()=>['#previewToggle'],prepare:()=>showPane('document'),text:'Turn on <b>Preview</b> to see the formatted document.'}
 };
-// View tours: a few steps for each of the other views, started from Tour this view in the view or from Help home.
+// View tours: a few steps for each of the other views, started from the Tour button's picker in each view, from the
+// View tours footers, or from Help home.
 // Views that explain a review (AI and Coverage) use the sample for an empty document, as the main tour does, and
 // clear it at the end. With a document that hasn't been reviewed, they say so in one step instead. Targets can be
 // selectors or elements; a step whose targets aren't visible shows its card in the middle of the window.
@@ -105,7 +106,7 @@ const tourFindings=()=>!!result?.findings?.length&&!reviewOutdated?.();
 function startTour(view){
  const tour=view===undefined||view==='review'?null:Object.hasOwn(VIEW_TOURS,view)&&VIEW_TOURS[view];
  if(tourActive()||tour===false)return false;
- closePopovers?.();$('shortcutHelp').close?.();
+ closePopovers?.();closeTourMenu();$('shortcutHelp').close?.();
  tourState={...tourSnapshot(document.activeElement),view:tour?view:''};tourSteps=tour?tour.steps:TOUR_STEPS;
  // An empty document gets the sample, so the steps can point at real findings. Nothing else is ever replaced.
  if((!tour||tour.review)&&!src.value.trim()&&!changeEvents.length&&replaceText(example))tourState.sample=true;
@@ -119,7 +120,7 @@ const tourSnapshot=focus=>({hash:typeof location!=='undefined'?location.hash:'',
  scroll:[$('workspace').scrollTop||0,globalThis.scrollY||0]});
 function showMe(name,from){
  const step=Object.hasOwn(SHOW_ME,name)&&SHOW_ME[name];if(!step||tourActive())return false;
- closePopovers?.();
+ closePopovers?.();closeTourMenu();
  tourState={...tourSnapshot(from||document.activeElement),show:true};tourSteps=[step];
  showRoute('review',false);
  tourStep=0;$('tourDialog').showModal?.();tourShow();
@@ -207,6 +208,51 @@ const tourReflow=()=>{if(!tourActive())return;globalThis.cancelAnimationFrame?.(
 globalThis.addEventListener?.('resize',tourReflow);
 document.addEventListener?.('scroll',tourReflow,true);
 $('helpTour').onclick=()=>startTour();
-// Tour this view buttons in each view, and the View tours list on the Help home page.
+// The View tours lists, in the footers and on the Help home page, start a tour directly.
 document.addEventListener?.('click',e=>{const b=e.target?.closest?.('button[data-view-tour]');if(b)startTour(b.dataset.viewTour)});
+// The Tour button in each view opens the tour picker with that view's tour chosen. Start tour takes the chosen
+// tour; Cancel, Esc, a click elsewhere, or moving focus out of the picker closes it without starting one.
+let tourMenuFrom=null;
+const tourMenuOpen=()=>$('tourMenu').hidden===false;
+function openTourMenu(button){
+ const view=button?.dataset?.tourMenu,menu=$('tourMenu');
+ if(tourActive()||!(view==='review'||Object.hasOwn(VIEW_TOURS,view)))return false;
+ closePopovers?.();closeTourMenu();
+ const radios=[...menu.querySelectorAll?.('input[name=tourView]')||[]];
+ for(const r of radios)r.checked=r.value===view;
+ menu.hidden=false;tourMenuFrom=button;button.setAttribute?.('aria-expanded','true');
+ placeTourMenu();radios.find(r=>r.checked)?.focus?.({preventScroll:true});
+ return true;
+}
+function closeTourMenu(focus=false){
+ if(!tourMenuOpen())return;
+ $('tourMenu').hidden=true;const from=tourMenuFrom;tourMenuFrom=null;
+ from?.setAttribute?.('aria-expanded','false');if(focus)from?.focus?.();
+}
+// Below the button when it fits, otherwise above it (Review's button is at the bottom of the window).
+function placeTourMenu(){
+ const menu=$('tourMenu'),r=tourMenuFrom?.getBoundingClientRect?.();if(!r||!menu.style)return;
+ const w=menu.offsetWidth||220,h=menu.offsetHeight||0,W=globalThis.innerWidth||0,H=globalThis.innerHeight||0;
+ const below=r.bottom+6,above=r.top-6-h;
+ menu.style.left=Math.max(8,Math.min(r.left,W-w-8))+'px';
+ menu.style.top=Math.max(8,below+h<=H-8||above<8?Math.min(below,H-h-8):above)+'px';
+}
+document.addEventListener?.('click',e=>{
+ const b=e.target?.closest?.('button[data-tour-menu]');
+ if(b){if(tourMenuFrom===b)closeTourMenu(true);else openTourMenu(b);return}
+ if(tourMenuOpen()&&!e.target?.closest?.('#tourMenu'))closeTourMenu();
+});
+$('tourMenuForm').onsubmit=e=>{
+ e?.preventDefault?.();
+ const view=[...$('tourMenu').querySelectorAll?.('input[name=tourView]')||[]].find(r=>r.checked)?.value;
+ // Focus goes back to the Tour button first, so the tour returns there when it ends.
+ closeTourMenu(true);if(view)startTour(view);
+};
+$('tourMenuCancel').onclick=()=>closeTourMenu(true);
+$('tourMenu').addEventListener?.('keydown',e=>{if(e.key==='Escape'){e.preventDefault?.();e.stopPropagation?.();closeTourMenu(true)}});
+$('tourMenu').addEventListener?.('focusout',e=>{if(e.relatedTarget&&!$('tourMenu').contains?.(e.relatedTarget))closeTourMenu()});
+// The picker follows its button when the window changes size or the page scrolls.
+const tourMenuReflow=()=>{if(tourMenuOpen())placeTourMenu()};
+globalThis.addEventListener?.('resize',tourMenuReflow);
+document.addEventListener?.('scroll',tourMenuReflow,true);
 $('shortcutTour').onclick=()=>startTour();

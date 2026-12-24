@@ -12,7 +12,7 @@ function load({store}={}){
  const ids=new Set([...html.split('<script>')[0].matchAll(/\bid=(?:"([^"]+)"|'([^']+)'|([^\s>]+))/g)].map(m=>m[1]||m[2]||m[3])),elements={};
  const document={documentElement:{dataset:{}},getElementById:k=>ids.has(k)?elements[k]??={value:k==='vendor'?'All':'',dataset:{},selectedIndex:0,checked:false,selectionStart:0,selectionEnd:0,attrs:{},
   setAttribute(n,v){this.attrs[n]=v},getAttribute(n){return this.attrs[n]},focus(){this.focused=(this.focused||0)+1},setSelectionRange(){},
-  showModal(){this.open=true},close(){this.open=false}}:null,createElement:()=>({click(){}}),querySelector:()=>null};
+  showModal(){this.open=true},close(){this.open=false}}:null,createElement:()=>({click(){}}),querySelector:()=>null,listeners:{},addEventListener(t,f){(this.listeners[t]??=[]).push(f)}};
  const sandbox={document,confirm:()=>{sandbox.confirms++;return true},confirms:0,console,setTimeout,clearTimeout,TextEncoder,TextDecoder,URL,Blob,structuredClone,queueMicrotask,atob,btoa,addEventListener(){}};
  if(store)sandbox.localStorage=store;
  const ctx=vm.createContext(sandbox);vm.runInContext(html.split('<script>')[1].split('</script>')[0],ctx);
@@ -110,7 +110,7 @@ function load({store}={}){
   const start=html.indexOf('<section id='+run(`routes['${v}'][1]`));let depth=0,end=start;
   for(const m of html.slice(start).matchAll(/<section\b|<\/section>/g)){depth+=m[0]==='<section'?1:-1;if(!depth){end=start+m.index;break}}
   const section=html.slice(start,end);
-  assert(section.includes('data-view-tour='+v+'>'),v+' has Tour this view');
+  assert(section.includes('<p class=view-tour><button class=link-button data-tour-menu='+v+' aria-haspopup=dialog aria-expanded=false aria-controls=tourMenu>'),v+' has a Tour button that opens the tour picker');
   assert(html.includes('<li><button data-view-tour='+v+'>'),v+' is listed under View tours on Help home');
   assert(html.includes('<ul aria-labelledby=helpToursTitle><li><button data-view-tour=review>Review</button>'),'Help home lists Review first');
   // The View tours footer is the last part of the view, lists every view tour, and marks this view's tour.
@@ -142,12 +142,45 @@ function load({store}={}){
  for(const name of ['nope','constructor','help'])assert.equal(run(`startTour('${name}')`),false,name);
  assert.equal(run('tourActive()'),false);
 }
-// Review's tour is the main tour: Tour this view in the findings shortcut bar, and Review in every View tours list.
+// Review's tour is the main tour: the Tour button in the findings shortcut bar, and Review in every View tours list.
 {const p=load(),{e,run}=p;
- assert.match(html,/<div class=shortcut-bar>.*<button id=reviewTour class=link-button data-view-tour=review aria-label="Tour this view" title="Tour this view"><svg[^>]*>.*?<\/svg>Tour<\/button><button id=showShortcuts/);
+ assert.match(html,/<div class=shortcut-bar>.*<button id=reviewTour class=link-button data-tour-menu=review aria-haspopup=dialog aria-expanded=false aria-controls=tourMenu><svg[^>]*>.*?<\/svg>Tour<\/button><button id=showShortcuts/);
  assert.equal(run("startTour('review')"),true);assert.equal(e.tourCount.textContent,'Step 1 of 8','Review starts the main tour');assert.equal(run('currentRoute'),'review');
  for(let i=0;i<7;i++)e.tourNext.onclick();assert.equal(e.tourHelp.hidden,false,'the main tour keeps Open Help');e.tourNext.onclick();
  assert.equal(run('tourSeen'),true,'taking it from Review counts as the main tour');assert.equal(run('src.value'),'');
+}
+// The tour picker: each view's Tour button opens it with that view's tour chosen, and any tour can be started from it.
+{const p=load(),{e,run,raw}=p;
+ const order=['review','create','export','ai','coverage','rules','settings'];
+ const menu=html.match(/<div id=tourMenu [^]*?<\/form><\/div>/)?.[0]||'';
+ assert(menu.startsWith('<div id=tourMenu class=tour-menu role=dialog aria-labelledby=tourMenuTitle hidden><form id=tourMenuForm><fieldset><legend id=tourMenuTitle>Choose a tour</legend>'),'the picker is a labeled dialog with a radio group');
+ assert.deepEqual([...menu.matchAll(/<input type=radio name=tourView value=(\w+)>/g)].map(m=>m[1]),order,'the picker lists every tour in rail order');
+ assert.deepEqual([...html.matchAll(/data-tour-menu=(\w+)/g)].map(m=>m[1]).sort(),[...order].sort(),'every view but Help has one Tour button');
+ const radios=order.map(value=>({value,checked:false,focus(){this.focused=true}}));
+ e.tourMenu.querySelectorAll=()=>radios;e.tourMenu.contains=x=>radios.includes(x);
+ const button=v=>({dataset:{tourMenu:v},attrs:{},setAttribute(n,x){this.attrs[n]=x},focus(){this.focused=(this.focused||0)+1},getBoundingClientRect:()=>({left:900,top:860,bottom:880})});
+ const click=target=>raw('document').listeners.click.forEach(f=>f({target:{closest:s=>s==='button[data-tour-menu]'?target:null}}));
+ // Positive: the open view's tour is chosen, the button says the picker is open, and focus moves to the chosen tour.
+ const coverage=button('coverage');click(coverage);
+ assert.equal(e.tourMenu.hidden,false);assert.equal(coverage.attrs['aria-expanded'],'true');
+ assert.deepEqual(radios.filter(r=>r.checked).map(r=>r.value),['coverage']);assert.equal(radios[4].focused,true);
+ // Choosing another tour and clicking Start tour starts that tour, after focus goes back to the Tour button.
+ radios[4].checked=false;radios[5].checked=true;e.tourMenuForm.onsubmit({preventDefault(){}});
+ assert.equal(e.tourMenu.hidden,true);assert.equal(coverage.attrs['aria-expanded'],'false');assert.equal(coverage.focused,1);
+ assert.equal(run('tourActive()'),true);assert.equal(run('currentRoute'),'rules');assert.equal(e.tourCount.textContent,'Rules · Step 1 of 5');
+ // Negative: the picker doesn't open during a tour.
+ click(button('create'));assert.equal(e.tourMenu.hidden,true,'no picker during a tour');run('tourClose()');
+ // Review's button chooses the main tour; Start tour without a change starts it.
+ const review=button('review');click(review);assert.deepEqual(radios.filter(r=>r.checked).map(r=>r.value),['review']);
+ e.tourMenuForm.onsubmit({preventDefault(){}});assert.equal(e.tourCount.textContent,'Step 1 of 8');run('tourClose()');
+ // Exception: Cancel, the same button again, or a click elsewhere closes the picker and starts nothing.
+ const settings=button('settings');click(settings);e.tourMenuCancel.onclick();
+ assert.equal(e.tourMenu.hidden,true);assert.equal(settings.focused,1);assert.equal(run('tourActive()'),false);
+ click(settings);click(settings);assert.equal(e.tourMenu.hidden,true,'the same button closes it');
+ click(settings);raw('document').listeners.click.forEach(f=>f({target:{closest:()=>null}}));assert.equal(e.tourMenu.hidden,true,'a click elsewhere closes it');
+ assert.equal(run('tourActive()'),false);
+ // Negative: an unknown or inherited view opens nothing.
+ for(const v of ['help','constructor','nope'])assert.equal(run('openTourMenu')({dataset:{tourMenu:v}}),false,v);
 }
 // Show me: opens the Review view with one control highlighted, changes nothing, and returns to the same Help page.
 {const store=memoryStore(),p=load({store}),{e,run}=p;
@@ -230,4 +263,4 @@ function load({store}={}){
 // Exception: a stored value that isn't true or false is ignored, so the offer still appears.
 {const store=memoryStore(JSON.stringify({version:1,remember:true,tourSeen:'yes'}));assert.match(load({store}).e.cards.innerHTML,/data-start=tour/)}
 assert(html.includes('<dialog id=tourDialog class=tour aria-labelledby=tourTitle aria-describedby=tourText>'));assert(!html.includes('HELP_PAGES')&&!html.includes('TOUR_UI_CODE'));
-console.log('Help view, Help home, search, callouts, keycaps, Show me, Help for this view, view tours, guide links and safety, guide style, tour offer, steps, restore, shortcuts pause, and remembered tour checks passed.');
+console.log('Help view, Help home, search, callouts, keycaps, Show me, Help for this view, view tours, tour picker, guide links and safety, guide style, tour offer, steps, restore, shortcuts pause, and remembered tour checks passed.');
