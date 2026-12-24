@@ -10,12 +10,16 @@ vm.runInContext(html.split('<script>')[1].split('</script>')[0],context);const r
 const asks=()=>{const event={prevented:false,preventDefault(){this.prevented=true}};handlers.beforeunload.forEach(fn=>fn(event));return event.prevented};
 let n=0;const check=async(name,fn)=>{try{await fn();n++}catch(error){error.message=name+': '+error.message;throw error}};
 const type=s=>{e.composeMarkdown.value=s;e.composeMarkdown.oninput()};
+// The draft actions are icons with names and tooltips; Review draft, the main action, keeps its label.
+{const bar=html.match(/<div class=compose-actions[^>]*>([\s\S]*?)<\/div>/)[1],buttons=[...bar.matchAll(/<button ([^>]*)>([\s\S]*?)<\/button>/g)];
+ assert.deepEqual(buttons.map(b=>b[1].match(/aria-label="([^"]+)"/)?.[1]??b[2]),['New draft','Open Markdown…','Copy Markdown','Export Markdown','Review draft']);
+ for(const [,attrs,body] of buttons.slice(0,4)){assert.match(attrs,/title="[^"]+"/);assert.equal(body.replace(/<svg[\s\S]*?<\/svg>/g,'').trim(),'',attrs)}}
 // The formatting controls are icons: each button has an accessible name and a tooltip, and no visible word label.
 {const bar=html.match(/<div id=composeToolbar[^>]*>([\s\S]*?)<\/div>/)[1],buttons=[...bar.matchAll(/<button ([^>]*)>([\s\S]*?)<\/button>/g)];
  assert.deepEqual(buttons.map(b=>b[1].match(/aria-label="([^"]+)"/)?.[1]),['Bold','Italic','Inline code','Code block','Bulleted list','Numbered list','Block quote','Link','Table','Undo','Redo']);
  for(const [,attrs,body] of buttons){assert.match(attrs,/title="[^"]+"/);assert.equal(body.replace(/<svg[\s\S]*?<\/svg>/g,'').replace(/<(b|i) aria-hidden=true>[BI]<\/\1>/,'').trim(),'',attrs)}}
 (async()=>{
- await check('separate empty draft and route',()=>{run("showRoute('create')");assert.equal(e.viewCreate.hidden,false);assert.equal(e.viewReview.hidden,true);assert.equal(e.composeMarkdown.value,'');assert.equal(e.composeReview.disabled,true);assert.equal(asks(),false)});
+ await check('separate empty draft and route',()=>{run("showRoute('create')");assert.equal(e.viewCreate.hidden,false);assert.equal(e.composeReview.title,'Write or open a draft to review it');assert.equal(e.viewReview.hidden,true);assert.equal(e.composeMarkdown.value,'');assert.equal(e.composeReview.disabled,true);assert.equal(asks(),false)});
  await check('Markdown changes rich text without running review',()=>{type('# Title');run('composeFlush()');assert.match(e.composeRich.innerHTML,/<h1>Title<\/h1>/);assert.equal(e.source.value,'');assert.equal(run('result'),null);assert.equal(asks(),true)});
  await check('formatting acts on draft only',()=>{e.composeMarkdown.focus();e.composeMarkdown.setSelectionRange(2,7);run("composeFormat('bold')");assert.equal(e.composeMarkdown.value,'# **Title**');assert.equal(e.source.value,'');assert.equal(run('changeEvents.length'),0)});
  await check('undo and redo share draft history',()=>{e.composeUndo.onclick();assert.equal(e.composeMarkdown.value,'# Title');e.composeRedo.onclick();assert.equal(e.composeMarkdown.value,'# **Title**')});
@@ -34,7 +38,7 @@ const type=s=>{e.composeMarkdown.value=s;e.composeMarkdown.oninput()};
  await check('exports exact Markdown and clears warning',async()=>{e.composeExport.onclick();assert.equal(downloads.at(-1).name,'document.md');assert.equal(await downloads.at(-1).blob.text(),'日本語');assert.equal(asks(),false)});
  await check('erasing exported content is still an unexported draft change',()=>{type('');assert.equal(asks(),true)});
  await check('new draft resets only draft',()=>{run('confirm=()=>true');e.sample.onclick();const review=e.source.value;e.composeNew.onclick();assert.equal(e.composeMarkdown.value,'');assert.equal(e.source.value,review);assert.equal(asks(),false)});
- await check('review handoff can be declined',()=>{e.source.value='Existing review document';e.source.oninput();type('A new web site.');run('confirm=()=>false');e.composeReview.onclick();assert.notEqual(e.source.value,e.composeMarkdown.value);assert.equal(asks(),true)});
+ await check('review handoff can be declined',()=>{e.source.value='Existing review document';e.source.oninput();type('A new web site.');assert.equal(e.composeReview.disabled,false);assert.equal(e.composeReview.title,'Send a copy of the draft to Review');run('confirm=()=>false');e.composeReview.onclick();assert.notEqual(e.source.value,e.composeMarkdown.value);assert.equal(asks(),true)});
  await check('review handoff makes a copy without marking it exported',()=>{run('confirm=()=>true');e.composeReview.onclick();assert.equal(e.source.value,'A new web site.');assert.equal(e.composeMarkdown.value,'A new web site.');assert.equal(asks(),true);assert.equal(run('result.findings.length'),1)});
  await check('review edits do not replace creation draft',()=>{e.source.value='Review edit';e.source.oninput();assert.equal(e.composeMarkdown.value,'A new web site.')});
  await check('invalid import does not alter draft',async()=>{await e.composeFile.onchange({target:{files:[{name:'bad.html',size:20}],value:'x'}});assert.equal(e.composeMarkdown.value,'A new web site.');assert.match(e.composeStatus.textContent,/Choose a Markdown/) });
