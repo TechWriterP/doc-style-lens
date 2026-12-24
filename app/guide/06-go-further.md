@@ -1,14 +1,14 @@
-# Go further
+# Advanced checks and rules
 
 ## Run context checks
 
 Context checks look across nearby lines for problems that a single rule can't see: repeated procedure introductions, repeated steps, list items phrased differently from the others, and steps that span two screens. They run with every review, and their findings are labeled **Context pattern**.
 
-Each context finding offers a suggested draft that you preview and approve. Nothing changes automatically. To turn the checks off, go to **Settings** and clear **Context checks** under **Review options**.
+Each context finding offers a suggested draft that you preview and approve. Nothing changes automatically. To turn off the checks, go to **Settings**, and under **Review options**, turn off **Context checks**.
 
 ## Ask AI for a second opinion
 
-The optional **AI** view helps you ask an AI chat that your organization approves for a second opinion, such as on unclear references or wordy passages. Doc Style Lens never connects to an AI service: you copy each request and paste the reply.
+Use the optional **AI** view to ask an AI chat that your organization approves for a second opinion. An AI chat can find issues that rules can't, such as unclear references or wordy passages. Doc Style Lens never connects to an AI service. You copy each request and paste the reply.
 
 1. Review the document, and then open the **AI** view.
 2. Select a section. Under **Check what will be sent**, read the section as the AI will see it. Code, links, UI labels, and protected names are sent as placeholders. Possible secrets, such as IP addresses and keys, are hidden by default.

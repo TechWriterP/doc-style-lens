@@ -6,7 +6,7 @@ The **Settings** view shows every setting in one place. The **Reviewing as** lin
 
 - **Review profile**. Choose the profile, audience, and cloud provider. These are the same choices as **Review settings** in the top bar.
 - **Review options**. Turn on **Don't flag former product names** for release notes and history pages, where an old product name is correct. **Context checks** runs the context checks with every review.
-- **Importing Word files**. Include headers, footers, footnotes, and endnotes the next time you open a Word file.
+- **Importing Word files**. Turn on **Include headers, footers, footnotes, and endnotes** to review those parts the next time you open a Word file.
 
 Changing a setting marks the review out of date. Click **Review content** to apply it.
 
@@ -15,8 +15,8 @@ Changing a setting marks the review out of date. Click **Review content** to app
 Add the names that the review must never change, such as product names and UI labels.
 
 1. In **Settings**, go to **Protected names**.
-2. Type a name and press Enter, or paste a list separated by commas or line breaks.
-3. Choose the scope: **This session** keeps the name until you close the page, and **Team profile** saves it with the team conventions.
+2. Next to **Add to**, choose **This session** to keep the names until you close the page, or **Team profile** to save them with the team conventions.
+3. Enter a name, and then press Enter. To add several names at once, paste a list separated by commas or line breaks.
 
 Protected names are never flagged or changed.
 
@@ -25,7 +25,7 @@ Protected names are never flagged or changed.
 With the **Software documentation** profile, Doc Style Lens checks your team conventions and the Microsoft Writing Style Guide. In **Settings**, under **Team conventions**, each convention shows its guidance, an example, and how many findings it produced in the last review.
 
 - Turn a convention on or off with its switch. The change applies at once.
-- Select a findings count to open the findings for that convention in **Review**.
+- Click a findings count to open the findings for that convention in **Review**.
 
 Team conventions are separate from the Microsoft guidance. Turning one off never changes a Microsoft rule.
 
@@ -42,6 +42,6 @@ The built-in profile, Approved software conventions, can't be changed or removed
 
 ## Remember settings on this device
 
-**Remember settings on this device** is on by default. It keeps your review profile, review options, theme, editor layout, and saved team profiles in this browser, so they're there the next time you open Doc Style Lens. It also remembers whether you've seen the tour.
+**Remember settings on this device** is on by default. It keeps your review profile, review options, theme, editor layout, and saved team profiles in this browser, so they're available the next time you open Doc Style Lens. It also remembers whether you've seen the tour.
 
 Your documents, findings, and decisions are never stored. Turn off the setting to remove the saved settings from this browser.
