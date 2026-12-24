@@ -1,8 +1,6 @@
 <div align="center">
 
-<img src="app/brand/symbol.svg" alt="" width="96" height="96">
-
-# Doc Style Lens
+<h1><img src="app/brand/social-preview.png" alt="Doc Style Lens" width="840"></h1>
 
 **Review technical documentation against the Microsoft Writing Style Guide and your team's conventions, in your browser, offline.**
 

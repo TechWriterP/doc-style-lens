@@ -6,12 +6,12 @@ The Doc Style Lens logo is an aperture: six blades that swirl around a lens. It 
 
 | File | Use |
 | --- | --- |
-| `symbol.svg` | The mark on a transparent background. Use it in the app's top bar, in the README, and in documents. |
+| `symbol.svg` | The mark on a transparent background. Use it in the app's top bar and in documents. |
 | `symbol-monochrome.svg` | The mark in one color. It takes the color of the surrounding text through `currentColor`. |
 | `icon.svg` | The mark on a rounded navy tile. The browser tab and the installed app use it. |
 | `icon-maskable.svg` | The mark on a full navy square, inside the area that devices don't crop. |
 | `icon-192.png`, `icon-512.png`, `icon-maskable-512.png` | PNG versions of the app icons for devices that don't use SVG icons. |
-| `social-preview.png` | The 1280 × 640 pixel image that GitHub shows when someone shares the repository link. |
+| `social-preview.png` | The 1280 × 640 pixel banner at the top of the repository README, and the image that GitHub shows when someone shares the repository link. |
 | `make_logo.py` | Draws every file in this folder. |
 
 ## Change the logo
