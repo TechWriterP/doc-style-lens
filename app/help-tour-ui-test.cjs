@@ -101,7 +101,7 @@ function load({store}={}){
  run("showRoute('help')");assert.equal(e.contextHelp.hidden,true);
  run("showRoute('settings')");run("showRoute('no-such-view')");assert.equal(e.contextHelp.getAttribute('href'),'#help/customize-reviews');assert.equal(e.contextHelp.hidden,false);
 }
-// View tours: every view but Review (the main tour) and Help has one, with a button in the view and on Help home.
+// View tours: every view but Review (the main tour) and Help has one, with a Tour button at the bottom of the view and a button on Help home.
 {const store=memoryStore(),p=load({store}),{e,run}=p;
  const views=Object.keys(run('routes')).filter(v=>v!=='review'&&v!=='help');
  assert.deepEqual(Object.keys(run('VIEW_TOURS')).sort(),views.sort(),'each view has a tour');
@@ -110,13 +110,13 @@ function load({store}={}){
   const start=html.indexOf('<section id='+run(`routes['${v}'][1]`));let depth=0,end=start;
   for(const m of html.slice(start).matchAll(/<section\b|<\/section>/g)){depth+=m[0]==='<section'?1:-1;if(!depth){end=start+m.index;break}}
   const section=html.slice(start,end);
-  assert(section.includes('<p class=view-tour><button class=link-button data-tour-menu='+v+' aria-haspopup=dialog aria-expanded=false aria-controls=tourMenu>'),v+' has a Tour button that opens the tour picker');
   assert(html.includes('<li><button data-view-tour='+v+'>'),v+' is listed under View tours on Help home');
   assert(html.includes('<ul aria-labelledby=helpToursTitle><li><button data-view-tour=review>Review</button>'),'Help home lists Review first');
-  // The View tours footer is the last part of the view, lists every view tour, and marks this view's tour.
-  const foot=section.slice(section.lastIndexOf('<footer class=view-foot>'));assert(foot.startsWith('<footer class=view-foot>')&&/<\/footer>\s*$/.test(foot),v+' ends with the View tours footer');
-  assert.deepEqual([...foot.matchAll(/data-view-tour=(\w+)/g)].map(m=>m[1]),['review','create','export','ai','coverage','rules','settings'],v+' footer lists Review first, then every view tour in rail order');
-  assert.deepEqual([...foot.matchAll(/data-view-tour=(\w+) aria-current=true/g)].map(m=>m[1]),[v],v+' footer marks only its own tour');
+  // The view ends with a footer that holds only its Tour button, styled like Review's, which opens the tour picker.
+  const foot=section.slice(section.lastIndexOf('<footer class=view-foot>'));
+  assert.match(foot,new RegExp('^<footer class=view-foot><button class="link-button tour-button" data-tour-menu='+v+' aria-haspopup=dialog aria-expanded=false aria-controls=tourMenu><svg[^>]*>.*?</svg>Tour</button></footer>\\s*$'),v+' ends with a footer that holds its Tour button');
+  assert.deepEqual([...section.matchAll(/data-tour-menu=(\w+)/g)].map(m=>m[1]),[v],v+' has exactly one Tour button');
+  assert(!/data-view-tour=|class=view-tour/.test(section),v+' has no list of tours and no Tour button under its title');
   // Every selector that a step names exists in the page.
   const sels=run(`VIEW_TOURS['${v}'].steps.flatMap(s=>s.target.toString().match(/'[#.][^']+'/g)||[]).map(x=>x.slice(1,-1))`);
   assert(sels.length>=3,v+' names its targets');
@@ -144,7 +144,10 @@ function load({store}={}){
 }
 // Review's tour is the main tour: the Tour button in the findings shortcut bar, and Review in every View tours list.
 {const p=load(),{e,run}=p;
- assert.match(html,/<div class=shortcut-bar>.*<button id=reviewTour class=link-button data-tour-menu=review aria-haspopup=dialog aria-expanded=false aria-controls=tourMenu><svg[^>]*>.*?<\/svg>Tour<\/button><button id=showShortcuts/);
+ assert.match(html,/<div class=shortcut-bar>.*<button id=reviewTour class="link-button tour-button" data-tour-menu=review aria-haspopup=dialog aria-expanded=false aria-controls=tourMenu><svg[^>]*>.*?<\/svg>Tour<\/button><button id=showShortcuts/);
+ // Every Tour button looks the same as Review's: the same classes, icon, and label.
+ const tourButtons=[...html.matchAll(/<button (?:id=reviewTour )?class="link-button tour-button" data-tour-menu=\w+ aria-haspopup=dialog aria-expanded=false aria-controls=tourMenu>(<svg[^>]*>.*?<\/svg>Tour)<\/button>/g)].map(m=>m[1]);
+ assert.equal(tourButtons.length,7,'seven Tour buttons');assert.equal(new Set(tourButtons).size,1,'every Tour button has the same icon and label');
  assert.equal(run("startTour('review')"),true);assert.equal(e.tourCount.textContent,'Step 1 of 8','Review starts the main tour');assert.equal(run('currentRoute'),'review');
  for(let i=0;i<7;i++)e.tourNext.onclick();assert.equal(e.tourHelp.hidden,false,'the main tour keeps Open Help');e.tourNext.onclick();
  assert.equal(run('tourSeen'),true,'taking it from Review counts as the main tour');assert.equal(run('src.value'),'');

@@ -33,8 +33,8 @@ const SHOW_ME={
  compare:{title:'Review, Edit, and Compare',target:()=>['.doc-head .segmented'],prepare:()=>showPane('document'),text:'Click <b>Review</b> to read the findings, <b>Edit</b> to type in the document, or <b>Compare</b> to see every change against the original text.'},
  preview:{title:'Preview',target:()=>['#previewToggle'],prepare:()=>showPane('document'),text:'Turn on <b>Preview</b> to see the formatted document.'}
 };
-// View tours: a few steps for each of the other views, started from the Tour button's picker in each view, from the
-// View tours footers, or from Help home.
+// View tours: a few steps for each of the other views, started from the picker that the Tour button at the bottom of
+// each view opens, or from View tours on Help home.
 // Views that explain a review (AI and Coverage) use the sample for an empty document, as the main tour does, and
 // clear it at the end. With a document that hasn't been reviewed, they say so in one step instead. Targets can be
 // selectors or elements; a step whose targets aren't visible shows its card in the middle of the window.
@@ -208,9 +208,9 @@ const tourReflow=()=>{if(!tourActive())return;globalThis.cancelAnimationFrame?.(
 globalThis.addEventListener?.('resize',tourReflow);
 document.addEventListener?.('scroll',tourReflow,true);
 $('helpTour').onclick=()=>startTour();
-// The View tours lists, in the footers and on the Help home page, start a tour directly.
+// View tours on the Help home page starts a tour directly.
 document.addEventListener?.('click',e=>{const b=e.target?.closest?.('button[data-view-tour]');if(b)startTour(b.dataset.viewTour)});
-// The Tour button in each view opens the tour picker with that view's tour chosen. Start tour takes the chosen
+// The Tour button at the bottom of each view opens the tour picker with that view's tour chosen. Start tour takes the chosen
 // tour; Cancel, Esc, a click elsewhere, or moving focus out of the picker closes it without starting one.
 let tourMenuFrom=null;
 const tourMenuOpen=()=>$('tourMenu').hidden===false;
@@ -229,12 +229,13 @@ function closeTourMenu(focus=false){
  $('tourMenu').hidden=true;const from=tourMenuFrom;tourMenuFrom=null;
  from?.setAttribute?.('aria-expanded','false');if(focus)from?.focus?.();
 }
-// Below the button when it fits, otherwise above it (Review's button is at the bottom of the window).
+// Below the button when it fits, otherwise above it (Review's button is at the bottom of the window). A button in the
+// right half of the window, as every Tour button is, lines up with the picker's right edge.
 function placeTourMenu(){
  const menu=$('tourMenu'),r=tourMenuFrom?.getBoundingClientRect?.();if(!r||!menu.style)return;
  const w=menu.offsetWidth||220,h=menu.offsetHeight||0,W=globalThis.innerWidth||0,H=globalThis.innerHeight||0;
  const below=r.bottom+6,above=r.top-6-h;
- menu.style.left=Math.max(8,Math.min(r.left,W-w-8))+'px';
+ menu.style.left=Math.max(8,Math.min(r.left+r.right>W?r.right-w:r.left,W-w-8))+'px';
  menu.style.top=Math.max(8,below+h<=H-8||above<8?Math.min(below,H-h-8):above)+'px';
 }
 document.addEventListener?.('click',e=>{
