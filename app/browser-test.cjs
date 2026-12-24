@@ -561,7 +561,7 @@ async function scenario(b,name,fn){
    await b.waitFor(topicVisible,'the topic scrolled into view');
    await b.q("document.getElementById('workspace').scrollTop=0;scrollTo(0,0);return 1");assert.equal(await b.eval(topicVisible),false,'the topic is out of view before the second click');
    await b.click('#helpToc a[href="#help/fix-findings/compare-with-the-original-text"]');await b.waitFor(topicVisible,'the same topic again');
-   await b.click('#helpPager a[href="#help/review-a-document"]');await b.waitFor("location.hash==='#help/review-a-document'",'the previous page link');
+   await b.click('#helpPager a[href="#help/review-a-document"]');await b.waitFor("location.hash==='#help/review-a-document'&&/Review a document/.test(document.querySelector('#helpPage h1')?.textContent)",'the previous page link');
    await b.click('#helpPage a[href="#help/reference/keyboard-shortcuts"]');await b.waitFor("location.hash==='#help/reference/keyboard-shortcuts'&&/Reference/.test(document.querySelector('#helpPage h1').textContent)",'a link inside a guide page');
    await b.click('#helpPage .help-crumbs a[href="#help"]');await b.waitFor("location.hash==='#help'&&!document.getElementById('helpHome').hidden",'the breadcrumb back to Help home');
    // The tour from Help home returns to Help home when it ends.
