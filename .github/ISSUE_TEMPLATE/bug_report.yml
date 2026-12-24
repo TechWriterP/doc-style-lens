@@ -1,0 +1,53 @@
+name: Bug report
+description: Something in Doc Style Lens doesn't work as expected.
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for reporting a problem. Share only text that you're allowed to share, and remove anything confidential.
+        To report a security issue, don't use this form. Follow the [security policy](https://github.com/TechWriterP/doc-style-lens/security/policy).
+  - type: textarea
+    id: what-happened
+    attributes:
+      label: What happened?
+      description: Describe the problem, and what you expected to happen instead.
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      description: List the steps. If the problem depends on the text, paste a short sample.
+      placeholder: |
+        1. Open the app and select Load sample document.
+        2. Select ...
+        3. See ...
+    validations:
+      required: true
+  - type: dropdown
+    id: where
+    attributes:
+      label: Where did you use Doc Style Lens?
+      options:
+        - Online app (techwriterp.github.io)
+        - Installed app
+        - Downloaded HTML file or ZIP
+        - Command line (cli.js)
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Version
+      description: Shown at the bottom of the Help view, such as 1.0.0.
+  - type: input
+    id: browser
+    attributes:
+      label: Browser and operating system
+      placeholder: Chrome 143 on Windows 11
+  - type: textarea
+    id: screenshots
+    attributes:
+      label: Screenshots
+      description: Optional. Drag images here.

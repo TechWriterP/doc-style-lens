@@ -975,6 +975,7 @@ dialog .tools{justify-content:flex-end;margin-bottom:0}
 .help-cards a{display:flex;flex-direction:column;gap:4px;height:100%;box-sizing:border-box;padding:16px;background:var(--card);border:1px solid var(--line);border-radius:12px;color:var(--ink);text-decoration:none;box-shadow:var(--shadow)}
 .help-cards a:hover{border-color:var(--teal)}
 .help-cards strong{font-size:16px}.help-cards a>span:last-child{font-size:13.5px;color:var(--muted)}
+.help-version{margin:28px 0 0;text-align:center;font-size:12px;color:var(--muted)}
 .help-popular{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px}.help-popular h2{margin:0;font-size:14px}
 .help-popular ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:8px}
 .help-popular a{display:inline-block;padding:6px 12px;border-radius:999px;background:var(--teal-soft);color:var(--ink);text-decoration:none;font-size:13px}
@@ -1324,6 +1325,7 @@ dialog.tour.tour-center{background:rgba(10,22,34,.5)}
 <div id=helpBrowse class=help-browse><h2>Browse by task</h2><ol id=helpCards class=help-cards></ol>
 <div class=help-popular><h2 id=helpPopularTitle>Popular topics</h2><ul id=helpPopular aria-labelledby=helpPopularTitle></ul></div>
 <div class="help-popular help-view-tours"><h2 id=helpToursTitle>View tours</h2><ul aria-labelledby=helpToursTitle><li><button data-view-tour=review>Review</button></li><li><button data-view-tour=create>Create</button></li><li><button data-view-tour=export>Export</button></li><li><button data-view-tour=ai>AI</button></li><li><button data-view-tour=coverage>Coverage</button></li><li><button data-view-tour=rules>Rules</button></li><li><button data-view-tour=settings>Settings</button></li></ul></div></div>
+<p class=help-version>Doc Style Lens <span id=appVersion>1.0.0</span></p>
 </div>
 <div id=helpArticle class=help-layout hidden><nav id=helpNav class="view-card help-nav" aria-label="Guide contents"></nav>
 <div class=help-main><article id=helpPage class="view-card help-page"></article><nav id=helpPager class=help-pager aria-label="Guide pages"></nav></div>

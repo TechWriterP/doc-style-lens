@@ -1,50 +1,178 @@
+<div align="center">
+
+<img src="app/site/icon.svg" alt="" width="88" height="88">
+
 # Doc Style Lens
 
-An offline editorial workspace for technical documentation, based on the Microsoft Writing Style Guide. Review Word, Markdown, MDX, and text; inspect suggestions; and preview and approve every correction.
+**Review technical documentation against the Microsoft Writing Style Guide and your team's conventions, in your browser, offline.**
 
-**[Open the reviewer](app/docstylelens.html)** · **[Download the portable ZIP](app/docstylelens.zip)**
+[![Verify and publish](https://github.com/TechWriterP/doc-style-lens/actions/workflows/pages.yml/badge.svg)](https://github.com/TechWriterP/doc-style-lens/actions/workflows/pages.yml)
+[![Version 1.0.0](https://img.shields.io/badge/version-1.0.0-087c70)](CHANGELOG.md)
+[![License: PolyForm Noncommercial 1.0.0](https://img.shields.io/badge/license-PolyForm%20Noncommercial-1c3046)](LICENSE.md)
+[![Works offline](https://img.shields.io/badge/works-offline-0f7a4f)](#privacy-and-security)
 
-To host it online and let writers install it as an app, see [Publish on GitHub Pages](PUBLISHING.md).
+[**Open the app**](https://techwriterp.github.io/doc-style-lens/) · [Download](#get-started) · [User guide](app/guide/) · [What's new](CHANGELOG.md)
 
-Open the HTML in Chrome. The app opens with an empty document, ready for you to paste, type, or open your content. To try it first, select **Load sample document**: the sample shows 17 findings, each underlined in the document. The original file stays intact, and AI assistance remains optional.
+<img src="docs/images/review.png" alt="The Review view: a sample document with underlined findings on the left, and a findings list on the right with one finding expanded to show a suggested draft, its rule ID, and a link to the guidance.">
 
-New to the app? Select **Take the tour** in the start panel for an eight-step introduction, or select **Help** in the navigation rail to search and read the user guide. Both work offline.
+</div>
 
-To create documentation, select **Create** in the navigation rail. Edit the draft in Markdown or rich text; both editors update as you type. Use **Export Markdown** to save the draft, or **Review draft** to open a copy in Review. See [Create documentation](app/README.md#create-documentation).
+## Why Doc Style Lens
 
-## Review a document
+Style guides are long, and style reviews are slow. Doc Style Lens checks a draft in seconds, shows each issue where it occurs, explains the rule behind it, and links to the published guidance. You decide what changes. Nothing is edited until you approve it, and your original file is never modified.
 
-1. In the document header, click the **Open file** icon, or use the icons beside it to load the sample document or paste text. To write Markdown beside a live formatted preview, click **Write with live preview**; a toolbar adds headings, lists, links, tables, and other formatting. Click **Review content**. To choose Software documentation or Microsoft only, the audience, or the cloud provider, click **Review settings** in the top bar.
-2. Select an underline in the document or a row in the findings list. Click **Accept** to apply a known literal replacement, **Accept all** to review and apply every suggested replacement in the list, **Edit…** or **Write a fix…** to preview a change before **Approve and apply**, or **Ignore** to hide the finding in this session. Turn on **Preview** to see the formatted Markdown in Review, Edit, or Compare, or click **Compare** to see every change against the original text and undo any one of them. Use **Copy text** to take the finalized text to another editor. Press ? for keyboard shortcuts.
-3. Use the navigation rail for the Review, Create, Export, AI, Coverage, Rules, Settings, and Help views. Your settings and saved team profiles are remembered in this browser; you can turn this off in Settings.
-4. Export before closing or reloading the page; most browsers ask first if you have changes that you haven’t exported or copied: press Command+S or Ctrl+S, or click the **Export** icon in the document header, for the main copy of the open file. A Word file exports as a Word copy with tracked changes and comments. Reports are in the Export view. Organization profiles, approval history, and ignored findings stay in the current session unless exported.
+It runs entirely in your browser. There's no account, no server, and no upload: your documents never leave your computer.
 
-[Format and workflow guide](app/README.md) · [Organization profiles](app/ORGANIZATION_PROFILES.md) · [Context review](app/CONTEXT_REVIEW.md) · [Design mockup](design/annotated-review-mockup.html)
+## Features
 
-## Project layout
+### Review
 
-- `app/`: Current application source, rules and terminology, fixtures, tests, documentation, and one current HTML/ZIP release.
-- `app/guide/`: The user guide shown in the Help view, one Markdown file per page. The number prefix sets the order. `compile.py` embeds the pages.
-- `archive/`: Preserved historical releases, reports, validation evidence, and obsolete migration tooling. Historical files are not used by the active build. The folder stays on the local computer and is excluded from the Git repository (see `.gitignore`), because its research files contain extracted text from the Microsoft Writing Style Guide. Links to archive files in project documents work only in the local copy.
-- `design/`: The approved static design mockup for the annotated review workspace. It is not part of the build.
-- `app/site/`: The online version for GitHub Pages: the app page, web app manifest, icons, and service worker. It's generated by `compile.py`.
-- `.github/workflows/pages.yml`: Runs the checks and publishes `app/site` to GitHub Pages.
-- Root documents and `verify.py`: Development guidance and verification.
+- Checks **245 rules**: 235 that summarize the Microsoft Writing Style Guide and 10 team conventions, kept separate and labeled by source.
+- Reads **Word (.docx), Markdown, MDX, and plain text**. Code, link targets, and the names you protect are never flagged.
+- Underlines each finding in the document by severity, Major, Minor, or Suggestion, and lists it with its rule ID, an explanation, and a link to the guidance.
+- Recognizes **753 product names** from AWS, Azure, Google Cloud, and VMware, so official names stay intact.
+- Runs context checks across passages, such as repeated actions and inconsistent list phrasing.
 
-All development uses the same `app/` folder. Builds overwrite only `docstylelens.html`, `docstylelens.zip`, the files in `app/site`, and the reproducible inventory. There are no phase-specific active release copies. See [cleanup and UI validation](app/WORKSPACE_VALIDATION.md).
+### Fix, with you in control
+
+- **Accept** a known replacement in one click, or edit a suggested draft before you apply it.
+- **Accept all** shows a checklist of every change first, and one step undoes the whole set.
+- **Compare** shows every change against the original text, and undoes any single change.
+- Coverage lists what was checked, what doesn't apply, and the checks that need your judgment.
+
+### Export
+
+- A **Word copy with tracked changes and comments**, for Word files.
+- The revised **Markdown or text**, and reports as **CSV** for tracking and **JSON** for tools.
+
+### Write and customize
+
+- **Create** a new draft in Markdown and rich text side by side, then send it to Review.
+- Save **team profiles** that choose conventions and protected names, and share them as JSON files.
+- Switch between **Software documentation** and **Microsoft only** reviews, a technical or general audience, and a cloud provider.
+
+### Learn
+
+- A searchable **user guide**, an eight-step tour, and a short tour for each view, all built in and available offline.
+- A **rule library** with what each rule asks for, examples, exceptions, and what the check can miss.
+
+### Optional AI
+
+- Ask an AI chat that your organization approves for a second opinion. Doc Style Lens prepares the request, masks sensitive items, and never connects to an AI service itself. Every AI suggestion still needs your approval.
+
+## Get started
+
+Choose the option that suits you. All three are the same app.
+
+| Option | Best for | How |
+| --- | --- | --- |
+| **Use it online** | Trying it, or installing it as an app | Open [techwriterp.github.io/doc-style-lens](https://techwriterp.github.io/doc-style-lens/). In Chrome, select **Install** in the address bar to add it as an app that also works offline. |
+| **Download the file** | Working fully offline | Download [`docstylelens.html`](app/docstylelens.html) or the [portable ZIP](app/docstylelens.zip) from the [latest release](https://github.com/TechWriterP/doc-style-lens/releases/latest), and open it in your browser. |
+| **Run from source** | Contributing | Clone the repository and open `app/docstylelens.html`. See [Development](#development). |
+
+Doc Style Lens is tested in Chrome. It needs a recent browser that supports `DecompressionStream`.
+
+### Review your first document
+
+1. Open the app and select **Load sample document** to see 17 example findings, or paste your text, or select **Open** to open a Word, Markdown, MDX, or text file.
+2. Select an underline or a finding to see why it was flagged.
+3. Select **Accept**, edit the suggested draft, or select **Ignore**.
+4. Select **Compare** to check every change, then **Export** your copy.
+
+New to the app? Select **Take the tour**, or open **Help** for the full guide.
+
+## Screenshots
+
+| Compare every change | Browse the rule library |
+| --- | --- |
+| <img src="docs/images/compare.png" alt="Compare mode, showing deleted text struck through in red and inserted text underlined in green on each changed line."> | <img src="docs/images/rules.png" alt="The Rules view, with filters by style guide and topic, a list of rules, and the details of one rule with correct and incorrect examples."> |
+
+<details>
+<summary>Dark theme</summary>
+
+<img src="docs/images/review-dark.png" alt="The Review view in the dark theme, with a finding expanded to show its Accept, Edit, and Ignore actions.">
+
+</details>
+
+## Privacy and security
+
+- **Your documents stay on your computer.** Reviews, exports, and the user guide all run in your browser.
+- **The app can't send data.** A Content Security Policy blocks every network request from the page (`connect-src 'none'`).
+- **Nothing is stored except your settings.** Documents and findings are never saved. Settings and team profiles are kept in your browser only while **Remember settings on this device** is on.
+- **AI is optional and manual.** You copy a request to an AI chat and paste the reply back. Nothing is sent automatically.
+
+To report a security issue, see [SECURITY.md](SECURITY.md).
+
+## Command line
+
+The same rules run from the command line with Node.js, for scripts and continuous integration. The report is JSON on standard output.
+
+```sh
+cd app
+node cli.js path/to/topic.md                     # Software documentation review
+node cli.js path/to/topic.docx --microsoft       # Microsoft Writing Style Guide only
+node cli.js path/to/topic.md --context           # Add the context checks
+node cli.js path/to/topic.md --organization=organization-profile.example.json
+node cli.js --help                               # Every option
+```
+
+## Documentation
+
+| For | Read |
+| --- | --- |
+| Writers | The built-in **Help** view, also available as Markdown in [`app/guide/`](app/guide/) |
+| Formats, exports, and every feature in detail | [`app/README.md`](app/README.md) |
+| Team profiles | [`app/ORGANIZATION_PROFILES.md`](app/ORGANIZATION_PROFILES.md) |
+| Context checks | [`app/CONTEXT_REVIEW.md`](app/CONTEXT_REVIEW.md) |
+| How rules are organized | [`docs/development/RULES_ARCHITECTURE.md`](docs/development/RULES_ARCHITECTURE.md) |
+| Building and testing | [`docs/development/TESTING.md`](docs/development/TESTING.md) |
+| Hosting on GitHub Pages | [`docs/development/PUBLISHING.md`](docs/development/PUBLISHING.md) |
+| Release history | [`CHANGELOG.md`](CHANGELOG.md) |
+
+## Development
+
+You need Python 3 and Node.js. No packages need to be installed.
+
+```sh
+python3 verify.py          # Rebuild in a temporary folder and run every check
+```
+
+After you change a source file, rebuild the release files, then verify:
+
+```sh
+cd app && python3 compile.py && cd ..
+python3 verify.py
+```
+
+`verify.py` runs about 40 test suites, including real-browser checks in Chrome, and confirms that the committed builds match a fresh rebuild. Every push and pull request runs it on GitHub Actions, and every push to `main` that passes publishes the site.
+
+### Project layout
+
+```text
+app/                The application: sources, rules, tests, and the built releases
+  guide/            The user guide shown in Help, one Markdown file per page
+  site/             The online version published to GitHub Pages (generated)
+  docstylelens.html The standalone app (generated)
+docs/
+  development/      Architecture, testing, and publishing guides
+  design/           Approved design mockups and the UX audit
+  history/          Records from earlier development phases
+  images/           Screenshots for this README
+verify.py           Build and test everything
+```
+
+## Contributing
+
+Bug reports, rule suggestions, and pull requests are welcome. Read [CONTRIBUTING.md](CONTRIBUTING.md) before you start, and follow the [code of conduct](CODE_OF_CONDUCT.md).
+
+## License
+
+Doc Style Lens is free for any noncommercial use under the [PolyForm Noncommercial License 1.0.0](LICENSE.md). You may use, change, and share it for personal, educational, research, charitable, and other noncommercial purposes. For commercial use, contact the maintainer through a [GitHub issue](https://github.com/TechWriterP/doc-style-lens/issues).
+
+The app bundles [Marked](https://github.com/markedjs/marked) ([MIT License](app/MARKED-LICENSE.md)) and [sax](https://github.com/isaacs/sax-js) ([Blue Oak Model License](app/SAX-LICENSE.md)), which remain under their own licenses.
 
 ## Independence and trademarks
 
 Doc Style Lens is an independent tool. It isn't affiliated with, sponsored by, or endorsed by Microsoft or by any other style guide publisher. The rules summarize the Microsoft Writing Style Guide in this project's own words and link to the [published guide](https://learn.microsoft.com/style-guide/welcome/), which remains the authoritative source. The app doesn't include a copy of the guide.
 
 Microsoft, Azure, and other Microsoft product names are trademarks of the Microsoft group of companies. AWS, Google Cloud, VMware, and other product and company names are trademarks of their respective owners. They appear only to identify the guides and the products that the checks recognize.
-
-## Development
-
-```sh
-python3 verify.py
-```
-
-After source changes, run `python3 compile.py` from `app/`, then verify from the project root. No package installation is needed for the default suite. Read [AGENTS.md](AGENTS.md), [project context](PROJECT_CONTEXT.md), [architecture](RULES_ARCHITECTURE.md), and [testing instructions](TESTING.md) before editing.
-
-Phase 9 has not started. Continue from the [roadmap](ROADMAP.md), preserving the existing rules, inventories, and approved team conventions.

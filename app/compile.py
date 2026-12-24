@@ -29,12 +29,15 @@ def guide_pages():
         assert first.startswith('# '),f'{f} must start with a level-1 heading'
         pages.append(dict(slug=re.sub(r'^\d+-','',f.stem),title=first[2:].strip(),markdown=text))
     return pages
+# The release version shown in Help. Change it together with the top release in CHANGELOG.md.
+VERSION='1.0.0'
 def render(inventory,site=False):
     template=P('ui.html').read_text()
     licenses=(P('SAX-LICENSE.md').read_text()+'\n'+P('MARKED-LICENSE.md').read_text()).replace('--','—')
     engine='\n;'.join(P(name).read_text() for name in ('sax.js','marked.js','docx.js','formats.js','extended.js','engine.js'))
     engine=engine.replace('<script>','script tag').replace('this.sax = {}','globalThis.sax = {}')
     replacements={
+        'APP_VERSION':VERSION,
         'STYLES_CODE':P('ui.css').read_text(),
         'WORKSPACE_UI_CODE':P('workspace-ui.js').read_text(),
         'MARKDOWN_EDIT_UI_CODE':P('markdown-edit-ui.js').read_text(),
