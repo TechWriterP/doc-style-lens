@@ -611,7 +611,7 @@ async function scenario(b,name,fn){
    for(const [view,label] of [['create','Create'],['export','Export'],['ai','AI'],['coverage','Coverage'],['rules','Rules'],['settings','Settings']]){
     await b.q(`location.hash='#${view}';return 1`);await b.waitFor(`currentRoute==='${view}'`,'the '+label+' view');
     const seen=await b.eval("localStorage.getItem('docstylelens.settings')");
-    await b.click(`[data-view-tour=${view}]`);
+    await b.click(`.view-tour [data-view-tour=${view}]`);
     const n=await walk(view,label);assert(n>=3,label+' has at least three steps');
     if(view==='coverage'||view==='ai')assert.equal(await b.eval("$('source').value===example"),true,label+' uses the sample for an empty document');
     // Done returns to the same view with focus on its Tour this view button, and clears the sample.
@@ -619,13 +619,27 @@ async function scenario(b,name,fn){
     assert.equal(await b.eval('document.activeElement.dataset.viewTour'),view,label+' returns focus to its button');
     assert.deepEqual(await b.q("return [$('source').value,localStorage.getItem('docstylelens.settings')]"),['',seen],label+' clears the sample and leaves the saved settings, including tourSeen, as they were');
    }
+   // The View tours footer at the bottom of a view starts any view tour and returns to that view, with focus on the button.
+   await b.q("location.hash='#coverage';return 1");await b.waitFor("currentRoute==='coverage'",'Coverage');
+   await b.click('#viewCoverage .view-foot [data-view-tour=rules]');await b.waitFor("document.getElementById('tourDialog').open&&currentRoute==='rules'",'the Rules tour from the Coverage footer');
+   await b.key('Escape');await b.waitFor("!document.getElementById('tourDialog').open&&currentRoute==='coverage'",'Coverage after the tour');
+   assert.equal(await b.eval("document.activeElement.closest('.view-foot')&&document.activeElement.dataset.viewTour"),'rules','focus returns to the footer button');
+   // Review in a footer starts the main tour and returns to the view where it started.
+   await b.click('#viewCoverage .view-foot [data-view-tour=review]');await b.waitFor("document.getElementById('tourDialog').open&&currentRoute==='review'&&$('tourCount').textContent==='Step 1 of 8'",'the main tour from the Coverage footer');
+   await b.key('Escape');await b.waitFor("!document.getElementById('tourDialog').open&&currentRoute==='coverage'",'Coverage after the main tour');
+   assert.equal(await b.eval("document.activeElement.closest('.view-foot')&&document.activeElement.dataset.viewTour"),'review','focus returns to the Review footer button');
+   // Tour this view in Review's shortcut bar starts the main tour.
+   await b.click('#navWorkspace');
+   assert(await b.eval("document.querySelector('.shortcut-bar').getBoundingClientRect().height<44&&getComputedStyle(document.querySelector('.bar-undo')).display!=='none'"),'the shortcut bar keeps every hint and both links on one row at 1440 px');
+   await b.click('#reviewTour');await b.waitFor("document.getElementById('tourDialog').open&&$('tourCount').textContent==='Step 1 of 8'",'the main tour from Review');
+   await b.key('Escape');await b.waitFor("!document.getElementById('tourDialog').open&&currentRoute==='review'",'Review after the tour');
    // From Help home, a view tour opens its view and Esc returns to Help home.
    await b.q("location.hash='#help';return 1");await b.waitFor("!document.getElementById('helpHome').hidden",'Help home');
    await b.click('.help-view-tours [data-view-tour=rules]');await b.waitFor("document.getElementById('tourDialog').open&&currentRoute==='rules'",'the Rules tour from Help home');
    await b.key('Escape');await b.waitFor("!document.getElementById('tourDialog').open&&location.hash==='#help'&&!document.getElementById('helpHome').hidden",'Help home after the tour');
    // Exception: a document that hasn't been reviewed gets one centered step that says so, and the text stays.
    await b.q("location.hash='#coverage';$('source').value='Click on the Save button.';$('source').oninput();return 1");await b.waitFor("currentRoute==='coverage'",'Coverage');
-   await b.click('[data-view-tour=coverage]');await b.waitFor("document.getElementById('tourDialog').open",'the Coverage tour without a review');await settle();
+   await b.click('.view-tour [data-view-tour=coverage]');await b.waitFor("document.getElementById('tourDialog').open",'the Coverage tour without a review');await settle();
    let s=await b.q(step);assert.deepEqual([s.title,s.count,s.center,s.inside],['Review your document first','Coverage · Step 1 of 1',true,true]);
    await b.key('Escape');await b.waitFor("!document.getElementById('tourDialog').open",'close');assert.equal(await b.eval("$('source').value"),'Click on the Save button.');
    await b.q("confirm=()=>true;clearDocument();return 1");
@@ -633,7 +647,12 @@ async function scenario(b,name,fn){
    await b.size(390,844);
    for(const [view,label] of [['settings','Settings'],['create','Create']]){
     await b.q(`location.hash='#${view}';return 1`);await b.waitFor(`currentRoute==='${view}'`,label);await sleep(150);
-    await b.click(`[data-view-tour=${view}]`);await walk(view,label);await b.key('Escape');await b.waitFor("!document.getElementById('tourDialog').open",'close');
+    await b.click(`.view-tour [data-view-tour=${view}]`);await walk(view,label);await b.key('Escape');await b.waitFor("!document.getElementById('tourDialog').open",'close');
+   }
+   // Every footer wraps on a narrow screen without sideways scrolling.
+   for(const view of ['create','export','ai','coverage','rules','settings']){
+    await b.q(`location.hash='#${view}';return 1`);await b.waitFor(`currentRoute==='${view}'`,view);await sleep(120);
+    assert(await b.eval(`(()=>{const f=document.querySelector('#'+routes['${view}'][1]+' .view-foot').getBoundingClientRect();return f.width>0&&f.right<=innerWidth+1&&document.documentElement.scrollWidth<=innerWidth})()`),view+' footer fits at 390 px');
    }
    await b.size(1440,900);await b.click('#navWorkspace');
   });

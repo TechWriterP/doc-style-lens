@@ -47,6 +47,7 @@
 </div>
 <p id=composeHelp class=field-help>Edits flow both ways. HTML, MDX, images, and other source-only blocks are edited in Markdown. Pasted rich content is inserted as plain text. Export your draft before closing.</p>
 <p id=composeStatus role=status aria-live=polite></p>
+<footer class=view-foot><p class=view-foot-title id=viewTours-create>View tours</p><ul aria-labelledby=viewTours-create><li><button data-view-tour=review>Review</button></li><li><button data-view-tour=create aria-current=true>Create</button></li><li><button data-view-tour=export>Export</button></li><li><button data-view-tour=ai>AI</button></li><li><button data-view-tour=coverage>Coverage</button></li><li><button data-view-tour=rules>Rules</button></li><li><button data-view-tour=settings>Settings</button></li></ul></footer>
 </section>
 
 <section id=viewReview class=view data-mode=edit data-tab=document aria-label="Document review">
@@ -99,7 +100,7 @@
 </div>
 <div id=reviewStale class=review-stale role=status hidden><span id=reviewStaleText></span><button id=rerunFromReview class=primary>Re-run review</button></div>
 <div id=cards class=finding-list tabindex=-1><h3>Sample review</h3><p>For a single button, use “Click Save.” When the reader picks one of several options, use “Choose a region.”</p></div>
-<div class=shortcut-bar><span><kbd>J</kbd><kbd>K</kbd> move</span><span><kbd>A</kbd> accept</span><span><kbd>I</kbd> ignore</span><span><kbd>⌘Z</kbd> undo</span><button id=showShortcuts class=link-button><kbd>?</kbd> All shortcuts</button></div>
+<div class=shortcut-bar><span><kbd>J</kbd><kbd>K</kbd> move</span><span><kbd>A</kbd> accept</span><span><kbd>I</kbd> ignore</span><span class=bar-undo><kbd>⌘Z</kbd> undo</span><button id=reviewTour class=link-button data-view-tour=review aria-label="Tour this view" title="Tour this view"><svg aria-hidden=true viewBox="0 0 24 24" width=13 height=13 fill=none stroke=currentColor stroke-width=2 stroke-linecap=round stroke-linejoin=round><circle cx=12 cy=12 r=9 /><path d="M10 8.5l5 3.5-5 3.5z"/></svg>Tour</button><button id=showShortcuts class=link-button><kbd>?</kbd> All shortcuts</button></div>
 </aside>
 </div>
 </section>
@@ -138,6 +139,7 @@
 </div>
 <label class="check report-ignored"><input id=reportIgnored type=checkbox><span>Include ignored findings (<span id=ignoredCount>0</span>)<small id=reportScope></small></span></label>
 <p class=muted>Looking for <b>Export rule status</b>? It is in Coverage, beside the rule results it exports.</p>
+<footer class=view-foot><p class=view-foot-title id=viewTours-export>View tours</p><ul aria-labelledby=viewTours-export><li><button data-view-tour=review>Review</button></li><li><button data-view-tour=create>Create</button></li><li><button data-view-tour=export aria-current=true>Export</button></li><li><button data-view-tour=ai>AI</button></li><li><button data-view-tour=coverage>Coverage</button></li><li><button data-view-tour=rules>Rules</button></li><li><button data-view-tour=settings>Settings</button></li></ul></footer>
 </section>
 
 <section id=viewAI class=view hidden tabindex=-1 aria-labelledby=aiTitle>
@@ -170,6 +172,7 @@
 <div id=aiResults class=ai-results hidden></div>
 </div>
 </div>
+<footer class=view-foot><p class=view-foot-title id=viewTours-ai>View tours</p><ul aria-labelledby=viewTours-ai><li><button data-view-tour=review>Review</button></li><li><button data-view-tour=create>Create</button></li><li><button data-view-tour=export>Export</button></li><li><button data-view-tour=ai aria-current=true>AI</button></li><li><button data-view-tour=coverage>Coverage</button></li><li><button data-view-tour=rules>Rules</button></li><li><button data-view-tour=settings>Settings</button></li></ul></footer>
 </section>
 
 <section id=viewCoverage class=view hidden tabindex=-1 aria-labelledby=coverageTitle>
@@ -195,6 +198,7 @@
 <li>The Microsoft only profile turns off team and vendor conventions.</li>
 <li>AI suggestions are optional, come from a chat you choose, and need your approval.</li>
 </ul></details>
+<footer class=view-foot><p class=view-foot-title id=viewTours-coverage>View tours</p><ul aria-labelledby=viewTours-coverage><li><button data-view-tour=review>Review</button></li><li><button data-view-tour=create>Create</button></li><li><button data-view-tour=export>Export</button></li><li><button data-view-tour=ai>AI</button></li><li><button data-view-tour=coverage aria-current=true>Coverage</button></li><li><button data-view-tour=rules>Rules</button></li><li><button data-view-tour=settings>Settings</button></li></ul></footer>
 </section>
 
 <section id=viewRules class=view hidden tabindex=-1 aria-labelledby=rulesTitle>
@@ -209,6 +213,7 @@
 <div id=libCompare class=view-card role=tabpanel aria-label="Compare guides" hidden></div>
 <div id=libNames class=view-card role=tabpanel aria-label="Product names" hidden><p class=muted>Product and service names that the naming conventions check against, such as AWS EC2 → Amazon EC2, grouped by domain and vendor. Today the list covers cloud services. A cloud service name is checked only when its provider, or All clouds, is selected in Review settings.</p><input id=libNameSearch type=search placeholder="Search product names or vendors" aria-label="Search product names"><div id=libNameChips class=chips role=group aria-label="Filter by domain and vendor"></div><div class=lib-table><table><thead><tr><th>Product name</th><th>Vendor</th><th>Domain</th><th>Checked by</th></tr></thead><tbody id=libNameRows></tbody></table></div><p id=libNameMore class=muted></p></div>
 <div id=libOther class=lib-other role=tabpanel aria-label="Other checks" hidden><div class=view-card><h2>Context checks</h2><p class=muted>They compare related lines rather than a single passage, so they aren’t single rules and don’t belong to one style guide. They run with every review unless they’re turned off in Settings.</p><ul><li>Procedure introductions</li><li>Repeated adjacent actions</li><li>Sibling list phrasing</li><li>Actions across UI locations</li></ul><button id=libGoCoverage class=link-button>See their results in Coverage</button></div><div class=view-card><h2>Ask AI for a second opinion</h2><p class=muted>Optional. AI reviews a section against rules you choose and returns suggestions for you to approve. Your text isn’t sent anywhere unless you copy the request yourself.</p><button id=libGoAI class=link-button>Open Ask AI</button></div></div>
+<footer class=view-foot><p class=view-foot-title id=viewTours-rules>View tours</p><ul aria-labelledby=viewTours-rules><li><button data-view-tour=review>Review</button></li><li><button data-view-tour=create>Create</button></li><li><button data-view-tour=export>Export</button></li><li><button data-view-tour=ai>AI</button></li><li><button data-view-tour=coverage>Coverage</button></li><li><button data-view-tour=rules aria-current=true>Rules</button></li><li><button data-view-tour=settings>Settings</button></li></ul></footer>
 </section>
 <section id=viewSettings class=view hidden tabindex=-1 aria-labelledby=settingsTitle>
 <div class=view-head><p class=eyebrow>How Doc Style Lens reviews</p><h1 id=settingsTitle>Settings</h1><p>Choose what to check and which names to leave alone. Export a team profile to share it with your team.</p><p class=view-tour><button class=link-button data-view-tour=settings><svg aria-hidden=true viewBox="0 0 24 24" width=15 height=15 fill=none stroke=currentColor stroke-width=2 stroke-linecap=round stroke-linejoin=round><circle cx=12 cy=12 r=9 /><path d="M10 8.5l5 3.5-5 3.5z"/></svg>Tour this view</button></p></div>
@@ -244,6 +249,7 @@
 <div class=set-savebar role=region aria-label="Team profile"><span class=set-dot id=organizationDot></span><span id=organizationState role=status aria-live=polite></span>
 <span class=set-name id=organizationNameForm hidden><label for=organizationName>Profile name</label><input id=organizationName autocomplete=off maxlength=80 placeholder="Example: Product documentation"><button id=confirmSaveOrganization class=primary>Save</button><button id=cancelSaveOrganization>Cancel</button></span>
 <button id=discardOrganization hidden>Discard changes</button><button id=removeOrganization hidden>Remove profile</button><button id=saveOrganization class=primary>Save as profile…</button><button id=exportOrganization>Export</button><button id=importOrganization>Import</button><input id=organizationFile type=file accept=".json,application/json" hidden></div>
+<footer class=view-foot><p class=view-foot-title id=viewTours-settings>View tours</p><ul aria-labelledby=viewTours-settings><li><button data-view-tour=review>Review</button></li><li><button data-view-tour=create>Create</button></li><li><button data-view-tour=export>Export</button></li><li><button data-view-tour=ai>AI</button></li><li><button data-view-tour=coverage>Coverage</button></li><li><button data-view-tour=rules>Rules</button></li><li><button data-view-tour=settings aria-current=true>Settings</button></li></ul></footer>
 </section>
 <section id=viewHelp class="view help-view" aria-label="Help" tabindex=-1 hidden>
 <div id=helpHome class=help-home>
@@ -253,7 +259,7 @@
 <div id=helpResults class="view-card help-results" hidden><p id=helpCount class=help-count role=status></p><ul id=helpResultList class=help-result-list></ul></div>
 <div id=helpBrowse class=help-browse><h2>Browse by task</h2><ol id=helpCards class=help-cards></ol>
 <div class=help-popular><h2 id=helpPopularTitle>Popular topics</h2><ul id=helpPopular aria-labelledby=helpPopularTitle></ul></div>
-<div class="help-popular help-view-tours"><h2 id=helpToursTitle>View tours</h2><ul aria-labelledby=helpToursTitle><li><button data-view-tour=create>Create</button></li><li><button data-view-tour=export>Export</button></li><li><button data-view-tour=ai>AI</button></li><li><button data-view-tour=coverage>Coverage</button></li><li><button data-view-tour=rules>Rules</button></li><li><button data-view-tour=settings>Settings</button></li></ul></div></div>
+<div class="help-popular help-view-tours"><h2 id=helpToursTitle>View tours</h2><ul aria-labelledby=helpToursTitle><li><button data-view-tour=review>Review</button></li><li><button data-view-tour=create>Create</button></li><li><button data-view-tour=export>Export</button></li><li><button data-view-tour=ai>AI</button></li><li><button data-view-tour=coverage>Coverage</button></li><li><button data-view-tour=rules>Rules</button></li><li><button data-view-tour=settings>Settings</button></li></ul></div></div>
 </div>
 <div id=helpArticle class=help-layout hidden><nav id=helpNav class="view-card help-nav" aria-label="Guide contents"></nav>
 <div class=help-main><article id=helpPage class="view-card help-page"></article><nav id=helpPager class=help-pager aria-label="Guide pages"></nav></div>

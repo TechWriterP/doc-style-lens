@@ -101,9 +101,9 @@ const tourNoReview=tour=>({title:'Review your document first',target:()=>[],
 let tourStep=-1,tourState=null,tourFrame=0,tourSteps=TOUR_STEPS;
 const tourActive=()=>tourStep>=0;
 const tourFindings=()=>!!result?.findings?.length&&!reviewOutdated?.();
-// Starts the main tour, or with a view name, that view's tour.
+// Starts the main tour, or with a view name, that view's tour. Review's tour is the main tour.
 function startTour(view){
- const tour=view===undefined?null:Object.hasOwn(VIEW_TOURS,view)&&VIEW_TOURS[view];
+ const tour=view===undefined||view==='review'?null:Object.hasOwn(VIEW_TOURS,view)&&VIEW_TOURS[view];
  if(tourActive()||tour===false)return false;
  closePopovers?.();$('shortcutHelp').close?.();
  tourState={...tourSnapshot(document.activeElement),view:tour?view:''};tourSteps=tour?tour.steps:TOUR_STEPS;
@@ -189,7 +189,8 @@ function tourClose(then){
  if(typeof location!=='undefined'&&location.hash!==state.hash)location.hash=state.hash;
  else showRoute(state.hash.slice(1)||state.route,false);
  if(state.view){state.focus?.focus?.({preventScroll:true});return}
- if(state.route==='review'&&!state.sample)state.focus?.focus?.();
+ // Focus returns to the button that started the tour, unless the sample it pointed into was cleared.
+ if(state.route!=='review'||!state.sample)state.focus?.focus?.({preventScroll:state.route!=='review'});
  toast('Tour finished. You can take it again from Help.');
 }
 $('tourNext').onclick=()=>tourGo(1);
