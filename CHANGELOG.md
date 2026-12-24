@@ -2,7 +2,9 @@
 
 Doc Style Lens uses [semantic versioning](https://semver.org/), starting with version 1.0.0. The version is shown at the bottom of the **Help** view.
 
-## Unreleased
+## 1.0.1 (December 25, 2026)
+
+A security update. The rules are unchanged.
 
 ### Security
 
@@ -10,6 +12,7 @@ Doc Style Lens uses [semantic versioning](https://semver.org/), starting with ve
 - The HTML escaping helper also escapes apostrophes, and team convention group names are escaped like all other text.
 - A pipe after a backslash in a Word table cell no longer starts a new column in the imported Markdown.
 - CodeQL now scans the sources once, using an advanced setup that skips the built pages, the bundled parsers, and the test files.
+- Dependabot checks the GitHub Actions used by the workflows every week and opens a pull request when an update is available.
 
 ## 1.0.0 (December 25, 2026)
 
