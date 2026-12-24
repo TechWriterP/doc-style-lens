@@ -245,10 +245,17 @@
 <button id=discardOrganization hidden>Discard changes</button><button id=removeOrganization hidden>Remove profile</button><button id=saveOrganization class=primary>Save as profile…</button><button id=exportOrganization>Export</button><button id=importOrganization>Import</button><input id=organizationFile type=file accept=".json,application/json" hidden></div>
 </section>
 <section id=viewHelp class="view help-view" aria-label="Help" tabindex=-1 hidden>
-<div class=view-head><p class=eyebrow>Help</p><h1>User guide</h1><p>Learn how to review, fix, and export documentation with Doc Style Lens. The guide is part of the app, so it works offline.</p>
-<p class=help-actions><button id=helpTour class=primary>Take the tour</button><span class=muted>Eight short steps through the Review view.</span></p></div>
-<div class=help-layout><nav id=helpNav class="view-card help-nav" aria-label="Guide contents"></nav>
-<div class=help-main><article id=helpPage class="view-card help-page"></article><nav id=helpPager class=help-pager aria-label="Guide pages"></nav></div></div>
+<div id=helpHome class=help-home>
+<div class=help-hero><h1>How can we help?</h1><p>Learn how to review, fix, and export documentation with Doc Style Lens. The guide is part of the app, so it works offline.</p>
+<div class=help-search-row role=search><label for=helpSearch class=visually-hidden>Search the guide</label><input id=helpSearch type=search autocomplete=off spellcheck=false placeholder="Search the guide"><button id=helpTour class=help-hero-button>Take the tour</button></div>
+<p class=help-hero-note>Try “Word”, “shortcuts”, or “protected”. Search runs in your browser, and nothing is sent anywhere. The tour takes eight short steps through the Review view.</p></div>
+<div id=helpResults class="view-card help-results" hidden><p id=helpCount class=help-count role=status></p><ul id=helpResultList class=help-result-list></ul></div>
+<div id=helpBrowse class=help-browse><h2>Browse by task</h2><ol id=helpCards class=help-cards></ol>
+<div class=help-popular><h2 id=helpPopularTitle>Popular topics</h2><ul id=helpPopular aria-labelledby=helpPopularTitle></ul></div></div>
+</div>
+<div id=helpArticle class=help-layout hidden><nav id=helpNav class="view-card help-nav" aria-label="Guide contents"></nav>
+<div class=help-main><article id=helpPage class="view-card help-page"></article><nav id=helpPager class=help-pager aria-label="Guide pages"></nav></div>
+<nav id=helpToc class=help-toc aria-label="On this page"></nav></div>
 </section>
 </main></div>
 <dialog id=bulkDialog aria-labelledby=bulkTitle><h2 id=bulkTitle>Accept all suggested wording</h2>

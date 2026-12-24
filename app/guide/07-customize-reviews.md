@@ -1,5 +1,7 @@
 # Customize reviews
 
+Change review settings, protect product names and labels, choose team conventions, and share team profiles.
+
 ## Change settings
 
 The **Settings** view shows every setting in one place. The **Reviewing as** line summarizes the settings in effect.
@@ -16,7 +18,7 @@ Add the names that the review must never change, such as product names and UI la
 
 1. In **Settings**, go to **Protected names**.
 2. Next to **Add to**, choose **This session** to keep the names until you close the page, or **Team profile** to save them with the team conventions.
-3. Enter a name, and then press Enter. To add several names at once, paste a list separated by commas or line breaks.
+3. Enter a name, and then press ++Enter++. To add several names at once, paste a list separated by commas or line breaks.
 
 Protected names are never flagged or changed.
 

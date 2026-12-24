@@ -1,8 +1,10 @@
 # Review a document
 
+Choose review settings, bring in your content, and read the findings.
+
 ## Choose review settings
 
-Before you review, check the settings in the top bar. **Review settings** shows the settings in effect, for example, Software documentation · Technical · All clouds. To change them, click **Review settings**.
+Before you review, check the settings in the top bar. **Review settings** shows the settings in effect, for example, Software documentation · Technical · All clouds. To change them, click **Review settings**. [Show me](#show/settings)
 
 - **Profile**. Choose **Software documentation** to check the Microsoft Writing Style Guide together with your team conventions. Choose **Microsoft only** to check the style guide alone.
 - **Audience**. Choose **Technical** or **General**.
@@ -14,7 +16,7 @@ Changing a setting marks the review out of date. Click **Review content** to rev
 
 Doc Style Lens opens with an empty document, ready for your content. Use the document header above the text:
 
-- **Open** opens a menu with **Open file…**, **Paste text**, and **Load sample document**.
+- **Open** opens a menu with **Open file…**, **Paste text**, and **Load sample document**. [Show me](#show/open)
 - **Copy** places the review copy, with every approved change, on the clipboard.
 - **Export** saves the review copy or a Word copy. See [Save and export](#help/save-and-export).
 - **More** (⋯) contains **Rewrite selection…** and **Clear document…**.
@@ -22,7 +24,8 @@ Doc Style Lens opens with an empty document, ready for your content. Use the doc
 
 You can also type or paste directly into the document. Pasted content is treated as text: scripts, markup, and embedded instructions are never run or followed.
 
-Opening a file or pasting text replaces the current review copy. If the copy has approved changes, Doc Style Lens asks before it replaces them.
+> [!IMPORTANT]
+> Opening a file or pasting text replaces the current review copy. If the copy has approved changes, Doc Style Lens asks before it replaces them.
 
 ## Review a Word file
 
@@ -51,10 +54,11 @@ After a review, the findings list shows each finding, and the document underline
 
 Filters change only the visible list. The count and every export keep all findings.
 
-To move between findings with the keyboard, press J and K. See [Keyboard shortcuts](#help/reference/keyboard-shortcuts).
+> [!TIP]
+> To move between findings with the keyboard, press ++J++ and ++K++. See [Keyboard shortcuts](#help/reference/keyboard-shortcuts).
 
 ## Edit after a review
 
-To type in the document, click **Edit** in the document header, or press E. Your findings remain, and each one moves with its line as you type.
+To type in the document, click **Edit** in the document header, or press ++E++. Your findings remain, and each one moves with its line as you type. [Show me](#show/compare)
 
 After you change a line, its findings show **Text changed**, and a bar above the list offers **Re-run review**. Findings on other lines still apply. Reports and the Word export are unavailable until you review again.

@@ -8,7 +8,7 @@ To host it online and let writers install it as an app, see [Publish on GitHub P
 
 Open the HTML in Chrome. The app opens with an empty document, ready for you to paste, type, or open your content. To try it first, select **Load sample document**: the sample shows 17 findings, each underlined in the document. The original file stays intact, and AI assistance remains optional.
 
-New to the app? Select **Take the tour** in the start panel for an eight-step introduction, or select **Help** in the navigation rail for the user guide. Both work offline.
+New to the app? Select **Take the tour** in the start panel for an eight-step introduction, or select **Help** in the navigation rail to search and read the user guide. Both work offline.
 
 To create documentation, select **Create** in the navigation rail. Edit the draft in Markdown or rich text; both editors update as you type. Use **Export Markdown** to save the draft, or **Review draft** to open a copy in Review. See [Create documentation](app/README.md#create-documentation).
 
