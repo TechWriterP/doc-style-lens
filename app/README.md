@@ -1,6 +1,6 @@
 # Doc Style Lens · Editorial workspace
 
-Extract docstylelens.zip, then open docstylelens.html in a recent browser that supports DecompressionStream with deflate-raw. It includes the parser libraries and rule inventory. No installation or network access is needed for local checks. The reference links open external websites. Before interaction, expect Ready and an empty document; **Load sample document** shows the sample text and 17 findings. Finder previews show the static sample and startup instructions. See [current workspace validation](WORKSPACE_VALIDATION.md).
+Extract docstylelens.zip, then open docstylelens.html in a recent browser that supports DecompressionStream with deflate-raw. It includes the parser libraries and rule inventory. No installation or network access is needed for local checks. The reference links open external websites. Before interaction, expect Ready and an empty document; **Load sample document** shows the sample text and 17 findings. Finder previews show the static sample and startup instructions. See [current workspace validation](../docs/history/WORKSPACE_VALIDATION.md).
 
 ## Find your way around
 
@@ -308,7 +308,7 @@ python3 verify.py
 
 Do not regenerate fixture.docx during routine verification. Only fixture.py requires python-docx. Historical migration and startup compatibility scripts are archived and are not part of the build.
 
-The 735 rule cases and 403 regression examples overlap. Browser event simulations run the bundled script in Node.js with controls declared in the HTML. They reject missing controls but do not establish browser compatibility or layout fidelity. SAX and Marked are bundled with their license files. See [Testing](../TESTING.md) for acceptance steps and omissions.
+The 735 rule cases and 403 regression examples overlap. Browser event simulations run the bundled script in Node.js with controls declared in the HTML. They reject missing controls but do not establish browser compatibility or layout fidelity. SAX and Marked are bundled with their license files. See [Testing](../docs/development/TESTING.md) for acceptance steps and omissions.
 
 ## Project layout
 

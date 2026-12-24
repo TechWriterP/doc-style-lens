@@ -53,10 +53,14 @@ pre{white-space:pre-wrap;overflow-wrap:anywhere;font:12.5px/1.55 var(--mono);bac
 pre:empty{display:none}
 
 /* Navigation rail */
-.rail{background:var(--navy);display:flex;flex-direction:column;align-items:center;gap:4px;padding:14px 0;height:100vh;overflow-y:auto}
-.brand{margin-bottom:14px;text-decoration:none}
-.brand-mark{position:relative;width:38px;height:38px;border-radius:10px;background:#d9f2ec;color:#102c43;font-weight:800;font-size:18px;display:grid;place-items:center}
-.brand-mark span{position:absolute;right:-5px;bottom:-5px;width:17px;height:17px;border-radius:50%;background:#f2b84b;color:#102c43;font-size:10px;display:grid;place-items:center;border:2px solid var(--navy)}
+.rail{position:relative;background:var(--navy);display:flex;flex-direction:column;align-items:center;gap:4px;padding:14px 0;height:100vh;overflow-y:auto}
+/* The top bar's band continues across the rail, so the logo and the name share one background in both themes. */
+.rail::before{content:"";position:absolute;top:0;left:0;right:0;height:var(--bar-h,52px);background:var(--bar,var(--navy));border-bottom:1px solid rgba(0,0,0,.25);pointer-events:none}
+/* The rail mark and the top-bar name form one lockup, in the proportions of app/brand/social-preview.png:
+   the mark is 2.1 times the font size of the name, on the same centre line, with a gap of about 0.3 em. */
+.brand{position:relative;margin:-9px 0 19px;transform:translateX(15px);text-decoration:none}
+.brand-mark{width:42px;height:42px;display:grid;place-items:center}
+.rail .brand-mark svg{display:block;width:42px;height:42px;stroke:none}
 .rail button{width:58px;border:0;border-radius:10px;background:none;color:var(--rail-ink);display:flex;flex-direction:column;align-items:center;gap:3px;padding:8px 2px;font-size:10.5px;font-weight:600}
 .rail button:hover{background:rgba(255,255,255,.08);color:#fff}
 .rail button.nav-current{background:rgba(255,255,255,.13);color:#fff;box-shadow:inset 3px 0 0 #5fd3bd}
@@ -67,9 +71,12 @@ pre:empty{display:none}
 .app-main{display:flex;flex-direction:column;height:100vh;min-width:0}
 .toolbar{display:flex;align-items:center;gap:8px;padding:9px 18px;background:var(--bar,var(--navy));border-bottom:1px solid rgba(0,0,0,.25);flex-wrap:wrap;/* Navy top bar: controls inherit light-on-dark values so it stands apart from the content. */color-scheme:dark;--ink:#f3f7fb;--muted:#b4c4d4;--faint:#8ea3b8;--line:rgba(255,255,255,.2);--card:rgba(255,255,255,.07);--raised:rgba(255,255,255,.1);--teal:#2bb5a3;--teal-ink:#05201c;--focus:#8cc8ff;color:var(--ink)}
 .toolbar select option{background:var(--bar,var(--navy));color:#f3f7fb}
-.product{display:inline-flex;align-items:center;gap:7px;color:var(--ink);text-decoration:none;font-size:16px;font-weight:800;letter-spacing:-.01em;white-space:nowrap;padding-right:14px;margin-right:4px;border-right:1px solid var(--line)}
-.product em{font-style:normal;color:#5fd3bd}
-.product-icon{display:none;color:#5fd3bd}
+.product{display:inline-flex;align-items:center;gap:1px;color:var(--ink);text-decoration:none;font-size:20px;font-weight:700;letter-spacing:-.025em;margin-left:-18px;white-space:nowrap;padding-right:14px;margin-right:4px;border-right:1px solid var(--line)}
+/* The name runs through the logo's blade colors, lightened to keep at least 4.5:1 on both top bars. */
+.product-name{background:linear-gradient(90deg,#fbbf4d,#ff8a7a 26%,#b597ff 52%,#7ea6ff 72%,#5fd6ea 87%,#4fdcaa);-webkit-background-clip:text;background-clip:text;color:transparent;padding-bottom:1px}
+@media(forced-colors:active){.product-name{background:none;color:LinkText}}
+.product-icon{display:none;flex:none}
+.sprite{position:absolute;width:0;height:0;overflow:hidden}
 /* Document name and counts sit in the editor footer, like a status bar, so the top bar stays the same on every view. */
 .doc-id{display:inline-flex;align-items:baseline;gap:6px;min-width:0;max-width:100%;font-size:12px;color:var(--muted)}
 .doc-id b{font-weight:600;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:320px}
@@ -486,7 +493,7 @@ dialog td:last-child{text-align:right;white-space:nowrap}
 dialog .tools{justify-content:flex-end;margin-bottom:0}
 
 /* Medium screens: keep the toolbar and document header on one row */
-@media(max-width:1250px){.segmented button{padding:6px 10px}.privacy-badge{display:none}.toolbar{gap:6px}.product{font-size:15px;padding-right:10px}.settings-summary{max-width:200px}}
+@media(max-width:1250px){.segmented button{padding:6px 10px}.privacy-badge{display:none}.toolbar{gap:6px}.product{padding-right:10px}.settings-summary{max-width:200px}}
 /* Rewrite selection is an icon beside the other document actions; its name stays available to assistive technology. */
 @media(max-width:1250px){.doc-head{gap:5px}.doc-head .icon-tool,#rewriteSelection{padding:5px}.doc-tools{padding:0 4px;margin:0}}
 @media(max-width:1150px){.settings-summary{max-width:150px}.segmented button{padding:6px 8px}.doc-head .icon-tool,#rewriteSelection{padding:4px}.doc-tools{gap:0;padding:0 3px}#run{padding:6px 10px}}
@@ -497,8 +504,9 @@ dialog .tools{justify-content:flex-end;margin-bottom:0}
 @media(max-width:900px){
  body{grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,1fr) auto}
  .rail{grid-row:2;flex-direction:row;height:auto;padding:4px 6px;gap:0;justify-content:space-around;overflow-x:auto}
- .rail .brand,.rail-spacer{display:none}
- .product-icon{display:block}
+ .rail .brand,.rail-spacer,.rail::before{display:none}
+ .product-icon{display:block;margin:-4px 0}
+ .product{margin-left:0}
  .rail button{width:auto;min-width:54px;flex:1}
  .rail button.nav-current{box-shadow:inset 0 -3px 0 #5fd3bd}
  .app-main{height:auto;min-height:0;grid-row:1}
@@ -922,6 +930,10 @@ dialog .tools{justify-content:flex-end;margin-bottom:0}
 /* Short windows, such as 200% zoom: the fixed bars get smaller so the page keeps most of the height. Nothing is hidden. */
 @media(max-height:600px){
  .toolbar{padding-top:4px;padding-bottom:4px}
+ /* The logo lockup keeps its proportions at a smaller size. */
+ .product{font-size:16px}.product-icon{width:34px;height:34px}
+ .rail{--bar-h:42px}
+ .brand{margin:-10px 0 28px;transform:translateX(19px)}.brand-mark,.rail .brand-mark svg{width:34px;height:34px}
  .toolbar button{padding-top:4px;padding-bottom:4px}
  .set-savebar{position:static;margin:0;border-radius:12px;box-shadow:none}
  /* Menus scroll instead of running past the bottom of the window. */
@@ -974,6 +986,7 @@ dialog .tools{justify-content:flex-end;margin-bottom:0}
 .help-cards a{display:flex;flex-direction:column;gap:4px;height:100%;box-sizing:border-box;padding:16px;background:var(--card);border:1px solid var(--line);border-radius:12px;color:var(--ink);text-decoration:none;box-shadow:var(--shadow)}
 .help-cards a:hover{border-color:var(--teal)}
 .help-cards strong{font-size:16px}.help-cards a>span:last-child{font-size:13.5px;color:var(--muted)}
+.help-version{margin:28px 0 0;text-align:center;font-size:12px;color:var(--muted)}
 .help-popular{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px}.help-popular h2{margin:0;font-size:14px}
 .help-popular ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:8px}
 .help-popular a{display:inline-block;padding:6px 12px;border-radius:999px;background:var(--teal-soft);color:var(--ink);text-decoration:none;font-size:13px}

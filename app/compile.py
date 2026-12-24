@@ -29,12 +29,15 @@ def guide_pages():
         assert first.startswith('# '),f'{f} must start with a level-1 heading'
         pages.append(dict(slug=re.sub(r'^\d+-','',f.stem),title=first[2:].strip(),markdown=text))
     return pages
+# The release version shown in Help. Change it together with the top release in CHANGELOG.md.
+VERSION='1.0.0'
 def render(inventory,site=False):
     template=P('ui.html').read_text()
     licenses=(P('SAX-LICENSE.md').read_text()+'\n'+P('MARKED-LICENSE.md').read_text()).replace('--','—')
     engine='\n;'.join(P(name).read_text() for name in ('sax.js','marked.js','docx.js','formats.js','extended.js','engine.js'))
     engine=engine.replace('<script>','script tag').replace('this.sax = {}','globalThis.sax = {}')
     replacements={
+        'APP_VERSION':VERSION,
         'STYLES_CODE':P('ui.css').read_text(),
         'WORKSPACE_UI_CODE':P('workspace-ui.js').read_text(),
         'MARKDOWN_EDIT_UI_CODE':P('markdown-edit-ui.js').read_text(),
@@ -84,40 +87,16 @@ with zipfile.ZipFile('docstylelens.zip','w',compression=zipfile.ZIP_DEFLATED) as
 
 # The online build: the same page plus a manifest, icons, and a service worker so the browser can install it and open it
 # without a network connection. GitHub Pages publishes this folder. Every file is reproducible from the sources.
-import hashlib,struct,zlib
-def png(size,maskable=False):
-    """Draws the app icon: a magnifier on a teal tile. Pixel coverage is computed analytically, so output is stable."""
-    import math
-    rows=[]
-    pad=0 if maskable else size*0.06; radius=0 if maskable else size*0.22
-    cx=cy=size*0.45; ring=size*(0.20 if maskable else 0.22); stroke=size*(0.065 if maskable else 0.075)
-    hx0,hy0=cx+ring*0.72,cy+ring*0.72; hx1,hy1=size*(0.70 if maskable else 0.76),size*(0.70 if maskable else 0.76)
-    tile=(8,124,112); white=(255,255,255)
-    def tile_d(x,y):
-        qx=abs(x-size/2)-(size/2-pad-radius); qy=abs(y-size/2)-(size/2-pad-radius)
-        return math.hypot(max(qx,0),max(qy,0))+min(max(qx,qy),0)-radius
-    def seg_d(x,y):
-        dx,dy=hx1-hx0,hy1-hy0; t=max(0,min(1,((x-hx0)*dx+(y-hy0)*dy)/(dx*dx+dy*dy)))
-        return math.hypot(x-hx0-t*dx,y-hy0-t*dy)-stroke/2
-    for j in range(size):
-        row=bytearray([0])
-        for i in range(size):
-            x,y=i+0.5,j+0.5
-            a=max(0.0,min(1.0,0.5-tile_d(x,y)))
-            g=max(0.0,min(1.0,0.5-min(abs(math.hypot(x-cx,y-cy)-ring)-stroke/2,seg_d(x,y))))
-            px=[round(tile[k]*(1-g)+white[k]*g) for k in range(3)]
-            row+=bytes(px+[round(255*a)])
-        rows.append(bytes(row))
-    chunk=lambda t,d:struct.pack('>I',len(d))+t+d+struct.pack('>I',zlib.crc32(t+d)&0xffffffff)
-    return b'\x89PNG\r\n\x1a\n'+chunk(b'IHDR',struct.pack('>IIBBBBB',size,size,8,6,0,0,0))+chunk(b'IDAT',zlib.compress(b''.join(rows),9))+chunk(b'IEND',b'')
+import hashlib
+# The app icons are drawn by brand/make_logo.py, which also renders the PNGs. The build only copies them.
+brand=lambda name:P('brand/'+name).read_bytes()
 site=P('site'); site.mkdir(exist_ok=True)
 page=render(data,site=True)
-icon_svg='<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><rect x="1.4" y="1.4" width="21.2" height="21.2" rx="5.3" fill="#087c70"/><g fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round"><circle cx="10.8" cy="10.8" r="5.3"/><path d="M14.6 14.6l3.6 3.6"/></g></svg>\n'
 manifest=dict(name='Doc Style Lens',short_name='Doc Style Lens',description='Review technical documentation against the Microsoft Writing Style Guide and your team conventions. Reviews run in your browser.',
     id='./',start_url='./',scope='./',display='standalone',background_color='#f5f7fa',theme_color='#102c43',
     icons=[dict(src='icon.svg',sizes='any',type='image/svg+xml'),dict(src='icon-192.png',sizes='192x192',type='image/png'),dict(src='icon-512.png',sizes='512x512',type='image/png'),dict(src='icon-maskable-512.png',sizes='512x512',type='image/png',purpose='maskable')])
-files={'index.html':page.encode(),'manifest.webmanifest':(json.dumps(manifest,indent=1,ensure_ascii=False)+'\n').encode(),'icon.svg':icon_svg.encode(),
-    'icon-192.png':png(192),'icon-512.png':png(512),'icon-maskable-512.png':png(512,True),'SAX-LICENSE.md':P('SAX-LICENSE.md').read_bytes(),'MARKED-LICENSE.md':P('MARKED-LICENSE.md').read_bytes()}
+files={'index.html':page.encode(),'manifest.webmanifest':(json.dumps(manifest,indent=1,ensure_ascii=False)+'\n').encode(),'icon.svg':brand('icon.svg'),
+    'icon-192.png':brand('icon-192.png'),'icon-512.png':brand('icon-512.png'),'icon-maskable-512.png':brand('icon-maskable-512.png'),'SAX-LICENSE.md':P('SAX-LICENSE.md').read_bytes(),'MARKED-LICENSE.md':P('MARKED-LICENSE.md').read_bytes()}
 # The cache name changes with every release, so an installed app picks up a new version the next time it is online.
 version=hashlib.sha256(b''.join(files[k] for k in sorted(files))).hexdigest()[:12]
 files['sw.js']=P('sw.js').read_text().replace('CACHE_VERSION',version).replace('CACHE_FILES',json.dumps(['./']+sorted(files))).encode()

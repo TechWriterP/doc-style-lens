@@ -1,0 +1,8 @@
+blank_issues_enabled: true
+contact_links:
+  - name: Report a security issue
+    url: https://github.com/TechWriterP/doc-style-lens/security/advisories/new
+    about: Report security issues privately. Please don't open a public issue.
+  - name: Read the user guide
+    url: https://github.com/TechWriterP/doc-style-lens/tree/main/app/guide
+    about: The guide that's built into the app's Help view.

@@ -1,0 +1,15 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><title>Aperture logo preview</title>
+<style>body{margin:0;padding:24px;font:15px -apple-system,sans-serif;color:#1c3046;background:#fff}
+.row{display:flex;gap:22px;align-items:flex-end;padding:18px 22px;border-radius:10px;margin-bottom:12px}
+.l{background:#f5f7fa}.d{background:#102c43;color:#fff}.g{background:#0d1117;color:#e6edf3}
+.lock{display:flex;align-items:center;gap:12px;font-weight:600;font-size:26px;letter-spacing:-.015em;margin-left:20px}
+.mono{color:#1c3046}.d .mono,.g .mono{color:#fff}</style></head><body>
+<div id=rows></div>
+<script>
+const sizes=[128,64,32,24,16], rows=document.getElementById('rows');
+for(const [cls,files] of [['l',['symbol','icon']],['d',['symbol','icon']],['g',['symbol','icon-maskable']]]){
+ const r=document.createElement('div'); r.className='row '+cls;
+ for(const f of files) for(const s of sizes){const i=new Image(s,s); i.src='../../app/brand/'+f+'.svg'; i.alt=''; r.append(i)}
+ const lk=document.createElement('div'); lk.className='lock'; lk.innerHTML='<img src="../../app/brand/symbol.svg" width=40 height=40 alt="">Doc Style Lens'; r.append(lk); rows.append(r)}
+fetch('../../app/brand/symbol-monochrome.svg').then(r=>r.text()).then(t=>{for(const cls of ['l','d']){const r=document.createElement('div'); r.className='row '+cls; for(const s of sizes){const w=document.createElement('span'); w.className='mono'; w.innerHTML=t.replace('<svg ','<svg width='+s+' height='+s+' '); r.append(w)} rows.append(r)}});
+</script></body></html>

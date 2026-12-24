@@ -1,24 +1,53 @@
-# Development history
+# Changelog
 
-## Remove the Help card page numbers and narrow the Check these yourself panels
+Doc Style Lens uses [semantic versioning](https://semver.org/), starting with version 1.0.0. The version is shown at the bottom of the **Help** view.
+
+## 1.0.0 (December 25, 2026)
+
+The first stable release. Doc Style Lens reviews Word, Markdown, MDX, and text documents against 245 rules, 235 from the Microsoft Writing Style Guide and 10 team conventions, offline in the browser or from the command line.
+
+### Highlights
+
+- **Review:** Findings are underlined in the document by severity and listed with their rule ID, explanation, and guidance link. Context checks look across passages, and 753 cloud product names are recognized and protected.
+- **Fix:** Accept a known replacement in one click, edit a suggested draft, or use **Accept all** after a checklist. **Compare** shows every change against the original text and undoes any one of them.
+- **Export:** A Word copy with tracked changes and comments, the revised Markdown or text, and CSV and JSON reports.
+- **Create:** Write a draft in Markdown and rich text side by side, and send it to Review.
+- **Customize:** Choose the review type, audience, and cloud provider; save and share team profiles; and protect product names and labels.
+- **Learn:** A searchable built-in guide, an eight-step tour, a tour for each view, and a rule library.
+- **Private by design:** Documents never leave the computer. A Content Security Policy blocks network requests, and optional AI help works only through copy and paste.
+- **Install and work offline:** Use the online version, install it as an app, or download one self-contained HTML file.
+
+### Changes in this release
+
+- A new logo: an aperture of six colored blades around a lens. It replaces the magnifier in the navigation rail, the browser tab icon, the installed app icons, and the README. In the app, the mark and the name form one lockup in the same proportions as the social preview, on the same centre line, and the name runs through the blade colors, lightened to keep at least 4.98:1 contrast on the top bar in both themes. On narrow screens, the mark appears beside the name. The top bar's color now continues across the top of the navigation rail, so in the dark theme the logo and the name share one background. `app/brand/make_logo.py` draws the logo and renders the PNG icons, and `app/compile.py` copies them into the online version. The script also renders `app/brand/social-preview.png`, the image GitHub shows when the repository link is shared. Usage and colors are described in [app/brand/README.md](app/brand/README.md).
+- The version, 1.0.0, is shown at the bottom of the **Help** view. It's set once in `app/compile.py`, and help-tour-ui-test.cjs checks that the page shows it.
+- The project is licensed under the [PolyForm Noncommercial License 1.0.0](LICENSE.md). The bundled Marked and sax libraries keep their own licenses.
+- The README is rewritten for users and contributors, with screenshots, and [CONTRIBUTING.md](CONTRIBUTING.md), [SECURITY.md](SECURITY.md), a [code of conduct](CODE_OF_CONDUCT.md), issue templates, and a pull request template are added.
+- Development documents moved into `docs/`: build, testing, architecture, and publishing guides to `docs/development/`; design mockups to `docs/design/`; and the phase roadmap and earlier validation records to `docs/history/`. Links that pointed into the local-only archive are now plain text, so they don't break on GitHub.
+
+## Development history before 1.0.0
+
+These entries record the changes made during development, newest first. Paths and names in them describe the project as it was at the time.
+
+### Remove the Help card page numbers and narrow the Check these yourself panels
 
 The **Browse by task** cards on Help home no longer show "Page 1" to "Page 8". Each card shows only the page title and its lead. In Coverage, the panels under **Check these yourself** stop at 56rem. Before, on a wide screen, each panel spanned the view, with a wide gap between the text and the location or answer buttons. Narrow screens are unchanged.
 
 No test checks for the absence of the page numbers or for the panel width. Observed in headless Chrome 159 at 1440 by 900 and 2400 by 1200 pixels in the dark theme, with the sample document in Coverage. The light theme and the Help home page weren't checked by eye.
 
-## Show the Create draft actions as icons
+### Show the Create draft actions as icons
 
 **New draft**, **Open Markdown…**, **Copy Markdown**, and **Export Markdown** in Create are now icons, like the Review document header: a new page, a folder, copy, and download. Each icon has an accessible name and a tooltip, and the Export Markdown tooltip lists Command+S or Ctrl+S. **Review draft**, the main action, keeps its label, after a separator. When the draft is empty and **Review draft** is unavailable, its tooltip says "Write or open a draft to review it". At 390 pixels wide, the actions fit on one row instead of three. The Create tour and guide page say to point to an icon to see its name.
 
 compose-ui-test.cjs checks the action order, that the four icons have names and tooltips and no visible word label, and the **Review draft** tooltip for an empty and a written draft. Observed in HeadlessChrome 159 through Playwright, from a local server, at 1440 by 900 pixels in the light and dark themes and at 390 by 844 pixels.
 
-## Show the Create formatting controls as icons
+### Show the Create formatting controls as icons
 
 The Create formatting toolbar now uses icons instead of word labels, the same icons and size as the Review editor's toolbar: bold, italic, inline code, code block, bulleted list, numbered list, block quote, link, table, undo, and redo. Separators group them as in Review. Each icon has an accessible name and a tooltip, and the bold, italic, undo, and redo tooltips list their shortcuts. The **Style** list is unchanged. Each button is 32 by 32 pixels. At 390 pixels wide, the toolbar fits on two rows without sideways scrolling. The Create guide page describes the icons.
 
 compose-ui-test.cjs checks the order of the buttons, that each has an accessible name and a tooltip, and that none has a visible word label. Observed in HeadlessChrome 159 through Playwright, from a local server, at 1440 by 900 pixels in the light and dark themes and at 390 by 844 pixels.
 
-## Fix eight issues from the design evaluation
+### Fix eight issues from the design evaluation
 
 - **Sample name.** The document label under the editor keeps **Sample document** after approved changes and edits, as long as one of the sample's lines of 20 or more characters remains. Before, any change made it **Pasted text**. Replacing every line, or clearing the document, still ends the sample.
 - **Checks that need your judgment.** When a review has checks that depend on the writer's judgment, such as table layout, a **Check N yourself** link appears beside **What was checked** in the findings list. It opens Coverage, scrolls to **Check these yourself**, and moves focus to its heading. Before, these checks were visible only in Coverage or after every finding was handled.
@@ -31,19 +60,19 @@ compose-ui-test.cjs checks the order of the buttons, that each has an accessible
 
 start-ui-test.cjs checks the sample label after an edit, after replacing every line, and after emptying the document, and checks the judgment link. bulk-ui-test.cjs checks the label and the link after Accept all. ui-test.js checks the Coverage announcement and the count wording. rules-ui-test.cjs checks the rule announcement, that the panel isn't a live region, and that a search that keeps the rule announces nothing. profiles-ui-test.cjs checks the profile button names. Observed in HeadlessChrome 159 through Playwright, from a local server at 127.0.0.1, at 1024 by 768 and 1440 by 900 pixels: the label after Accept all, the link's scroll and focus, the Compare name, 24-pixel targets, and the wrapped progress counts, and the Settings bar at 1440 and 390 pixels with the longer button names, which wrap at 390 pixels without sideways scrolling.
 
-## Move each view's Tour button to the bottom, as in Review
+### Move each view's Tour button to the bottom, as in Review
 
 Every view now has one **Tour** button, at the bottom right, that looks the same as the one in the Review shortcut bar: the same icon, label, size, and color. On Create, Export, AI, Coverage, Rules, and Settings, it replaces both the **Tour** button under the view's title and the **View tours** footer list. The button opens the tour picker with the open view's tour chosen, as before. The picker now lines up with the right edge of its button. **View tours** on the Help home page still starts a tour in one click. The Get started page describes the new place.
 
 help-tour-ui-test.cjs checks that each of the six views ends with a footer that holds only its **Tour** button, has no other tour button or list, and that all seven **Tour** buttons have the same markup. browser-test.cjs opens the picker from the bottom of every view, checks its alignment, starts the Rules tour and the main tour from the Coverage picker, and compares the Coverage and Review **Tour** buttons.
 
-## Choose any tour from each view's Tour button
+### Choose any tour from each view's Tour button
 
 **Tour this view** under each view's title is now a **Tour** button, like the one in the Review shortcut bar. Each one opens a tour picker that lists every tour, Review first, with the open view's tour already chosen. Click **Start tour** to take it, or choose another tour first. Cancel, Esc, the same button, or a click elsewhere closes the picker without starting a tour, and focus returns to the **Tour** button. The picker opens below its button, or above it when there isn't room, as in the Review shortcut bar, and follows the button when the window changes size or scrolls. When a tour ends, focus returns to the **Tour** button that opened the picker. The **View tours** footers and the list on Help home still start a tour in one click. The Get started page describes the picker.
 
 help-tour-ui-test.cjs checks the picker markup and order, the preselected tour, starting the chosen or another tour, closing without starting one, no picker during a tour, and unknown views. browser-test.cjs opens the picker from every view at 1440 and 390 pixels wide, starts the Settings tour from Review's picker, and checks placement, focus, Esc, and Cancel.
 
-## Add a View tours footer to each view
+### Add a View tours footer to each view
 
 Create, Export, AI, Coverage, Rules, and Settings end with a **View tours** footer that lists the tour for each of those views. The open view's tour is marked. A tour started from the footer opens its view and, when it ends, returns to the view where it started, with focus on the footer button. **Tour this view** under each view's title is unchanged. Review and Help have no footer: Review fills the window, and Help home already lists the view tours. The Get started page mentions the footer.
 
@@ -51,7 +80,7 @@ Review's tour is the eight-step main tour. **Review** is now the first button in
 
 help-tour-ui-test.cjs checks that each of the six views ends with the footer, that the footer lists every view tour, and that only the open view's tour is marked. browser-test.cjs starts the Rules tour from the Coverage footer, checks the return and focus, and checks that every footer wraps without sideways scrolling at 390 pixels.
 
-## Add a tour for each view
+### Add a tour for each view
 
 Each view other than Review and Help has a short tour of its own: Create (4 steps), Export (3), AI (5), Coverage (4), Rules (5), and Settings (4). Start one with **Tour this view** under the view's title, or under **View tours** on the Help home page. Review keeps the eight-step main tour.
 
@@ -59,11 +88,11 @@ View tours use the same dialog, highlight, and keys as the main tour, and the st
 
 The Get started page describes view tours. help-tour-ui-test.cjs checks that every view except Review and Help has a tour and both buttons, that every step names controls that exist, and the sample, unreviewed, unknown-name, and overlapping-tour cases. browser-test.cjs walks every step of every view tour at 1440 by 900 pixels, and the Settings and Create tours at 390 by 844, checking that the highlight surrounds the step's controls and that the card stays inside the window without covering them.
 
-## Add Help for this view to the top bar
+### Add Help for this view to the top bar
 
 The top bar has a **Help for this view** link (**?**) beside the theme button. It opens the guide topic for the open view: Review a document, Create documentation, Save and export, Ask AI for a second opinion, See what was checked, Browse the rule library, or Customize reviews. Its accessible name includes the topic, such as "Help for this view: See what was checked". It is hidden in the Help view. The Get started page describes it. help-tour-ui-test.cjs checks that every view except Help links to an existing guide page or topic, and browser-test.cjs checks the link from Coverage and its fit in the top bar at 390 pixels.
 
-## Redesign the Help view with a home page, search, and Show me
+### Redesign the Help view with a home page, search, and Show me
 
 **Help** now opens on a home page with a search box, a task card for each guide page, and popular topics. Search runs in the page over the embedded guide text and never sends anything. It matches topic titles and text, requires every word, ranks title and whole-word matches first, and marks the matched words in a short snippet. Enter opens the first result. Markup typed in the search box is shown as text.
 
@@ -73,7 +102,7 @@ The guide Markdown adds three conventions, rendered by help-ui.js: `> [!NOTE]`, 
 
 The guide pages gained leads, eight callouts, keycaps for every shortcut, and six **Show me** buttons. **Take the tour** is on the Help home page, and the Get started page links to it. Every page still passes this app's own review and the style-guide scan with no findings. Rules, findings, severity, evidence, profiles, the CLI, and exports are unchanged.
 
-## Add a Help view and an on-screen tour
+### Add a Help view and an on-screen tour
 
 The navigation rail has a **Help** view with the user guide. The guide has eight pages: Get started, Review a document, Fix findings, Create documentation, Save and export, Advanced checks and rules, Customize reviews, and Reference. It's part of the page, so it works offline in the standalone file, the ZIP, and the installed app. Each page and topic has its own address, such as #help/fix-findings/accept-a-suggestion. The guide source is one Markdown file per page in app/guide/, embedded by compile.py. Every page passes this app's own review with the default software profile. The pages were also reviewed against the Microsoft Writing Style Guide checklist and the team conventions.
 
@@ -83,13 +112,13 @@ For an empty document, the tour loads the sample so that it can point at real fi
 
 Rules, findings, severity, evidence, profiles, the CLI, and exports are unchanged. help-tour-ui-test.cjs covers the guide, its links and safety, and the tour, and browser-test.cjs checks the highlight placement, the modal page, the keyboard, and the narrow layout in Chrome.
 
-## Keep MDX file names and start from a blank draft
+### Keep MDX file names and start from a blank draft
 
 In the **Create** view, **Export Markdown** keeps the name of an opened .md, .markdown, or .mdx file. Before, an MDX file was exported with the .md extension. Text files and new drafts are still exported as .md.
 
 A draft that has only blank lines, or that starts with blank lines, no longer shows "Nothing to preview. Enter text or open a file." in the rich text editor, where it could become part of the document. The blank lines stay in the Markdown.
 
-## Edit relative links and web addresses in rich text
+### Edit relative links and web addresses in rich text
 
 In the **Create** view, paragraphs, lists, and tables that contain relative links, section links, bare web or email addresses, or addresses in angle brackets can now be edited in rich text. Before, the whole block could be edited only in Markdown. A relative link keeps its address, stays inert, and shows the address in a tooltip. A bare address stays bare, and editing its text changes where it goes. Text typed at the end of other links goes after the link.
 
@@ -97,11 +126,11 @@ Browsers insert nonbreaking spaces while you type in rich text, which could hide
 
 Links with other schemes, such as javascript: or file:, addresses that start with two slashes, addresses that contain character entities, reference-style links, and relative links with a title are still edited in Markdown. The preview's link restrictions are unchanged.
 
-## Type faster in long rich text drafts
+### Type faster in long rich text drafts
 
 In the **Create** view, typing in rich text no longer replaces the whole Markdown text on every key when a draft is 20,000 characters or longer. The Markdown editor catches up when typing pauses, usually after 0.3 seconds, and waits up to 3 seconds in a browser that is slow to display the new text. Undo, copy, export, **Review draft**, and the unexported-change warning always use the newest text. Shorter drafts still update immediately.
 
-## Create documentation in Markdown or rich text
+### Create documentation in Markdown or rich text
 
 The **Create** view provides a separate documentation draft with linked Markdown and rich text editors. Markdown updates the rich text view after a short pause; rich text edits update Markdown immediately. Formatting controls, draft undo and redo, Markdown import, copy, export, and an explicit **Review draft** action are available. Narrow screens use editor tabs.
 
@@ -111,7 +140,7 @@ Rich text edits add a backslash only where Markdown would otherwise read a chara
 
 compose-test.cjs adds conversion and preservation checks, and compose-ui-test.cjs adds draft lifecycle simulations. browser-test.cjs adds real-browser creation, synchronization, rich formatting, undo and redo, source preservation, paste safety, responsive layout, export, and Review handoff scenarios.
 
-## Write Markdown with a live preview
+### Write Markdown with a live preview
 
 Edit mode is now a Markdown editor with a live formatted preview.
 
@@ -124,108 +153,108 @@ Edit mode is now a Markdown editor with a live formatted preview.
 
 The rules, findings, profiles, reports, Word export, and command-line tool are unchanged. markdown-edit-test.cjs and markdown-edit-ui-test.cjs are new and run with python3 verify.py. browser-test.cjs has 9 new scenarios.
 
-## Sensitive items are masked by default in AI requests
+### Sensitive items are masked by default in AI requests
 
 IP addresses, host names, keys, secret values, and IDs that Doc Style Lens finds are now sent as placeholders, such as IP-1, unless the writer chooses otherwise. Before, the writer had to select **Mask**. **Send as written** sends one item unmasked, and **Send all as written** sends them all. Opening another document masks everything again. Suggestions still come back with the original text. The check can't find every sensitive fact, so read each request before you copy it.
 
-## Faster long reviews and three small improvements
+### Faster long reviews and three small improvements
 
 - **Long documents:** a review of a 5,000-line document with many findings took 3 to 5 seconds, and each accepted change took about 6 seconds. Both now take about a second or less, and CSV and JSON exports are faster too. In documents over 100,000 characters, **Review content** shows "Reviewing…" while the review runs.
 - **Accept all:** the dialog now lists the findings that aren't included, collapsed. Select one to close the dialog without applying anything and open the finding.
 - **Rules:** the detail panel could show a rule that wasn't in the search results. It now shows the first match when a search or filter hides the selected rule.
 - **Columns in reports:** the documentation and the Export view now say how columns are counted. The numbers haven't changed.
 
-## Fix: Coverage questions are a list for screen readers
+### Fix: Coverage questions are a list for screen readers
 
 In Coverage, the table layout questions under **Check these yourself** were list items outside a list, so screen readers might not announce how many there are. The questions are now a named list, and so are the other checks on that card. The page looks and works the same.
 
-## Fix: more room for the page at 200% zoom
+### Fix: more room for the page at 200% zoom
 
 At 200% zoom, the top bar, the navigation, and the team profile bar in Settings took up to half of the window. In windows up to 600 pixels high, these bars are now smaller, and the team profile bar scrolls with the page. At 720 by 450 pixels, the page in Settings now gets 84% of the height, up from 61%. In Review, the visible document is 40 to 100 pixels taller. The bars also fit at 400% zoom. No control or text was removed, and taller windows look the same as before.
 
-## Coverage limits in the Rules view
+### Coverage limits in the Rules view
 
 Every rule in the rule library now has a **What this check can miss** section. It says which wording, names, or structures the check looks for, and most entries list problems that the check doesn't flag. For example, the heading capitalization check doesn't flag "Release Notes". Many word list rules share a general statement. A note at the top of the Rules view says that checks match patterns, not meaning, and what most checks skip. The rule catalog download has a new last column, checkLimits. The checks, their findings, and the Microsoft guidance are unchanged.
 
-## Word import summary
+### Word import summary
 
 After a Word file opens, a summary above the document says what was imported: paragraphs, headings, paragraphs in tables, tables, and images. It counts tracked insertions, deletions, and moves, and says which text is in the review copy. A **Left out** line names content that isn't in the review copy, such as comments, header and footer text, footnotes, text boxes, nested tables, equations, and hidden text. Hidden text was left out before without a note; it now has an import note too. word-summary-test.cjs adds 16 scenarios and runs with python3 verify.py.
 
-## Fix: keyboard scrolling in the document pane
+### Fix: keyboard scrolling in the document pane
 
 In Review and Compare modes, a long document scrolls inside its pane, but keyboard users couldn't reach the pane in every browser. When the document overflows, the pane is now a Tab stop, and the arrow keys, Page Up, and Page Down scroll it. In Edit mode with **Preview** on, the preview beside the text box is a Tab stop in the same way. A document that fits adds no Tab stop.
 
-## Fix: keyboard focus follows J and K
+### Fix: keyboard focus follows J and K
 
 J and K highlighted a finding but didn't move keyboard focus to it, so Tab went to **Accept all** instead of the finding's own buttons. Focus now moves with the highlight. After a finding is accepted, ignored, restored by Undo, or edited, or when an edit is canceled, focus goes to the finding that is selected next instead of being lost. Each finding also has a label for screen readers with its rule, severity, line, and replacement. browser-test.cjs covers this in Chrome.
 
-## Warning before unexported changes are lost
+### Warning before unexported changes are lost
 
 Closing or reloading the page discarded approved and typed changes without a warning. The browser now asks first when the text differs from the text that was last opened, pasted, exported, or copied. It doesn't ask for an empty document, an unchanged document, or changes that were undone. CSV and JSON reports don't count as an export, because they don't hold the full text. Some mobile browsers don't show this question. unexported-test.cjs adds 18 scenarios and runs with python3 verify.py.
 
-## Fix: "please" drafts, profile removal, and Escape in search
+### Fix: "please" drafts, profile removal, and Escape in search
 
 - **Suggested draft for "please":** Removing "Please" left a leading space and a lowercase first letter, as in " type a name". The finding now has a suggested draft that covers the next word, so "Please type a name" becomes "Type a name". For a request that ends in ", please", the draft also removes the comma. The writer still previews and approves each draft.
 - **Remove profile asks first:** **Remove profile** deleted a saved profile without asking. It now says what is deleted and suggests exporting a copy first.
 - **Escape in search boxes:** In Chrome, pressing Escape cleared the search text but left the list filtered. Escape now clears the text and shows all results again, in every search box and browser.
 
-## Fix: ask before replacing a saved team profile
+### Fix: ask before replacing a saved team profile
 
 Importing a team profile replaced a saved profile with the same name without asking, so protected names could be lost. Doc Style Lens now asks first and lists the protected names and conventions that would be removed, added, turned off, or turned on. **Cancel** is selected by default, and Escape also keeps the saved profile. **Save as profile…** asks in the same way when the name is already in use. Importing an identical profile, or saving edits to the selected profile with **Save profile**, doesn't ask.
 
-## Fix: "please" in routine requests
+### Fix: "please" in routine requests
 
 The **please** check (MSWSG-WORD-0004) flagged "please" only before eight verbs, so requests such as "Please type a name." and "Please confirm the booking." were missed. It now flags "please" when it starts a request, follows "could you" or a similar phrase, comes before a common action verb, or ends a request, as in "Open Settings, please." The check skips requests that inconvenience the reader, such as "Please wait" and "Please try again", passages about product errors, "please" used as a verb, code, and protected names. please-test.cjs adds 41 positive, negative, and exception scenarios and runs with python3 verify.py.
 
-## Fix: heading capitalization check
+### Fix: heading capitalization check
 
 The **Heading capitalization** check (MSWSG-RULE-0005) flagged a title-case heading only when its last capitalized word was one of about 40 nouns, such as Settings or Status, so headings such as "Book An Appointment", "Search The Catalog", and "Set Up Your Account" were missed. It now also flags a heading when a capitalized small word, such as An, The, With, or Your, appears with another capitalized word, and when a heading that starts with an action verb capitalizes every later word, such as "Configure Network Security Groups". Product names from the cloud catalog, brands and the words that continue them, such as Microsoft Teams, acronyms, mixed-case names such as PowerShell, code, bold UI labels, and protected names are not read as title case. The first word after a colon keeps its capital. The suggested draft now keeps brands, the product names that follow them, and acronyms capitalized. Findings still ask the writer to restore capitals for other proper nouns. heading-case-test.cjs adds 41 positive, negative, and exception scenarios and runs with python3 verify.py.
 
-## Fix: plain messages for text encoding and profile JSON errors
+### Fix: plain messages for text encoding and profile JSON errors
 
 Opening a text file that isn't UTF-8 showed the browser's own error, such as "Failed to execute 'decode' on 'TextDecoder'" in Chrome or only "Type error" in Safari. Doc Style Lens now says "This file isn't UTF-8 text. Save it as UTF-8, and then open it again." A file saved as UTF-16 gets a message that names UTF-16. Importing a team profile that isn't valid JSON showed the parser's message, with character positions that differ by browser. It now says "The profile file isn't valid JSON. Export the profile again, or fix the file in a text editor." The command-line tool shows the same messages. UTF-8 files with or without a byte-order mark open as before. format-test.js and profiles-test.cjs add checks that fail on the previous build.
 
-## Fix: tables in Review-mode Preview
+### Fix: tables in Review-mode Preview
 
 In **Review** mode with **Preview** on, a table showed as plain text with pipe characters when a finding covered the end of a table row, such as a **Specific column headers** finding on the header row. The underline marker was placed after the row's closing pipe, which added a cell, so the row no longer matched the table's delimiter row. Markers now stay inside the last cell. The table renders as a table, each header cell is underlined, and clicking an underline opens the finding. **Compare** with **Preview** uses the same placement. compare-test.cjs adds positive, negative, and exception checks that fail on the previous build.
 
-## Fix: keyboard scrolling in the AI request preview
+### Fix: keyboard scrolling in the AI request preview
 
 In the AI view, the preview of the text that will be sent scrolls inside its own box when a request has many lines, but keyboard users couldn't reach it. When the preview overflows, it's now a Tab stop, and the arrow keys scroll it. Screen readers announce it as a region named "Text that will be sent". A short request adds no Tab stop. browser-test.cjs adds a scenario that fails on the previous build.
 
-## Fix: keyboard scrolling in Preview
+### Fix: keyboard scrolling in Preview
 
 Code blocks in **Preview** scroll sideways inside their own box when a line is too long, but keyboard users couldn't reach them, so the hidden part of the line was available only with a mouse or trackpad. A code block or wide table that overflows is now a Tab stop named "Code block, scrollable" or "Table, scrollable", and the arrow keys scroll it. Boxes that fit add no Tab stop. The check runs again when the window or layout changes, in both **Preview** and **Compare** with **Preview**. browser-test.cjs adds a scenario that fails on the previous build.
 
-## Fix: text color contrast
+### Fix: text color contrast
 
 Fixed text that fell below the WCAG 2.1 AA contrast ratio of 4.5:1. In the light theme, the teal accent on its tinted background (the selected Review, Edit, or Compare button, file badges, AI section state, and rule counts) measured 4.44:1. Line numbers measured 2.83:1 to 2.96:1, and amber Minor labels on their background measured 4.11:1. In the dark theme, line numbers measured 3.61:1 to 3.95:1, and the **Undo** link in the notification measured 1.28:1 because the notification uses a light background in that theme. The shared colors are now slightly darker in the light theme and lighter in the dark theme, and the **Undo** link has its own color for each theme. The design is otherwise unchanged. contrast-test.cjs checks 52 text and background pairs in both themes and runs with python3 verify.py.
 
-## Fix: damaged Word files were imported in part
+### Fix: damaged Word files were imported in part
 
 Fixed a defect found in quality testing. A Word file whose document XML was cut off or otherwise malformed, such as an interrupted download or sync, opened without any message. The review copy held only the first part of the document, and **Export Word copy** then produced a .docx that Word reports as damaged. The original file was never changed. Doc Style Lens now refuses such files at import with "This Word file is damaged or incomplete. Open it in Word, save a new copy, and try again." Word export applies the same check to the original file. Valid Word files, including those with XML comments and processing instructions, import as before. word-export-test.cjs adds positive, negative, and exception checks that fail on the previous build.
 
-## Real-browser tests
+### Real-browser tests
 
 Added browser-test.cjs, which runs 10 user scenarios in headless Chrome with real mouse, keyboard, and file input, and fails on any script error, console error, security policy violation, or outside network request. It covers the empty start, typing and reviewing, Accept, Undo, Ignore, the reported Markdown defect, the change editor during reviews, clearing, and settings changes, Word import and both exports, every view, Compare and Preview, the narrow layout, remembered settings, and the online version offline. It runs with python3 verify.py and in GitHub Actions, where Chrome is required. Run against the previous build, it fails on the reported defect and names the script errors.
 
-## Fix: Review content and Accept all stopped working after Write a fix
+### Fix: Review content and Accept all stopped working after Write a fix
 
 Fixed a defect reported with a Markdown file. After **Write a fix…**, **Review draft…**, or **Edit…** opened the change editor inside a finding card, **Review content** replaced the findings list and deleted the editor from the page. Every later review then failed with a script error, so the findings disappeared, the app asked for a new review, and **Review content** and **Accept all** did nothing. Clearing the document or changing a setting before a review could cause the same failure. Every update of the findings list now goes through one function that first moves the editor back above the list. review-flow-test.cjs adds a regression check that fails on the previous build.
 
-## Workflow action updates
+### Workflow action updates
 
 Updated the GitHub Actions workflow to the latest major versions: checkout v7, setup-python v7, setup-node v7, upload-pages-artifact v5, and deploy-pages v5. They run on Node.js 24, which removes GitHub's Node.js 20 deprecation warnings. The checks now run on Node.js 24 and Python 3.14, and the publish job has the `actions: read` permission that deploy-pages requires. The full verification passed locally on Node.js 24.18.0 before the change.
 
-## Empty document at startup
+### Empty document at startup
 
 Doc Style Lens now opens with an empty document instead of the sample, so writers can paste or type their own content at once. The document opens in Edit mode with the cursor in the text box, and the footer shows **No document**. The Findings panel shows **Start a review** with **Open file…**, **Paste text**, and **Load sample document**. **Review content** stays a quiet button until the document has text. The sample is still available from the start panel and the **Open** menu. Clearing the document returns to the same start. The page no longer embeds the sample text in the text box.
 
-## Archive kept out of the repository
+### Archive kept out of the repository
 
 Added `archive/` to `.gitignore`. Its research files contain text extracted from the Microsoft Writing Style Guide, so the folder stays on the local computer and is never pushed to GitHub. The build, the checks, and the online site don't use it. The independence notice in both READMEs now says that the app, rather than the project, doesn't include a copy of the guide. PUBLISHING.md explains how to confirm that the folder is ignored before the first push.
 
-## Online version
+### Online version
 
 Prepared Doc Style Lens for hosting on GitHub Pages. The standalone HTML file still works offline on its own.
 
@@ -235,15 +264,15 @@ Prepared Doc Style Lens for hosting on GitHub Pages. The standalone HTML file st
 - **Content Security Policy.** Both builds include a policy that blocks network requests, frames, plug-ins, form posts, and images from other sites. Images in a Markdown preview that point to other websites therefore don't load.
 - **Publishing.** A GitHub Actions workflow rebuilds the app, runs `python3 verify.py`, and publishes app/site to GitHub Pages. PUBLISHING.md describes first-time setup, updates, installation, and an optional custom domain. verify.py now also compares the site files.
 
-## Independence and trademark notice
+### Independence and trademark notice
 
 Added a notice that Doc Style Lens is independent and isn't affiliated with, sponsored by, or endorsed by Microsoft or any other style guide publisher. The notice says that the rules summarize the Microsoft Writing Style Guide in the tool's own words, link to the published guide as the authoritative source, and don't include a copy of the guide. It also identifies Microsoft and other product and company names as trademarks of their owners. The full notice is in the new **About Doc Style Lens** card in Settings and in both READMEs. A short version, with a link to Settings, appears on the **Style guides** tab of the Rules view. The change doesn't affect rules, findings, or exports.
 
-## Document name in the editor footer
+### Document name in the editor footer
 
 Moved the document name and its word and line counts from the top bar to the footer under the text in the Review view, where they read like a status bar: Sample document · 92 words · 23 lines. The top bar now shows the same controls on every view, and Rules and Settings no longer show document details that don't apply to them. Counts of one are now singular, such as 1 word · 1 line.
 
-## Rule library
+### Rule library
 
 Added the **Rules** view, as approved in design/rules-mockup.html. It lists all 245 rules, the 235 Microsoft Writing Style Guide rules and the 10 team conventions, and it works before a review. Each rule shows its guidance, a flagged and a correct example, when it doesn't apply, its severity, scope, fix type, and evidence pages, with a Guidance link. Search covers titles, IDs, guidance, and examples. Filters cover style guide, topic, severity, fix type, In my profile, and In this document, and the Word list has an A–Z index. After a review, each rule shows its findings and opens them in Review. Rule IDs in Review findings and in the Coverage rule table open the rule in the library. **Download rule catalog** exports every rule as CSV or JSON.
 
@@ -251,7 +280,7 @@ The fix type (One-click fix, Suggested draft, or Needs your judgment) is derived
 
 The library is ready for more style guides. A style guide registry gives each guide its ID prefix, publisher, and role, and keeps guides separate. A later guide, such as Google or Apple, adds rules with its own prefix without renaming existing IDs. Rules can name matching rules in other guides as agreeing or differing, and **Compare guides** shows them. Google and Apple are listed as Planned and have no rules. Detection, profiles, and reports are unchanged.
 
-## Review keeps findings while you type
+### Review keeps findings while you type
 
 Redesigned the Review view as approved in design/review-mockup.html.
 
@@ -265,15 +294,15 @@ Punctuation and spacing changes are described in words, such as "Remove the peri
 
 The document actions are labeled: an **Open** menu (Open file, Paste text, Load sample document), **Copy**, an **Export** menu, and a **More** (⋯) menu (Rewrite selection, Clear document). When every finding is handled, the list shows **All findings handled** with links to Coverage, Compare, and Export. A and I select the first finding when none is selected. The findings column is up to 490 pixels wide.
 
-## Review view no longer scrolls sideways on narrow screens
+### Review view no longer scrolls sideways on narrow screens
 
 Fixed a 12-pixel horizontal overflow in the Review view on narrow screens. The hidden startup status message was rendered as wide as the window because a layout rule outranked its hidden size. It is now 1 pixel, as intended, and screen readers still announce it.
 
-## Centered page width
+### Centered page width
 
 The Export, AI, Coverage, and Settings views now use a centered column up to 1,280 pixels wide instead of a 1,000-pixel column aligned to the left. Wide windows no longer show a large empty area on the right. The Export cards and reports fill the column. The Review view is unchanged.
 
-## Settings in one place
+### Settings in one place
 
 Redesigned the Settings view as approved in design/settings-mockup.html. A **Reviewing as** line summarizes every setting in effect. Profile, audience, and cloud provider now appear on the page as well as in **Review settings** in the top bar, and the two stay in step. Disabled controls under Microsoft only say why.
 
@@ -281,13 +310,13 @@ A settings change after a review no longer clears the findings. They stay visibl
 
 Team conventions are switches with their guidance, an example, the rule ID, and the findings count from the last review, which opens Review filtered to that convention. They're grouped into Writing and Cloud terminology. Convention changes apply to the session at once. A bar at the bottom of the page shows unsaved changes and offers **Save as profile…**, **Discard changes**, **Export**, and **Import**. Unsaved changes are recorded as "(edited)" or "(unsaved changes)". "Allow former product names" is now **Don't flag former product names**, and the Word import option has its own card. Rewrote profiles-ui-test.cjs and updated app/README.md, app/ORGANIZATION_PROFILES.md, TESTING.md, and WORKSPACE_VALIDATION.md.
 
-## Coverage shows what was checked
+### Coverage shows what was checked
 
 Redesigned the Coverage view as approved in design/coverage-mockup.html. It now opens with a plain answer, such as "245 rules checked · 16 rules found 17 issues · 199 found nothing · 30 not checked", and four groups: Found issues, Needs your input, Doesn't apply, and No issues found. These replace the Failed, Requires verification, Not evaluated, Not applicable, and Passed counts on screen; the rule status CSV keeps the original statuses.
 
 **Check these yourself** replaces the fixed list of rules that need judgment. It lists only the checks that apply to the document, with the passage and **Show**, and puts the table layout questions next to each table, with **Not sure** instead of Unknown. A rule that applies and needs judgment shows **Also check yourself**, so the page no longer marks the same rule Not applicable. One rule table with filters and search replaces five collapsed lists, with plain reasons, guidance links, and findings counts that open Review filtered to the rule. Context checks use plain words. **Not reviewed** lists skipped content with links. **Limits of this review** replaces What the prototype checks, and the AI line links to the AI view. Added coverage-ui-test.cjs and updated the tests, app/README.md, app/CONTEXT_REVIEW.md, RULES_ARCHITECTURE.md, and TESTING.md.
 
-## Ask AI for a second opinion
+### Ask AI for a second opinion
 
 Redesigned the AI view as approved in design/ai-mockup.html. The view is now **Ask AI for a second opinion**, and it says what AI adds beyond rules and context checks. Section cards show each section's lines and status, and three steps guide the round trip: check what will be sent, copy the request, and paste the reply. **Prepare request**, **Previous**, and **Next** are gone; the request is prepared when you open the view or select a section.
 
@@ -295,7 +324,7 @@ The request is shown as readable text with line numbers; the raw JSON is behind 
 
 Replies can include text around the JSON. The results list each suggestion and give a plain reason for each item that wasn't added, with **Review N suggestions** and **Next section**. AI suggestions show **AI-assigned rule**, and **Rule may not fit** when the reason matches another requested rule better. Added ai-test.cjs and updated the tests, app/README.md, app/CONTEXT_REVIEW.md, RULES_ARCHITECTURE.md, and TESTING.md.
 
-## Export follows the open file
+### Export follows the open file
 
 Redesigned the Export view as approved in design/export-mockup.html. For a Word file, the Word copy with tracked changes and comments is the main export, with a slim Markdown review copy below it. For Markdown or pasted text, the review copy is the main export, with **Copy text**, and a slim line offers **Open Word file**.
 
@@ -303,146 +332,146 @@ Redesigned the Export view as approved in design/export-mockup.html. For a Word 
 
 CSV and JSON reports leave out ignored findings unless **Include ignored findings** is selected; included findings are marked as ignored, and JSON records the choice. **Export rule status** moved to Coverage. The Export icon in the document header opens a menu with the main export, the other copy, **Copy text**, and **Reports and options…**. Command+S or Ctrl+S runs the main export from anywhere. Updated the tests, app/README.md, README.md, TESTING.md, and RULES_ARCHITECTURE.md.
 
-## Preview is a toggle for every mode
+### Preview is a toggle for every mode
 
 Preview is no longer a document mode. The mode switch has Review, Edit, and Compare, and a separate **Preview** toggle beside it stays on or off as you change modes; P turns it on or off. Review with Preview shows the formatted document with clickable finding underlines. Edit with Preview shows the editor beside a live formatted preview, stacked on narrow screens. Compare with Preview shows the formatted comparison, which replaces the Preview layout button in Compare. Rewrite selection is now an icon among the document actions, so the header stays on one row from 1250 pixels up; below that, Review content moves to a second row. Compare.markdown renders Markdown with highlighted ranges for both Review and Compare. Updated review-ui-test.cjs and compare-test.cjs.
 
-## Preview layout in Compare
+### Preview layout in Compare
 
 Compare has a third layout, **Preview**, beside Inline and Side by side. It shows the original and the current text as formatted Markdown, side by side, with deletions marked in the original and insertions in the current text, in the same colors as the other layouts. Highlighted changes open the same change card, and N and Shift+N move between them. Both sides use the same safe renderer as Preview mode. **Changed lines only** is unavailable in this layout. Below 900 pixels, the columns stack. Added formatted-comparison cases to compare-test.cjs.
 
-## Compare mode replaces the Changes view
+### Compare mode replaces the Changes view
 
 Added **Compare**, a fourth document mode beside Review, Edit, and Preview, as approved in design/compare-mockup.html. It shows the review copy against the original text, with approved changes in green and red and typed edits in purple with a dashed underline. Each change opens a card with its rule, authority, approval method, and guidance. **Undo this change** removes one approved change in any order and keeps later changes and their Word tracked-change replay exact; **Restore original text** reverts a typed edit. Compare has N and Shift+N navigation, the C shortcut, a change count on the mode button, Inline and Side by side layouts, and **Changed lines only**.
 
 Removed the Changes view and its **Undo last approved change** button; the navigation rail now has five views, and #changes opens Compare mode. Removed the JSON change log export, because Doc Style Lens keeps no review records. **Export review copy** and Word tracked changes are unchanged. Command+Z, Ctrl+Z, and **Undo** in the confirmation still undo the last approval. New source files: compare.js and compare-ui.js. New test: compare-test.cjs. Updated writer, review, bulk, workspace, profiles, context, and draft tests.
 
-## Review copy file name
+### Review copy file name
 
 Pasted text and the sample now export their review copy as docstylelens-reviewed.md instead of mswsg-reviewed.md, a name left over from before the rename. Opened files keep their own name, for example notes-reviewed.txt. Updated writer-test.cjs.
 
-## Sign-off removed
+### Sign-off removed
 
 Removed the Sign-off tab, the badge on Review, Sign off all, and the sign-off comments in Word copies. Doc Style Lens is a helper tool for technical writers and keeps no review record. The implementation is preserved in archive/history/signoff-implementation for a later stage. Coverage now lists **Rules that need your judgment**: the seven areas that patterns cannot confirm. Context checks, their drafts, and their status in Coverage are unchanged. Old #context links open the Review view. JSON reports still contain the writer assessment questions, unanswered, with linked passages. Updated editorial-ui-test.cjs, workspace-test.cjs, writer-test.cjs, and profiles-ui-test.cjs.
 
-## Sign off all
+### Sign off all
 
 The Sign-off tab has a **Sign off all…** button. A confirmation dialog lists each open question with its proposed answer: Verified, Not applicable when the question found nothing to check, or the existing answer for questions marked Text changed. Existing answers, including Needs revision, are never changed. The writer can clear questions and add one evidence note. JSON marks these answers with `method: "Sign off all"`, and Undo restores the previous answers in one step. Updated editorial-ui-test.cjs with positive, negative, and exception cases.
 
-## Sign-off tab replaces the Context view
+### Sign-off tab replaces the Context view
 
 Writer assessments moved from the Context view to a **Sign-off** tab beside **Findings** in the Review view, as approved in design/signoff-mockup.html. The Context view was removed from the navigation; #context links open the Sign-off tab, and context check status moved to Coverage. Each question links to the review-copy passages it is about and shows a hint when it cannot apply. Answers persist across edits, approvals, undo, and setting changes for the session, and are flagged "Text changed since you answered" when their linked passages change; **Still accurate** confirms them. The tab and a badge on Review show progress. JSON adds answer dates, passages, earlier text, and signOff counts; Word copies add a sign-off summary comment and Needs revision comments. CSV and the change log are unchanged. With context checks off, the sign-off still appears. Rule IDs, severity, and references are unchanged. Updated editorial-test.cjs, editorial-ui-test.cjs, workspace-test.cjs, and writer-test.cjs.
 
-## Context checks with every review, and drafts for context findings
+### Context checks with every review, and drafts for context findings
 
 The browser now runs the four context checks with every review and adds their candidates to the Findings list. A new Settings option, **Include context checks**, turns them off; the Context view then offers **Run context checks**. The CLI keeps `--context` opt-in. Context findings now open with suggested drafts: remove a redundant procedure introduction or repeated step, move a differently phrased list item under the previous item, or split a step that spans two UI locations. Drafts can cover continuation lines and still require preview and approval. Rule IDs, severity, and references are unchanged. Updated editorial-ui-test.cjs and drafts-test.cjs with positive, negative, and exception cases.
 
-## Export icon in the document header
+### Export icon in the document header
 
 Moved Export from the top bar to the document action icons, between Copy text and Clear document. It opens the Export view, which remains in the navigation rail. Tightened header spacing below 1150 pixels so the header stays on one row down to 1100 pixels. Updated topbar-ui-test.cjs.
 
-## Document actions as icons
+### Document actions as icons
 
 Open file, Load sample document, Paste text from clipboard, Copy text, and Clear document are now icon buttons beside Review content, each with a tooltip and an accessible name. The top bar no longer has Open file or its menu. Rewrite selection shows only its icon below 1250 pixels so the header stays on one row down to 1100 pixels. Updated topbar-ui-test.cjs. Detection, rules, exports, and the CLI are unchanged.
 
-## Document scrolls inside its panel
+### Document scrolls inside its panel
 
 In the Review view, only the document scrolls. The Review, Edit, and Preview switch, the document actions, the legend, and the findings panel stay in place. In Edit mode, the text box fills the panel and scrolls on its own. A tall change editor now scrolls within the findings panel. Narrow screens keep page scrolling. Only ui.css changed.
 
-## Suggested drafts for Write a fix findings
+### Suggested drafts for Write a fix findings
 
 Findings without a fixed replacement now start from a suggested draft when the rule can produce one: 178 of the 225 such rules in the rule test cases. Drafts use the rule's recommended term, rule-specific mechanical fixes, or table column headings for list and table introductions, and offer choices such as Not applicable or None for missing table values. The selected finding shows the draft and Review draft…. The change editor previews the draft automatically, offers alternatives and Start from the original text, and still requires Approve and apply. Drafts are excluded from one-click Accept and Accept all, and the change log records each draft. Rules that need editorial judgment say that no automatic draft is available. Also corrected the findings heading for a single finding. Added drafts.js and drafts-test.cjs. Detection, rules, severity, exports, and the CLI are unchanged.
 
-## Simpler top bar and document header
+### Simpler top bar and document header
 
-Following a UI and UX audit, recorded in [the audit](design/UX_AUDIT.md), the top bar now has five groups: the product name, the document, Review settings, Open file with a document menu, and Export. Profile, audience, and cloud provider moved into a Review settings panel with a one-line summary. Paste text from clipboard, Load sample document, and Clear document moved into the menu next to Open file. The document header now has the mode switch, Copy text, Rewrite selection, and Review content, which is highlighted only when the findings are out of date. The legend moved below the document. Menus support Esc, focus return, and aria-expanded. Both bars fit on one row down to 1000 pixels. Added topbar-ui-test.cjs. Detection, rules, exports, and the CLI are unchanged.
+Following a UI and UX audit, recorded in [the audit](docs/design/UX_AUDIT.md), the top bar now has five groups: the product name, the document, Review settings, Open file with a document menu, and Export. Profile, audience, and cloud provider moved into a Review settings panel with a one-line summary. Paste text from clipboard, Load sample document, and Clear document moved into the menu next to Open file. The document header now has the mode switch, Copy text, Rewrite selection, and Review content, which is highlighted only when the findings are out of date. The legend moved below the document. Menus support Esc, focus return, and aria-expanded. Both bars fit on one row down to 1000 pixels. Added topbar-ui-test.cjs. Detection, rules, exports, and the CLI are unchanged.
 
-## Product name in the top bar
+### Product name in the top bar
 
 Added the Doc Style Lens wordmark at the left of the top bar, with a lens icon on narrow screens where the navigation rail is hidden. To keep the bar on one row down to 1100 pixels, the document name is narrower and, below 1150 pixels, Load sample reads Sample. Only ui.html and ui.css changed.
 
-## Renamed to Doc Style Lens
+### Renamed to Doc Style Lens
 
 Renamed the application from MSWSG Reviewer to Doc Style Lens at the project owner's request. The product name appears in the page and view titles, the home link, and the default Word reviewer name, and a lens icon replaces the M in the navigation rail. Current releases are now docstylelens.html and docstylelens.zip, and downloads use the docstylelens- prefix, for example docstylelens-report.csv. The last release under the old name is preserved as archive/history/mswsg-reviewer-9-before-rename. Rule IDs, including the MSWSG-RULE prefix, review behavior, export contents, and the CLI are unchanged. The project folder keeps its name.
 
-## Distinct top bar
+### Distinct top bar
 
 The top toolbar now uses the navy of the navigation rail in light mode and a lighter navy in dark mode, so it stands apart from the document and findings panels. Toolbar controls use light-on-dark colors scoped to the toolbar. Only ui.css changed.
 
-## Copy, Paste, and Clear
+### Copy, Paste, and Clear
 
 Added Copy, Paste, and Clear buttons to the document header. Copy places the current review copy, including approved changes, on the clipboard as text or Markdown. Paste replaces the review copy with clipboard text and reviews it. Clear empties the review copy and its session change log. Paste and Clear use the same confirmation as opening a file when the copy has changes or differs from the sample. If the browser blocks clipboard access, the text is selected for keyboard copy or paste. Below 1500 pixels, Rewrite selection shows a shorter Rewrite label so the header stays on one row down to 1100 pixels. Added clipboard-ui-test.cjs. Detection, rules, exports, and the CLI are unchanged.
 
-## Accept all
+### Accept all
 
 Added an Accept all (N) button and the Shift+A shortcut. A checklist shows every known literal replacement in the current list before anything is applied; writers can clear individual changes. Changes are planned against the reviewed text with the existing exact-occurrence and protection checks, stale, protected, and overlapping changes are skipped, and each applied change is logged separately with the approval Accept all. One Undo reverses the set. Editorial advice, Context pattern candidates, AI suggestions, and ignored findings are never included. Added bulk-ui-test.cjs. Detection, rules, exports, and the CLI are unchanged.
 
-## Markdown preview
+### Markdown preview
 
 Added a Preview mode beside Review and Edit. It renders the current review copy as formatted Markdown with the bundled Marked parser, offline and read-only. Raw HTML and MDX appear as code, active links are limited to web and email addresses, and remote or relative images are not loaded. A browser allowlist pass removes any other markup. Added the P shortcut, moved Load sample to the toolbar, and kept the toolbar and document header on one row down to 1100 pixels. Added preview.js and 22 preview scenarios. Detection, rules, exports, and the CLI are unchanged.
 
-## Annotated review and multi-page workspace
+### Annotated review and multi-page workspace
 
 Implemented the approved annotated review design. The document now shows findings as severity underlines, with protected lines hatched and approved insertions highlighted. Findings appear as compact rows with severity chips and session progress. Writers can accept known literal replacements with one click, ignore findings or whole rules for the session, undo from a confirmation or with Command+Z or Ctrl+Z, and use keyboard shortcuts. Replaced expandable tool sections with seven hash-routed views inside the single offline HTML file. Added light and dark themes and Document and Findings tabs with bottom navigation on narrow screens.
 
-One-click acceptance uses the existing exact-occurrence, protected-span, and skipped-block checks. It is not offered for editorial advice, Context pattern candidates, or AI suggestions. Change-log events now record an approval method. Exports, rule results, and the heading count retain ignored findings. Detection, rules, inventories, profiles, importers, Word export, and the CLI are unchanged. Added review-ui-test.cjs and archived the previous release as mswsg-reviewer-8-workspace. See [annotated review validation](app/WORKSPACE_VALIDATION.md#annotated-review-and-views-validation).
+One-click acceptance uses the existing exact-occurrence, protected-span, and skipped-block checks. It is not offered for editorial advice, Context pattern candidates, or AI suggestions. Change-log events now record an approval method. Exports, rule results, and the heading count retain ignored findings. Detection, rules, inventories, profiles, importers, Word export, and the CLI are unchanged. Added review-ui-test.cjs and archived the previous release as mswsg-reviewer-8-workspace. See [annotated review validation](docs/history/WORKSPACE_VALIDATION.md#annotated-review-and-views-validation).
 
-## Workspace refresh and project cleanup
+### Workspace refresh and project cleanup
 
 Redesigned the application with a navy navigation rail, clearer typography and spacing, responsive document/findings panels, finding search combined with existing filters, keyboard navigation, progressive disclosure of secondary tools, and explicit refresh feedback. Preserved review and approval behavior.
 
-Standardized current releases as mswsg-reviewer.html and mswsg-reviewer.zip. Archived 37 superseded releases, obsolete tools, generated reports, and historical validation files without changing their contents. Preserved all original archive files. Updated build, tests, and links for the simpler project layout. See [workspace validation](app/WORKSPACE_VALIDATION.md).
+Standardized current releases as mswsg-reviewer.html and mswsg-reviewer.zip. Archived 37 superseded releases, obsolete tools, generated reports, and historical validation files without changing their contents. Preserved all original archive files. Updated build, tests, and links for the simpler project layout. See [workspace validation](docs/history/WORKSPACE_VALIDATION.md).
 
-## Phase 8
+### Phase 8
 
 Added configurable local organization profiles with existing ORG rule selection, literal protected phrases, immutable approved defaults, explicit Save, profile switching/removal, and JSON import/export. Added schema, UTF-8 size and session limits, CLI --organization, profile provenance in reports and writer approvals, and profile-change invalidation. Microsoft-only review ignores organization settings. Baseline inventories, core detection, severity, importers, and previous releases remain unchanged.
 
-Kept open-ended Context pattern advice out of replacement prose for repeated-action candidates. Added 43 profile scenarios and profile UI integration checks. Validated custom creation, Microsoft-only isolation, default restoration, actual profile export/import, and report downloads in Chrome. See [Phase 8 validation](archive/history/PHASE8_VALIDATION.md).
+Kept open-ended Context pattern advice out of replacement prose for repeated-action candidates. Added 43 profile scenarios and profile UI integration checks. Validated custom creation, Microsoft-only isolation, default restoration, actual profile export/import, and report downloads in Chrome. See Phase 8 validation (local archive: `archive/history/PHASE8_VALIDATION.md`).
 
-## Phase 7
+### Phase 7
 
 Added an optional offline contextual pass using existing rules, supporting-passage navigation, separate writer assessments with evidence notes, JSON retention, findings CSV metadata, CLI --context, and supporting-line provenance in Word comments. Source and option changes clear contextual results. Finding changes invalidate prepared Word copies.
 
-Expanded optional AI request context and structure, restricted evidence to supplied lines, reported omitted long lines, and bound browser and local-helper requests to current source and review options. Added 30 contextual scenarios and UI integration checks. Preserved baseline rules, terminology, approved conventions, and prior versioned releases. Validated the main workflow and actual CSV/JSON downloads in Chrome; remaining browser and Word desktop limits are recorded in [Phase 7 validation](archive/history/PHASE7_VALIDATION.md).
+Expanded optional AI request context and structure, restricted evidence to supplied lines, reported omitted long lines, and bound browser and local-helper requests to current source and review options. Added 30 contextual scenarios and UI integration checks. Preserved baseline rules, terminology, approved conventions, and prior versioned releases. Validated the main workflow and actual CSV/JSON downloads in Chrome; remaining browser and Word desktop limits are recorded in Phase 7 validation (local archive: `archive/history/PHASE7_VALIDATION.md`).
 
-## Phase 6
+### Phase 6
 
 Added local Word comment and tracked-change export to a separate DOCX copy. Only supported writer-approved text edits become revisions. Comments use body-paragraph anchors and preserve rule IDs, authority, recommendations, and references. Existing comments, revisions, run properties, styles, numbering, headers, footers, and unrelated package parts are retained. Unsupported or ambiguous edits cannot silently become partial tracked exports.
 
-Added package integrity, XML, mapping, revision, comment, exception, and downloaded-content tests. Desktop Chrome exports and the full pages of both downloaded examples were checked. Fixed narrow-screen clipping with expanded panels. Rules, inventories, importer, engine, CLI, and earlier versioned releases remain unchanged. See [Phase 6 validation](archive/history/PHASE6_VALIDATION.md).
+Added package integrity, XML, mapping, revision, comment, exception, and downloaded-content tests. Desktop Chrome exports and the full pages of both downloaded examples were checked. Fixed narrow-screen clipping with expanded panels. Rules, inventories, importer, engine, CLI, and earlier versioned releases remain unchanged. See Phase 6 validation (local archive: `archive/history/PHASE6_VALIDATION.md`).
 
-## Phase 5
+### Phase 5
 
 Added writer-approved corrections and selected-passage rewrites. Writers edit a proposed replacement, preview its exact text, and approve it for the review copy. Added undo, a session change log, and Markdown or text copy exports. Source and option changes invalidate pending previews; approved edits refresh findings and remove stale Word locations. Protected spans and complete skipped blocks must remain intact. Optional imported AI suggestions require the same writer approval.
 
-Rules, inventories, engine checks, CLI behavior, and earlier versioned releases are unchanged. The single app directory now builds the current HTML and portable ZIP; earlier releases are retained without regeneration. See [Phase 5 validation](archive/history/PHASE5_VALIDATION.md).
+Rules, inventories, engine checks, CLI behavior, and earlier versioned releases are unchanged. The single app directory now builds the current HTML and portable ZIP; earlier releases are retained without regeneration. See Phase 5 validation (local archive: `archive/history/PHASE5_VALIDATION.md`).
 
-## Workspace consolidation
+### Workspace consolidation
 
 Renamed the active implementation directory from phase4 to app. Moved earlier phase snapshots, original inventory exports, and historical validation materials into archive without changing their contents. Updated project guidance and the verification runner to use app for future milestones. Application code, rules, terminology, fixtures, and release bytes are unchanged.
 
-## Phase 4.2
+### Phase 4.2
 
 Fixed the confirmed local startup failure by restoring the Review focus control. Moved fallback instructions, the visible sample, initial review, valid document structure, and parser initialization into the source build. Added the 4.2 HTML and reproducible ZIP, and refreshed the legacy HTML entry points. Historical archives remain unchanged.
 
-DOM simulations now return null for undeclared controls and assert Ready and 17 findings before interaction. Verification compares the inventory, all generated HTML files, and the 4.2 ZIP byte for byte. Chrome validation covers imports, navigation, stale Word locations, profile separation, exports, reload, the narrow layout, and extracted-file startup. Rules and terminology inventories are unchanged. See [browser evidence](archive/history/BROWSER_VALIDATION.md).
+DOM simulations now return null for undeclared controls and assert Ready and 17 findings before interaction. Verification compares the inventory, all generated HTML files, and the 4.2 ZIP byte for byte. Chrome validation covers imports, navigation, stale Word locations, profile separation, exports, reload, the narrow layout, and extracted-file startup. Rules and terminology inventories are unchanged. See browser evidence (local archive: `archive/history/BROWSER_VALIDATION.md`).
 
-## VS Code handover
+### VS Code handover
 
 Added workspace instructions, project documentation and a temporary-directory verification runner. No changes to the shipped review engine.
 
-## Phase 4.1
+### Phase 4.1
 
 Added sample results at startup, fallback instructions and a smaller embedded inventory. Browser confirmation remains open.
 
-## Phase 4
+### Phase 4
 
 Introduced read-only DOCX import, document locations, advanced Markdown handling and format tests.
 
-## Phases 3 through 3C
+### Phases 3 through 3C
 
 Added the review engine, contextual review support, regression tests and rule status reporting.
 
-## Phases 1 through 2B
+### Phases 1 through 2B
 
 Mapped sources, separated editorial inventories and organization conventions, expanded cloud terminology and validated the baseline.

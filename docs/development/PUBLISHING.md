@@ -20,7 +20,7 @@ The `archive/` folder isn't pushed to GitHub at all: `.gitignore` excludes it, b
 ## Before you start
 
 - Decide whether the repository is public or private. On the GitHub Free plan, GitHub Pages publishes only from public repositories. Publishing from a private repository needs a paid plan, and restricting who can open the site needs GitHub Enterprise Cloud.
-- A public site is public distribution. Read the independence and trademark notice in the [README](README.md#independence-and-trademarks), and check with your legal or compliance team if you're unsure.
+- A public site is public distribution. Read the independence and trademark notice in the [README](../../README.md#independence-and-trademarks), and check with your legal or compliance team if you're unsure.
 - To keep your personal email address out of public commits, turn on **Keep my email addresses private** in your GitHub email settings and use the `noreply` address that GitHub shows for commits.
 
 ## Publish for the first time

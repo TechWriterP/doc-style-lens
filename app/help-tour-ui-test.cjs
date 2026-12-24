@@ -7,6 +7,9 @@
 // Real-browser placement, focus, and keyboard checks are in browser-test.cjs.
 const assert=require('node:assert/strict'),fs=require('node:fs'),vm=require('node:vm'),path=require('node:path'),{execFileSync}=require('node:child_process');
 const htmlPath=process.argv[2]||'docstylelens.html',html=fs.readFileSync(htmlPath,'utf8'),KEY='docstylelens.settings';
+// The Help home page shows the release version from compile.py, as MAJOR.MINOR.PATCH, and no unfilled placeholder.
+{const v=html.match(/<p class=help-version>Doc Style Lens <span id=appVersion>([^<]+)<\/span><\/p>/);if(!v||!/^\d+\.\d+\.\d+$/.test(v[1])||html.includes('APP_VERSION'))throw new Error('Help version');
+ const declared=fs.readFileSync('compile.py','utf8').match(/^VERSION='([^']+)'/m)[1];if(v[1]!==declared)throw new Error('Help version differs from compile.py')}
 function memoryStore(initial){const data=new Map(initial?[[KEY,initial]]:[]);return {data,getItem:k=>data.has(k)?data.get(k):null,setItem(k,v){data.set(k,String(v))},removeItem(k){data.delete(k)}}}
 function load({store}={}){
  const ids=new Set([...html.split('<script>')[0].matchAll(/\bid=(?:"([^"]+)"|'([^']+)'|([^\s>]+))/g)].map(m=>m[1]||m[2]||m[3])),elements={};
