@@ -960,6 +960,13 @@ dialog .tools{justify-content:flex-end;margin-bottom:0}
 .help-popular a:hover{text-decoration:underline}
 .help-view-tours{margin-top:12px}
 .help-popular button{padding:5px 12px;border-radius:999px;font-weight:500;font-size:13px}
+/* View tours footer: the last row of each view with a tour. The open view's tour is marked. */
+.view-foot{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;margin-top:28px;padding:14px 0 6px;border-top:1px solid var(--line)}
+.view-foot-title{margin:0;font-size:13px;font-weight:600;color:var(--muted)}
+.view-foot ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:6px}
+.view-foot button{padding:4px 12px;border-radius:999px;font-weight:500;font-size:13px}
+.view-foot button[aria-current=true]{border-color:var(--teal);color:var(--teal);font-weight:600}
+#viewCreate .view-foot{flex:none;margin-top:0;padding:8px 0 0}
 /* Tour this view: a quiet link under each view's description. */
 .view-tour{margin:6px 0 0!important}
 .view-tour button{display:inline-flex;align-items:center;gap:6px;padding:2px 0;font-weight:600;font-size:13px}

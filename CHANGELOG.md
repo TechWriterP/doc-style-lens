@@ -1,5 +1,11 @@
 # Development history
 
+## Add a View tours footer to each view
+
+Create, Export, AI, Coverage, Rules, and Settings end with a **View tours** footer that lists the tour for each of those views. The open view's tour is marked. A tour started from the footer opens its view and, when it ends, returns to the view where it started, with focus on the footer button. **Tour this view** under each view's title is unchanged. Review and Help have no footer: Review fills the window, and Help home already lists the view tours. The Get started page mentions the footer.
+
+help-tour-ui-test.cjs checks that each of the six views ends with the footer, that the footer lists every view tour, and that only the open view's tour is marked. browser-test.cjs starts the Rules tour from the Coverage footer, checks the return and focus, and checks that every footer wraps without sideways scrolling at 390 pixels.
+
 ## Add a tour for each view
 
 Each view other than Review and Help has a short tour of its own: Create (4 steps), Export (3), AI (5), Coverage (4), Rules (5), and Settings (4). Start one with **Tour this view** under the view's title, or under **View tours** on the Help home page. Review keeps the eight-step main tour.

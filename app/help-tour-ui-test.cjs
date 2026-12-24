@@ -106,9 +106,16 @@ function load({store}={}){
  const views=Object.keys(run('routes')).filter(v=>v!=='review'&&v!=='help');
  assert.deepEqual(Object.keys(run('VIEW_TOURS')).sort(),views.sort(),'each view has a tour');
  for(const v of views){
-  const section=html.slice(html.indexOf('<section id='+run(`routes['${v}'][1]`)),html.indexOf('</section>',html.indexOf('<section id='+run(`routes['${v}'][1]`))));
+  // The view's own section, counting nested sections (Create has some).
+  const start=html.indexOf('<section id='+run(`routes['${v}'][1]`));let depth=0,end=start;
+  for(const m of html.slice(start).matchAll(/<section\b|<\/section>/g)){depth+=m[0]==='<section'?1:-1;if(!depth){end=start+m.index;break}}
+  const section=html.slice(start,end);
   assert(section.includes('data-view-tour='+v+'>'),v+' has Tour this view');
   assert(html.includes('<li><button data-view-tour='+v+'>'),v+' is listed under View tours on Help home');
+  // The View tours footer is the last part of the view, lists every view tour, and marks this view's tour.
+  const foot=section.slice(section.lastIndexOf('<footer class=view-foot>'));assert(foot.startsWith('<footer class=view-foot>')&&/<\/footer>\s*$/.test(foot),v+' ends with the View tours footer');
+  assert.deepEqual([...foot.matchAll(/data-view-tour=(\w+)/g)].map(m=>m[1]).sort(),views.slice().sort(),v+' footer lists every view tour');
+  assert.deepEqual([...foot.matchAll(/data-view-tour=(\w+) aria-current=true/g)].map(m=>m[1]),[v],v+' footer marks only its own tour');
   // Every selector that a step names exists in the page.
   const sels=run(`VIEW_TOURS['${v}'].steps.flatMap(s=>s.target.toString().match(/'[#.][^']+'/g)||[]).map(x=>x.slice(1,-1))`);
   assert(sels.length>=3,v+' names its targets');
