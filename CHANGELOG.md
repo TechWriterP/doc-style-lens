@@ -1,5 +1,11 @@
 # Development history
 
+## Choose any tour from each view's Tour button
+
+**Tour this view** under each view's title is now a **Tour** button, like the one in the Review shortcut bar. Each one opens a tour picker that lists every tour, Review first, with the open view's tour already chosen. Click **Start tour** to take it, or choose another tour first. Cancel, Esc, the same button, or a click elsewhere closes the picker without starting a tour, and focus returns to the **Tour** button. The picker opens below its button, or above it when there isn't room, as in the Review shortcut bar, and follows the button when the window changes size or scrolls. When a tour ends, focus returns to the **Tour** button that opened the picker. The **View tours** footers and the list on Help home still start a tour in one click. The Get started page describes the picker.
+
+help-tour-ui-test.cjs checks the picker markup and order, the preselected tour, starting the chosen or another tour, closing without starting one, no picker during a tour, and unknown views. browser-test.cjs opens the picker from every view at 1440 and 390 pixels wide, starts the Settings tour from Review's picker, and checks placement, focus, Esc, and Cancel.
+
 ## Add a View tours footer to each view
 
 Create, Export, AI, Coverage, Rules, and Settings end with a **View tours** footer that lists the tour for each of those views. The open view's tour is marked. A tour started from the footer opens its view and, when it ends, returns to the view where it started, with focus on the footer button. **Tour this view** under each view's title is unchanged. Review and Help have no footer: Review fills the window, and Help home already lists the view tours. The Get started page mentions the footer.
