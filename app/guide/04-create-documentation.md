@@ -18,6 +18,8 @@ Some Markdown, such as front matter, HTML, MDX, and images, can't be edited as r
 
 ## Open, save, and review a draft
 
+The icons above the formatting toolbar start, open, copy, and export the draft. Point to an icon to see its name.
+
 - **Open Markdown…** opens a Markdown, MDX, or text file as the draft.
 - **New draft** starts an empty draft.
 - **Copy Markdown** places the draft on the clipboard.

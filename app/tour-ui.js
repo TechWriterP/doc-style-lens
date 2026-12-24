@@ -42,7 +42,7 @@ const tourCardOf=sel=>document.querySelector?.(sel)?.closest?.('.view-card')||se
 const VIEW_TOURS={
  create:{name:'Create',steps:[
   {title:'Start or open a draft',target:()=>['.compose-actions'],
-   text:'Click <b>New draft</b> to start, or <b>Open Markdown…</b> to open a Markdown, MDX, or text file. <b>Copy Markdown</b> and <b>Export Markdown</b> save your work. The draft isn’t saved in the browser, so export it before you close the page.'},
+   text:'These icons are, in order, <b>New draft</b>, <b>Open Markdown…</b>, <b>Copy Markdown</b>, and <b>Export Markdown</b>. Point to an icon to see its name. Start a draft or open a Markdown, MDX, or text file, and copy or export it to save your work. The draft isn’t saved in the browser, so export it before you close the page.'},
   {title:'Format as you write',target:()=>['#composeToolbar'],
    text:'Add headings, bold, italic, code, lists, quotes, links, and tables. The toolbar acts on the editor that you used last. <b>Undo</b> and <b>Redo</b> work across both editors.'},
   {title:'Markdown and rich text',target:()=>['.compose-tabs','#composePanes'],

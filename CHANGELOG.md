@@ -1,5 +1,11 @@
 # Development history
 
+## Show the Create draft actions as icons
+
+**New draft**, **Open Markdown…**, **Copy Markdown**, and **Export Markdown** in Create are now icons, like the Review document header: a new page, a folder, copy, and download. Each icon has an accessible name and a tooltip, and the Export Markdown tooltip lists Command+S or Ctrl+S. **Review draft**, the main action, keeps its label, after a separator. When the draft is empty and **Review draft** is unavailable, its tooltip says "Write or open a draft to review it". At 390 pixels wide, the actions fit on one row instead of three. The Create tour and guide page say to point to an icon to see its name.
+
+compose-ui-test.cjs checks the action order, that the four icons have names and tooltips and no visible word label, and the **Review draft** tooltip for an empty and a written draft. Observed in HeadlessChrome 159 through Playwright, from a local server, at 1440 by 900 pixels in the light and dark themes and at 390 by 844 pixels.
+
 ## Show the Create formatting controls as icons
 
 The Create formatting toolbar now uses icons instead of word labels, the same icons and size as the Review editor's toolbar: bold, italic, inline code, code block, bulleted list, numbered list, block quote, link, table, undo, and redo. Separators group them as in Review. Each icon has an accessible name and a tooltip, and the bold, italic, undo, and redo tooltips list their shortcuts. The **Style** list is unchanged. Each button is 32 by 32 pixels. At 390 pixels wide, the toolbar fits on two rows without sideways scrolling. The Create guide page describes the icons.

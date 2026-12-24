@@ -20,7 +20,7 @@ function composeStatus(message=''){
  const text=composeText(),count=text.trim()?text.trim().split(/\s+/u).length:0;
  $('composeStatus').textContent=message||(count+' '+(count===1?'word':'words')+' · '+(composeDirty()?'Draft has unexported changes':'Draft ready'));
  $('composeUndo').disabled=composeHistoryAt===0;$('composeRedo').disabled=composeHistoryAt===composeHistory.length-1;
- $('composeReview').disabled=!text.trim();
+ $('composeReview').disabled=!text.trim();$('composeReview').title=text.trim()?'Send a copy of the draft to Review':'Write or open a draft to review it';
 }
 function composeRemember(){
  const text=composeText();if(text!==composeHistory[composeHistoryAt]){composeHistory.splice(composeHistoryAt+1);composeHistory.push(text);if(composeHistory.length>200)composeHistory.shift();composeHistoryAt=composeHistory.length-1}
