@@ -81,7 +81,7 @@ function selfChecks(){
  }).join('');
  $('notShown').textContent=hidden.length?'Not shown, because they don’t apply to this document or are turned off: '+hidden.map(c=>c.title).join(', ')+'.':'';
  const count=shown.length+(result.tableLines?.length||0);
- $('selfCount').textContent=count+' for this document';$('selfCard').hidden=!count&&!hidden.length;
+ $('selfCount').textContent=count+(count===1?' check':' checks')+' for this document';$('selfCard').hidden=!count&&!hidden.length;
  return {shown,count};
 }
 function ruleTable(){
@@ -117,7 +117,7 @@ function statusPanel(){
  layoutForm();selfChecks();const counts=ruleTable();skippedContent();
  const total=counts.all,found=counts.found||0,input=counts.input||0,na=counts.na||0,ok=counts.ok||0,high=result.execution.filter(x=>x.status==='Failed').length,findings=result.findings.length;
  const replied=new Set((result.contextReview||[]).map(x=>x.section)).size,sections=contextSections(result).length;
- const sub={found:findings+(findings===1?' finding':' findings')+(high?' · '+high+' high confidence':''),input:input?'Answer them in Check these yourself':'Nothing needed',na:'Wrong content type, audience, or review type',ok:'No match in the reviewed text'};
+ const sub={found:findings+(findings===1?' finding':' findings')+(high?' · '+high+' high confidence':''),input:input?(input===1?'Rule that uses':'Rules that use')+' your answers in Check these yourself':'Nothing needed',na:'Wrong content type, audience, or review type',ok:'No match in the reviewed text'};
  const n={found,input,na,ok};
  // Screen readers hear one sentence, not the whole summary card.
  $('coverageLive').textContent=total+' rules checked. '+findings+(findings===1?' finding':' findings')+'. '+(input?input+(input===1?' rule needs':' rules need')+' your input.':'Nothing needs your input.');

@@ -144,8 +144,12 @@ function libEvidence(r){
  const ev=r.evidence.length?r.evidence.map(e=>[e.source,[...new Set(e.pages||[])].join('–')]):r.sources.map(s=>[s,r.page?String(r.page):'']);
  return ev.filter(e=>e[0]).map(([s,p])=>esc(s)+(p?' · '+(p.includes('–')?'pages '+esc(p).replace('–',' to '):'page '+esc(p)):'')).join('; ');
 }
+// Screen readers hear one sentence when the shown rule changes, not the whole panel, and nothing while a search keeps the same rule.
+let libAnnounced='';
+function libAnnounce(text){if(text===libAnnounced)return;libAnnounced=text;$('libLive').textContent=text}
 function libDetail(rules,found){
  const r=rules.find(x=>x.id===libSelected),box=$('libDetail');
+ libAnnounce(r?'Showing '+r.title+', '+r.id+'.':libShownIds.size?'':'No rule matches the current search and filters.');
  if(!r){box.innerHTML='<p class=lib-empty>'+(libShownIds.size?'Select a rule to see what it checks.':'No rule matches the current search and filters.')+'</p>';return}
  const g=guideById(r.guide),n=found?.get(r.id)||0,fix=libFixes?.get(r.id),rel=libRelations(r,rules),topic=(LIB_TOPICS.find(t=>t[0]===r.topic)||['',''])[1],note=libProfileNote(r),pages=libEvidence(r),limit=ruleLimit(r.id);
  const sentence=s=>s.charAt(0).toUpperCase()+s.slice(1);

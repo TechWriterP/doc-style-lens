@@ -37,7 +37,7 @@ A team profile saves your choice of conventions and protected names. The bar at 
 
 - **Save as profile…** saves your choices under a new name. **Save profile** updates the selected profile.
 - **Discard changes** returns to the saved profile.
-- **Export** saves the profile as a JSON file, so you can share it. **Import** opens a profile file that someone shared with you.
+- **Export profile** saves the profile as a JSON file, so you can share it. **Import profile** opens a profile file that someone shared with you.
 - **Remove profile** deletes the selected profile. Export it first if you might need it again.
 
 The built-in profile, Approved software conventions, can't be changed or removed.

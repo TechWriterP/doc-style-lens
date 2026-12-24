@@ -22,7 +22,7 @@ elements.merge.onclick();assert(elements.cards.innerHTML.includes('lets you'));a
 elements.source.oninput();assert.equal(elements.request.value,'');assert.equal(elements.reply.value,'');
 console.log('AI panel events passed');
 elements.source.value='Use the table:\n| Job | State |\n|---|---|\n| One | Ready |';
-elements.run.onclick();assert(elements.ruleChips.innerHTML.includes('Needs your input 3'));assert(elements.summary.innerHTML.includes('3 need your input'));assert.match(elements.coverageLive.textContent,/^\d+ rules checked\. \d+ findings?\. 3 rules need your input\.$/);
+elements.run.onclick();assert(elements.ruleChips.innerHTML.includes('Needs your input 3'));assert(elements.summary.innerHTML.includes('3 need your input'));assert(elements.summary.innerHTML.includes('Rules that use your answers in Check these yourself'));assert.match(elements.selfCount.textContent,/^\d+ checks? for this document$/);assert.match(elements.coverageLive.textContent,/^\d+ rules checked\. \d+ findings?\. 3 rules need your input\.$/);
 elements.layoutInputs.onchange({target:{dataset:{line:'2',key:'distinctHeader'},value:'No'}});
 assert(elements.ruleChips.innerHTML.includes('Needs your input 2'));assert(elements.cards.innerHTML.includes('MSWSG-RULE-0046'));
 elements.audit.onclick();assert(downloads.includes('review-status.csv'));

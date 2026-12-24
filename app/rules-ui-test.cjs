@@ -53,6 +53,10 @@ const toggle=(id,checked)=>e.conventionList.onchange({target:{dataset:{org:id},c
   search('');click({librule:'MSWSG-RULE-0005'});search('heading');assert.equal(detail(),'MSWSG-RULE-0005');
   search('please');assert.equal(detail(),rows()[0]);assert.match(e.libRows.innerHTML,/data-librule="MSWSG-WORD-0004" aria-current="true"/);
   search('zzzz');assert.equal(detail(),undefined);assert.match(e.libDetail.innerHTML,/No rule matches the current search and filters/);
+  // The panel isn't a live region; one sentence is announced when the shown rule changes, and nothing when it stays.
+  assert(!/id=libDetail[^>]*aria-live/.test(html));assert.equal(e.libLive.textContent,'No rule matches the current search and filters.');
+  search('');click({librule:'MSWSG-RULE-0005'});assert.equal(e.libLive.textContent,'Showing Heading capitalization, MSWSG-RULE-0005.');
+  e.libLive.textContent='';search('heading');assert.equal(detail(),'MSWSG-RULE-0005');assert.equal(e.libLive.textContent,'');
   // Exception: opening a rule that the search hides, such as one from Product names, clears the search and shows it.
   search('please');click({librule:'ORG-007'});assert.equal(detail(),'ORG-007');assert.equal(e.libSearch.value,'');assert.equal(rows().length,245);click({librule:'MSWSG-RULE-0005'})}
  search('');click({libfilter:'sev:Major'});assert.equal(rows().length,4);
