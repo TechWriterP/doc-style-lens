@@ -76,8 +76,8 @@ def render(inventory,site=False):
 
 def pin_script(page):
     # Allow only the page's own script, by its hash. Injected markup can then never run code, even an inline event handler.
-    scripts=re.findall(r'<script>(.*?)</script>',page,re.S)
-    assert len(scripts)==1 and page.count('<script')==1,'The page must contain exactly one inline script.'
+    scripts=re.findall(r'<script\b[^>]*>(.*?)</script\b[^>]*>',page,re.S|re.I)
+    assert len(scripts)==1 and len(re.findall(r'<script\b',page,re.I))==1,'The page must contain exactly one inline script.'
     digest=base64.b64encode(hashlib.sha256(scripts[0].encode()).digest()).decode()
     assert page.count("script-src 'unsafe-inline'")==1
     return page.replace("script-src 'unsafe-inline'","script-src 'sha256-"+digest+"'",1)

@@ -109,7 +109,8 @@ for(const page of [html,siteHtml]){
 {const run=page=>require('node:child_process').spawnSync('python3',['-c','import sys;s=open("compile.py").read();exec("import base64,hashlib,re\\n"+s[s.index("def pin_script"):s.index("\\nSITE_HEAD=")]);print(pin_script(sys.stdin.read()))'],{input:page,cwd:__dirname,encoding:'utf8'});
  const ok=run("<meta content=\"script-src 'unsafe-inline'; x\"><script>a()</script>");assert.equal(ok.status,0,ok.stderr);assert.match(ok.stdout,/script-src 'sha256-[A-Za-z0-9+/]+=*'; x/);
  assert.notEqual(run("<meta content=\"script-src 'unsafe-inline'\"><script>a()</script><script>b()</script>").status,0);
- assert.notEqual(run("<meta content=\"script-src 'self'\"><script>a()</script>").status,0)}
+ assert.notEqual(run("<meta content=\"script-src 'self'\"><script>a()</script>").status,0);
+ assert.notEqual(run("<meta content=\"script-src 'unsafe-inline'\"><script>a()</script><SCRIPT type=module>b()</SCRIPT >").status,0)}
 
 // Online site files: the page differs from the standalone file only by its manifest and icon links.
 const head='<link rel=manifest href=manifest.webmanifest><link rel=icon href=icon.svg type="image/svg+xml"><link rel=apple-touch-icon href=icon-192.png><meta name=theme-color content="#102c43">';
