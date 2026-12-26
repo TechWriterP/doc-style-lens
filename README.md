@@ -2,10 +2,10 @@
 
 <h1><img src="app/brand/social-preview.png" alt="Doc Style Lens" width="840"></h1>
 
-**Review technical documentation against the Microsoft Writing Style Guide and your team's conventions, in your browser, offline.**
+**Review technical documentation against the Microsoft Writing Style Guide, the Google developer documentation word list, and your team's conventions, in your browser, offline.**
 
 [![Verify and publish](https://github.com/TechWriterP/doc-style-lens/actions/workflows/pages.yml/badge.svg)](https://github.com/TechWriterP/doc-style-lens/actions/workflows/pages.yml)
-[![Version 1.0.1](https://img.shields.io/badge/version-1.0.1-087c70)](CHANGELOG.md)
+[![Version 1.1.0](https://img.shields.io/badge/version-1.1.0-087c70)](CHANGELOG.md)
 [![License: PolyForm Noncommercial 1.0.0](https://img.shields.io/badge/license-PolyForm%20Noncommercial-1c3046)](LICENSE.md)
 [![Works offline](https://img.shields.io/badge/works-offline-0f7a4f)](#privacy-and-security)
 
@@ -26,6 +26,7 @@ It runs entirely in your browser. There's no account, no server, and no upload: 
 ### Review
 
 - Checks **245 rules**: 235 that summarize the Microsoft Writing Style Guide and 10 team conventions, kept separate and labeled by source.
+- Checks **384 word list entries** from the Google developer documentation style guide when you select the **Google** guide. Google's other topics aren't checked yet.
 - Reads **Word (.docx), Markdown, MDX, and plain text**. Code, link targets, and the names you protect are never flagged.
 - Underlines each finding in the document by severity, Major, Minor, or Suggestion, and lists it with its rule ID, an explanation, and a link to the guidance.
 - Recognizes **753 product names** from AWS, Azure, Google Cloud, and VMware, so official names stay intact.
@@ -47,7 +48,7 @@ It runs entirely in your browser. There's no account, no server, and no upload: 
 
 - **Create** a new draft in Markdown and rich text side by side, then send it to Review.
 - Save **team profiles** that choose conventions and protected names, and share them as JSON files.
-- Switch between **Software documentation** and **Microsoft only** reviews, a technical or general audience, and a cloud provider.
+- Choose **User Documentation** or **API Documentation**, one or more **style guides** (Microsoft, Google, or both), a technical or general audience, and a cloud provider.
 
 ### Learn
 
@@ -107,8 +108,9 @@ The same rules run from the command line with Node.js, for scripts and continuou
 
 ```sh
 cd app
-node cli.js path/to/topic.md                     # Software documentation review
-node cli.js path/to/topic.docx --microsoft       # Microsoft Writing Style Guide only
+node cli.js path/to/topic.md                     # Microsoft and team conventions
+node cli.js path/to/topic.docx --microsoft       # Microsoft rules without team conventions
+node cli.js path/to/topic.md --guides=microsoft,google   # Both style guides and team conventions
 node cli.js path/to/topic.md --context           # Add the context checks
 node cli.js path/to/topic.md --organization=organization-profile.example.json
 node cli.js --help                               # Every option
@@ -172,6 +174,8 @@ The app bundles [Marked](https://github.com/markedjs/marked) ([MIT License](app/
 
 ## Independence and trademarks
 
-Doc Style Lens is an independent tool. It isn't affiliated with, sponsored by, or endorsed by Microsoft or by any other style guide publisher. The rules summarize the Microsoft Writing Style Guide in this project's own words and link to the [published guide](https://learn.microsoft.com/style-guide/welcome/), which remains the authoritative source. The app doesn't include a copy of the guide.
+Doc Style Lens is an independent tool. It isn't affiliated with, sponsored by, or endorsed by Microsoft, Google, or any other style guide publisher. The Microsoft rules summarize the Microsoft Writing Style Guide in this project's own words and link to the [published guide](https://learn.microsoft.com/style-guide/welcome/), which remains the authoritative source. The app doesn't include a copy of the guide.
 
-Microsoft, Azure, and other Microsoft product names are trademarks of the Microsoft group of companies. AWS, Google Cloud, VMware, and other product and company names are trademarks of their respective owners. They appear only to identify the guides and the products that the checks recognize.
+The Google rules are modifications based on the [Google developer documentation style guide](https://developers.google.com/style), work created and shared by Google and used according to terms described in the [Creative Commons 4.0 Attribution License](https://creativecommons.org/licenses/by/4.0/). Entries are selected and shortened, and the examples, suggestions, and severities are this project's own.
+
+Microsoft, Azure, and other Microsoft product names are trademarks of the Microsoft group of companies. Google and Google Cloud are trademarks of Google LLC. AWS, VMware, and other product and company names are trademarks of their respective owners. They appear only to identify the guides and the products that the checks recognize.

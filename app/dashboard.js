@@ -18,7 +18,8 @@ const plainReasons={
  'No supported table':'This document has no tables.',
  'No Markdown image':'This document has no images.',
  'Profile or provider excluded':'Turned off by the profile or cloud provider in Review settings.',
- 'Different audience or profile':'Turned off for the selected audience or review type.',
+ 'Different audience or profile':'Turned off for the selected audience or because of a team convention.',
+ 'Preferred guide differs':'Your preferred guide or a team convention asks for something else here.',
  'Organization profile excluded':'Turned off in the team profile.',
  'No reviewable content':'There’s no text to review.',
  'Missing layout observations':'Needs your answers about the published table, in Check these yourself.',
@@ -93,7 +94,7 @@ function ruleTable(){
  $('ruleTable').innerHTML=shown.length?'<table><thead><tr><th>Rule</th><th class=cov-wide>Source</th><th>Result</th><th class=cov-wide>Why</th><th class=cov-num>Findings</th></tr></thead><tbody>'+shown.map(r=>{
   const rule=db.rules[r.id],[label,cls]=coverageGroups[r.group];
   return '<tr><td><b>'+esc(rule.title)+'</b><span class=cov-ids><button class=link-button data-openrule="'+esc(r.id)+'" title="Open this rule in the rule library">'+esc(r.id)+'</button>'+(rule.reference?' · <a target="_blank" rel="noopener noreferrer" href="'+esc(rule.reference)+'">Guidance</a>':'')+'</span></td>'+
-   '<td class=cov-wide><span class="auth '+(r.id.startsWith('ORG')?'auth-team">Team':'auth-ms">Microsoft')+'</span></td>'+
+   '<td class=cov-wide>'+sourceTag(r.id.startsWith('ORG')?'Team':GoogleStyle.owns(r.id)?'Google':'Microsoft')+'</td>'+
    '<td><span class="cov-tag '+cls+'">'+label+'</span>'+(r.status==='Failed'?'<small class=muted>High confidence</small>':'')+(r.group==='ok'&&self.has(r.id)?'<span class="cov-tag is-self">Also check yourself</span>':'')+'</td>'+
    '<td class=cov-wide>'+esc(coverageReason(r))+'</td><td class=cov-num>'+(r.count?'<button class=link data-rule="'+esc(r.id)+'" title="Show these findings in Review">'+r.count+' →</button>':'<span class=muted>0</span>')+'</td></tr>';
  }).join('')+'</tbody></table>':'<p class=muted>No rules match.</p>';
@@ -117,14 +118,15 @@ function statusPanel(){
  layoutForm();selfChecks();const counts=ruleTable();skippedContent();
  const total=counts.all,found=counts.found||0,input=counts.input||0,na=counts.na||0,ok=counts.ok||0,high=result.execution.filter(x=>x.status==='Failed').length,findings=result.findings.length;
  const replied=new Set((result.contextReview||[]).map(x=>x.section)).size,sections=contextSections(result).length;
- const sub={found:findings+(findings===1?' finding':' findings')+(high?' · '+high+' high confidence':''),input:input?(input===1?'Rule that uses':'Rules that use')+' your answers in Check these yourself':'Nothing needed',na:'Wrong content type, audience, or review type',ok:'No match in the reviewed text'};
+ const sub={found:findings+(findings===1?' finding':' findings')+(high?' · '+high+' high confidence':''),input:input?(input===1?'Rule that uses':'Rules that use')+' your answers in Check these yourself':'Nothing needed',na:'Wrong content type, audience, or settings',ok:'No match in the reviewed text'};
  const n={found,input,na,ok};
  // Screen readers hear one sentence, not the whole summary card.
  $('coverageLive').textContent=total+' rules checked. '+findings+(findings===1?' finding':' findings')+'. '+(input?input+(input===1?' rule needs':' rules need')+' your input.':'Nothing needs your input.');
  $('summary').innerHTML='<p class=cov-answer-line><b>'+total+' rules checked</b> <span>· '+found+(found===1?' rule':' rules')+' found '+findings+(findings===1?' issue':' issues')+' · '+ok+' found nothing · '+(input+na)+' not checked'+(input+na?(input?': '+input+' need your input, '+na+' don’t apply':': they don’t apply to this document'):'')+'</span></p>'+
   '<div class=cov-bar aria-hidden=true>'+Object.keys(n).map(k=>n[k]?'<i class="'+coverageGroups[k][1]+'" style="width:'+(n[k]/total*100).toFixed(2)+'%"></i>':'').join('')+'</div>'+
   '<div class=cov-groups role=group aria-label="Filter rules by result">'+Object.entries(coverageGroups).map(([k,[label,cls]])=>'<button data-group="'+k+'"><strong>'+n[k]+'</strong><b><span class="cov-swatch '+cls+'"></span>'+label+'</b><small>'+sub[k]+'</small></button>').join('')+'</div>'+
-  '<p class=cov-ai>AI second opinion: <b>'+(replied?replied+' of '+sections+(sections===1?' section':' sections'):'not used')+'</b>'+(replied?'':' for this review')+' · <button class=link data-route=ai>Open AI</button></p>';
+  (result.checks.some(GoogleStyle.owns)?'<p class=cov-scope><b>For Google, this review checks only the word list.</b> The other topics of the Google developer documentation style guide, such as headings, dates, numbers, and links, aren’t checked yet. Check them yourself in the <a target="_blank" rel="noopener noreferrer" href="https://developers.google.com/style">published guide ↗</a>.</p>':'')+
+  (!reviewedMicrosoft()?'':'<p class=cov-ai>AI second opinion: <b>'+(replied?replied+' of '+sections+(sections===1?' section':' sections'):'not used')+'</b>'+(replied?'':' for this review')+' · <button class=link data-route=ai>Open AI</button></p>');
 }
 function coverageClick(e){
  const t=e.target.closest?.('button,a');if(!t||t.tagName==='A')return;

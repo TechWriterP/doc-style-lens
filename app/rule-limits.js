@@ -11,7 +11,7 @@ const RULE_LIMITS=(()=>{
  [4,'Flags only “To,” the exact heading text, and “follow these steps” or “follow the following steps.” It misses reworded introductions.','## Create a project\n\nComplete these steps to create a project.'],
  [5,'Flags a capitalized small word, such as “The” or “With,” beside another capitalized word; a heading that starts with an action verb and capitalizes every later word; and headings that end in some common nouns, such as “Settings.” It misses other short title-case headings, and it can flag product names or UI labels that it doesn’t know.','## Release Notes','## Frequently Asked Questions'],
  [6,'Knows only 11 British spellings: licence, colour, behaviour, organisation, centre, initialise, optimise, synchronise, analyse, authorise, and customise. It misses other spellings, plurals, and verb forms.','Check the catalogue number and favourite items.','The colours are customised.'],
- [7,'Runs only with the Microsoft only profile. It flags “click” before a target, but not other input-specific verbs.','Tap the Save button.'],
+ [7,'Runs only when every team convention is off. It flags “click” before a target, but not other input-specific verbs.','Tap the Save button.'],
  [8,'Finds only “in order to.” It misses every other wordy phrase.','Due to the fact that the job failed, retry it.'],
  [9,'Flags only a first step that says “Click Add” with no pane, page, tab, window, or menu named just before it.','1. Click Delete.'],
  [10,'Looks only at the last step of a numbered procedure, and only when that step starts with edit, change, or update.','1. Open the project.\n2. Enter a new name.'],
@@ -80,7 +80,7 @@ const RULE_LIMITS=(()=>{
  ]);
  put(W,4,[
  [1,'Runs only with team conventions on, and only when the line also mentions any device, a touchscreen, or a keyboard. It misses lines that mention a mouse.','Click Next on your tablet.'],
- [2,'Runs only with the Microsoft only profile, for “choose” before Save, OK, Apply, Cancel, or Submit.','Choose Delete to remove the file.'],
+ [2,'Runs only when every team convention is off, for “choose” before Save, OK, Apply, Cancel, or Submit.','Choose Delete to remove the file.'],
  [3,'Finds only “highlight” before “text to” and copy, move, or delete.','Highlight the paragraph, and then copy it.'],
  [4,'Finds “please” where a request starts, after “can you” and similar words, before common verbs, and at the end of a sentence. It misses less common verbs in the middle of a sentence, and any line that mentions an error or an apology.','On the toolbar please switch tabs.','The upload failed, so please open Settings.'],
  [6,'Runs only for a general audience, and finds only “URL” in capitals. It misses the plural.'],
@@ -124,10 +124,11 @@ const RULE_LIMITS=(()=>{
  return all;
 })();
 const RULE_LIMIT_WORD='Looks for the wording in the example and a few close forms, sometimes only in certain phrases. It can miss plurals, other verb forms, and other wordings with the same problem.';
+const RULE_LIMIT_GOOGLE='Looks for the forms of the term that this entry covers. It can miss other forms and spellings, and it can’t tell when the guide allows the term, such as in a quotation or in the name of a product.';
 const RULE_LIMIT_OTHER='Matches patterns in the text, so it can miss problems that depend on meaning.';
 // The limit and the unflagged problems for a rule. Rules without their own entry get a general statement.
 function ruleLimit(id){
  const own=Object.hasOwn(RULE_LIMITS,id)?RULE_LIMITS[id]:null;
- return {text:own?own[0]:id.startsWith('MSWSG-WORD-')?RULE_LIMIT_WORD:RULE_LIMIT_OTHER,misses:own?own.slice(1):[]};
+ return {text:own?own[0]:id.startsWith('MSWSG-WORD-')?RULE_LIMIT_WORD:id.startsWith('GDSG-WORD-')?RULE_LIMIT_GOOGLE:RULE_LIMIT_OTHER,misses:own?own.slice(1):[]};
 }
-if(typeof module!=='undefined')module.exports={RULE_LIMITS,RULE_LIMIT_WORD,RULE_LIMIT_OTHER,ruleLimit};
+if(typeof module!=='undefined')module.exports={RULE_LIMITS,RULE_LIMIT_WORD,RULE_LIMIT_GOOGLE,RULE_LIMIT_OTHER,ruleLimit};

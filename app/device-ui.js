@@ -1,6 +1,6 @@
 // ---------- Remembered settings and the installable web app ----------
 // Settings can be kept in this browser's local storage so that they survive a reload. Only settings are stored:
-// the review profile, audience, cloud provider, review options, theme, editor layout, saved team profiles, and whether
+// the type of documentation, style guides, audience, cloud provider, review options, theme, editor layout, saved team profiles, and whether
 // the tour was seen. Document text,
 // findings, decisions, and names added for this session only are never stored. Stored values are untrusted data:
 // each value is checked, and anything unknown or invalid is ignored.
@@ -15,7 +15,7 @@ function storeRead(){
 function storeSnapshot(){
  const theme=document.documentElement?.dataset?.theme;
  return {version:STORE_VERSION,remember:true,theme:theme==='dark'||theme==='light'?theme:'',
-  profile:isMicrosoftOnly()?'microsoft':'software',audience:$('audience').value==='general'?'general':'technical',
+  docType,guides:guidesOn.slice(),preferredGuide:guidePreferred,audience:$('audience').value==='general'?'general':'technical',
   vendor:STORE_VENDORS.includes($('vendor').value)?$('vendor').value:'All',
   formerNames:!!$('historyMode').checked,contextChecks:!!contextChecks,wordExtras:!!$('extras').checked,
   splitPercent:Math.round(splitPercent),syncScrolling:syncOn,tourSeen:!!tourSeen,
@@ -40,7 +40,9 @@ function restoreSettings(){
  if(v.remember===false){storeOn=false;return}
  const root=document.documentElement;
  if(root&&(v.theme==='dark'||v.theme==='light'))root.dataset.theme=v.theme;
- if(v.profile==='microsoft'||v.profile==='software')$('profile').selectedIndex=v.profile==='microsoft'?1:0;
+ if(Object.hasOwn(DOC_TYPES,v.docType))docType=v.docType;
+ chooseGuides(v.guides);
+ if(OrganizationProfiles.GUIDES.includes(v.preferredGuide))guidePreferred=v.preferredGuide;
  if(v.audience==='general'||v.audience==='technical')$('audience').value=v.audience;
  if(STORE_VENDORS.includes(v.vendor))$('vendor').value=v.vendor;
  if(typeof v.formerNames==='boolean')$('historyMode').checked=v.formerNames;

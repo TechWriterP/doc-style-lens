@@ -149,10 +149,16 @@ $('themeToggle').onclick=()=>{
 // Ignore hides a finding in this session only. Exports, counts in the heading, and rule status keep every finding.
 let activeKey='',activePos=0,lastVisible=[],findingFilter=new Set(),showIgnored=false,ignoredFindings=new Set(),undoStack=[];
 // Filter chips: severity, source, and origin. Chips in one group widen the list; chips in different groups narrow it.
-const filterGroups=[['sev',f=>f.severity],['src',f=>f.authority==='Team'?'Team':'Microsoft'],['origin',f=>f.origin]];
+// The style guide or team that a finding comes from, with its label color and its full name.
+const SOURCES={Microsoft:['auth-ms','Microsoft Writing Style Guide'],Google:['auth-google','Google developer documentation style guide'],Team:['auth-team','Team convention']};
+const sourceOf=f=>Object.hasOwn(SOURCES,f.authority)?f.authority:'Microsoft';
+// A finding that several sources share lists each of them once.
+const sourcesOf=f=>[...new Set([sourceOf(f),...(f.also||[]).map(sourceOf)])];
+const sourceTag=name=>'<span class="auth '+SOURCES[name][0]+'">'+name+'</span>';
+const filterGroups=[['sev',f=>f.severity],['src',f=>sourcesOf(f)],['origin',f=>f.origin]];
 function setFindingFilter(...keys){findingFilter=new Set(keys)}
-function pruneFindingFilter(){const keys=new Set(result.findings.flatMap(f=>filterGroups.map(([group,value])=>group+':'+value(f))));for(const k of [...findingFilter])if(!keys.has(k))findingFilter.delete(k)}
-function filterMatch(f){return filterGroups.every(([group,value])=>{const on=[...findingFilter].filter(k=>k.startsWith(group+':'));return !on.length||on.includes(group+':'+value(f))})}
+function pruneFindingFilter(){const keys=new Set(result.findings.flatMap(f=>filterGroups.flatMap(([group,value])=>[].concat(value(f)).map(v=>group+':'+v))));for(const k of [...findingFilter])if(!keys.has(k))findingFilter.delete(k)}
+function filterMatch(f){return filterGroups.every(([group,value])=>{const on=[...findingFilter].filter(k=>k.startsWith(group+':'));return !on.length||[].concat(value(f)).some(v=>on.includes(group+':'+v))})}
 const findingKey=f=>[f.id,f.line,f.column,f.before].join('\u0001');
 const sevClass=s=>'sev-'+String(s).replace(/[^A-Za-z]/g,'');
 function ignoreKeys(){
@@ -202,7 +208,7 @@ function swapHtml(f,after){
 let askRuleKey='';
 function findingRow(f,i,keys,index){
  const r=db.rules[f.id]||{title:f.id},k=f.column-1,quick=quickReplacement(f),ignored=ignoredFindings.has(keys.get(f)),active=findingKey(f)===activeKey,changed=changedFindings.has(f),draft=quick===null&&active&&!changed?findingDraft(f):null;
- const team=f.authority==='Team',summary=quick===null?esc(r.title):swapHtml(f,quick),held=changed?' disabled title="The text on this line changed. Re-run the review first."':'';
+ const source=sourceOf(f),summary=quick===null?esc(r.title):swapHtml(f,quick),held=changed?' disabled title="The text on this line changed. Re-run the review first."':'';
  const vendor=f.id.startsWith('ORG-0')&&Number(f.id.slice(-3))>=7;
  let actions;
  if(ignored)actions='<button data-restore="'+i+'">Restore</button>';
@@ -213,12 +219,12 @@ function findingRow(f,i,keys,index){
  const label=r.title+', '+f.severity+', line '+f.line+(quick===null?'':quick===''?': remove “'+f.before+'”':': “'+f.before+'” to “'+quick+'”');
  return '<article tabindex=-1 aria-label="'+esc(label)+'" class="finding '+sevClass(f.severity)+(active?' is-active':'')+(ignored?' is-ignored':'')+(changed?' is-changed':'')+'" data-pick="'+i+'" data-f="'+index+'"'+(active?' data-drafted=1':'')+'>'+
   '<div class=finding-line><span class="dot '+sevClass(f.severity)+'" role=img aria-label="'+esc(f.severity)+'" title="'+esc(f.severity)+'"></span><button class=finding-summary data-pick="'+i+'" aria-expanded="'+active+'">'+summary+'</button><button class=loc data-i="'+i+'" title="Show line '+f.line+' in the document">Ln '+f.line+'</button></div>'+
-  '<div class=finding-sub><span class="auth '+(team?'auth-team':'auth-ms')+'">'+(team?'Team':'Microsoft')+'</span>'+esc(r.title)+(f.origin!=='Pattern'?' · '+esc(f.origin):'')+(ignored?' · Ignored':'')+(changed?' <span class=changed-tag>Text changed</span>':'')+'</div>'+
+  '<div class=finding-sub>'+sourcesOf(f).map(sourceTag).join('')+esc(r.title)+(f.origin!=='Pattern'?' · '+esc(f.origin):'')+(ignored?' · Ignored':'')+(changed?' <span class=changed-tag>Text changed</span>':'')+'</div>'+
   '<div class=finding-detail>'+(changed?'<p class=changed-note>You edited this line after the review. Re-run the review to check it again.</p>':'<div class=context>'+esc(f.context.slice(0,k))+'<mark>'+esc(f.before)+'</mark>'+esc(f.context.slice(k+f.before.length))+'</div>')+
   (quick===null?'<p class=suggest><b>Suggestion</b> '+esc(f.change)+'</p>':'')+(draft?draftHtml(draft):'')+'<p>'+esc(f.why)+'</p>'+
   (f.origin==='AI suggestion'?'<p class=ai-rule-note>Rule chosen by the AI: '+esc(r.title)+' <span class=ai-tag>AI-assigned rule</span>'+(f.ruleFit==='uncertain'&&db.rules[f.closerRule]?' <span class=ai-warn>May not fit: the reason sounds like '+esc(db.rules[f.closerRule].title)+'</span>':'')+'</p>':'')+
   (f.relatedLines?.length>1?'<p class=muted>Supporting lines: '+f.relatedLines.join(', ')+'</p><button class=quiet data-related="'+i+'">View supporting passage</button>':'')+
-  '<p class=meta>'+(f.location?esc(f.location)+' · ':'')+esc(r.title)+' · <button class=link-button data-openrule="'+esc(f.id)+'" title="Open this rule in the rule library">'+esc(f.id)+'</button> · '+(team?'Team convention':'Microsoft Writing Style Guide')+' · <a target="_blank" rel="noopener noreferrer" href="'+esc(f.reference)+'">'+(vendor?'Vendor reference':'Guidance')+' ↗</a></p>'+
+  '<p class=meta>'+(f.location?esc(f.location)+' · ':'')+esc(r.title)+' · <button class=link-button data-openrule="'+esc(f.id)+'" title="Open this rule in the rule library">'+esc(f.id)+'</button> · '+SOURCES[source][1]+(f.also||[]).map(x=>' · also <button class=link-button data-openrule="'+esc(x.id)+'" title="Open this rule in the rule library">'+esc(x.id)+'</button>').join('')+' · <a target="_blank" rel="noopener noreferrer" href="'+esc(f.reference)+'">'+(vendor?'Vendor reference':'Guidance')+' ↗</a></p>'+
   '<details><summary>Exceptions</summary><p>'+esc(r.exception||'Confirm the intended action and preserve literal labels.')+'</p><p>'+esc(f.confidence==='High'?'High confidence':'Needs review')+' · '+esc(f.severity)+'</p></details>'+
   '<div class=actions>'+actions+'</div></div></article>';
 }
@@ -236,7 +242,7 @@ function renderFindings(a,matched){
  const open=result.findings.filter(f=>!ignoredFindings.has(keys.get(f))),ignoredHere=matched.filter(f=>ignoredFindings.has(keys.get(f))).length;
  const chip=(key,label,n,mark)=>n||findingFilter.has(key)?'<button class=chip-filter data-filter="'+esc(key)+'" aria-pressed="'+findingFilter.has(key)+'">'+(mark?'<span class="dot '+sevClass(mark)+'" aria-hidden=true></span>':'')+esc(label)+' <b>'+n+'</b></button>':'';
  const severities=['Major','Minor','Suggestion',...new Set(open.map(f=>f.severity).filter(s=>!['Major','Minor','Suggestion'].includes(s)))];
- const sev=severities.map(s=>chip('sev:'+s,s,open.filter(f=>f.severity===s).length,s)).join(''),src=['Microsoft','Team'].map(s=>chip('src:'+s,s,open.filter(f=>(f.authority==='Team'?'Team':'Microsoft')===s).length)).join('');
+ const sev=severities.map(s=>chip('sev:'+s,s,open.filter(f=>f.severity===s).length,s)).join(''),src=Object.keys(SOURCES).map(s=>chip('src:'+s,s,open.filter(f=>sourcesOf(f).includes(s)).length)).join('');
  const origin=[['AI suggestion','AI suggestions'],['Context pattern','Context checks']].map(([o,label])=>chip('origin:'+o,label,open.filter(f=>f.origin===o).length)).join('');
  $('findingFilters').innerHTML=[sev,src,origin,ignoredHere||showIgnored?'<button class=chip-filter data-ignored aria-pressed="'+showIgnored+'">Ignored <b>'+ignoredHere+'</b></button>':''].filter(Boolean).join('<span class=chip-sep aria-hidden=true></span>');
  const allIgnored=result.findings.length-open.length,approved=changeHistory.length,remaining=open.length;
@@ -385,7 +391,7 @@ function openBulk(){
  if(textStale())run();
  if(!result)return;
  bulkItems=bulkCandidates();bulkSelected=new Set(bulkItems.map((_,i)=>i));
- const keys=ignoreKeys(),left=lastVisible.filter(f=>!ignoredFindings.has(keys.get(f))&&quickReplacement(f)===null),place=f=>'Ln '+f.line+' · '+esc((db.rules[f.id]||{title:f.id}).title)+' · '+(f.authority==='Team'?'Team':'Microsoft');
+ const keys=ignoreKeys(),left=lastVisible.filter(f=>!ignoredFindings.has(keys.get(f))&&quickReplacement(f)===null),place=f=>'Ln '+f.line+' · '+esc((db.rules[f.id]||{title:f.id}).title)+' · '+sourceOf(f);
  $('bulkList').innerHTML=bulkItems.map((f,i)=>'<label class=bulk-row><input type=checkbox data-bulk="'+i+'" checked><span class="dot '+sevClass(f.severity)+'"></span><span class=bulk-swap>'+swapHtml(f,quickReplacement(f))+'</span><small>'+place(f)+'</small></label>').join('');
  // Findings that Accept all leaves out, collapsed. Each one opens in the findings list.
  bulkLeft=left;$('bulkLeft').hidden=!left.length;$('bulkLeft').open=false;$('bulkLeftSummary').textContent=left.length+(left.length===1?' finding':' findings')+' not included';
@@ -596,8 +602,8 @@ $('docClear').onclick=()=>{closePopovers();return clearDocument()};
 // An empty document has nothing to review, so the button stays quiet until there is text.
 function reviewDue(due){const b=$('run');due=due&&!!src.value.trim();if(b){b.className=due?'primary':'';b.dataset.due=String(due)}}
 function settingsSummary(){
- const profile=['Software documentation','Microsoft only'][$('profile').selectedIndex]||'Software documentation',audience=$('audience').value==='general'?'General':'Technical',cloud=$('vendor').value&&$('vendor').value!=='All'?$('vendor').value:'All clouds';
- const text=profile+' · '+audience+' · '+cloud;$('settingsSummary').textContent=text;$('settingsButton').title='Review settings: '+text;return text;
+ const audience=$('audience').value==='general'?'General':'Technical',cloud=$('vendor').value&&$('vendor').value!=='All'?$('vendor').value:'All clouds';
+ const text=[DOC_TYPES[docType],guideNames(),usesGuide('Microsoft')?audience:'',cloud].filter(Boolean).join(' · ');$('settingsSummary').textContent=text;$('settingsButton').title='Review settings: '+text;return text;
 }
 const popovers=[['settingsButton','settingsPanel'],['openMenuButton','openMenu'],['exportShortcut','exportMenu'],['moreMenuButton','moreMenu'],['libDownload','libDownloadMenu'],['headingButton','headingMenu']];
 function openPopover(){return popovers.find(([,panel])=>$(panel).hidden===false)}

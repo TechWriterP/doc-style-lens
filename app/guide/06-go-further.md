@@ -35,8 +35,9 @@ A clean review means that no pattern matched. It doesn't certify that the docume
 
 ## Browse the rule library
 
-The **Rules** view lists every rule that Doc Style Lens checks.
+The **Rules** view lists every rule that Doc Style Lens can check. It starts with the rules of your selected style guides.
 
+- Under **Style guides**, choose whose rules to list: Microsoft, Team, or Google. The **Compare guides** tab shows where the guides agree and differ.
 - Search by title, ID, guidance, or example, or use the filter chips to narrow the list. Press ++/++ to search.
 - Select a rule to see its guidance, a flagged and a correct example, when it doesn't apply, and what the check can miss. **Guidance ↗** opens the published guide.
 - The fix type shows what to expect: **One-click fix** applies the suggested wording, **Suggested draft** opens the change editor with a draft, and **Needs your judgment** leaves the wording to you.

@@ -50,7 +50,8 @@ for(let [n,k] of [[45,'balancedWidths'],[46,'distinctHeader'],[49,'persistentHea
  const opt=v=>({layout:{1:{[k]:v}}});cases[n]=pair(grid,grid,opt(false),opt(true),grid,{})
 }
 const out=[];
-for(let [id,x] of Object.entries(db.rules)){
+// Google rules run in their own pass and have their own test, google-test.cjs.
+for(let [id,x] of Object.entries(db.rules).filter(([id])=>!id.startsWith('GDSG-'))){
  let n=Number(id.slice(-4)),word=id.includes('WORD'),opts={team:id!=='MSWSG-RULE-0007'&&id!=='MSWSG-WORD-0002',audience:word&&[6,96,101].includes(n)?'general':'technical'};
  let c=cases[id]||(id.includes('RULE')&&cases[n])||pair(x.tests.flag,x.tests.accept,opts);
  let key=(word?'W':id.startsWith('ORG')?'O':'R')+Number(id.split('-').at(-1));

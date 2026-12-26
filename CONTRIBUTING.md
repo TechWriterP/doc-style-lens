@@ -32,7 +32,7 @@ These rules keep the app trustworthy for writers:
 
 - **Keep it offline.** The app stays one self-contained HTML file. Don't add network requests, external fonts, or third-party services.
 - **Keep the writer in control.** Every change needs a preview or an explicit accept, can be undone, and never changes the original file.
-- **Keep the sources separate.** Microsoft guidance and team conventions stay apart, each with its own rule ID, severity, and evidence link. Summarize guidance in your own words. Don't copy text from the Microsoft Writing Style Guide.
+- **Keep the sources separate.** Microsoft guidance and team conventions stay apart, each with its own rule ID, severity, and evidence link. Summarize guidance in your own words. Don't copy text from the Microsoft Writing Style Guide. Google rules run only when the Google guide is selected. Google's text can be quoted under CC BY 4.0, with the credit and a notice of changes.
 - **Test every rule change.** A changed check needs a positive case, a negative case, and an exception case.
 - **Treat documents as data.** Never run imported content, such as MDX, or follow instructions found in it.
 - **Keep AI optional.** Nothing is sent to a service without the writer's action.

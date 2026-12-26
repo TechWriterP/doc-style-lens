@@ -14,7 +14,13 @@ function organizationActive(){
 }
 const organizationSettings=()=>JSON.stringify([organizationRevision,organizationActive(),sessionTerms]);
 const conventionIds=()=>Object.keys(db.rules).filter(id=>id.startsWith('ORG-')).sort();
-const isMicrosoftOnly=()=>$('profile').selectedIndex===1;
+// What a review checks: the type of documentation, and one or more style guides. Team conventions apply on top of every guide.
+const DOC_TYPES={user:'User Documentation',api:'API Documentation'};
+let docType='user',guidesOn=['Microsoft'],guidePreferred='Microsoft';
+const usesGuide=name=>guidesOn.includes(name),preferredGuide=()=>usesGuide(guidePreferred)?guidePreferred:guidesOn[0];
+const guideNames=()=>guidesOn.join(' + '),conventionsOn=()=>organizationActive().enabledRules.length>0;
+// Stored and typed values are checked here, so an unknown or planned guide is never used.
+function chooseGuides(names){const next=OrganizationProfiles.GUIDES.filter(g=>Array.isArray(names)&&names.includes(g));if(!next.length)return false;guidesOn=next;return true}
 const cloudLabel=()=>$('vendor').value&&$('vendor').value!=='All'?$('vendor').value:'All clouds';
 
 function settingsChanged(what){
@@ -24,47 +30,50 @@ function settingsChanged(what){
  $('csv').disabled=$('json').disabled=$('audit').disabled=true;reviewDue(true);stats();render();settingsPanel();
 }
 function settingsPanel(){
- const ms=isMicrosoftOnly(),audience=$('audience').value||'technical';
- $('setProfileSoftware').checked=!ms;$('setProfileMicrosoft').checked=ms;$('setAudience').value=audience;$('setVendor').value=$('vendor').value||'All';
- $('vendor').disabled=$('setVendor').disabled=$('historyMode').disabled=ms;
- $('setProfileHelp').textContent=ms?'Microsoft Writing Style Guide only. Team conventions, cloud provider, and former names are off.':'Microsoft Writing Style Guide plus your team conventions.';
- $('setVendorHelp').textContent=ms?'Not used with Microsoft only. Cloud terms are team conventions.':'Limits cloud terminology checks to one provider.';
- $('historyHelp').textContent=ms?'Not used with Microsoft only. Former names are checked by team conventions.':'For release notes and history pages, where an old name such as Azure Active Directory is correct.';
- for(const id of ['organization','saveOrganization','importOrganization','discardOrganization','removeOrganization','termScopeTeam','organizationName','confirmSaveOrganization'])$(id).disabled=ms;
- if(ms&&$('termScopeTeam').checked){$('termScopeTeam').checked=false;$('termScopeSession').checked=true}
- $('teamOff').hidden=!ms;
+ const microsoft=usesGuide('Microsoft'),google=usesGuide('Google'),audience=$('audience').value||'technical',several=guidesOn.length>1;
+ // The top bar and the Settings page show the same choices.
+ $('docType').value=docType;$('setDocUser').checked=docType==='user';$('setDocApi').checked=docType==='api';
+ for(const at of ['guide','setGuide'])for(const name of OrganizationProfiles.GUIDES)$(at+name).checked=usesGuide(name);
+ for(const at of ['guideFirst','setGuideFirst']){$(at).value=preferredGuide();$(at+'Row').hidden=!several}
+ $('setAudience').value=audience;$('setVendor').value=$('vendor').value||'All';
+ $('audience').disabled=$('setAudience').disabled=$('contextAuto').disabled=!microsoft;
+ $('setDocHelp').textContent=docType==='api'?'For API reference and developer pages. API Documentation doesn’t have checks of its own yet, so it uses the same rules as User Documentation.':'For guides, procedures, and other pages for people who use the product.';
+ $('setGuidesHelp').textContent=(google?'Google checks only its word list so far. ':'')+'Your team conventions apply on top of every guide, and they win when a guide disagrees.';
+ $('setAudienceHelp').textContent=microsoft?'General readers get extra checks for jargon and abbreviations.':'Used only by Microsoft rules, and Microsoft isn’t selected.';
+ $('contextAutoHelp').textContent=microsoft?'Repeated introductions and steps, mixed list items, and steps that span screens.':'Context checks use Microsoft rules, and Microsoft isn’t selected.';
  conventionList();termChips();organizationBar();
- const on=organizationDraft.enabledRules.length,protectedCount=sessionTerms.length+(ms?0:organizationDraft.protectedTerms.length);
- $('settingsWho').innerHTML='<b>Reviewing as:</b> '+[ms?'Microsoft only':'Software documentation',(audience==='general'?'General':'Technical')+' audience',ms?'':cloudLabel(),ms?'No team conventions':on+' of '+conventionIds().length+' team conventions',protectedCount+(protectedCount===1?' protected name':' protected names'),!ms&&$('historyMode').checked?'Former names allowed':'',contextChecks?'Context checks on':'Context checks off'].filter(Boolean).map(s=>'<span>'+esc(s)+'</span>').join('');
+ const on=organizationDraft.enabledRules.length,protectedCount=sessionTerms.length+organizationDraft.protectedTerms.length;
+ $('settingsWho').innerHTML='<b>Reviewing as:</b> '+[DOC_TYPES[docType],guideNames()+(several?', '+preferredGuide()+' first':''),microsoft?(audience==='general'?'General':'Technical')+' audience':'',cloudLabel(),on+' of '+conventionIds().length+' team conventions',protectedCount+(protectedCount===1?' protected name':' protected names'),$('historyMode').checked?'Former names allowed':'',!microsoft?'':contextChecks?'Context checks on':'Context checks off'].filter(Boolean).map(s=>'<span>'+esc(s)+'</span>').join('');
  $('settingsStale').hidden=!settingsStale;
  $('settingsStaleText').innerHTML=settingsStale?'<b>Settings changed.</b> '+esc(settingsStale)+'. The current findings stay until you re-run the review. Your edits and decisions are kept.':'';
  $('reportState').textContent=reviewOutdated()?staleWhat()+' Click Review content to export reports that match the current '+(settingsStale?'settings.':'text.'):'';
 }
 function conventionList(){
- const ms=isMicrosoftOnly(),ids=conventionIds(),rows=result?new Map(result.execution.map(x=>[x.id,x])):new Map();
+ const ids=conventionIds(),rows=result?new Map(result.execution.map(x=>[x.id,x])):new Map();
  const groups=[['Writing',ids.filter(id=>!/terminology/i.test(db.rules[id].title))],['Cloud terminology',ids.filter(id=>/terminology/i.test(db.rules[id].title))]];
  $('conventionList').innerHTML=groups.filter(g=>g[1].length).map(([name,list])=>'<li class=set-group>'+esc(name)+'</li>'+list.map(id=>{
   const r=db.rules[id],on=organizationDraft.enabledRules.includes(id),row=rows.get(id),count=result?result.findings.filter(f=>f.id===id).length:0;
-  const skipped=!ms&&on&&row&&row.status.startsWith('Not ')&&row.reason==='Profile or provider excluded';
-  const status=!result||ms||!on?'<span class=muted>—</span>':skipped?'<span class=muted>Not checked</span>':count?'<button class=link data-rule="'+esc(id)+'" title="Show these findings in Review">'+count+(count===1?' finding':' findings')+'</button>':'<span class=muted>No findings</span>';
-  return '<li><span class=set-switch><input type=checkbox data-org="'+esc(id)+'"'+(on?' checked':'')+(ms?' disabled':'')+' aria-label="'+esc(r.title)+'" aria-describedby="conv-'+esc(id)+'"><i></i></span>'+
+  const skipped=on&&row&&row.status.startsWith('Not ')&&row.reason==='Profile or provider excluded';
+  const status=!result||!on?'<span class=muted>—</span>':skipped?'<span class=muted>Not checked</span>':count?'<button class=link data-rule="'+esc(id)+'" title="Show these findings in Review">'+count+(count===1?' finding':' findings')+'</button>':'<span class=muted>No findings</span>';
+  return '<li><span class=set-switch><input type=checkbox data-org="'+esc(id)+'"'+(on?' checked':'')+' aria-label="'+esc(r.title)+'" aria-describedby="conv-'+esc(id)+'"><i></i></span>'+
    '<div><h3>'+esc(r.title)+' <span class="cov-tag set-team">'+esc(id)+'</span></h3><p id="conv-'+esc(id)+'">'+esc(r.guidance)+(r.example?' <code>'+esc(r.example)+'</code>':'')+'</p>'+
    (skipped?'<p><i>Not checked because the cloud provider is '+esc(cloudLabel())+'.</i></p>':'')+'</div><span class=set-count>'+status+'</span></li>'}).join('')).join('');
- $('conventionCount').textContent=ms?'':organizationDraft.enabledRules.length+' of '+ids.length+' on';
+ $('conventionCount').textContent=organizationDraft.enabledRules.length+' of '+ids.length+' on';
+ $('allConventions').textContent=organizationDraft.enabledRules.length?'Turn all off':'Turn all on';
 }
 function termChips(){
- const ms=isMicrosoftOnly(),chips=[...sessionTerms.map((t,i)=>[t,'session',i]),...organizationDraft.protectedTerms.map((t,i)=>[t,'team',i])];
- $('termList').innerHTML=chips.map(([t,scope,i])=>{const off=scope==='team'&&ms;
-  return '<span class="set-chip'+(off?' is-off':'')+'"'+(off?' title="Team profile names are not used with Microsoft only"':'')+'><code>'+esc(t)+'</code><span class="set-scope'+(scope==='team'?' is-team">Team profile':'">This session')+'</span><button class=quiet data-term="'+i+'" data-scope="'+scope+'" aria-label="Remove protected name '+esc(t)+'">×</button></span>'}).join('');
+ const chips=[...sessionTerms.map((t,i)=>[t,'session',i]),...organizationDraft.protectedTerms.map((t,i)=>[t,'team',i])];
+ $('termList').innerHTML=chips.map(([t,scope,i])=>{
+  return '<span class="set-chip"><code>'+esc(t)+'</code><span class="set-scope'+(scope==='team'?' is-team">Team profile':'">This session')+'</span><button class=quiet data-term="'+i+'" data-scope="'+scope+'" aria-label="Remove protected name '+esc(t)+'">×</button></span>'}).join('');
  $('termCount').textContent=sessionTerms.length+' this session · '+organizationDraft.protectedTerms.length+' in team profile';
 }
 function organizationBar(){
- const ms=isMicrosoftOnly(),dirty=organizationDirty(),builtIn=organizationIndex===0,name=organizationProfiles[organizationIndex].name;
- $('organizationDot').className='set-dot'+(ms?' is-idle':dirty?' is-dirty':'');
- $('organizationState').innerHTML=organizationMessage?esc(organizationMessage):organizationNaming&&!ms?'<b>Name this profile.</b> It keeps the current conventions and team protected names.':ms?'<b>Team profile not used</b> with Microsoft only.':dirty?'<b>Unsaved changes to '+(builtIn?'the built-in conventions':esc(name))+'.</b> They apply to this session. '+(builtIn?'Save them as a profile to reuse them.':'Save to keep them in the profile.'):'<b>'+esc(name)+'</b>'+(builtIn?' (built-in)':'')+' · '+(remembering()?'Profiles are kept on this device. Export a profile to share it.':'Profiles reset when you close this page. Export a profile to keep it.');
- $('organizationNameForm').hidden=!organizationNaming||ms;
- $('saveOrganization').hidden=ms||organizationNaming||!builtIn&&!dirty;$('saveOrganization').textContent=builtIn?'Save as profile…':'Save profile';
- $('discardOrganization').hidden=ms||!dirty||organizationNaming;$('removeOrganization').hidden=ms||builtIn;
+ const dirty=organizationDirty(),builtIn=organizationIndex===0,name=organizationProfiles[organizationIndex].name;
+ $('organizationDot').className='set-dot'+(dirty?' is-dirty':'');
+ $('organizationState').innerHTML=organizationMessage?esc(organizationMessage):organizationNaming?'<b>Name this profile.</b> It keeps the current conventions and team protected names.':dirty?'<b>Unsaved changes to '+(builtIn?'the built-in conventions':esc(name))+'.</b> They apply to this session. '+(builtIn?'Save them as a profile to reuse them.':'Save to keep them in the profile.'):'<b>'+esc(name)+'</b>'+(builtIn?' (built-in)':'')+' · '+(remembering()?'Profiles are kept on this device. Export a profile to share it.':'Profiles reset when you close this page. Export a profile to keep it.');
+ $('organizationNameForm').hidden=!organizationNaming;
+ $('saveOrganization').hidden=organizationNaming||!builtIn&&!dirty;$('saveOrganization').textContent=builtIn?'Save as profile…':'Save profile';
+ $('discardOrganization').hidden=!dirty||organizationNaming;$('removeOrganization').hidden=builtIn;
 }
 function organizationNote(text){organizationMessage=text;organizationBar()}
 function organizationChoices(){
@@ -113,22 +122,34 @@ $('replaceCancel').onclick=()=>settleReplace(false);
 $('replaceDialog').onclose=()=>settleReplace(false);
 const keepUnsaved=()=>!organizationDirty()||confirm('Discard unsaved changes to the team conventions?');
 
-// Review profile: the page controls and the top-bar popover share one set of values.
-$('profile').onchange=()=>settingsChanged('Profile changed to '+(isMicrosoftOnly()?'Microsoft only':'Software documentation'));
+// Review settings: the page controls and the top-bar popover share one set of values.
+function setDocType(value){docType=Object.hasOwn(DOC_TYPES,value)?value:'user';settingsChanged('Documentation type changed to '+DOC_TYPES[docType])}
+function setGuide(name,on){
+ // A review needs at least one guide, so the last one stays selected.
+ if(!chooseGuides(on?[...guidesOn,name]:guidesOn.filter(g=>g!==name))){settingsPanel();toast('Keep at least one style guide selected.');return}
+ settingsChanged('Style guides changed to '+guideNames());
+}
+function setPreferredGuide(name){guidePreferred=OrganizationProfiles.GUIDES.includes(name)?name:'Microsoft';settingsChanged('When guides disagree, '+preferredGuide()+' now wins')}
+$('docType').onchange=()=>setDocType($('docType').value);
+$('setDocUser').onchange=()=>setDocType('user');
+$('setDocApi').onchange=()=>setDocType('api');
+for(const at of ['guide','setGuide']){
+ for(const name of OrganizationProfiles.GUIDES)$(at+name).onchange=e=>setGuide(name,e.target.checked);
+ $(at+'First').onchange=e=>setPreferredGuide(e.target.value);
+}
+function setAllConventions(on){organizationDraft.enabledRules=on?conventionIds():[];settingsChanged('Team conventions turned '+(on?'on':'off'))}
+$('allConventions').onclick=()=>{setAllConventions(!organizationDraft.enabledRules.length);$('allConventions').focus?.()};
 $('audience').onchange=()=>settingsChanged('Audience changed to '+($('audience').value==='general'?'General':'Technical'));
 $('vendor').onchange=()=>settingsChanged('Cloud provider changed to '+cloudLabel());
-$('setProfileSoftware').onchange=()=>{$('profile').selectedIndex=0;$('profile').onchange()};
-$('setProfileMicrosoft').onchange=()=>{$('profile').selectedIndex=1;$('profile').onchange()};
 $('setAudience').onchange=()=>{$('audience').value=$('setAudience').value;$('audience').onchange()};
 $('setVendor').onchange=()=>{$('vendor').value=$('setVendor').value;$('vendor').onchange()};
-$('useSoftware').onclick=()=>{$('profile').selectedIndex=0;$('profile').onchange();$('setProfileSoftware').focus?.()};
 $('historyMode').onchange=()=>settingsChanged($('historyMode').checked?'Former product names are no longer flagged':'Former product names are flagged again');
 $('extras').onchange=()=>(saveSettings(),toast($('extras').checked?'Headers, footers, footnotes, and endnotes are included the next time you import a Word file.':'Headers, footers, footnotes, and endnotes are left out the next time you import a Word file.'));
 $('rerunReview').onclick=()=>{$('run').onclick();if(result)toast('Review updated with the new settings.')};
 
 // Protected names: one list, each name scoped to this session or to the team profile. Names apply when added, not per keystroke.
 function addTerms(text){
- const team=$('termScopeTeam').checked&&!isMicrosoftOnly(),list=team?organizationDraft.protectedTerms:sessionTerms;
+ const team=$('termScopeTeam').checked,list=team?organizationDraft.protectedTerms:sessionTerms;
  const items=[...new Set(String(text).split(/[,\r\n]+/).map(t=>t.trim()).filter(Boolean))].filter(t=>!list.includes(t));
  if(!items.length){$('termInput').value='';return false}
  try{

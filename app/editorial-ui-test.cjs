@@ -36,11 +36,11 @@ const sample=fs.readFileSync('context-sample.md','utf8');
  const baseline=e.heading.textContent;e.runContext.onclick();assert(e.runContext.disabled);assert.match(e.contextStatus.textContent,/4 context findings added/);assert.equal(e.source.value,sample);
  const first=e.heading.textContent;e.runContext.onclick();assert.equal(e.heading.textContent,first);
  e.contextAuto.checked=true;e.contextAuto.onchange({target:e.contextAuto});
- // Profiles: Microsoft only excludes the team convention question from the JSON report.
- e.profile.selectedIndex=1;e.profile.onchange();e.run.onclick();const microsoft=await report();assert.equal(microsoft.editorialReview.assessments.length,6);assert(!microsoft.editorialReview.assessments.some(x=>x.rules.some(id=>id.startsWith('ORG-'))));
+ // Turning every convention off excludes the team convention question from the JSON report.
+ setAllConventions(false);e.run.onclick();const microsoft=await report();assert.equal(microsoft.editorialReview.assessments.length,6);assert(!microsoft.editorialReview.assessments.some(x=>x.rules.some(id=>id.startsWith('ORG-'))));
  e.source.value+='\nNew context.';e.source.oninput();assert(e.runContext.disabled);assert(e.json.disabled);
  // Prepared Word bytes are invalidated even if context changes only the findings. The Word copy has no sign-off comments.
- e.profile.selectedIndex=0;const bytes=fs.readFileSync('fixture.docx');
+ setAllConventions(true);const bytes=fs.readFileSync('fixture.docx');
  await e.file.onchange({target:{files:[{name:'fixture.docx',size:bytes.length,arrayBuffer:async()=>bytes.buffer.slice(bytes.byteOffset,bytes.byteOffset+bytes.length)}]}});
  e.contextAuto.checked=false;e.contextAuto.onchange({target:e.contextAuto});e.run.onclick();
  e.wordTracked.checked=true;e.wordComments.checked=true;assert.equal(await e.exportWord.onclick(),true,e.wordReport.innerHTML);

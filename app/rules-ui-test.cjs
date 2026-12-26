@@ -17,17 +17,20 @@ const toggle=(id,checked)=>e.conventionList.onchange({target:{dataset:{org:id},c
 (async()=>{
  // Positive: the Rules view lists every rule, grouped by style guide, before or after a review.
  assert.equal(showRoute('rules'),true);assert.equal(e.viewRules.hidden,false);assert.equal(document.title,'Rule library · Doc Style Lens');
- assert.match(e.libStats.innerHTML,/<b>245<\/b> rules from 2 sources/);assert.match(e.libStats.innerHTML,/Microsoft<\/span> 235/);assert.match(e.libStats.innerHTML,/Team<\/span> 10/);
+ assert.match(e.libStats.innerHTML,/<b>629<\/b> rules from 3 sources/);assert.match(e.libStats.innerHTML,/Microsoft<\/span> 235/);assert.match(e.libStats.innerHTML,/Team<\/span> 10/);assert.match(e.libStats.innerHTML,/Google<\/span> 384/);
  assert.match(e.libStats.innerHTML,/Last review: 17 findings from 16 rules/);assert.match(e.libProfile.innerHTML,/Microsoft Writing Style Guide<\/b> <span class=muted>\+<\/span> <b>Team conventions/);
  assert.equal(rows().length,245);assert.equal(e.libShown.textContent,'245 rules shown');
+ // The list starts with the guides of the review type. Google rules can be added, and Clear filters returns to the start.
+ assert.match(e.libGuideFilter.innerHTML,/data-libguide="google" aria-pressed="false"><span/);assert.equal(e.libClear.hidden,true);
+ click({libguide:'google'});assert.equal(rows().length,629);assert.equal(e.libClear.hidden,false);e.libClear.onclick();assert.equal(rows().length,245);
  // Planned guides are listed but can't be selected and have no rules.
- assert.match(e.libGuideFilter.innerHTML,/data-libguide="google" aria-pressed="false" disabled/);assert.match(e.libGuideFilter.innerHTML,/data-libguide="apple" aria-pressed="false" disabled/);
- click({libguide:'google'},{disabled:true});assert.equal(rows().length,245);
+ assert.match(e.libGuideFilter.innerHTML,/data-libguide="apple" aria-pressed="false" disabled/);
+ click({libguide:'apple'},{disabled:true});assert.equal(rows().length,245);
  // Rule detail: guidance, flagged and correct examples, exceptions, evidence, and the guidance link.
  assert.match(e.libDetail.innerHTML,/Heading capitalization/);assert.match(e.libDetail.innerHTML,/<div class=is-bad><span aria-label="Flagged">✗<\/span><code>Configure Project Settings<\/code>/);
  assert.match(e.libDetail.innerHTML,/<div class=is-good><span aria-label="Correct">✓<\/span><code>Configure project settings<\/code>/);
  assert.match(e.libDetail.innerHTML,/When it doesn’t apply/);assert.match(e.libDetail.innerHTML,/SRC-0957 · page 1112/);assert.match(e.libDetail.innerHTML,/rel="noopener noreferrer"[^>]*>Guidance ↗/);
- assert.match(e.libDetail.innerHTML,/Only one style guide has rules/);
+ assert.match(e.libDetail.innerHTML,/No matching rule in the other guides/);
 
  // Coverage limits: a rule's own limit with problems that aren't flagged, or a general statement, apart from the guidance.
  assert.match(html,/Select a rule to see what its check can miss\./);
@@ -40,7 +43,7 @@ const toggle=(id,checked)=>e.conventionList.onchange({target:{dataset:{org:id},c
   assert(!JSON.stringify(db.rules).includes('It can miss'));click({librule:'MSWSG-RULE-0005'})}
 
  // Fix types come from the app's own Accept and draft logic.
- const fixes=libFixesNow();assert.equal(fixes.size,245);
+ const fixes=libFixesNow();assert.equal(fixes.size,629);
  assert.equal(fixes.get('MSWSG-WORD-0142'),'oneclick');assert.equal(fixes.get('MSWSG-RULE-0029'),'oneclick');assert.equal(fixes.get('ORG-005'),'draft');assert.equal(fixes.get('MSWSG-RULE-0043'),'draft');assert.equal(fixes.get('MSWSG-RULE-0001'),'judgment');
  rulesPanel();const fixCount=k=>Number(e.libChips.innerHTML.match(new RegExp('data-libfilter="fix:'+k+'"[^>]*>[^<]*<b>(\\d+)'))[1]);
  assert.equal(fixCount('oneclick')+fixCount('draft')+fixCount('judgment'),245);
@@ -89,9 +92,9 @@ const toggle=(id,checked)=>e.conventionList.onchange({target:{dataset:{org:id},c
  toggle('ORG-001',false);rulesPanel();click({librule:'ORG-001'});
  assert.match(e.libRows.innerHTML,/class="lib-row is-off" data-librule="ORG-001"/);assert.match(e.libDetail.innerHTML,/This convention is turned off in Settings/);assert.match(e.libDetail.innerHTML,/Not checked with your current settings/);
  assert.match(e.libDetail.innerHTML,/Status<\/dt><dd>Off in /);toggle('ORG-001',true);
- e.profile.selectedIndex=1;e.profile.onchange();rulesPanel();
- assert.match(e.libChips.innerHTML,/In my profile <b>235<\/b>/);assert.match(e.libDetail.innerHTML,/Team conventions are off under Microsoft only/);assert.match(e.libProfile.innerHTML,/<span class=muted>only<\/span>/);
- e.profile.selectedIndex=0;e.profile.onchange();e.run.onclick();
+ setAllConventions(false);rulesPanel();
+ assert.match(e.libChips.innerHTML,/In my profile <b>235<\/b>/);assert.match(e.libDetail.innerHTML,/This convention is turned off in Settings/);assert(!e.libProfile.innerHTML.includes('Team conventions'));
+ setAllConventions(true);e.run.onclick();
  // Exception: after an edit, In this document waits for the next review.
  e.source.value+='\nMore text.';e.source.oninput();rulesPanel();
  assert.match(e.libChips.innerHTML,/data-libfilter="doc:yes" aria-pressed="false" disabled/);assert.match(e.libStats.innerHTML,/Re-run the review/);
@@ -99,16 +102,16 @@ const toggle=(id,checked)=>e.conventionList.onchange({target:{dataset:{org:id},c
 
  // Tabs: style guides, compare, product names, and other checks.
  click({libtab:'guides'});assert.equal(e.libGuides.hidden,false);assert.equal(e.libRules.hidden,true);
- assert.match(e.libGuides.innerHTML,/Your base guide<\/span><h2>Microsoft Writing Style Guide/);assert.match(e.libGuides.innerHTML,/Applied with every review/);assert.equal((e.libGuides.innerHTML.match(/>Planned</g)||[]).length,2);
+ assert.match(e.libGuides.innerHTML,/Selected<\/span><h2>Microsoft Writing Style Guide/);assert.match(e.libGuides.innerHTML,/Applied with every review/);assert.equal((e.libGuides.innerHTML.match(/>Planned</g)||[]).length,2);assert.match(e.libGuides.innerHTML,/Available · not selected<\/span><h2>Google developer documentation style guide/);assert.match(e.libGuides.innerHTML,/used under CC BY 4\.0/);
  assert.match(e.libGuides.innerHTML,/<code>MSWSG-…<\/code>/);assert.match(e.libGuides.innerHTML,/How style guides work together/);
  // Independence and trademark notice: a short version on the Style guides tab, linking to the full notice in Settings.
  assert.match(e.libGuides.innerHTML,/<p class=lib-notice>Doc Style Lens is independent and isn’t affiliated with or endorsed by the publishers of these guides\./);assert.match(e.libGuides.innerHTML,/<a href="#settings">About Doc Style Lens in Settings<\/a>/);
  {const settings=html.slice(html.indexOf('<section id=viewSettings'),html.indexOf('</section>',html.indexOf('<section id=viewSettings'))),about=settings.slice(settings.indexOf('id=aboutCard'));
-  assert(settings.includes('id=aboutCard'));assert.match(about,/isn’t affiliated with, sponsored by, or endorsed by Microsoft/);assert.match(about,/trademarks of the Microsoft group of companies/);assert.match(about,/trademarks of their respective owners/);assert.match(about,/doesn’t include a copy of the guide/);
+  assert(settings.includes('id=aboutCard'));assert.match(about,/isn’t affiliated with, sponsored by, or endorsed by Microsoft, Google, or any other style guide publisher/);assert.match(about,/trademarks of the Microsoft group of companies/);assert.match(about,/trademarks of their respective owners/);assert.match(about,/doesn’t include a copy of the guide/);assert.match(about,/created and shared by Google and used according to terms described in the .*Creative Commons 4\.0 Attribution License/);
   // Negative: the notice is not repeated in the top bar or the Review view.
   assert(!html.slice(html.indexOf('<header class=toolbar>'),html.indexOf('</header>')).includes('affiliated'));assert(!html.slice(html.indexOf('<section id=viewReview'),html.indexOf('<aside class=findings-column')).includes('affiliated'))}
  click({libbrowse:'team'});assert.equal(e.libRules.hidden,false);assert.equal(rows().length,10);e.libClear.onclick();
- click({libtab:'compare'});assert.match(e.libCompare.innerHTML,/Only one style guide has rules/);
+ click({libtab:'compare'});assert.match(e.libCompare.innerHTML,/Microsoft · selected/);assert.match(e.libCompare.innerHTML,/Guides differ/);assert.match(e.libCompare.innerHTML,/data-librule="GDSG-WORD-0098"/);
  click({libtab:'names'});assert.equal(e.libNames.hidden,false);assert.match(e.libNameChips.innerHTML,/data-libdomain="Cloud services" aria-pressed="false">Cloud services <b>753<\/b>/);assert.match(e.libNameChips.innerHTML,/data-libvendor="AWS" aria-pressed="false">AWS <b>312<\/b>/);assert.match(e.libNameMore.textContent,/Showing 200 of 753/);assert.match(e.libNameRows.innerHTML,/<td>AWS<\/td><td>Cloud services<\/td>/);
  // Positive: a later domain adds a catalog, and its names join the same list with their own domain chip.
  NAME_CATALOGS.push({domain:'Databases',names:()=>[{name:'Test Database Server',vendor:'Example vendor',rule:'ORG-004'}]});
@@ -124,22 +127,22 @@ const toggle=(id,checked)=>e.conventionList.onchange({target:{dataset:{org:id},c
 
  // Catalog export: every rule with its style guide, fix type, examples, and evidence.
  e.libCsv.onclick();let file=downloads.findLast(d=>d.name==='docstylelens-rules.csv');const csv=(await file.blob.text()).trim().split('\r\n');
- assert.equal(csv.length,246);assert(csv[0].startsWith('"guide","id","title","topic","severity","fix"'));assert(csv.some(r=>r.startsWith('"Microsoft Writing Style Guide","MSWSG-WORD-0142","website","Word list","Minor","One-click fix"')));
+ assert.equal(csv.length,630);assert(csv[0].includes('"license"'));assert(csv.some(r=>r.includes('GDSG-WORD-0098')&&r.includes('CC BY 4.0')));assert(csv[0].startsWith('"guide","id","title","topic","severity","fix"'));assert(csv.some(r=>r.startsWith('"Microsoft Writing Style Guide","MSWSG-WORD-0142","website","Word list","Minor","One-click fix"')));
  e.libJson.onclick();file=downloads.findLast(d=>d.name==='docstylelens-rules.json');const catalog=JSON.parse(await file.blob.text());
- assert.equal(catalog.rules.length,245);assert.deepEqual(catalog.styleGuides.map(g=>[g.id,g.rules]),[['msft',235],['team',10],['google',0],['apple',0]]);
+ assert.equal(catalog.rules.length,629);assert.deepEqual(catalog.styleGuides.map(g=>[g.id,g.rules]),[['msft',235],['team',10],['google',384],['apple',0],['openapi',0]]);
  assert.equal(catalog.rules.find(r=>r.id==='MSWSG-RULE-0005').evidence,'SRC-0957 · page 1112');assert(catalog.rules.every(r=>r.checkLimits));assert(csv[0].endsWith('"evidence","checkLimits"'));
 
  // Multi-guide structure: a rule from a later guide joins by its ID prefix, stays separate, and compares with Microsoft.
  db.rules['GDSG-TEST-0001']={id:'GDSG-TEST-0001',title:'Heading capitalization',guidance:'Test rule for a second guide.',severity:'Minor',tests:{flag:'',accept:''},related:[{id:'MSWSG-RULE-0005',relation:'differs'}]};
  try{
-  libGuidesOn=new Set();rulesPanel();
+  libGuidesOn=new Set(['msft','team','google']);rulesPanel();
   assert.equal(guideOf('GDSG-TEST-0001').id,'google');assert.match(e.libStats.innerHTML,/rules from 3 sources/);assert.match(e.libGuideFilter.innerHTML,/data-libguide="google" aria-pressed="true"><span class=lib-check aria-hidden=true>✓/);
   assert.match(e.libRows.innerHTML,/class="lib-row is-off" data-librule="GDSG-TEST-0001"/);
-  click({librule:'GDSG-TEST-0001'});assert.match(e.libDetail.innerHTML,/so this rule isn’t checked/);assert.match(e.libDetail.innerHTML,/Not checked with your current settings/);
+  click({librule:'GDSG-TEST-0001'});assert.match(e.libDetail.innerHTML,/isn’t one of your selected style guides, so this rule isn’t checked/);assert.match(e.libDetail.innerHTML,/Not checked with your current settings/);
   click({librule:'MSWSG-RULE-0005'});assert.match(e.libDetail.innerHTML,/data-librule="GDSG-TEST-0001">.*Differs/);
-  click({libtab:'compare'});assert.match(e.libCompare.innerHTML,/Guides differ/);assert.match(e.libCompare.innerHTML,/Microsoft · base/);
-  click({libdiff:''});assert.match(e.libCompare.innerHTML,/Only differences <b>1<\/b>/);click({libdiff:''});
+  click({libtab:'compare'});assert.match(e.libCompare.innerHTML,/Guides differ/);assert.match(e.libCompare.innerHTML,/Microsoft · selected/);
+  click({libdiff:''});assert.match(e.libCompare.innerHTML,/Only differences <b>9<\/b>/);click({libdiff:''});
  }finally{delete db.rules['GDSG-TEST-0001'];libGuidesOn=new Set();click({libtab:'rules'})}
- assert.match(e.libStats.innerHTML,/rules from 2 sources/);
+ assert.match(e.libStats.innerHTML,/<b>629<\/b> rules from 3 sources/);
  console.log('Rule library browsing, search, filters, detail, fix types, profile states, links, tabs, catalog export, and style guide registry checks passed');
 })().catch(err=>{console.error(err);process.exitCode=1});

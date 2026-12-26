@@ -2,18 +2,22 @@
 // The scan also builds writer assessment questions for the JSON report; the browser does not ask or record answers.
 // The removed sign-off feature is preserved in archive/history/signoff-implementation.
 let contextChecks=true;
+// True when the current review used the Microsoft guide, whatever the settings are now.
+const reviewedMicrosoft=()=>result.checks.some(id=>id.startsWith('MSWSG-'));
+const CONTEXT_UNUSED='Context checks use Microsoft rules, so they run only when Microsoft is one of your style guides.';
 function autoContext(){
  if(!result)return;
+ if(!reviewedMicrosoft()){$('contextStatus').textContent=CONTEXT_UNUSED;return}
  try{Editorial.scan(result,db,src.value,imported,{patterns:contextChecks})}catch(e){$('contextStatus').textContent=e.message}
 }
 $('contextAuto').onchange=e=>{contextChecks=e.target.checked!==false;settingsChanged('Context checks turned '+(contextChecks?'on':'off'));editorialControls()};
 function clearEditorial(){
  $('runContext').disabled=true;$('contextChecks').textContent='';
- $('contextStatus').textContent=contextChecks?'Context checks run with every review. Click Review content to see them.':'Context checks are off in Settings. Review content, and then click Run context checks.';
+ $('contextStatus').textContent=!usesGuide('Microsoft')?CONTEXT_UNUSED:contextChecks?'Context checks run with every review. Click Review content to see them.':'Context checks are off in Settings. Review content, and then click Run context checks.';
 }
 function editorialControls(){
  const r=result?.editorialReview;
- $('runContext').hidden=contextChecks;$('runContext').disabled=!r||r.patterns||reviewOutdated();
+ $('runContext').hidden=contextChecks||!!result&&!reviewedMicrosoft();$('runContext').disabled=!r||r.patterns||reviewOutdated();
  if(!settingsStale&&r&&textStale())$('contextStatus').textContent=contextChecks?'Text changed. Context checks run with every review. Re-run the review to update them.':'Text changed. Re-run the review, and then click Run context checks.';
  else if(settingsStale&&r)$('contextStatus').textContent=contextChecks?'Context checks are on. Re-run the review to include them.':'Context checks are off in Settings. Re-run the review to remove their findings.';
  $('showContextFindings').disabled=!r?.checks.some(c=>c.candidates);$('showContextFindings').title=$('showContextFindings').disabled?'No context findings in this review':'Show context findings in Review';

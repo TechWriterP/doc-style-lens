@@ -53,6 +53,7 @@ function applyChange(text,plan){
 }
 function literalSuggestion(f){
  if(f.origin==='AI suggestion')return f.change;
+ if(f.id.startsWith('GDSG-'))return f.literal?f.change:f.before;
  const direct=new Set(['ORG-001','ORG-002','ORG-007','ORG-008','ORG-009','ORG-010',
   'MSWSG-RULE-0007','MSWSG-RULE-0008','MSWSG-RULE-0028','MSWSG-RULE-0029','MSWSG-RULE-0072',
   'MSWSG-WORD-0117','MSWSG-WORD-0119','MSWSG-WORD-0142','MSWSG-WORD-0161','MSWSG-WORD-0163']);

@@ -4,7 +4,7 @@ Phase 8 configures the existing team conventions without changing Microsoft rule
 
 ## Use a profile
 
-1. Choose Software documentation, then open Settings and go to Team conventions.
+1. Open Settings and go to Team conventions.
 2. Select a team profile. Turn conventions on or off with their switches, and add team protected names under Protected names with **Team profile** selected. Changes apply to the session at once and mark an existing review out of date until it is rerun. Unsaved changes are named with "(edited)" or "(unsaved changes)" after the profile name in reports and change records.
 3. Click **Save as profile…** and enter a name to keep the built-in conventions with your changes as a custom profile, or **Save profile** to update the selected custom profile. **Discard changes** restores the saved profile. Switching profiles with unsaved changes asks first.
 4. Export saves the active configuration as docstylelens-organization-profile.json. Import profile reads one local JSON configuration and applies it. If a custom profile with the same name (compared without case) has different settings, Doc Style Lens lists what would change and asks before it replaces that profile. **Save as profile…** asks in the same way. A different name adds a profile. **Remove profile** asks first. Removal is permanent, including the copy that this browser remembers, so export the profile first if you need it. Approved defaults cannot be overwritten or removed.
@@ -12,13 +12,13 @@ Phase 8 configures the existing team conventions without changing Microsoft rule
 
 The session holds the built-in profile and at most 20 custom profiles. Profiles remain available when a new document is opened; review assessments and document change logs retain their existing session-reset behavior. When Remember settings is on, a reload restores the saved custom profiles and the selected profile; unsaved convention edits and names added for this session only are not kept. When it is off, a reload restores only the built-in defaults. Remembered profiles pass the same checks as an imported file, and invalid ones are ignored. Importing an unchanged exported default selects the built-in profile. A modified configuration using the reserved default name is refused.
 
-Microsoft only disables organization editing and ignores the selected profile's rules and phrases. Team protected names appear dimmed. The selected custom profile remains available when returning to Software documentation. Protected names scoped to **This session** remain an explicit review option in either mode.
+The conventions apply on top of every selected style guide. Turn all off reviews with the style guides alone; team protected names still apply. On the command line, --microsoft ignores the profile's rules and phrases. Protected names scoped to **This session** remain an explicit review option in either mode.
 
 ## Rule and protection behavior
 
 - enabledRules selects from existing ORG-001 through ORG-010. A disabled convention produces no findings, is removed from enabled checks and optional AI requests, and receives Not applicable with Organization profile excluded as its execution reason. Provider and former-name options still apply to enabled cloud conventions.
 - Disabling a team convention does not substitute a different wording preference or enable Microsoft-only input-neutral behavior. For example, disabling ORG-001 stops its Click finding while retaining the software profile. Microsoft-only mode remains a separate choice.
-- Additional protected phrases use exact, case-sensitive literal matching with the existing word boundaries and Markdown masks. Phrases can suppress Microsoft and team findings in Software documentation. They are not replacement rules and do not establish that the wording is correct. Use narrow product and UI names and inspect coverage.
+- Additional protected phrases use exact, case-sensitive literal matching with the existing word boundaries and Markdown masks. Phrases can suppress Microsoft and team findings. They are not replacement rules and do not establish that the wording is correct. Use narrow product and UI names and inspect coverage.
 - Existing protection for labels, code, identifiers, and skipped blocks remains active even if ORG-004 findings are disabled. Organization phrases also constrain writer-approved replacements through the existing masked-span protection. Protection is partial and does not recognize every fact or name.
 - Team introduction assessments appear when ORG-005 or ORG-006 is enabled and include only enabled IDs. When both are disabled, contextual review has the six Microsoft assessments.
 

@@ -39,15 +39,15 @@ workspaceKey({key:'s',ctrlKey:true,shiftKey:true,target:{tagName:'BODY'},prevent
 assert(html.indexOf('id=audit')>html.indexOf('id=viewCoverage'));assert(html.indexOf('id=audit')<html.indexOf('</section>',html.indexOf('id=viewCoverage')));
 assert(!html.includes('id=filePanel'));
 
-// Positive: the settings button summarizes the current profile, audience, and cloud provider.
-assert.equal(e.settingsSummary.textContent,'Software documentation · Technical · All clouds');
-e.profile.selectedIndex=1;e.audience.value='general';e.vendor.value='AWS';e.vendor.onchange();
-assert.equal(e.settingsSummary.textContent,'Microsoft only · General · AWS');assert.match(e.settingsButton.title,/Microsoft only · General · AWS/);
+// Positive: the settings button summarizes the documentation type, style guides, audience, and cloud provider.
+assert.equal(e.settingsSummary.textContent,'User Documentation · Microsoft · Technical · All clouds');
+setDocType('api');e.audience.value='general';e.vendor.value='AWS';e.vendor.onchange();
+assert.equal(e.settingsSummary.textContent,'API Documentation · Microsoft · General · AWS');assert.match(e.settingsButton.title,/API Documentation · Microsoft · General · AWS/);
 // Positive: a settings change makes Review content the primary action; reviewing makes it secondary again.
 assert.equal(e.run.className,'primary');assert.equal(e.run.dataset.due,'true');
 e.run.onclick();assert.equal(e.run.className,'');assert.equal(e.run.dataset.due,'false');
 e.source.value+=' More text.';e.source.oninput();assert.equal(e.run.className,'primary');
-e.profile.selectedIndex=0;e.audience.value='technical';e.vendor.value='All';e.vendor.onchange();e.run.onclick();
+setDocType('user');e.audience.value='technical';e.vendor.value='All';e.vendor.onchange();e.run.onclick();
 
 // Positive: the settings menu opens, reports its state, and moves focus to the first setting.
 e.settingsButton.onclick();assert.equal(e.settingsPanel.hidden,false);assert.equal(e.settingsButton.attrs['aria-expanded'],'true');

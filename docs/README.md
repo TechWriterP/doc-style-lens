@@ -6,6 +6,7 @@ These documents are for people who build, test, or maintain Doc Style Lens. To l
 
 - [Build and verification](development/TESTING.md): how to rebuild the app and run every check.
 - [Rules architecture](development/RULES_ARCHITECTURE.md): how rules, inventories, and evidence are organized.
+- [Google style guide catalog](development/google-style/README.md): every rule and word list entry found in the Google guide, as the source for the Google checks.
 - [Publish on GitHub Pages](development/PUBLISHING.md): how the online version is built and hosted.
 - [Project context](development/PROJECT_CONTEXT.md): editorial decisions and the reasons behind them.
 

@@ -26,7 +26,7 @@ Markdown is the saved format. Unchanged blocks retain their original source. Edi
 
 Select **Review draft** to send a copy to Review. Replacing an existing review copy uses the existing confirmation. The creation draft remains separate: subsequent corrections in Review do not change it. Export the revised review copy from Review if you approve corrections there. Creating a draft does not run editorial checks or send content to AI.
 
-- **Review settings** shows the current profile, audience, and cloud provider, for example Software documentation · Technical · All clouds. Click it to change them. Changing a setting marks the review for refresh.
+- **Review settings** shows the current type of documentation, style guides, audience, and cloud provider, for example User Documentation · Microsoft · Technical · All clouds. Click it to change them. Changing a setting marks the review for refresh.
 - Press Esc to close the Review settings panel. Review shortcuts are paused while it is open.
 
 Doc Style Lens opens with an empty document in Edit mode, with the cursor in the text box. Paste or type your content, then click **Review content** (or press Command+Enter or Ctrl+Enter). The Findings panel shows **Start a review** with **Open file…**, **Paste text**, and **Load sample document**. **Review content** becomes the highlighted action once the document has text. The footer shows **No document** until there is text. **Clear document…** returns to this start.
@@ -101,12 +101,12 @@ If **Remember settings on this device** is on, the pane sizes and the **Sync scr
 
 Open **Settings** to see every setting in one place. The **Reviewing as** line summarizes the settings in effect.
 
-- **Review settings.** Under **Review type**, choose Software documentation or Microsoft only, and then choose the audience and the cloud provider. These are the same controls as **Review settings** in the top bar; a change in either place appears in both. Under Microsoft only, the cloud provider, former product names, and team conventions are off, and the page says why.
+- **Review settings.** Choose the type of documentation, User Documentation or API Documentation, and then select one or more style guides, Microsoft or Google. Then choose the audience and the cloud provider. These are the same controls as **Review settings** in the top bar; a change in either place appears in both. API Documentation doesn't have checks of its own yet. When both guides are selected, **If guides disagree, follow** decides which guide wins, and shared findings are shown once. Google checks cover 384 word list entries. The audience, context checks, and AI suggestions need the Microsoft guide.
 - **Protected names.** Type a product name or UI label and press Enter, or paste a list separated by commas or line breaks. Each name shows its scope: **This session** or **Team profile**. A name applies when you add it, not while you type. Protected names are exact, case-sensitive text; they can hide findings and aren't replacement rules.
 - **Team conventions.** Each convention shows its guidance, an example, its ID, and how many findings it produced in the last review. Select a findings count to open Review filtered to that convention. Turn a convention on or off with its switch. When a cloud provider is selected, the other providers' terminology conventions show **Not checked**.
 - **Review options.** **Don't flag former product names** suits release notes and history pages. **Context checks** runs the context checks with every review.
 - **Importing Word files.** Include headers, footers, footnotes, and endnotes. This applies the next time you import a file.
-- **Saved on this device.** **Remember settings on this device** is on by default. It keeps the review type, audience, cloud provider, review options, theme, and saved team profiles in this browser, so they're still there the next time you open Doc Style Lens. Document text, findings, decisions, and names added for this session only are never saved. Turn the setting off on a shared computer; turning it off removes the saved settings. If the browser doesn't allow saving, the card says so and settings last until you close the page. In the online version, **Install as an app** appears here when the browser offers installation.
+- **Saved on this device.** **Remember settings on this device** is on by default. It keeps the type of documentation, style guides, audience, cloud provider, review options, theme, and saved team profiles in this browser, so they're still there the next time you open Doc Style Lens. Document text, findings, decisions, and names added for this session only are never saved. Turn the setting off on a shared computer; turning it off removes the saved settings. If the browser doesn't allow saving, the card says so and settings last until you close the page. In the online version, **Install as an app** appears here when the browser offers installation.
 - **About Doc Style Lens.** The independence and trademark notice.
 
 After a review, a settings change keeps the current findings visible and marks them out of date. A banner names the change and offers **Re-run review**, and **Review content** becomes the primary action. Until the review is rerun, the CSV, JSON, rule status, and Word exports wait, and a prepared change or AI request is cleared. The source text, approved changes, and Ignore decisions are kept. A Word import option change doesn't mark the review out of date.
@@ -119,7 +119,7 @@ Saved profiles are remembered in this browser when **Remember settings on this d
 
 ## Review a Word file
 
-1. Choose Software documentation or Microsoft only, then choose the audience and provider.
+1. Choose the type of documentation and one or more style guides, then choose the audience and provider.
 2. If required, enable headers, footers, footnotes and endnotes before opening the file.
 3. Click **Open** in the document header, click **Open file…**, and choose an unencrypted .docx. The local review begins automatically. A summary above the document counts the paragraphs, headings, tables, and images that were imported, and the tracked insertions, deletions, and moves. **Left out** names content that isn't in the review copy, such as comments, header text, footnotes, text boxes, and hidden text. Paragraphs without text aren't counted. Compare the summary with your original, and expand **Import notes** for details. The summary goes away when you change the text.
 4. Use the location button on a finding to select text in the review copy. Body paragraph numbers include paragraphs in cells, including empty paragraphs. Table locations use physical row and cell positions. A finding about an entire row may omit the column. A source line is a line of the review copy, not a Word page.
@@ -144,6 +144,7 @@ No pattern establishes semantic compliance or verifies the product. See [context
 ```sh
 node cli.js context-sample.md --context
 node cli.js context-sample.md --context --microsoft
+node cli.js context-sample.md --guides=microsoft,google --first=google
 ```
 
 ## Ask AI for a second opinion
@@ -242,7 +243,7 @@ Microsoft Word desktop acceptance remains untested. The supplied examples passed
 
 The **Coverage** view shows what the review checked in your document, what it couldn't check, and what to check yourself.
 
-- **The answer** at the top says how many rules were checked, how many found issues, how many found nothing, and how many weren't checked. Four groups divide the 245 rules:
+- **The answer** at the top says how many rules were checked, how many found issues, how many found nothing, and how many weren't checked. Four groups divide the rules, 245 with Microsoft and your team conventions, 394 with Google and your team conventions, and 629 with both guides:
   - **Found issues**: the rule has findings. High-confidence findings are marked.
   - **Needs your input**: the rule needs your answers about the published page.
   - **Doesn't apply**: the document has no content of that type, such as lists, tables, or images, or the profile, audience, or cloud provider turns the rule off.
@@ -261,13 +262,13 @@ A rule that applies to the document and needs your judgment shows **No issues fo
 
 The **Rules** view lists every rule Doc Style Lens can check, with what it asks for, an example, and when it doesn't apply. It works before you review a document. Rules from each style guide stay separate from team conventions and keep their own IDs and evidence.
 
-- **Header.** The number of rules from each source, the result of the last review, and the style guides your review type checks, with a link to Settings. **Download rule catalog** downloads every rule as CSV or JSON, with its style guide, topic, severity, fix type, guidance, examples, exception, reference, evidence, and check limits.
-- **Style guides and topics.** Select the style guides to list: the Microsoft Writing Style Guide (235 rules) and Team conventions (10 rules). Google and Apple are listed as Planned and have no rules yet. Topics, such as Word list, Punctuation, and Lists, tables, and headings, work across guides. A topic comes from the section of the guide that the rule links to. The Word list has an A–Z index.
+- **Header.** The number of rules from each source, the result of the last review, and the style guides your reviews check, with a link to Settings. **Download rule catalog** downloads every rule as CSV or JSON, with its style guide, topic, severity, fix type, guidance, examples, exception, reference, evidence, and check limits.
+- **Style guides and topics.** Select the style guides to list: the Microsoft Writing Style Guide (235 rules), Team conventions (10 rules), and the Google developer documentation style guide (384 word list rules). The list starts with your selected guides. Apple and OpenAPI are listed as Planned and have no rules yet. Topics, such as Word list, Punctuation, and Lists, tables, and headings, work across guides. A topic comes from the section of the guide that the rule links to. The Word list has an A–Z index.
 - **Search and filters.** Search matches the title, ID, guidance, examples, and exception. Filter chips narrow the list by severity, fix type, **In my profile**, and **In this document**. Chips in one group widen the list; chips in different groups narrow it. Press / to search while the Rules view is open. The detail panel shows the selected rule, or the first match when a search or filter hides that rule.
 - **Rule detail.** The guidance, a flagged (✗) and a correct (✓) example, when the rule doesn't apply, what the check can miss, matching rules in other guides, the style guide, severity, scope, fix type, and evidence pages, with a **Guidance ↗** link and **Copy rule ID**. After a review, **In this document** shows the number of findings and **Show in Review →** opens them. A team convention shows whether it is on, with a link to Settings.
 - **What this check can miss.** Checks match patterns, not meaning. This section says what the check looks for and, for most rules other than the word list, gives examples of problems that it doesn't flag, so you know what to check yourself. The text describes Doc Style Lens, not the style guide.
 - **Fix type.** **One-click fix** means Accept applies the suggested wording, **Suggested draft** means the change editor opens with a draft to edit and approve, and **Needs your judgment** means the rule flags the passage and you decide the wording. The fix type comes from the app's own logic: when you first open the view, each rule's flagged example is reviewed in a few common document shapes, such as a heading, a table, or a list. Until this finishes, the chips say **Working out fix types…**.
-- **Not in your profile.** A team convention that is turned off in Settings, or every team convention under Microsoft only, is dimmed and marked as not checked.
+- **Not in your profile.** A team convention that is turned off in Settings, or a rule from a style guide that isn't selected, is dimmed and marked as not checked.
 - **Style guides tab.** Each guide's status, publisher, ID prefix, source, rule count, and rules by topic, and how style guides work together: one base style guide per profile, team conventions on top, and other guides for reference only.
 - **Compare guides.** Shows topic by topic where guides agree and differ. It has content when a second style guide has rules.
 - **Product names.** The product and service names that the naming conventions check against, with the vendor, the domain, and the convention that checks each name. Today the list has 753 cloud service names from AWS, Azure, Google Cloud, and VMware. Names for other domains can be added later as separate catalogs. Search names or vendors, filter by domain and vendor, and select a rule ID to open the convention.
@@ -279,13 +280,15 @@ Select a rule ID in a Review finding or in the Coverage rule table to open that 
 
 Reviews run in your browser. Doc Style Lens makes no network requests: a Content Security Policy blocks connections, frames, plug-ins, form posts, and images from other sites, in both the standalone file and the online version. Images in a Markdown preview that point to other websites therefore don't load. Remembered settings stay in this browser's local storage and contain no document text.
 
-The 245 IDs have scoped checks. Passed means no detected match in assessed content. A clean report does not certify style compliance. The AI panel remains optional. Inspect request text for confidential material before copying it to any approved service. AI suggestions need editorial review. Exports can include source text. The optional local-ai.js utility accepts only text and Markdown. It requires a separately approved running Ollama service. No live AI test was performed.
+The 245 Microsoft and team IDs and the 384 Google IDs have scoped checks. Passed means no detected match in assessed content. A clean report does not certify style compliance. The AI panel remains optional. Inspect request text for confidential material before copying it to any approved service. AI suggestions need editorial review. Exports can include source text. The optional local-ai.js utility accepts only text and Markdown. It requires a separately approved running Ollama service. No live AI test was performed.
 
 ## Independence and trademarks
 
-Doc Style Lens is an independent tool. It isn't affiliated with, sponsored by, or endorsed by Microsoft or by any other style guide publisher. The rules summarize the Microsoft Writing Style Guide in this project's own words and link to the [published guide](https://learn.microsoft.com/style-guide/welcome/), which remains the authoritative source. The app doesn't include a copy of the guide.
+Doc Style Lens is an independent tool. It isn't affiliated with, sponsored by, or endorsed by Microsoft, Google, or any other style guide publisher. The Microsoft rules summarize the Microsoft Writing Style Guide in this project's own words and link to the [published guide](https://learn.microsoft.com/style-guide/welcome/), which remains the authoritative source. The app doesn't include a copy of the guide.
 
-Microsoft, Azure, and other Microsoft product names are trademarks of the Microsoft group of companies. AWS, Google Cloud, VMware, and other product and company names are trademarks of their respective owners. They appear only to identify the guides and the products that the checks recognize.
+The Google rules are modifications based on the [Google developer documentation style guide](https://developers.google.com/style), work created and shared by Google and used according to terms described in the [Creative Commons 4.0 Attribution License](https://creativecommons.org/licenses/by/4.0/). Entries are selected and shortened, and the examples, suggestions, and severities are this project's own.
+
+Microsoft, Azure, and other Microsoft product names are trademarks of the Microsoft group of companies. Google and Google Cloud are trademarks of Google LLC. AWS, VMware, and other product and company names are trademarks of their respective owners. They appear only to identify the guides and the products that the checks recognize.
 
 The same notice appears in the app under **About Doc Style Lens** in Settings, and a short version appears on the **Style guides** tab of the Rules view.
 

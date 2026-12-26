@@ -12,7 +12,10 @@ const PLEASE_REQUEST=(()=>{
  return 'please(?= (?:'+common+')\\b)|'+start+'please'+next+'|(?<=\\b(?:can|could|would|will) you )please'+next+'|(?<![“"‘\'(]|\\bto )please(?=\\s+(?:'+more+')\\b)|(?<=, )(?<!\\b(?:yes|no|thanks), )please(?=\\s*(?:[.!?]|$))';
 })();
 const PLEASE_JUSTIFIED=/sorry|apolog|unfortunately|inconvenien|failed|error|unable|couldn.t|went wrong|timed out|unavailable|not responding|connection (?:was|is) lost/i;
-function review(input,db,{team=true,provider="All",history=false,protectedTerms=[],audience="technical",layout={},documentInfo=null}={}){
+function review(input,db,{team=true,provider="All",history=false,protectedTerms=[],audience="technical",layout={},documentInfo=null,guide="microsoft"}={}){
+ // A Google review runs only the Google rules, so Microsoft rules and team conventions never mix with them.
+ const googleOnly=guide==="google",google=typeof GoogleStyle==="object"?GoogleStyle:require("./google");if(googleOnly)team=false;
+ const guideIds=Object.keys(db.rules).filter(id=>google.owns(id)===googleOnly);
  const rid=n=>'MSWSG-RULE-'+String(n).padStart(4,'0'),wid=n=>'MSWSG-WORD-'+String(n).padStart(4,'0'),org=n=>'ORG-'+String(n).padStart(3,'0');
  const lines=input.split(/\r?\n/),findings=[],active=new Set(),skips=[],patterns=[];
  const quote=s=>s.replace(/[.*+?^${}()|[\]\\]/g,'\\$&');
@@ -61,10 +64,11 @@ function review(input,db,{team=true,provider="All",history=false,protectedTerms=
    active.add(x.rule);clouds.push([x,new RegExp('(?<![\\w-])'+quote(value)+'(?![\\w-])','g'),x.former.includes(value)])
   }
  }
- function add(i,id,pos,len,change,why,confidence='Review',url){
+ if(googleOnly){active.clear();guideIds.forEach(id=>active.add(id))}
+ function add(i,id,pos,len,change,why,confidence='Review',url,literal){
   const r=db.rules[id],before=lines[i].slice(pos,pos+len);
   if(findings.some(x=>x.line===i+1&&x.column===pos+1&&x.id===id))return;
-  findings.push({line:i+1,column:pos+1,id,authority:id.startsWith('ORG')?'Team':'Microsoft',origin:'Pattern',severity:r.severity||'Suggestion',confidence,before,change,why:why||r.guidance,context:lines[i],reference:url||r.reference})
+  findings.push({line:i+1,column:pos+1,id,authority:id.startsWith('ORG')?'Team':google.owns(id)?'Google':'Microsoft',origin:'Pattern',severity:r.severity||'Suggestion',confidence,before,change,why:why||r.guidance,context:lines[i],reference:url||r.reference,...(literal===undefined?{}:{literal})})
  }
  const blank=s=>' '.repeat(s.length);
  let fence='',yaml=lines[0]?.trim()==='---'&&lines.slice(1).some(l=>/^(---|\.\.\.)\s*$/.test(l)),comment=false,tableEnd=-1;
@@ -102,7 +106,8 @@ function review(input,db,{team=true,provider="All",history=false,protectedTerms=
    add(j,org(generic?6:5),0,lines[j].length,generic?'Name the information or omit a redundant lead-in.':'Explain how readers can use this information.','Check the heading and context first. Keep the introduction if it already explains the purpose.')
   }
  }
- for(let i=0;i<lines.length;i++){
+ if(googleOnly)google.scan({safe,lines,db,add});
+ else for(let i=0;i<lines.length;i++){
   const s=safe[i],raw=lines[i];if(!raw.trim())continue;
   if(!skipped.has(i+1))for(const m of raw.matchAll(/!\[\s*\]\([^)]+\)/g)){
    
@@ -167,15 +172,15 @@ function review(input,db,{team=true,provider="All",history=false,protectedTerms=
    if(v!==want)add(i,org(choice?2:1),m.index,m[0].length,/^[A-Z]/.test(m[0])?want[0].toUpperCase()+want.slice(1):want)
   }
  }
- const extra=(typeof extended==='function'?extended:require('./extended'))({lines,safe,active,team,db,add,rid,wid,org,layout,audience,skips,setext:parsed.setext});
- const hasText=safe.some(s=>s.trim()),hasImage=lines.some((s,i)=>!skipped.has(i+1)&&/!\[[^\]]*\]\(/.test(s)),execution=Object.keys(db.rules).map(id=>{
+ const extra=googleOnly?{tables:[],reason:()=>''}:(typeof extended==='function'?extended:require('./extended'))({lines,safe,active,team,db,add,rid,wid,org,layout,audience,skips,setext:parsed.setext});
+ const hasText=safe.some(s=>s.trim()),hasImage=lines.some((s,i)=>!skipped.has(i+1)&&/!\[[^\]]*\]\(/.test(s)),execution=guideIds.map(id=>{
  const hits=findings.filter(x=>x.id===id);
  const reason=!active.has(id)?'Profile or provider excluded':!hasText&&!(id===rid(23)&&hasImage)?'No reviewable content':extra.reason(id);
  const status=hits.some(x=>x.confidence==='High')?'Failed':hits.length?'Requires verification':reason==='Missing layout observations'||reason==='No reviewable content'?'Not evaluated':reason?'Not applicable':'Passed';
  return {id,status,reason:(hits.length&&reason!=='Missing layout observations'?'':reason)|| (hits.length?'Inspect finding':'No match in scanned content'),count:hits.length}
  });
  findings.sort((a,b)=>a.line-b.line||a.column-b.column);
- const output={version:'0.4.0-prototype',blocks:parsed.blocks,parseWarnings:parsed.warnings,execution,audience,layout,tableLines:extra.tables,aiStatus:'Not evaluated',scope:'Partial pattern coverage. Confirm context before editing. Inline masks are not included in the skipped line count.',profile:team?'Software documentation':'Microsoft',provider,history,lines:lines.length,skips,checks:[...active],inactive:Object.keys(db.rules).filter(id=>!active.has(id)),findings}
+ const output={version:'0.4.0-prototype',blocks:parsed.blocks,parseWarnings:parsed.warnings,execution,audience,layout,tableLines:extra.tables,aiStatus:'Not evaluated',scope:'Partial pattern coverage. Confirm context before editing. Inline masks are not included in the skipped line count.',profile:googleOnly?'Google':team?'Software documentation':'Microsoft',provider,history,lines:lines.length,skips,checks:[...active],inactive:guideIds.filter(id=>!active.has(id)),findings}
  Object.defineProperty(output,'reviewText',{value:safe});return fmt.attachLocations(output,documentInfo)
 }
 if(typeof module!=='undefined')module.exports=review;

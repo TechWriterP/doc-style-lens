@@ -93,10 +93,10 @@ assert.match(e.contextChecks.innerHTML,/cov-tag is-found">1 finding/);
 assert.match(e.summary.innerHTML,/they don’t apply to this document/);
 assert.equal(e.skippedCard.hidden,true);
 
-// Microsoft only turns off the organization convention in the checklist.
-e.profile.selectedIndex=1;e.profile.onchange();e.run.onclick();showRoute('coverage');
+// Turning every convention off turns off the organization convention in the checklist.
+setAllConventions(false);e.run.onclick();showRoute('coverage');
 assert(!e.selfChecks.innerHTML.includes('Useful introductions'));assert.match(e.notShown.textContent,/Useful introductions/);
-e.profile.selectedIndex=0;e.profile.onchange();
+setAllConventions(true);
 
 // The AI status links to the AI view and counts sections with replies.
 input('This service provides the ability to test.');

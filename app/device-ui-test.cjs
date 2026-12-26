@@ -41,12 +41,12 @@ const store=memoryStore();
  assert.match(p.e.organizationState.innerHTML,/Profile saved\. It’s kept on this device\. Export it to share it\./);
  p.e.themeToggle.onclick();
  const v=saved(store);
- assert.deepEqual({profile:v.profile,audience:v.audience,vendor:v.vendor,formerNames:v.formerNames,contextChecks:v.contextChecks,wordExtras:v.wordExtras,theme:v.theme,active:v.activeTeamProfile},
-  {profile:'software',audience:'general',vendor:'Azure',formerNames:true,contextChecks:false,wordExtras:true,theme:p.document.documentElement.dataset.theme,active:'Docs team'});
+ assert.deepEqual({docType:v.docType,guides:v.guides,preferredGuide:v.preferredGuide,audience:v.audience,vendor:v.vendor,formerNames:v.formerNames,contextChecks:v.contextChecks,wordExtras:v.wordExtras,theme:v.theme,active:v.activeTeamProfile},
+  {docType:'user',guides:['Microsoft'],preferredGuide:'Microsoft',audience:'general',vendor:'Azure',formerNames:true,contextChecks:false,wordExtras:true,theme:p.document.documentElement.dataset.theme,active:'Docs team'});
  assert.deepEqual(v.teamProfiles.map(t=>[t.name,t.protectedTerms]),[['Docs team',['Contoso Cloud']]]);
  // Negative: no session-only names, document text, or findings are stored.
  const raw=store.getItem(KEY);assert(!raw.includes('Session Secret'));assert(!raw.includes('multi-cloud'));assert(!raw.includes('findings'));
- assert.deepEqual(Object.keys(v).sort(),['activeTeamProfile','audience','contextChecks','formerNames','profile','remember','splitPercent','syncScrolling','teamProfiles','theme','tourSeen','vendor','version','wordExtras']);
+ assert.deepEqual(Object.keys(v).sort(),['activeTeamProfile','audience','contextChecks','docType','formerNames','guides','preferredGuide','remember','splitPercent','syncScrolling','teamProfiles','theme','tourSeen','vendor','version','wordExtras']);
  p.run("organizationMessage='';organizationBar()");assert.match(p.e.organizationState.innerHTML,/Profiles are kept on this device/)}
 
 // Reload: the saved settings apply before the first review.
@@ -56,16 +56,16 @@ const store=memoryStore();
  assert.equal(p.run('organizationProfiles[organizationIndex].name'),'Docs team');assert.deepEqual(p.run('organizationDraft.protectedTerms'),['Contoso Cloud']);
  assert.deepEqual(p.run('sessionTerms'),[]);assert.match(p.e.organization.innerHTML,/Docs team/);
  assert.equal(p.run('result.audience'),'general');assert.equal(p.run('result.provider'),'Azure');assert.equal(p.run('result.history'),true);
- // Microsoft only is remembered too.
- p.e.profile.selectedIndex=1;p.e.profile.onchange();assert.equal(saved(store).profile,'microsoft')}
-{const p=load(html,{store});assert.equal(p.e.profile.selectedIndex,1);p.e.profile.selectedIndex=0;p.e.profile.onchange()}
+ // The type of documentation and the style guides are remembered too.
+ p.run("setDocType('api');setGuide('Google',true);setPreferredGuide('Google')");assert.deepEqual([saved(store).docType,saved(store).guides,saved(store).preferredGuide],['api',['Microsoft','Google'],'Google'])}
+{const p=load(html,{store});assert.equal(p.e.docType.value,'api');assert.equal(p.e.guideGoogle.checked,true);assert.equal(p.e.setGuideFirst.value,'Google');p.run("setDocType('user');setGuide('Google',false);setPreferredGuide('Microsoft')")}
 
 // Exception: stored data is untrusted. Invalid values and profiles are ignored, names are escaped, and other versions are skipped.
-{const bad=memoryStore(JSON.stringify({version:1,remember:true,theme:'neon',profile:'other',audience:'experts',vendor:'Mars',formerNames:'yes',contextChecks:1,wordExtras:null,
+{const bad=memoryStore(JSON.stringify({version:1,remember:true,theme:'neon',docType:'constructor',guides:['Apple','other'],preferredGuide:'Mars',audience:'experts',vendor:'Mars',formerNames:'yes',contextChecks:1,wordExtras:null,
   teamProfiles:[{version:1,name:'Bad rules',enabledRules:['MSWSG-RULE-0001'],protectedTerms:[]},{version:1,name:'Approved software conventions',enabledRules:[],protectedTerms:[]},
    {version:1,name:'<img src=x onerror=alert(1)>',enabledRules:['ORG-001'],protectedTerms:['X']},{version:1,name:'<IMG SRC=X ONERROR=ALERT(1)>',enabledRules:[],protectedTerms:[]},{extra:true}],activeTeamProfile:'Missing'}));
  const p=load(html,{store:bad});
- assert.equal(p.document.documentElement.dataset.theme,undefined);assert.equal(p.e.profile.selectedIndex,0);assert.equal(p.e.audience.value,'');assert.equal(p.e.vendor.value,'All');
+ assert.equal(p.document.documentElement.dataset.theme,undefined);assert.deepEqual(p.run('[docType,guidesOn,guidePreferred]'),['user',['Microsoft'],'Microsoft']);assert.equal(p.e.audience.value,'');assert.equal(p.e.vendor.value,'All');
  assert.equal(p.e.historyMode.checked,false);assert.equal(p.run('contextChecks'),true);assert.equal(p.e.extras.checked,false);
  assert.deepEqual(p.run('organizationProfiles.map(x=>x.name)'),['Approved software conventions','<img src=x onerror=alert(1)>']);assert.equal(p.run('organizationIndex'),0);
  assert(p.e.organization.innerHTML.includes('&lt;img src=x onerror=alert(1)&gt;'));assert(!p.e.organization.innerHTML.includes('<img'))}

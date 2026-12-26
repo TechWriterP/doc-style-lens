@@ -8,6 +8,8 @@ const Editorial=(()=>{
  function scan(report,db,raw,documentInfo=null,options={}){
   // patterns:false builds the sign-off questions without adding Context pattern findings.
   const patterns=options.patterns!==false;
+  // Context checks and assessments cite Microsoft rules, so a review without the Microsoft guide leaves them out.
+  if(!report.checks.some(id=>id.startsWith('MSWSG-')))return report;
   const lines=raw.split(/\r?\n/),safe=report.reviewText;
   if(!safe||lines.length!==safe.length||safe.some((s,i)=>s.length!==lines[i].length||s.split('').some((char,j)=>char!==' '&&char!==lines[i][j])))throw Error('Review the current text before reviewing context.');
   if(report.editorialReview){if(snapshots.get(report)!==raw)throw Error('The contextual review is out of date. Run a new review.');return report}

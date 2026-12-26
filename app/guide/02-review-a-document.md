@@ -4,11 +4,18 @@ Choose review settings, bring in your content, and read the findings.
 
 ## Choose review settings
 
-Before you review, check the settings in the top bar. **Review settings** shows the settings in effect, for example, Software documentation · Technical · All clouds. To change them, click **Review settings**. [Show me](#show/settings)
+Before you review, check the settings in the top bar. **Review settings** shows the settings in effect, for example, User Documentation · Microsoft · Technical · All clouds. To change them, click **Review settings**. [Show me](#show/settings)
 
-- **Review type**. Choose **Software documentation** to check the Microsoft Writing Style Guide together with your team conventions. Choose **Microsoft only** to check the style guide alone.
-- **Audience**. Choose **Technical** or **General**.
+- **Type of documentation**. Choose **User Documentation** or **API Documentation**. API Documentation doesn't have checks of its own yet, so it uses the same rules.
+- **Style guides**. Select **Microsoft**, **Google**, or both. **Apple** and **OpenAPI** are planned. Your team conventions apply on top of every guide.
+- **If guides disagree, follow**. This choice appears when you select more than one guide. For example, Microsoft and Google spell `filename` differently. The guide you choose wins, and the other guide's conflicting findings are left out.
+- **Audience**. Choose **Technical** or **General**. Only Microsoft rules use this setting.
 - **Cloud provider**. Choose a provider to check its product names, or keep **All**.
+
+A finding that several sources share is shown once, with the name of each source.
+
+> [!NOTE]
+> Google checks cover 384 word list entries, such as *click on*, *e.g.*, and *file name*. They don't cover Google's other topics yet, such as headings, dates, numbers, and links. Context checks and AI suggestions need the Microsoft guide.
 
 Changing a setting marks the review out of date. Click **Review content** to review again with the new settings. For more options, see [Customize reviews](#help/customize-reviews).
 
