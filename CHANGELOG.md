@@ -4,16 +4,29 @@ Doc Style Lens uses [semantic versioning](https://semver.org/), starting with ve
 
 ## Unreleased
 
+### API files
+
+- The new **API files** page reviews OpenAPI files (.yaml, .yml, or .json), versions 2.0, 3.0, 3.1, and 3.2. It lists every component with its number of findings, shows the file with the findings marked, and has its own document, undo steps, and exports. A file that's opened on the Review page moves there.
+- 71 checks use the rules of the version that the file names. 55 cover the specification: unknown and missing fields, types, allowed values, references, paths and parameters, responses, schemas, examples, security, tags, links, and more. 16 cover the documentation, such as missing descriptions, summaries, examples, and error responses.
+- **Checks** lists every check with its result and counts the objects that were checked.
+- **Check the writing** also reviews titles, summaries, and descriptions with your style guides and team conventions. Names, values, examples, and code are left alone.
+- **Edit here** opens the editor at the place where text is missing or a value is wrong. Accepted changes are refused if they would break the file.
+- An [OpenAPI rule book](docs/development/openapi/README.md) brings together 38 objects, 262 fields, and 379 statements from the four versions, and says which check covers each statement.
+- The command line runs the OpenAPI checks on API files by default. `--guides` changes that.
+- The checks don't open other files that the API file refers to, and they cover the common keywords of JSON Schema, not all of its rules. Context checks and AI suggestions aren't available for API files.
+
+openapi-test.cjs, openapi-check-test.cjs, and a browser-test.cjs scenario cover these changes. The YAML reader gave the same result as Ruby's YAML parser on nine published API files. The checks were compared with the official JSON schemas on 7,541 altered files, and the example check with an independent validator on GitHub's API file. Observed in headless Chrome 159.0.8154.113 on macOS, opened through the file URL: the API files page at 1,440 by 900 pixels in the light and dark themes, at 1,000 by 800 pixels in the dark theme, and at 390 by 844 pixels in the light theme.
+
 ### Type of documentation and style guides
 
-- **Type of documentation** and **Style guides** replace **Review type** in the top bar and in **Settings**. Choose **User Documentation** or **API Documentation**, and then select **Microsoft**, **Google**, or both. **Apple** and **OpenAPI** are listed as planned. API Documentation doesn't have checks of its own yet, so it uses the same rules as User Documentation.
-- When you select both guides, a finding that they share is shown once and names each source. When they disagree, as with *filename* and *file name*, **If guides disagree, follow** decides which one wins, and the other guide's conflicting finding is left out.
+- **Type of documentation** and **Style guides** replace **Review type** in the top bar and in **Settings**. Choose **User Documentation** or **API Documentation**, and then select one or more guides: **Microsoft** and **Google**. **Apple** is listed as planned.
+- When you select both Microsoft and Google, a finding that they share is shown once and names each source. When they disagree, as with *filename* and *file name*, **If guides disagree, follow** decides which one wins, and the other guide's conflicting finding is left out.
 - Team conventions apply on top of every guide and win over it. **Turn all off** replaces the former Microsoft only review type. A saved Microsoft only choice isn't kept: the app starts with Microsoft and your team conventions.
 - **Google** checks 384 entries from the word list of the Google developer documentation style guide, such as *click on*, *e.g.*, and *file name*. Google's other topics, such as headings, dates, numbers, and links, aren't checked yet, and Coverage says so.
 - 219 entries offer a one-click fix. The other 165 need your judgment and never replace text by themselves.
 - The audience, context checks, and AI suggestions use Microsoft rules, so they need the Microsoft guide. The 245 Microsoft and team rules are unchanged, and the starting settings give the same findings as before.
-- The rule library lists 629 rules from three sources and starts with the rules of your selected guides. **Compare guides** shows where Microsoft and Google agree and differ. The catalog downloads have a license column.
-- The command line accepts `--guides=microsoft,google`, `--first=google`, and `--api`. `--microsoft` still runs Microsoft rules without team conventions.
+- The rule library lists 700 rules from four sources and starts with the rules of your selected guides. **Compare guides** shows where Microsoft and Google agree and differ. The catalog downloads have a license column.
+- The command line accepts `--guides=microsoft,google,openapi`, `--first=google`, and `--api`. `--microsoft` still runs Microsoft rules without team conventions.
 - A [catalog of the whole Google guide](docs/development/google-style/README.md), 905 topic rules and 600 word list entries, is the source for the checks.
 - The Google text is used under the Creative Commons Attribution 4.0 License. The credit is in **Settings**, the rule library, and the user guide.
 

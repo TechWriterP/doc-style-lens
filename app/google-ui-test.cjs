@@ -16,10 +16,10 @@ review(text);
 // Start: User Documentation with Microsoft and team conventions, no Google rules, and no question about disagreements.
 assert.equal(e.docType.value,'user');assert.equal(e.guideMicrosoft.checked,true);assert.equal(e.guideGoogle.checked,false);assert.equal(e.guideFirstRow.hidden,true);
 assert.equal(run('result.execution.length'),245);assert(!e.findingFilters.innerHTML.includes('src:Google'));assert.equal(run('result.documentType'),'User Documentation');
-for(const id of ['guideApple','guideOpenAPI','setGuideApple','setGuideOpenAPI'])assert.match(html,new RegExp('<input type=checkbox id='+id+' disabled>'));
+for(const id of ['guideApple','setGuideApple'])assert.match(html,new RegExp('<input type=checkbox id='+id+' disabled>'));
 assert.match(html,/<option value=user>User Documentation<\/option><option value=api>API Documentation<\/option>/);
-// Type of documentation: both controls stay in step, the report names it, and the page says that API pages use the same rules for now.
-const before=list();e.setDocApi.onchange();assert.equal(e.docType.value,'api');assert.match(e.setDocHelp.textContent,/doesn’t have checks of its own yet/);assert.match(e.settingsStaleText.innerHTML,/changed to API Documentation/);
+// Type of documentation: both controls stay in step, the report names it, and the page says what OpenAPI adds.
+const before=list();e.setDocApi.onchange();assert.equal(e.docType.value,'api');assert.match(e.setDocHelp.textContent,/use the API files page/);assert.match(e.settingsStaleText.innerHTML,/changed to API Documentation/);
 e.run.onclick();assert.equal(run('result.documentType'),'API Documentation');assert.deepEqual(list(),before);e.docType.value='user';e.docType.onchange();assert.equal(e.setDocUser.checked,true);
 
 // Google without Microsoft: Google rules and team conventions. Microsoft settings are off and say why.

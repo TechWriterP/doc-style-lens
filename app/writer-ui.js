@@ -144,6 +144,6 @@ function downloadWriter(text,type,name){
 $('saveCopy').onclick=()=>{
  if(!src.value.trim())return;
  const stem=(filename||'docstylelens').replace(/^.*[\\/]/,'').replace(/\.[^.]*$/,'');
- const extension=/\.txt$/i.test(filename)?'txt':'md';
+ const extension=copyExtension();
  downloadWriter(src.value,'text/plain;charset=utf-8',stem+'-reviewed.'+extension);keepText();toast('Exported '+stem+'-reviewed.'+extension+'.');
 };

@@ -23,6 +23,9 @@ const plainReasons={
  'Organization profile excluded':'Turned off in the team profile.',
  'No reviewable content':'There’s no text to review.',
  'Missing layout observations':'Needs your answers about the published table, in Check these yourself.',
+ 'Not an OpenAPI file':'OpenAPI checks need an OpenAPI file (YAML or JSON).',
+ 'Nothing of this kind in the API file':'This API file has nothing of this kind to check.',
+ 'Layout in an API file':'Table layout isn’t checked in API files.',
  'No match in scanned content':'No issues found in the reviewed text.'
 };
 function coverageGroup(x){return x.count>0?'found':x.status==='Not evaluated'&&x.reason==='Missing layout observations'?'input':x.status==='Passed'?'ok':'na'}

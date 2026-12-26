@@ -83,12 +83,14 @@ function attachLocations(report,doc){
 async function importFile(name,bytes,opts={}){
  if(bytes.byteLength>33554432)throw Error('Select a file smaller than 32 MiB.');
  if(/\.docx$/i.test(name))return (typeof wordImport==='function'?wordImport:require('./docx'))(bytes,opts);
- if(!/\.(?:txt|md|markdown|mdx)$/i.test(name))throw Error('Choose a DOCX, TXT, MD, Markdown, or MDX file.');
+ if(!/\.(?:txt|md|markdown|mdx|ya?ml|json)$/i.test(name))throw Error('Choose a Word, Markdown, MDX, text, or OpenAPI (YAML or JSON) file.');
  // Text must be UTF-8. The browser's own decoding error is replaced with a message that says what to do.
  const view=new Uint8Array(bytes.buffer?bytes.buffer:bytes,bytes.byteOffset||0,bytes.byteLength),notUtf8='This file isn’t UTF-8 text. Save it as UTF-8, and then open it again.';
  if(view.length>1&&(view[0]===0xff&&view[1]===0xfe||view[0]===0xfe&&view[1]===0xff))throw Error('This file is saved as UTF-16 text. Save it as UTF-8, and then open it again.');
  let text;try{text=new TextDecoder('utf-8',{fatal:true}).decode(view).replace(/\r\n?/g,'\n')}catch{throw Error(notUtf8)}
  if(text.includes('\u0000'))throw Error(notUtf8);
+ // A YAML or JSON file must be an OpenAPI description. Problems are reported with a line number.
+ if(/\.(?:ya?ml|json)$/i.test(name)){const {version}=(typeof OpenApi==='object'?OpenApi:require('./openapi')).open(text);return {text,format:'OpenAPI',version,warnings:[]}}
  return {text,format:/\.txt$/i.test(name)?'TXT':'Markdown',warnings:[]}
 }
 if(typeof module!=='undefined')module.exports={markdownInfo,attachLocations,importFile};

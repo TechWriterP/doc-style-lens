@@ -15,7 +15,7 @@ const PLEASE_JUSTIFIED=/sorry|apolog|unfortunately|inconvenien|failed|error|unab
 function review(input,db,{team=true,provider="All",history=false,protectedTerms=[],audience="technical",layout={},documentInfo=null,guide="microsoft"}={}){
  // A Google review runs only the Google rules, so Microsoft rules and team conventions never mix with them.
  const googleOnly=guide==="google",google=typeof GoogleStyle==="object"?GoogleStyle:require("./google");if(googleOnly)team=false;
- const guideIds=Object.keys(db.rules).filter(id=>google.owns(id)===googleOnly);
+ const guideIds=Object.keys(db.rules).filter(id=>!id.startsWith('OAS-')&&google.owns(id)===googleOnly);
  const rid=n=>'MSWSG-RULE-'+String(n).padStart(4,'0'),wid=n=>'MSWSG-WORD-'+String(n).padStart(4,'0'),org=n=>'ORG-'+String(n).padStart(3,'0');
  const lines=input.split(/\r?\n/),findings=[],active=new Set(),skips=[],patterns=[];
  const quote=s=>s.replace(/[.*+?^${}()|[\]\\]/g,'\\$&');

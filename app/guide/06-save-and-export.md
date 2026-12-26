@@ -13,7 +13,7 @@ Click **Copy** in the document header to place the review copy, with every appro
 
 To save the main copy of the open file, press ++Ctrl+S++ (++Command+S++ on a Mac). The main copy depends on the file:
 
-- For Markdown, MDX, or pasted text, the main copy is a Markdown review copy. A plain-text file exports as text.
+- For Markdown, MDX, or pasted text, the main copy is a Markdown review copy. A plain-text file exports as text. API files have their own **Export** menu on the **API files** page.
 - For a Word file, the main copy is a Word copy with tracked changes and comments.
 
 You can also click **Export** in the document header. The menu lists the main copy first, and then the other copy, **Copy text**, and **Reports and options…**, which opens the **Export** view. [Show me](#show/export)

@@ -5,7 +5,7 @@
 **Review technical documentation against the Microsoft Writing Style Guide and your team's conventions, in your browser, offline.**
 
 [![Verify and publish](https://github.com/TechWriterP/doc-style-lens/actions/workflows/pages.yml/badge.svg)](https://github.com/TechWriterP/doc-style-lens/actions/workflows/pages.yml)
-[![Version 1.0.1](https://img.shields.io/badge/version-1.0.1-087c70)](CHANGELOG.md)
+[![Version 2.0.0-dev](https://img.shields.io/badge/version-2.0.0--dev-087c70)](CHANGELOG.md)
 [![License: PolyForm Noncommercial 1.0.0](https://img.shields.io/badge/license-PolyForm%20Noncommercial-1c3046)](LICENSE.md)
 [![Works offline](https://img.shields.io/badge/works-offline-0f7a4f)](#privacy-and-security)
 
@@ -27,7 +27,8 @@ It runs entirely in your browser. There's no account, no server, and no upload: 
 
 - Checks **245 rules**: 235 that summarize the Microsoft Writing Style Guide and 10 team conventions, kept separate and labeled by source.
 - Checks **384 word list entries** from the Google developer documentation style guide when you select the **Google** guide. Google's other topics aren't checked yet.
-- Reads **Word (.docx), Markdown, MDX, and plain text**. Code, link targets, and the names you protect are never flagged.
+- Reviews OpenAPI files on a separate **API files** page. **71 checks** cover every object in versions 2.0, 3.0, 3.1, and 3.2 of the OpenAPI Specification, and find missing descriptions and examples.
+- Reads **Word (.docx), Markdown, MDX, plain text, and OpenAPI files (YAML or JSON)**. Code, link targets, and the names you protect are never flagged.
 - Underlines each finding in the document by severity, Major, Minor, or Suggestion, and lists it with its rule ID, an explanation, and a link to the guidance.
 - Recognizes **753 product names** from AWS, Azure, Google Cloud, and VMware, so official names stay intact.
 - Runs context checks across passages, such as repeated actions and inconsistent list phrasing.
@@ -73,7 +74,7 @@ Doc Style Lens is tested in Chrome. It needs a recent browser that supports `Dec
 
 ### Review your first document
 
-1. Open the app and select **Load sample document** to see 17 example findings, or paste your text, or select **Open** to open a Word, Markdown, MDX, or text file.
+1. Open the app and select **Load sample document** to see 17 example findings, or paste your text, or select **Open** to open a Word, Markdown, MDX, or text file. For an OpenAPI file, select **API files**.
 2. Select an underline or a finding to see why it was flagged.
 3. Select **Accept**, edit the suggested draft, or select **Ignore**.
 4. Select **Compare** to check every change, then **Export** your copy.
@@ -111,6 +112,7 @@ cd app
 node cli.js path/to/topic.md                     # Microsoft and team conventions
 node cli.js path/to/topic.docx --microsoft       # Microsoft rules without team conventions
 node cli.js path/to/topic.md --guides=microsoft,google   # Both style guides and team conventions
+node cli.js path/to/openapi.yaml --api --guides=microsoft,openapi   # An API description
 node cli.js path/to/topic.md --context           # Add the context checks
 node cli.js path/to/topic.md --organization=organization-profile.example.json
 node cli.js --help                               # Every option

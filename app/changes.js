@@ -44,6 +44,8 @@ function planChange(text,start,end,after,report,metadata={}){
   if(at<0)throw Error('Keep protected names, labels, code, and skipped content unchanged and in the same order.');
   cursor=at+literal.length;
  }
+ // In an API file, a change must leave the structure as it was.
+ if(report?.openapi)(typeof OpenApi==='object'?OpenApi:require('./openapi')).checkChange(text,start,end,after);
  return {source:text,start,end,before,after,metadata:{...metadata}};
 }
 function applyChange(text,plan){
@@ -53,6 +55,8 @@ function applyChange(text,plan){
 }
 function literalSuggestion(f){
  if(f.origin==='AI suggestion')return f.change;
+ // OpenAPI checks ask for text that only the writer knows.
+ if(f.id.startsWith('OAS-'))return f.before;
  if(f.id.startsWith('GDSG-'))return f.literal?f.change:f.before;
  const direct=new Set(['ORG-001','ORG-002','ORG-007','ORG-008','ORG-009','ORG-010',
   'MSWSG-RULE-0007','MSWSG-RULE-0008','MSWSG-RULE-0028','MSWSG-RULE-0029','MSWSG-RULE-0072',

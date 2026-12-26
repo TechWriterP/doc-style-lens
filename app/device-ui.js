@@ -42,7 +42,7 @@ function restoreSettings(){
  if(root&&(v.theme==='dark'||v.theme==='light'))root.dataset.theme=v.theme;
  if(Object.hasOwn(DOC_TYPES,v.docType))docType=v.docType;
  chooseGuides(v.guides);
- if(OrganizationProfiles.GUIDES.includes(v.preferredGuide))guidePreferred=v.preferredGuide;
+ if(OrganizationProfiles.WORDING.includes(v.preferredGuide))guidePreferred=v.preferredGuide;
  if(v.audience==='general'||v.audience==='technical')$('audience').value=v.audience;
  if(STORE_VENDORS.includes(v.vendor))$('vendor').value=v.vendor;
  if(typeof v.formerNames==='boolean')$('historyMode').checked=v.formerNames;

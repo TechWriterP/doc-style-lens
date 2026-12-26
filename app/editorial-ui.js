@@ -4,16 +4,16 @@
 let contextChecks=true;
 // True when the current review used the Microsoft guide, whatever the settings are now.
 const reviewedMicrosoft=()=>result.checks.some(id=>id.startsWith('MSWSG-'));
-const CONTEXT_UNUSED='Context checks use Microsoft rules, so they run only when Microsoft is one of your style guides.';
+const contextUnused=()=>'Context checks use Microsoft rules, so they run only when Microsoft is one of your style guides.';
 function autoContext(){
  if(!result)return;
- if(!reviewedMicrosoft()){$('contextStatus').textContent=CONTEXT_UNUSED;return}
+ if(!reviewedMicrosoft()){$('contextStatus').textContent=contextUnused();return}
  try{Editorial.scan(result,db,src.value,imported,{patterns:contextChecks})}catch(e){$('contextStatus').textContent=e.message}
 }
 $('contextAuto').onchange=e=>{contextChecks=e.target.checked!==false;settingsChanged('Context checks turned '+(contextChecks?'on':'off'));editorialControls()};
 function clearEditorial(){
  $('runContext').disabled=true;$('contextChecks').textContent='';
- $('contextStatus').textContent=!usesGuide('Microsoft')?CONTEXT_UNUSED:contextChecks?'Context checks run with every review. Click Review content to see them.':'Context checks are off in Settings. Review content, and then click Run context checks.';
+ $('contextStatus').textContent=!usesGuide('Microsoft')?contextUnused():contextChecks?'Context checks run with every review. Click Review content to see them.':'Context checks are off in Settings. Review content, and then click Run context checks.';
 }
 function editorialControls(){
  const r=result?.editorialReview;
