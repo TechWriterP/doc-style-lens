@@ -8,15 +8,16 @@ function aiSetStep(n){
  aiStep=n;
  for(const i of [1,2,3])$('aiStep'+i).className=i===n?'is-on':i<n?'is-done':'';
 }
+const AI_EMPTY='Click <b>Review content</b> first. The request uses the current review.';
 function clearAI(){
  packet=null;sectionNumber=0;aiCopied.clear();
  for(const id of ['request','reply'])$(id).value='';
  $('message').textContent='';$('aiResults').hidden=true;$('aiResults').innerHTML='';
- $('aiEmpty').hidden=false;$('aiFlow').hidden=true;$('aiSections').innerHTML='';$('aiPreview').innerHTML='';
+ $('aiEmpty').innerHTML=AI_EMPTY;$('aiEmpty').hidden=false;$('aiFlow').hidden=true;$('aiSections').innerHTML='';$('aiPreview').innerHTML='';
 }
 // Called after each review: fill the rule search and refresh the view if it is open.
 function aiReady(){
- $('aiRuleList').innerHTML=result.checks.filter(id=>!['MSWSG-RULE-0045','MSWSG-RULE-0046','MSWSG-RULE-0049'].includes(id)).sort().map(id=>'<option value="'+esc(id+' · '+db.rules[id].title)+'">').join('');
+ $('aiRuleList').innerHTML=result.checks.filter(id=>!GoogleStyle.owns(id)&&!['MSWSG-RULE-0045','MSWSG-RULE-0046','MSWSG-RULE-0049'].includes(id)).sort().map(id=>'<option value="'+esc(id+' · '+db.rules[id].title)+'">').join('');
  for(const b of $('aiFocusChips').querySelectorAll?.('[data-focus^="theme:"]')||[]){const t=AI_THEMES[b.dataset.focus.slice(6)];b.disabled=!t.rules.some(n=>result.checks.includes(typeof n==='string'?n:'MSWSG-RULE-'+String(n).padStart(4,'0')))}
  if(currentRoute==='ai')aiRefresh();
 }
@@ -70,6 +71,8 @@ function aiRender(){
 }
 function showPacket(i){
  if(!result){$('message').textContent='Review content first.';return}
+ // AI requests carry Microsoft rules, so a review without them has none to send.
+ if(!reviewedMicrosoft()){$('aiEmpty').textContent='AI suggestions use Microsoft rules, so they’re available only when Microsoft is one of your style guides. To use them, select Microsoft in Settings, and then review the content again.';$('aiEmpty').hidden=false;$('aiFlow').hidden=true;return}
  $('aiEmpty').hidden=true;$('aiFlow').hidden=false;
  let next;
  try{next=contextPacket(result,db,i,aiFocus||null,src.value,{mask:true,show:aiSendAsIs})}catch(e){$('message').textContent=e.message;return}
@@ -87,7 +90,7 @@ $('aiFocusChips').onclick=e=>{
 };
 function aiPickRule(value){
  const id=String(value||'').split(' · ')[0].trim();
- if(!result?.checks.includes(id)||['MSWSG-RULE-0045','MSWSG-RULE-0046','MSWSG-RULE-0049'].includes(id)){$('message').textContent='Choose a rule from the list.';return false}
+ if(!result?.checks.includes(id)||GoogleStyle.owns(id)||['MSWSG-RULE-0045','MSWSG-RULE-0046','MSWSG-RULE-0049'].includes(id)){$('message').textContent='Choose a rule from the list.';return false}
  aiFocus=id;aiCopied.delete(sectionNumber);showPacket(sectionNumber);return true;
 }
 $('aiRuleSearch').onchange=()=>aiPickRule($('aiRuleSearch').value);

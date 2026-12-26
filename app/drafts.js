@@ -157,6 +157,8 @@ const Drafts=(()=>{
  }
  function suggest(f,text,range){
   if(!f||f.origin==='AI suggestion'||f.origin==='Writer assessment'||!range)return null;
+  // Google advice describes how to rewrite the passage, so it’s never offered as replacement text.
+  if(f.authority==='Google')return null;
   const before=text.slice(range.start,range.end);if(before!==f.before)return null;
   if(f.origin==='Context pattern'){let d=null;try{d=context(f,text,range)}catch{d=null}return d&&d.after!==(d.before??before)?d:null}
   const ctx={start:sentenceStart(text,range.start)};

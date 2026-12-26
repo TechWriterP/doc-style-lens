@@ -72,6 +72,8 @@ Exports can contain your document text, so store and share them as you would the
 
 ## Independence and trademarks
 
-Doc Style Lens is an independent tool. It isn't affiliated with, sponsored by, or endorsed by Microsoft or by any other style guide publisher. The rules summarize the Microsoft Writing Style Guide in this tool's own words and link to the published guide, which remains the authoritative source.
+Doc Style Lens is an independent tool. It isn't affiliated with, sponsored by, or endorsed by Microsoft, Google, or any other style guide publisher. The Microsoft rules summarize the Microsoft Writing Style Guide in this tool's own words and link to the published guide, which remains the authoritative source.
 
-Microsoft, Azure, and other Microsoft product names are trademarks of the Microsoft group of companies. AWS, Google Cloud, VMware, and other product and company names are trademarks of their respective owners.
+The Google rules are modifications based on the [Google developer documentation style guide](https://developers.google.com/style), work created and shared by Google and used according to terms described in the [Creative Commons 4.0 Attribution License](https://creativecommons.org/licenses/by/4.0/). Entries are selected and shortened, and the examples, suggestions, and severities are this tool's own.
+
+Microsoft, Azure, and other Microsoft product names are trademarks of the Microsoft group of companies. Google and Google Cloud are trademarks of Google LLC. AWS, VMware, and other product and company names are trademarks of their respective owners.

@@ -23,9 +23,9 @@ input(sample);
 // Cancel, stale text, and changed options cannot approve a prior preview.
 finding(0);e.previewChange.onclick();e.cancelChange.onclick();e.applyChange.onclick();assert.equal(e.source.value,sample);
 finding(0);e.previewChange.onclick();e.source.value+='\nManual edit.';e.applyChange.onclick();assert.match(e.writerMessage.textContent,/out of date/);assert(e.source.value.endsWith('Manual edit.'));
-input('Select **Save**.');finding(0);e.previewChange.onclick();e.profile.selectedIndex=1;e.applyChange.onclick();assert.match(e.writerMessage.textContent,/again/);assert.equal(e.source.value,'Select **Save**.');e.profile.onchange();e.run.onclick();assert(!e.cards.innerHTML.includes('ORG-001'));
+input('Select **Save**.');finding(0);e.previewChange.onclick();organizationDraft.enabledRules=[];e.applyChange.onclick();assert.match(e.writerMessage.textContent,/again/);assert.equal(e.source.value,'Select **Save**.');setAllConventions(false);e.run.onclick();assert(!e.cards.innerHTML.includes('ORG-001'));
 // Writer rewrites preserve protected labels and require a fresh preview after edits.
-e.profile.selectedIndex=0;input('In order to continue, click **Save**.');
+setAllConventions(true);input('In order to continue, click **Save**.');
 e.source.selectionStart=0;e.source.selectionEnd=e.source.value.length;e.rewriteSelection.onclick();
 e.replacement.value='Continue with **Apply**.';e.replacement.oninput();e.previewChange.onclick();assert(e.applyChange.disabled);assert.match(e.writerMessage.textContent,/protected/);
 e.replacement.value='Click **Save** to continue.';e.replacement.oninput();e.previewChange.onclick();assert(!e.applyChange.disabled);
@@ -54,7 +54,7 @@ global.confirm=()=>true;e.sample.onclick();assert.equal(state('changeEvents').le
  assert.equal(e.exportWordCard.hidden,false);assert.equal(e.exportWordSlim.hidden,true);assert.equal(e.viewExport.dataset.source,'docx');
  assert.equal(await e.exportWord.onclick(),true);assert.match(e.wordReport.innerHTML,/Exported fixture-reviewed\.docx/);assert.match(e.wordReport.innerHTML,/<strong>10<\/strong>finding comments/);
  let wordDownload=downloads.findLast(d=>d.name==='fixture-reviewed.docx');assert(wordDownload);assert.equal((await require('./docx')(await wordDownload.blob.arrayBuffer())).text,wordCopy);
- e.profile.onchange();assert(e.exportWord.disabled);assert.equal(e.wordReport.hidden,true);e.run.onclick();assert(!e.exportWord.disabled);
+ e.docType.onchange();assert(e.exportWord.disabled);assert.equal(e.wordReport.hidden,true);e.run.onclick();assert(!e.exportWord.disabled);
  finding(0);e.replacement.value='Configure project settings';e.replacement.oninput();previewApply();
  assert(!e.cards.innerHTML.includes('Body · Paragraph'));assert.match(e.docState.textContent,/Edited copy/);assert(bytes.equals(original));
  // Positive: a change that Word cannot track becomes a comment, and the summary lists it with its line.

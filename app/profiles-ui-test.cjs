@@ -12,16 +12,16 @@ vm.runInThisContext("$('sample').onclick()");
 const e=elements,input=text=>{e.source.value=text;e.source.oninput();e.run.onclick()},select=i=>{e.organization.selectedIndex=i;e.organization.onchange()},report=async()=>{e.json.onclick();return JSON.parse(await downloads.findLast(x=>x.name==='docstylelens-report.json').blob.text())};
 const importProfile=async value=>e.organizationFile.onchange({target:{files:[{size:JSON.stringify(value).length,text:async()=>JSON.stringify(value)}]}});
 const toggle=(id,checked)=>e.conventionList.onchange({target:{dataset:{org:id},checked}});
-for(const id of ['termScopeSession','termScopeTeam','setProfileMicrosoft','setProfileSoftware'])document.getElementById(id);
+for(const id of ['termScopeSession','termScopeTeam','setDocUser','setDocApi','allConventions'])document.getElementById(id);
 const addTerm=(text,team=false)=>{e.termScopeTeam.checked=team;e.termScopeSession.checked=!team;e.termInput.value=text;e.termInput.onkeydown({key:'Enter',preventDefault(){}})};
 const stale=()=>e.settingsStale.hidden===false;
 (async()=>{
  // Positive: the page summarizes the settings and lists every convention in plain words with its ID.
- assert.equal(e.heading.textContent,'17 findings');assert.match(e.settingsWho.innerHTML,/Software documentation.*Technical audience.*All clouds.*10 of 10 team conventions.*0 protected names.*Context checks on/);
+ assert.equal(e.heading.textContent,'17 findings');assert.match(e.settingsWho.innerHTML,/User Documentation.*Microsoft.*Technical audience.*All clouds.*10 of 10 team conventions.*0 protected names.*Context checks on/);
  assert.equal((e.conventionList.innerHTML.match(/data-org=/g)||[]).length,10);assert.equal((e.conventionList.innerHTML.match(/ checked/g)||[]).length,10);
  assert.match(e.conventionList.innerHTML,/Click a control <span class="cov-tag set-team">ORG-001<\/span>/);assert.match(e.conventionList.innerHTML,/<code>Click Save\.<\/code>/);assert.match(e.conventionList.innerHTML,/Cloud terminology/);
  assert.match(e.organization.innerHTML,/Approved software conventions \(built-in\)/);assert.equal(e.removeOrganization.hidden,true);assert.equal(e.discardOrganization.hidden,true);assert.match(e.organizationState.innerHTML,/Profiles reset when you close this page/);
- assert.equal(e.settingsStale.hidden,true);assert.equal(e.setProfileSoftware.checked,true);
+ assert.equal(e.settingsStale.hidden,true);assert.equal(e.setDocUser.checked,true);
 
  // Positive: a convention change keeps the findings, marks them out of date, and holds reports until the rerun.
  input('Select **Save**. In order to test.');assert(e.cards.innerHTML.includes('ORG-001'));assert.match(e.conventionList.innerHTML,/data-rule="ORG-001"/);
@@ -67,11 +67,10 @@ const stale=()=>e.settingsStale.hidden===false;
  // Positive: a findings count opens Review filtered to that convention.
  select(0);e.run.onclick();e.conventionList.onclick({target:{dataset:{rule:'ORG-001'}}});assert.equal(e.findingSearch.value,'ORG-001');e.findingSearch.value='';render();
 
- // Exception: Microsoft only turns team settings off and says why; the page and top-bar controls stay in step.
- e.setProfileMicrosoft.onchange();assert.equal(e.profile.selectedIndex,1);assert.equal(e.teamOff.hidden,false);assert(e.organization.disabled&&e.saveOrganization.disabled&&e.setVendor.disabled&&e.historyMode.disabled);
- assert.match(e.conventionList.innerHTML,/disabled/);assert.match(e.setProfileHelp.textContent,/Team conventions, cloud provider, and former names are off/);assert.match(e.organizationState.innerHTML,/not used/);
- e.run.onclick();r=await report();assert.equal(r.organizationProfile.applied,false);assert(r.findings.some(x=>x.id==='MSWSG-RULE-0008'));assert(!r.findings.some(x=>x.id.startsWith('ORG-')));
- e.useSoftware.onclick();assert.equal(e.profile.selectedIndex,0);assert.equal(e.setProfileSoftware.checked,true);assert(!e.organization.disabled);e.run.onclick();
+ // Exception: with every convention off, only Microsoft rules run, including the two that team conventions replace. One click turns all on again.
+ assert.equal(e.allConventions.textContent,'Turn all off');e.allConventions.onclick();assert.match(e.settingsStaleText.innerHTML,/Team conventions turned off/);assert.match(e.settingsWho.innerHTML,/0 of 10 team conventions/);
+ e.run.onclick();r=await report();assert.equal(r.profile,'Microsoft');assert.equal(r.organizationProfile.applied,false);assert(r.findings.some(x=>x.id==='MSWSG-RULE-0008'));assert(!r.findings.some(x=>x.id.startsWith('ORG-')));assert(r.checks.includes('MSWSG-RULE-0007'));
+ assert.equal(e.allConventions.textContent,'Turn all on');e.allConventions.onclick();assert.match(e.settingsWho.innerHTML,/10 of 10 team conventions/);e.run.onclick();
  // Positive: a cloud provider limits cloud terminology checks and the list says which were not checked.
  e.setVendor.value='AWS';e.setVendor.onchange();assert.equal(e.vendor.value,'AWS');assert.match(e.settingsSummary.textContent,/AWS/);e.run.onclick();
  assert.match(e.conventionList.innerHTML,/Not checked because the cloud provider is AWS/);e.vendor.value='All';e.vendor.onchange();e.run.onclick();

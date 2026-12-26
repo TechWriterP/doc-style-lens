@@ -13,7 +13,64 @@ const OrganizationProfiles=(()=>{
  }
  function defaults(db){return validate({version,name:defaultName,enabledRules:Object.keys(db.rules).filter(id=>id.startsWith('ORG-')),protectedTerms:[]},db)}
  function parse(text,db){if(typeof text!=='string'||new TextEncoder().encode(text).length>32768)throw Error('Choose a profile JSON file no larger than 32 KiB.');let value;try{value=JSON.parse(text)}catch{throw Error('The profile file isn’t valid JSON. Export the profile again, or fix the file in a text editor.')}return validate(value,db)}
+ // ---------- Several style guides in one review ----------
+ // Microsoft rules and team conventions run together in one pass, and Google rules in another. The passes are then joined.
+ // Team conventions win over every guide. Between guides, the preferred one wins, so a fix never leads to a finding that asks to undo it.
+ const GUIDES=['Microsoft','Google'];
+ const literalChange=f=>{const after=(typeof literalSuggestion==='function'?literalSuggestion:require('./changes').literalSuggestion)(f);return after===f.before?null:after};
+ const overlaps=(a,b)=>a.line===b.line&&a.column<b.column+b.before.length&&b.column<a.column+a.before.length;
+ const applied=(f,after)=>f.context.slice(0,f.column-1)+after+f.context.slice(f.column-1+f.before.length);
+ function join(base,google,db,preferred,check){
+  const rank=f=>f.authority==='Team'?0:f.authority===preferred?1:2,rows=new Map([...base.execution,...google.execution].map(x=>[x.id,x])),seen=new Map();
+  const drop=f=>{const row=rows.get(f.id);if(row&&--row.count===0){row.status='Not applicable';row.reason='Preferred guide differs'}};
+  const differs=(a,b)=>[[a,b],[b,a]].some(([x,y])=>(db.rules[x]?.related||[]).some(r=>r?.id===y&&r.relation==='differs'));
+  // A weaker finding is left out when a stronger source would flag its replacement, or has a rule that says otherwise.
+  const contradicted=(f,strong)=>{
+   const after=literalChange(f);
+   if(after===null)return strong.checks.some(id=>rank({authority:id.startsWith('ORG')?'Team':id.startsWith('GDSG-')?'Google':'Microsoft'})<rank(f)&&differs(f.id,id));
+   const key=[f.id,f.before,after].join('\u0001');if(seen.has(key))return seen.get(key);
+   const part={line:1,column:f.column,before:after||' '},hits=text=>check(strong===google,text).filter(x=>rank(x)<rank(f));
+   const old={...f,line:1},bad=hits(applied(f,after)).some(x=>overlaps(x,part))&&!hits(f.context).some(x=>overlaps(x,old));
+   seen.set(key,bad);return bad;
+  };
+  const keep=(list,strong)=>list.filter(f=>{if(rank(f)===0||!contradicted(f,strong))return true;drop(f);return false});
+  let mine=keep(base.findings,google),theirs=keep(google.findings,base);
+  // Findings that mark the same words, or ask for the same result, become one finding that names every source.
+  const same=(a,b)=>{const x=literalChange(a),y=literalChange(b);return a.column===b.column&&a.before===b.before||x!==null&&y!==null&&applied(a,x)===applied(b,y)};
+  theirs=theirs.filter(g=>{
+   const at=mine.findIndex(b=>overlaps(b,g)&&same(b,g));if(at<0)return true;
+   const b=mine[at],literal=literalChange(b)===null&&literalChange(g)!==null,[win,lose]=b.authority==='Team'||rank(b)<rank(g)&&!literal||literalChange(g)===null&&literalChange(b)!==null?[b,g]:[g,b];
+   mine[at]={...win,also:[...(win.also||[]),{id:lose.id,authority:lose.authority}]};return false;
+  });
+  base.findings=[...mine,...theirs].sort((a,b)=>a.line-b.line||a.column-b.column);
+  base.execution=[...base.execution,...google.execution];base.checks=[...base.checks,...google.checks];base.inactive=[...base.inactive,...google.inactive];
+  return base;
+ }
  function run(input,db,options={}){
+  const {guides,preferred,documentType,...rest}=options;
+  if(guides===undefined)return runMicrosoft(input,db,rest);
+  if(!Array.isArray(guides)||!guides.length||guides.some(g=>!GUIDES.includes(g)))throw Error('Choose at least one style guide: Microsoft or Google.');
+  const on=GUIDES.filter(g=>guides.includes(g)),team=rest.team!==false,first=on.includes(preferred)?preferred:on[0],microsoft=on.includes('Microsoft');
+  const engine=typeof review==='function'?review:require('./engine'),own=rest.organizationProfile;
+  const base=runMicrosoft(input,db,rest),{organizationProfile,...plain}=rest;
+  const terms=[...(rest.protectedTerms||[]),...(team&&own?validate(own,db).protectedTerms:[])];
+  if(!microsoft){
+   // Team conventions stay, and Microsoft rules and their questions leave the report.
+   const ours=id=>id.startsWith('ORG-')&&team;
+   base.findings=base.findings.filter(f=>ours(f.id));base.execution=base.execution.filter(x=>ours(x.id));base.checks=base.checks.filter(ours);base.inactive=base.inactive.filter(ours);base.tableLines=[];
+  }
+  let report=base;
+  if(on.includes('Google')){
+   const google=engine(input,db,{...plain,protectedTerms:terms,guide:'google'});
+   const check=(googleRules,text)=>googleRules?engine(text,db,{...plain,documentInfo:null,layout:{},protectedTerms:terms,guide:'google'}).findings:
+    runMicrosoft(text,db,{...rest,documentInfo:null,layout:{}}).findings.filter(f=>microsoft||f.authority==='Team');
+   report=join(base,google,db,first,check);
+  }
+  const conventions=team&&report.checks.some(id=>id.startsWith('ORG-'));
+  if(on.length>1||!microsoft)report.profile=[...on,...(conventions?['Team']:[])].join(' + ');
+  return Object.assign(report,{guides:on,preferredGuide:first,documentType:documentType==='api'?'API Documentation':'User Documentation'});
+ }
+ function runMicrosoft(input,db,options={}){
   const {organizationProfile,...rest}=options;
   const config=organizationProfile===undefined?null:validate(organizationProfile,db);
   const enabled=rest.team!==false&&config;
@@ -22,12 +79,12 @@ const OrganizationProfiles=(()=>{
   if(enabled){
    const excluded=id=>id.startsWith('ORG-')&&!config.enabledRules.includes(id);
    report.findings=report.findings.filter(f=>!excluded(f.id));
-   report.checks=report.checks.filter(id=>!excluded(id));report.inactive=Object.keys(db.rules).filter(id=>!report.checks.includes(id));
+   report.checks=report.checks.filter(id=>!excluded(id));report.inactive=report.execution.map(x=>x.id).filter(id=>!report.checks.includes(id));
    for(const row of report.execution)if(excluded(row.id)){row.status='Not applicable';row.reason='Organization profile excluded';row.count=0}
    report.organizationProfile={...config,applied:true};
   }else if(config)report.organizationProfile={...config,applied:false};
   return report;
  }
- return {validate,defaults,parse,run,defaultName};
+ return {validate,defaults,parse,run,defaultName,GUIDES};
 })();
 if(typeof module!=='undefined')module.exports=OrganizationProfiles;

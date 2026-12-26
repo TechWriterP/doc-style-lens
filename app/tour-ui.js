@@ -11,7 +11,7 @@ const TOUR_STEPS=[
  {title:'Bring in your content',target:()=>['.doc-tools','#run'],prepare:()=>showPane('document'),
   text:'Click <b>Open</b> to open a Word, Markdown, MDX, or text file, paste text, or load the sample. You can also type in the document. Then click <b>Review content</b>. Doc Style Lens works on a copy; your original file is never changed.'},
  {title:'Choose what to check',target:()=>['#settingsButton','.privacy-badge'],
-  text:'Click <b>Review settings</b> to choose Software documentation or Microsoft only, the audience, and the cloud provider. <b>Private</b> means that reviews run in your browser. Your documents aren’t sent to any service.'},
+  text:'Click <b>Review settings</b> to choose the type of documentation, one or more style guides, the audience, and the cloud provider. <b>Private</b> means that reviews run in your browser. Your documents aren’t sent to any service.'},
  {title:'Read the findings',target:()=>tourFindings()?['#documentPaper mark[data-f]']:['#documentPaper'],prepare:()=>{showPane('document');if(tourFindings()&&docMode!=='review')setDocMode('review')},
   text:()=>tourFindings()?'Each underline is a finding, and its style shows the severity. Click an underline, or a finding in the list, to see what to change and why. Use the filter chips and search to narrow the list.':'After you click <b>Review content</b>, each finding is underlined here, and its style shows the severity. Click an underline, or a finding in the list, to see what to change and why.'},
  {title:'Fix or skip a finding',target:()=>tourFindings()?['#cards article.is-active']:['#findingsPanel'],prepare:()=>{showPane('findings');if(tourFindings()){selectFinding(lastVisible[0]||result.findings[0]);render()}},
@@ -80,7 +80,7 @@ const VIEW_TOURS={
   {title:'Rules, guides, and names',target:()=>['.lib-tabs'],
    text:'Use the tabs for the rules, the style guides, a comparison of guides, the product names, and other checks.'},
   {title:'Browse by guide and topic',target:()=>['.lib-side'],
-   text:'Show the rules from the Microsoft guide, your team conventions, or both, and choose a topic to narrow the list.'},
+   text:'Show the rules from the Microsoft guide, the Google guide, or your team conventions, and choose a topic to narrow the list.'},
   {title:'Search and filter',target:()=>['.lib-tools'],
    text:'Search by title, ID, guidance, or example, or use the filter chips, such as severity, fix type, or <b>In this document</b>. Press <kbd>/</kbd> to search.'},
   {title:'Read a rule',target:()=>['#libRows'],
@@ -88,12 +88,12 @@ const VIEW_TOURS={
   {title:'Download the catalog',target:()=>['#libDownload'],
    text:'<b>Download rule catalog</b> saves every rule as CSV or JSON.'}]},
  settings:{name:'Settings',steps:[
-  {title:'Review settings',target:()=>[tourCardOf('#setProfileSoftware')],
-   text:'Choose the review type, audience, and cloud provider. These are the same choices as <b>Review settings</b> in the top bar. Changing a setting marks the review out of date.'},
+  {title:'Review settings',target:()=>['.set-seg','.set-guides'],
+   text:'Choose the type of documentation and one or more style guides, and then the audience and the cloud provider. These are the same choices as <b>Review settings</b> in the top bar. Changing a setting marks the review out of date.'},
   {title:'Protected names',target:()=>[tourCardOf('#termInput')],
    text:'Add product names, UI labels, and other exact text that the review must never flag or change. Keep them for this session, or save them with a team profile.'},
   {title:'Team conventions',target:()=>['.set-convhead','#organization'],
-   text:'Choose a team profile, and turn conventions on or off. Team conventions are separate from Microsoft guidance: turning one off never changes a Microsoft rule.'},
+   text:'Choose a team profile, and turn conventions on or off. Team conventions apply on top of every style guide: turning one off never changes a guide’s rule.'},
   {title:'Saved on this device',target:()=>['#deviceCard'],
    text:'<b>Remember settings on this device</b> keeps your settings and team profiles in this browser. Your documents and findings are never stored. Turn it off on a shared computer.'}]}
 };

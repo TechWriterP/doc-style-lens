@@ -116,6 +116,27 @@ async function scenario(b,name,fn){
    // Positive: the app's own script still runs.
    await b.q(`document.getElementById('cspProbe').remove()`);await b.click('#run');assert.equal(await b.eval("document.getElementById('error').textContent"),'Enter content first.');
   });
+  await scenario(b,'Style guides: add Google, choose the preferred guide, fix a finding, and read Coverage and the rule library',async()=>{
+   await b.open(fileUrl);await b.click('#source');await b.type('Click on the link. Open the filename and the file name.');
+   // The top bar panel fits every choice, and the question about disagreements appears with the second guide.
+   await b.click('#settingsButton');const visible=s=>b.eval(`(()=>{const r=document.querySelector('${s}').getBoundingClientRect();return r.width>0&&r.height>0&&r.right<=innerWidth&&r.bottom<=innerHeight})()`);
+   for(const s of ['#docType','#guideMicrosoft','#guideGoogle','#guideOpenAPI','#vendor'])assert.equal(await visible(s),true,s);assert.equal(await visible('#guideFirst'),false);
+   await b.click('#guideGoogle');assert.equal(await visible('#guideFirst'),true);
+   // Settings shows the same choices, and nothing in the controls is cut off.
+   await b.eval("location.hash='#settings'");await b.waitFor("!document.getElementById('viewSettings').hidden",'Settings');
+   assert.deepEqual(await b.q("return ['setGuideMicrosoft','setGuideGoogle','setGuideApple','setGuideOpenAPI'].map(id=>[document.getElementById(id).checked,document.getElementById(id).disabled])"),[[true,false],[true,false],[false,true],[false,true]]);
+   assert.equal(await b.q("return [...document.querySelectorAll('.set-seg span')].every(s=>s.scrollWidth<=s.clientWidth+1)"),true);
+   await b.click('#setDocApi');await b.eval("location.hash='#review'");await b.waitFor("!document.getElementById('viewReview').hidden",'Review');
+   await b.click('#run');await b.waitFor(findings(2),'2 findings');
+   const marked=()=>b.eval("result.findings.map(f=>f.before).join()");assert.equal(await marked(),'Click on,filename');
+   await b.q("setPreferredGuide('Google')");await b.click('#run');await b.waitFor(findings(2),'2 findings');assert.equal(await marked(),'Click on,file name');
+   await b.click(await pickFinding(b,'[data-accept]'));await b.waitFor(findings(1),'1 finding after Accept');assert.match(await b.eval("document.getElementById('source').value"),/^Click the link\./);
+   await b.eval("location.hash='#coverage'");await b.waitFor("/only the word list/.test(document.getElementById('summary').textContent)",'the word list statement');
+   await b.eval("location.hash='#rules'");await b.waitFor("document.querySelectorAll('#libRows .lib-row').length===629",'629 rules');
+   // The choices are remembered. Return to the starting settings for the scenarios that follow.
+   await b.reload();assert.deepEqual(await b.eval("[docType,guidesOn.join(),guidePreferred]"),['api','Microsoft,Google','Google']);
+   await b.q("setDocType('user');setGuide('Google',false);setPreferredGuide('Microsoft')");await b.open(fileUrl);
+  });
   await scenario(b,'Type and review',async()=>{
    await b.click('#source');await b.type('In order to start, open the web site.');
    await b.click('#run');await b.waitFor(findings(2),'2 findings');

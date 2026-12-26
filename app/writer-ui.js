@@ -1,5 +1,5 @@
 let proposal=null,preview=null,changeHistory=[],changeEvents=[],changeSequence=0;
-const writerSettings=()=>JSON.stringify([organizationSettings(),...['profile','audience','vendor','historyMode'].map(id=>[$(id).value,$(id).selectedIndex,$(id).checked])]);
+const writerSettings=()=>JSON.stringify([organizationSettings(),docType,guidesOn,preferredGuide(),...['audience','vendor','historyMode'].map(id=>[$(id).value,$(id).selectedIndex,$(id).checked])]);
 function invalidateWriter(){
  proposal=null;preview=null;editorFindingKey='';$('changeEditor').hidden=true;$('draftPanel').hidden=true;currentDraft=null;$('applyChange').disabled=true;$('previewChange').disabled=true;
  $('changeBefore').textContent='Select a finding or a passage to prepare a change.';

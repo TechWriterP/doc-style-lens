@@ -2,6 +2,23 @@
 
 Doc Style Lens uses [semantic versioning](https://semver.org/), starting with version 1.0.0. The version is shown at the bottom of the **Help** view.
 
+## Unreleased
+
+### Type of documentation and style guides
+
+- **Type of documentation** and **Style guides** replace **Review type** in the top bar and in **Settings**. Choose **User Documentation** or **API Documentation**, and then select **Microsoft**, **Google**, or both. **Apple** and **OpenAPI** are listed as planned. API Documentation doesn't have checks of its own yet, so it uses the same rules as User Documentation.
+- When you select both guides, a finding that they share is shown once and names each source. When they disagree, as with *filename* and *file name*, **If guides disagree, follow** decides which one wins, and the other guide's conflicting finding is left out.
+- Team conventions apply on top of every guide and win over it. **Turn all off** replaces the former Microsoft only review type. A saved Microsoft only choice isn't kept: the app starts with Microsoft and your team conventions.
+- **Google** checks 384 entries from the word list of the Google developer documentation style guide, such as *click on*, *e.g.*, and *file name*. Google's other topics, such as headings, dates, numbers, and links, aren't checked yet, and Coverage says so.
+- 219 entries offer a one-click fix. The other 165 need your judgment and never replace text by themselves.
+- The audience, context checks, and AI suggestions use Microsoft rules, so they need the Microsoft guide. The 245 Microsoft and team rules are unchanged, and the starting settings give the same findings as before.
+- The rule library lists 629 rules from three sources and starts with the rules of your selected guides. **Compare guides** shows where Microsoft and Google agree and differ. The catalog downloads have a license column.
+- The command line accepts `--guides=microsoft,google`, `--first=google`, and `--api`. `--microsoft` still runs Microsoft rules without team conventions.
+- A [catalog of the whole Google guide](docs/development/google-style/README.md), 905 topic rules and 600 word list entries, is the source for the checks.
+- The Google text is used under the Creative Commons Attribution 4.0 License. The credit is in **Settings**, the rule library, and the user guide.
+
+google-test.cjs, google-ui-test.cjs, and a browser-test.cjs scenario cover the selection and the Google checks. Observed in headless Chrome 159.0.8154.113 on macOS, opened through the file URL, at 1,440 by 900 pixels in the light theme: Review with the settings panel open, Settings, and the Style guides tab. Settings was also observed at 390 by 844 pixels in the dark theme.
+
 ## 1.0.1 (December 25, 2026)
 
 A security update. The rules are unchanged.
