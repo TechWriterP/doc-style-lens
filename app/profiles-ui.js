@@ -14,7 +14,10 @@ function organizationActive(){
 }
 const organizationSettings=()=>JSON.stringify([organizationRevision,organizationActive(),sessionTerms]);
 const conventionIds=()=>Object.keys(db.rules).filter(id=>id.startsWith('ORG-')).sort();
-// What a review checks: the type of documentation, and one or more style guides. Team conventions apply on top of every guide.
+// What a review checks: one or more style guides. Team conventions apply on top of every guide.
+// The type of documentation doesn't change the checks yet, so writers don't see it. When it does, set docTypeChoice to true:
+// the choice returns to the Review settings panel and the Settings page, is named in the summaries, and is remembered.
+let docTypeChoice=false;
 const DOC_TYPES={user:'User Documentation',api:'API Documentation'};
 let docType='user',guidesOn=['Microsoft'],guidePreferred='Microsoft';
 const usesGuide=name=>guidesOn.includes(name),preferredGuide=()=>usesGuide(guidePreferred)?guidePreferred:guidesOn[0];
@@ -32,7 +35,12 @@ function settingsChanged(what){
 function settingsPanel(){
  const microsoft=usesGuide('Microsoft'),google=usesGuide('Google'),audience=$('audience').value||'technical',several=guidesOn.length>1;
  // The top bar and the Settings page show the same choices.
- $('docType').value=docType;$('setDocUser').checked=docType==='user';$('setDocApi').checked=docType==='api';
+ $('docTypeRow').hidden=$('setDocRow').hidden=!docTypeChoice;
+ $('docUser').checked=docType==='user';$('docApi').checked=docType==='api';$('docTypeHelp').hidden=docType!=='api';
+ $('audienceTechnical').checked=audience!=='general';$('audienceGeneral').checked=audience==='general';
+ $('audienceTechnical').disabled=$('audienceGeneral').disabled=!microsoft;$('audienceHelp').hidden=microsoft;
+ $('settingsReset').hidden=startingSettings();$('settingsDone').textContent=result&&settingsStale?'Re-run review':'Done';
+ $('setDocUser').checked=docType==='user';$('setDocApi').checked=docType==='api';
  for(const at of ['guide','setGuide'])for(const name of OrganizationProfiles.GUIDES)$(at+name).checked=usesGuide(name);
  for(const at of ['guideFirst','setGuideFirst']){$(at).value=preferredGuide();$(at+'Row').hidden=!several}
  $('setAudience').value=audience;$('setVendor').value=$('vendor').value||'All';
@@ -43,7 +51,7 @@ function settingsPanel(){
  $('contextAutoHelp').textContent=microsoft?'Repeated introductions and steps, mixed list items, and steps that span screens.':'Context checks use Microsoft rules, and Microsoft isn’t selected.';
  conventionList();termChips();organizationBar();
  const on=organizationDraft.enabledRules.length,protectedCount=sessionTerms.length+organizationDraft.protectedTerms.length;
- $('settingsWho').innerHTML='<b>Reviewing as:</b> '+[DOC_TYPES[docType],guideNames()+(several?', '+preferredGuide()+' first':''),microsoft?(audience==='general'?'General':'Technical')+' audience':'',cloudLabel(),on+' of '+conventionIds().length+' team conventions',protectedCount+(protectedCount===1?' protected name':' protected names'),$('historyMode').checked?'Former names allowed':'',!microsoft?'':contextChecks?'Context checks on':'Context checks off'].filter(Boolean).map(s=>'<span>'+esc(s)+'</span>').join('');
+ $('settingsWho').innerHTML='<b>Reviewing as:</b> '+[docTypeChoice?DOC_TYPES[docType]:'',guideNames()+(several?', '+preferredGuide()+' first':''),microsoft?(audience==='general'?'General':'Technical')+' audience':'',cloudLabel(),on+' of '+conventionIds().length+' team conventions',protectedCount+(protectedCount===1?' protected name':' protected names'),$('historyMode').checked?'Former names allowed':'',!microsoft?'':contextChecks?'Context checks on':'Context checks off'].filter(Boolean).map(s=>'<span>'+esc(s)+'</span>').join('');
  $('settingsStale').hidden=!settingsStale;
  $('settingsStaleText').innerHTML=settingsStale?'<b>Settings changed.</b> '+esc(settingsStale)+'. The current findings stay until you re-run the review. Your edits and decisions are kept.':'';
  $('reportState').textContent=reviewOutdated()?staleWhat()+' Click Review content to export reports that match the current '+(settingsStale?'settings.':'text.'):'';
@@ -130,7 +138,12 @@ function setGuide(name,on){
  settingsChanged('Style guides changed to '+guideNames());
 }
 function setPreferredGuide(name){guidePreferred=OrganizationProfiles.GUIDES.includes(name)?name:'Microsoft';settingsChanged('When guides disagree, '+preferredGuide()+' now wins')}
-$('docType').onchange=()=>setDocType($('docType').value);
+$('docUser').onchange=()=>setDocType('user');
+$('docApi').onchange=()=>setDocType('api');
+// The hidden audience list holds the value that the panel and the Settings page share.
+for(const [id,value] of [['audienceTechnical','technical'],['audienceGeneral','general']])$(id).onchange=()=>{$('audience').value=value;$('audience').onchange()};
+const startingSettings=()=>docType==='user'&&guidesOn.join()==='Microsoft'&&$('audience').value!=='general'&&(!$('vendor').value||$('vendor').value==='All');
+$('settingsReset').onclick=()=>{docType='user';guidesOn=['Microsoft'];guidePreferred='Microsoft';$('audience').value='technical';$('vendor').value='All';settingsChanged('Review settings reset');$('settingsDone').focus?.()};
 $('setDocUser').onchange=()=>setDocType('user');
 $('setDocApi').onchange=()=>setDocType('api');
 for(const at of ['guide','setGuide']){

@@ -17,7 +17,7 @@ const addTerm=(text,team=false)=>{e.termScopeTeam.checked=team;e.termScopeSessio
 const stale=()=>e.settingsStale.hidden===false;
 (async()=>{
  // Positive: the page summarizes the settings and lists every convention in plain words with its ID.
- assert.equal(e.heading.textContent,'17 findings');assert.match(e.settingsWho.innerHTML,/User Documentation.*Microsoft.*Technical audience.*All clouds.*10 of 10 team conventions.*0 protected names.*Context checks on/);
+ assert.equal(e.heading.textContent,'17 findings');assert.match(e.settingsWho.innerHTML,/Microsoft.*Technical audience.*All clouds.*10 of 10 team conventions.*0 protected names.*Context checks on/);
  assert.equal((e.conventionList.innerHTML.match(/data-org=/g)||[]).length,10);assert.equal((e.conventionList.innerHTML.match(/ checked/g)||[]).length,10);
  assert.match(e.conventionList.innerHTML,/Click a control <span class="cov-tag set-team">ORG-001<\/span>/);assert.match(e.conventionList.innerHTML,/<code>Click Save\.<\/code>/);assert.match(e.conventionList.innerHTML,/Cloud terminology/);
  assert.match(e.organization.innerHTML,/Approved software conventions \(built-in\)/);assert.equal(e.removeOrganization.hidden,true);assert.equal(e.discardOrganization.hidden,true);assert.match(e.organizationState.innerHTML,/Profiles reset when you close this page/);

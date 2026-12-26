@@ -603,7 +603,9 @@ $('docClear').onclick=()=>{closePopovers();return clearDocument()};
 function reviewDue(due){const b=$('run');due=due&&!!src.value.trim();if(b){b.className=due?'primary':'';b.dataset.due=String(due)}}
 function settingsSummary(){
  const audience=$('audience').value==='general'?'General':'Technical',cloud=$('vendor').value&&$('vendor').value!=='All'?$('vendor').value:'All clouds';
- const text=[DOC_TYPES[docType],guideNames(),usesGuide('Microsoft')?audience:'',cloud].filter(Boolean).join(' · ');$('settingsSummary').textContent=text;$('settingsButton').title='Review settings: '+text;return text;
+ const text=[docTypeChoice?DOC_TYPES[docType]:'',guideNames(),usesGuide('Microsoft')?audience:'',cloud].filter(Boolean).join(' · ');
+ // The button names the style guides, and then only the choices that differ from the starting settings. Its tooltip lists them all.
+ $('settingsSummary').textContent=[guideNames(),docTypeChoice&&docType==='api'?'API':'',usesGuide('Microsoft')&&audience==='General'?'General audience':'',cloud==='All clouds'?'':cloud].filter(Boolean).join(' · ');$('settingsButton').title='Review settings: '+text;return text;
 }
 const popovers=[['settingsButton','settingsPanel'],['openMenuButton','openMenu'],['exportShortcut','exportMenu'],['moreMenuButton','moreMenu'],['libDownload','libDownloadMenu'],['headingButton','headingMenu']];
 function openPopover(){return popovers.find(([,panel])=>$(panel).hidden===false)}
@@ -612,11 +614,13 @@ function closePopovers(focusButton=false){
 }
 function togglePopover(button,panel){
  const opening=$(panel).hidden!==false;closePopovers();
- if(opening){$(panel).hidden=false;$(button).setAttribute?.('aria-expanded','true');$(panel).querySelector?.('select,button:not([hidden])')?.focus?.()}
+ if(opening){$(panel).hidden=false;$(button).setAttribute?.('aria-expanded','true');$(panel).querySelector?.('fieldset:not([hidden]) input:checked,button:not([hidden])')?.focus?.()}
 }
 for(const [button,panel] of popovers)$(button).onclick=e=>{e?.stopPropagation?.();togglePopover(button,panel)};
 document.addEventListener?.('click',e=>{if(openPopover()&&!e.target?.closest?.('.menu-wrap'))closePopovers()});
 $('settingsLink').onclick=()=>closePopovers();
+// Done closes the panel. When a change made the findings out of date, the same button reviews again.
+$('settingsDone').onclick=()=>{const again=result&&settingsStale;closePopovers(true);if(again)$('rerunReview').onclick()};
 // Arrow keys move through the items of each document menu; choosing an item closes its menu.
 for(const id of ['openMenu','exportMenu','moreMenu','libDownloadMenu','headingMenu']){
  $(id).onkeydown=e=>{
