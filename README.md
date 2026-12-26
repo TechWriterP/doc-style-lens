@@ -2,10 +2,10 @@
 
 <h1><img src="app/brand/social-preview.png" alt="Doc Style Lens" width="840"></h1>
 
-**Review technical documentation against the Microsoft Writing Style Guide and your team's conventions, in your browser, offline.**
+**Review technical documentation against the Microsoft Writing Style Guide, the Google developer documentation word list, and your team's conventions, in your browser, offline.**
 
 [![Verify and publish](https://github.com/TechWriterP/doc-style-lens/actions/workflows/pages.yml/badge.svg)](https://github.com/TechWriterP/doc-style-lens/actions/workflows/pages.yml)
-[![Version 1.0.1](https://img.shields.io/badge/version-1.0.1-087c70)](CHANGELOG.md)
+[![Version 1.1.0](https://img.shields.io/badge/version-1.1.0-087c70)](CHANGELOG.md)
 [![License: PolyForm Noncommercial 1.0.0](https://img.shields.io/badge/license-PolyForm%20Noncommercial-1c3046)](LICENSE.md)
 [![Works offline](https://img.shields.io/badge/works-offline-0f7a4f)](#privacy-and-security)
 
