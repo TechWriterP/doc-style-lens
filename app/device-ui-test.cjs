@@ -58,7 +58,7 @@ const store=memoryStore();
  assert.equal(p.run('result.audience'),'general');assert.equal(p.run('result.provider'),'Azure');assert.equal(p.run('result.history'),true);
  // The type of documentation and the style guides are remembered too.
  p.run("setDocType('api');setGuide('Google',true);setPreferredGuide('Google')");assert.deepEqual([saved(store).docType,saved(store).guides,saved(store).preferredGuide],['api',['Microsoft','Google'],'Google'])}
-{const p=load(html,{store});assert.equal(p.e.docType.value,'api');assert.equal(p.e.guideGoogle.checked,true);assert.equal(p.e.setGuideFirst.value,'Google');p.run("setDocType('user');setGuide('Google',false);setPreferredGuide('Microsoft')")}
+{const p=load(html,{store});assert.equal(p.run('docType'),'user','a saved type is ignored while the choice is hidden');assert.equal(p.e.guideGoogle.checked,true);assert.equal(p.e.setGuideFirst.value,'Google');p.run("setDocType('user');setGuide('Google',false);setPreferredGuide('Microsoft')")}
 
 // Exception: stored data is untrusted. Invalid values and profiles are ignored, names are escaped, and other versions are skipped.
 {const bad=memoryStore(JSON.stringify({version:1,remember:true,theme:'neon',docType:'constructor',guides:['Apple','other'],preferredGuide:'Mars',audience:'experts',vendor:'Mars',formerNames:'yes',contextChecks:1,wordExtras:null,

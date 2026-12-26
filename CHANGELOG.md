@@ -2,6 +2,21 @@
 
 Doc Style Lens uses [semantic versioning](https://semver.org/), starting with version 1.0.0. The version is shown at the bottom of the **Help** view.
 
+## 1.1.1 (December 26, 2026)
+
+The settings for a review are easier to understand. The rules are unchanged.
+
+### Easier review settings
+
+- **Review settings** says that the starting settings suit most documents, and explains each choice next to it.
+- The button in the top bar names the style guide, and then only the settings that you changed. It no longer cuts off a long list.
+- **Done** closes the panel. If you change a setting after a review, the button is **Re-run review** instead. **Reset** returns to the starting settings and keeps protected names and team conventions.
+- **Type of documentation** is hidden, because both types use the same checks. It returns when API Documentation has checks of its own. The command line still accepts `--api`.
+- Planned style guides are listed only in **Settings**, not in the panel.
+- **All** is now **All providers** under **Cloud provider**. The other settings, the starting values, and the checks are unchanged.
+
+topbar-ui-test.cjs, google-ui-test.cjs, and a browser-test.cjs scenario cover these changes. Observed in headless Chrome 159.0.8154.113 on macOS, opened through the file URL: the panel at 1,440 by 900 pixels in the light and dark themes, at 1,100 by 600 pixels in the dark theme, and at 390 by 844 pixels in the light theme. The text of choices that you can select has a contrast of at least 4.5:1 in both themes.
+
 ## 1.1.0 (December 26, 2026)
 
 ### Type of documentation and style guides

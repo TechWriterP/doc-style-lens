@@ -54,7 +54,7 @@ global.confirm=()=>true;e.sample.onclick();assert.equal(state('changeEvents').le
  assert.equal(e.exportWordCard.hidden,false);assert.equal(e.exportWordSlim.hidden,true);assert.equal(e.viewExport.dataset.source,'docx');
  assert.equal(await e.exportWord.onclick(),true);assert.match(e.wordReport.innerHTML,/Exported fixture-reviewed\.docx/);assert.match(e.wordReport.innerHTML,/<strong>10<\/strong>finding comments/);
  let wordDownload=downloads.findLast(d=>d.name==='fixture-reviewed.docx');assert(wordDownload);assert.equal((await require('./docx')(await wordDownload.blob.arrayBuffer())).text,wordCopy);
- e.docType.onchange();assert(e.exportWord.disabled);assert.equal(e.wordReport.hidden,true);e.run.onclick();assert(!e.exportWord.disabled);
+ e.docUser.onchange();assert(e.exportWord.disabled);assert.equal(e.wordReport.hidden,true);e.run.onclick();assert(!e.exportWord.disabled);
  finding(0);e.replacement.value='Configure project settings';e.replacement.oninput();previewApply();
  assert(!e.cards.innerHTML.includes('Body · Paragraph'));assert.match(e.docState.textContent,/Edited copy/);assert(bytes.equals(original));
  // Positive: a change that Word cannot track becomes a comment, and the summary lists it with its line.

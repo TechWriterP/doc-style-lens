@@ -85,7 +85,8 @@ pre:empty{display:none}
 .toolbar-grow{flex:1}
 .bar-button{display:inline-flex;align-items:center;gap:7px;white-space:nowrap}
 .bar-button svg{flex:none;opacity:.85}
-.settings-summary{max-width:320px;overflow:hidden;text-overflow:ellipsis;font-weight:500}
+.settings-label{font-weight:400;opacity:.85}
+.settings-summary{max-width:400px;overflow:hidden;text-overflow:ellipsis;font-weight:500}
 .menu-wrap{position:relative;display:inline-flex}
 .export-menu{position:absolute;top:calc(100% + 8px);right:0;z-index:40;width:330px;padding:6px;border:1px solid var(--line);border-radius:12px;background:var(--card);color:var(--ink);box-shadow:0 14px 40px rgba(0,0,0,.22)}
 .export-menu[hidden]{display:none}
@@ -144,6 +145,27 @@ pre:empty{display:none}
 .popover{position:absolute;top:calc(100% + 8px);right:0;z-index:40;width:300px;padding:14px 16px;border:1px solid var(--line);border-radius:12px;background:color-mix(in srgb,var(--bar,var(--navy)) 90%,#fff);box-shadow:0 12px 32px rgba(0,0,0,.35)}
 .popover[hidden]{display:none}
 .popover-title{margin:0 0 2px;font-weight:700}
+/* Review settings: each choice is a card with its own explanation, and the finish stays in view when the panel scrolls. */
+.settings-panel{width:min(460px,calc(100vw - 24px));max-height:calc(100vh - 76px);overflow-y:auto;padding-bottom:0}
+.settings-panel .popover-title{font-size:16px}
+.choice-group{margin:14px 0 0;padding:0;border:0;min-width:0}
+.choice-group legend,.choice-label{display:block;margin:0 0 6px;padding:0;font-size:13px;font-weight:600}
+.choice-group legend small{margin-left:6px;font-size:12px;font-weight:400;color:var(--muted)}
+.choices{display:grid;gap:8px}.choices-2{grid-template-columns:1fr 1fr}
+.choice{display:flex;align-items:flex-start;gap:9px;margin:0;padding:9px 10px;border:1px solid var(--line);border-radius:8px;cursor:pointer}
+.choice:hover{background:rgba(255,255,255,.06)}
+.choice:has(input:checked){border-color:#7fe0cd;background:rgba(127,224,205,.12)}
+.choice:has(input:focus-visible){outline:2px solid var(--focus);outline-offset:2px}
+.choice:has(input:disabled){cursor:default;opacity:.6}
+.choice input{flex:none;width:16px;height:16px;margin:2px 0 0;accent-color:#7fe0cd;outline:none}
+.choice b{display:block;font-size:13.5px;font-weight:600}
+.choice small{display:block;margin-top:1px;font-size:12px;line-height:1.4;color:#d3e0ea}
+.choice-follow{display:flex;align-items:center;gap:10px;margin-top:8px;font-size:13px}.choice-follow[hidden]{display:none}
+.popover .choice-follow select{width:auto;flex:1}
+.settings-foot{position:sticky;bottom:0;display:flex;align-items:center;gap:12px;margin:14px -16px 0;padding:10px 16px;border-top:1px solid var(--line);background:color-mix(in srgb,var(--bar,var(--navy)) 90%,#fff);font-size:13px}
+@media(max-width:600px){.settings-panel{max-height:calc(100vh - 100px)}}
+#settingsDone{margin-left:auto}
+@media(max-width:480px){.choices-2{grid-template-columns:1fr}}
 .popover .field-label:first-of-type{margin-top:8px}
 .popover select{width:100%}
 .field-help{margin:6px 0 0;font-size:12px;color:var(--muted)}
@@ -496,7 +518,7 @@ dialog .tools{justify-content:flex-end;margin-bottom:0}
 @media(max-width:1250px){.segmented button{padding:6px 10px}.privacy-badge{display:none}.toolbar{gap:6px}.product{padding-right:10px}.settings-summary{max-width:200px}}
 /* Rewrite selection is an icon beside the other document actions; its name stays available to assistive technology. */
 @media(max-width:1250px){.doc-head{gap:5px}.doc-head .icon-tool,#rewriteSelection{padding:5px}.doc-tools{padding:0 4px;margin:0}}
-@media(max-width:1150px){.settings-summary{max-width:150px}.segmented button{padding:6px 8px}.doc-head .icon-tool,#rewriteSelection{padding:4px}.doc-tools{gap:0;padding:0 3px}#run{padding:6px 10px}}
+@media(max-width:1150px){.settings-summary{max-width:200px}.settings-label{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}.segmented button{padding:6px 8px}.doc-head .icon-tool,#rewriteSelection{padding:4px}.doc-tools{gap:0;padding:0 3px}#run{padding:6px 10px}}
 /* Wide screens */
 @media(min-width:1700px){.review-grid{grid-template-columns:minmax(0,1fr) 520px}}
 
@@ -679,7 +701,7 @@ dialog .tools{justify-content:flex-end;margin-bottom:0}
 #termState{color:var(--major)}
 .set-row3{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px 24px}
 .guide-list{display:flex;flex-wrap:wrap;gap:6px 16px;margin:0;padding:0;border:0;min-width:0}
-.guide-list legend{padding:0}.popover .guide-list{margin-top:14px}.popover .guide-list legend{margin:0 0 6px}
+.guide-list legend{padding:0}
 .guide-list label{display:inline-flex;align-items:center;gap:7px;margin:0;font-size:14px;font-weight:500;cursor:pointer}
 .guide-list input{width:16px;height:16px;margin:0;accent-color:var(--teal)}
 .guide-list .is-planned{cursor:default;opacity:.75}

@@ -6,7 +6,7 @@ Change review settings, protect product names and labels, choose team convention
 
 The **Settings** view shows every setting in one place. The **Reviewing as** line summarizes the settings in effect.
 
-- **Review settings**. Choose the type of documentation, one or more style guides, the audience, and cloud provider. These are the same choices as **Review settings** in the top bar.
+- **Review settings**. Choose one or more style guides, the audience, and cloud provider. These are the same choices as **Review settings** in the top bar.
 - **Review options**. Turn on **Don't flag former product names** for release notes and history pages, where an old product name is correct. **Context checks** runs the context checks with every review that uses the Microsoft guide.
 - **Importing Word files**. Turn on **Include headers, footers, footnotes, and endnotes** to review those parts the next time you open a Word file.
 
@@ -45,6 +45,6 @@ The built-in profile, Approved software conventions, can't be changed or removed
 
 ## Remember settings on this device
 
-**Remember settings on this device** is on by default. It keeps your type of documentation, style guides, review options, theme, editor layout, and saved team profiles in this browser, so they're available the next time you open Doc Style Lens. It also remembers whether you've seen the tour.
+**Remember settings on this device** is on by default. It keeps your style guides, review options, theme, editor layout, and saved team profiles in this browser, so they're available the next time you open Doc Style Lens. It also remembers whether you've seen the tour.
 
 Your documents, findings, and decisions are never stored. Turn off the setting to remove the saved settings from this browser.

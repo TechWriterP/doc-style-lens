@@ -4,20 +4,19 @@ Choose review settings, bring in your content, and read the findings.
 
 ## Choose review settings
 
-Before you review, check the settings in the top bar. **Review settings** shows the settings in effect, for example, User Documentation · Microsoft · Technical · All clouds. To change them, click **Review settings**. [Show me](#show/settings)
+The starting settings suit most documents, so you can review right away. **Review settings** in the top bar names the style guide in use, and any other setting that you changed. To see or change the settings, click **Review settings**. [Show me](#show/settings)
 
-- **Type of documentation**. Choose **User Documentation** or **API Documentation**. API Documentation doesn't have checks of its own yet, so it uses the same rules.
-- **Style guides**. Select **Microsoft**, **Google**, or both. **Apple** and **OpenAPI** are planned. Your team conventions apply on top of every guide.
+- **Style guides**. Select **Microsoft**, **Google**, or both. Your team conventions apply on top of every guide.
 - **If guides disagree, follow**. This choice appears when you select more than one guide. For example, Microsoft and Google spell `filename` differently. The guide you choose wins, and the other guide's conflicting findings are left out.
-- **Audience**. Choose **Technical** or **General**. Only Microsoft rules use this setting.
-- **Cloud provider**. Choose a provider to check its product names, or keep **All**.
+- **Audience**. Choose **Technical** for developers, IT admins, and other specialists. Choose **General** for everyone else, which adds checks for jargon and abbreviations. Only Microsoft rules use this setting.
+- **Cloud provider**. Choose one only if your document covers a single provider. Otherwise, keep **All providers**.
 
 A finding that several sources share is shown once, with the name of each source.
 
 > [!NOTE]
 > Google checks cover 384 word list entries, such as *click on*, *e.g.*, and *file name*. They don't cover Google's other topics yet, such as headings, dates, numbers, and links. Context checks and AI suggestions need the Microsoft guide.
 
-Changing a setting marks the review out of date. Click **Review content** to review again with the new settings. For more options, see [Customize reviews](#help/customize-reviews).
+Click **Done** to close the panel. If you change a setting after a review, the button is **Re-run review** instead: click it to update the findings. **Reset** returns to the starting settings and keeps your protected names and team conventions. For more options, see [Customize reviews](#help/customize-reviews).
 
 ## Open, paste, or type content
 
