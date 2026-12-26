@@ -2,7 +2,7 @@
 
 <h1><img src="app/brand/social-preview.png" alt="Doc Style Lens" width="840"></h1>
 
-**Review technical documentation against the Microsoft Writing Style Guide and your team's conventions, in your browser, offline.**
+**Review technical documentation against the Microsoft Writing Style Guide, the Google developer documentation word list, and your team's conventions, in your browser, offline.**
 
 [![Verify and publish](https://github.com/TechWriterP/doc-style-lens/actions/workflows/pages.yml/badge.svg)](https://github.com/TechWriterP/doc-style-lens/actions/workflows/pages.yml)
 [![Version 2.0.0-dev](https://img.shields.io/badge/version-2.0.0--dev-087c70)](CHANGELOG.md)
