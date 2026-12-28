@@ -2,10 +2,10 @@
 
 <h1><img src="app/brand/social-preview.png" alt="Doc Style Lens" width="840"></h1>
 
-**Review technical documentation against the Microsoft Writing Style Guide, the Google developer documentation word list, and your team's conventions, in your browser, offline.**
+**Review technical documentation against the Microsoft Writing Style Guide, the Google developer documentation style guide, and your team's conventions, in your browser, offline.**
 
 [![Verify and publish](https://github.com/TechWriterP/doc-style-lens/actions/workflows/pages.yml/badge.svg)](https://github.com/TechWriterP/doc-style-lens/actions/workflows/pages.yml)
-[![Version 1.1.1](https://img.shields.io/badge/version-1.1.1-087c70)](CHANGELOG.md)
+[![Version 1.2.0](https://img.shields.io/badge/version-1.2.0-087c70)](CHANGELOG.md)
 [![License: PolyForm Noncommercial 1.0.0](https://img.shields.io/badge/license-PolyForm%20Noncommercial-1c3046)](LICENSE.md)
 [![Works offline](https://img.shields.io/badge/works-offline-0f7a4f)](#privacy-and-security)
 
@@ -25,8 +25,8 @@ It runs entirely in your browser. There's no account, no server, and no upload: 
 
 ### Review
 
-- Checks **245 rules**: 235 that summarize the Microsoft Writing Style Guide and 10 team conventions, kept separate and labeled by source.
-- Checks **384 word list entries** from the Google developer documentation style guide when you select the **Google** guide. Google's other topics aren't checked yet.
+- Checks **246 rules**: 235 that summarize the Microsoft Writing Style Guide, 10 team conventions, and one for your own product names, kept separate and labeled by source.
+- Checks **627 rules** from the Google developer documentation style guide when you select the **Google** guide: 384 word list entries and 243 rules for headings, lists, tables, links, dates, numbers, punctuation, and other topics.
 - Reads **Word (.docx), Markdown, MDX, and plain text**. Code, link targets, and the names you protect are never flagged.
 - Underlines each finding in the document by severity, Major, Minor, or Suggestion, and lists it with its rule ID, an explanation, and a link to the guidance.
 - Recognizes **753 product names** from AWS, Azure, Google Cloud, and VMware, so official names stay intact.
@@ -47,8 +47,9 @@ It runs entirely in your browser. There's no account, no server, and no upload: 
 ### Write and customize
 
 - **Create** a new draft in Markdown and rich text side by side, then send it to Review.
-- Save **team profiles** that choose conventions and protected names, and share them as JSON files.
-- Choose one or more **style guides** (Microsoft, Google, or both), a technical or general audience, and a cloud provider.
+- Save **team profiles** that choose conventions, product names, and protected names, and share them as JSON files.
+- Choose one or more **style guides** (Microsoft, Google, or both), a technical or general audience, and product-specific terms.
+- Add **your product names** and the forms to avoid, such as an old name. Every review finds the wrong forms and offers the correct name.
 
 ### Learn
 

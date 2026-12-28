@@ -7701,5 +7701,56 @@
     },
     "actual": "Not evaluated",
     "pass": true
+  },
+  {
+    "id": "ORG-011",
+    "kind": "flag",
+    "text": "Open contoso backup.",
+    "options": {
+      "team": true,
+      "audience": "technical",
+      "productTerms": [
+        {
+          "name": "Contoso Backup",
+          "avoid": []
+        }
+      ]
+    },
+    "actual": "Requires verification",
+    "pass": true
+  },
+  {
+    "id": "ORG-011",
+    "kind": "accept",
+    "text": "Open Contoso Backup.",
+    "options": {
+      "team": true,
+      "audience": "technical",
+      "productTerms": [
+        {
+          "name": "Contoso Backup",
+          "avoid": []
+        }
+      ]
+    },
+    "actual": "Passed",
+    "pass": true
+  },
+  {
+    "id": "ORG-011",
+    "kind": "exception",
+    "text": "~~~\nOpen contoso backup.\n~~~",
+    "options": {
+      "team": true,
+      "audience": "technical",
+      "productTerms": [
+        {
+          "name": "Contoso Backup",
+          "avoid": []
+        }
+      ]
+    },
+    "actual": "Not evaluated",
+    "pass": true
   }
 ]

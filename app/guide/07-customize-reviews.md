@@ -1,20 +1,37 @@
 # Customize reviews
 
-Change review settings, protect product names and labels, choose team conventions, and share team profiles.
+Change review settings, add your product names, protect product names and labels, choose team conventions, and share team profiles.
 
 ## Change settings
 
 The **Settings** view shows every setting in one place. The **Reviewing as** line summarizes the settings in effect.
 
-- **Review settings**. Choose one or more style guides, the audience, and cloud provider. These are the same choices as **Review settings** in the top bar.
+- **Review settings**. Choose one or more style guides, the audience, and the product-specific terms. These are the same choices as **Review settings** in the top bar.
 - **Review options**. Turn on **Don't flag former product names** for release notes and history pages, where an old product name is correct. **Context checks** runs the context checks with every review that uses the Microsoft guide.
 - **Importing Word files**. Turn on **Include headers, footers, footnotes, and endnotes** to review those parts the next time you open a Word file.
 
 Changing a setting marks the review out of date. Click **Review content** to apply it.
 
+## Add your product names
+
+Add your organization's products so that every review checks how their names are written, with any style guide.
+
+1. In **Settings**, go to **Your product names**.
+2. Under **Correct name**, enter the name exactly as your organization writes it, such as `Contoso Backup`.
+3. Under **Forms to avoid**, enter wrong or old forms, separated by commas, such as `Contoso Saver, CB`. You can leave this blank, because other capitalization, such as *contoso backup*, is always found.
+4. Next to **Add to**, choose **Team profile** to save the name with the team profile, or **This session only** to keep it until you close the page.
+5. Click **Add**, and then click **Review content**.
+
+To keep the names after you close the page, [save the team profile](#help/customize-reviews/save-and-share-team-profiles). To add several products at once, paste a list into **Correct name** with one product per line, as in `Contoso Backup = Contoso Saver, CB`.
+
+Each wrong form is a finding, and **Accept** replaces it with the correct name. The review skips code, bold text, web addresses, and text about earlier versions, such as *formerly Contoso Saver*.
+
+> [!TIP]
+> If a name is also an ordinary word, such as *Flow*, add the ordinary form, `flow`, to **Protected names**.
+
 ## Protect product names and labels
 
-Add the names that the review must never change, such as product names and UI labels.
+Add the text that the review must never flag or change, such as UI labels.
 
 1. In **Settings**, go to **Protected names**.
 2. Next to **Add to**, choose **This session** to keep the names until you close the page, or **Team profile** to save them with the team conventions.
@@ -34,7 +51,7 @@ Team conventions are separate from the style guides. Turning one off never chang
 
 ## Save and share team profiles
 
-A team profile saves your choice of conventions and protected names. The bar at the bottom of **Settings** shows the profile in use and whether it has unsaved changes.
+A team profile saves your choice of conventions, your product names, and your protected names. The bar at the bottom of **Settings** shows the profile in use and whether it has unsaved changes.
 
 - **Save as profile…** saves your choices under a new name. **Save profile** updates the selected profile.
 - **Discard changes** returns to the saved profile.

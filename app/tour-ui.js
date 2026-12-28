@@ -26,7 +26,7 @@ const TOUR_STEPS=[
 // Show me: a guide link that opens the Review view and highlights one control with the tour's ring and a one-step card.
 // It changes nothing, isn't counted as taking the tour, and returns to the same place in Help.
 const SHOW_ME={
- settings:{title:'Review settings',target:()=>['#settingsButton'],text:'Click <b>Review settings</b> to choose the style guides, audience, and cloud provider.'},
+ settings:{title:'Review settings',target:()=>['#settingsButton'],text:'Click <b>Review settings</b> to choose the style guides, audience, and product-specific terms.'},
  open:{title:'Open',target:()=>['#openMenuButton'],prepare:()=>showPane('document'),text:'Click <b>Open</b> to open a Word, Markdown, MDX, or text file, paste text, or load the sample document.'},
  review:{title:'Review content',target:()=>['#run'],prepare:()=>showPane('document'),text:'Click <b>Review content</b> to check the current text.'},
  export:{title:'Export',target:()=>['#exportShortcut'],prepare:()=>showPane('document'),text:'Click <b>Export</b> to save the review copy or a Word copy, or to copy the text. CSV and JSON reports are in the <b>Export</b> view.'},
@@ -89,7 +89,9 @@ const VIEW_TOURS={
    text:'<b>Download rule catalog</b> saves every rule as CSV or JSON.'}]},
  settings:{name:'Settings',steps:[
   {title:'Review settings',target:()=>['.set-guides'],
-   text:'Choose one or more style guides, and then the audience and the cloud provider. These are the same choices as <b>Review settings</b> in the top bar. Changing a setting marks the review out of date.'},
+   text:'Choose one or more style guides, the audience, and the product-specific terms. These are the same choices as <b>Review settings</b> in the top bar. Changing a setting marks the review out of date.'},
+  {title:'Your product names',target:()=>['#productCard'],
+   text:'Add your organization’s products and the forms to avoid, such as an old name. Every review finds the wrong forms and offers the correct name.'},
   {title:'Protected names',target:()=>[tourCardOf('#termInput')],
    text:'Add product names, UI labels, and other exact text that the review must never flag or change. Keep them for this session, or save them with a team profile.'},
   {title:'Team conventions',target:()=>['.set-convhead','#organization'],

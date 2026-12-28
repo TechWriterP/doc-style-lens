@@ -11,7 +11,7 @@ const fs=require('node:fs'),assert=require('node:assert/strict'),review=require(
  assert.equal(a.findings.find(x=>x.before==='multi-cloud').location,'Body · Paragraph 2');
  assert(a.findings.some(x=>x.before==='web site'));assert(!a.findings.some(x=>x.before==='SAAS'));
  assert(b.findings.some(x=>x.location.includes('footer1')));assert(b.findings.some(x=>x.location.includes('header1')));
- assert.equal(a.execution.length,245);assert.equal(a.execution.filter(x=>x.status==='Not evaluated').length,3);
+ assert.equal(a.execution.length,246);assert.equal(a.execution.filter(x=>x.status==='Not evaluated').length,3);
  for(const f of a.findings)assert.equal(f.before,f.context.slice(f.column-1,f.column-1+f.before.length));
  await assert.rejects(importFile('encrypted.docx',Buffer.from('1234')));
  await assert.rejects(importFile('old.doc',bytes));

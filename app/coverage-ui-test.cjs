@@ -26,8 +26,8 @@ assert.equal(e.coverageEmpty.hidden,false);assert.equal(e.summary.hidden,true);a
 // Sample: a plain answer with four groups.
 input(sample);
 assert.equal(e.coverageEmpty.hidden,true);assert.equal(e.summary.hidden,false);
-assert.match(e.summary.innerHTML,/<b>245 rules checked<\/b>/);
-assert.match(e.summary.innerHTML,/16 rules found 17 issues · 199 found nothing · 30 not checked: 3 need your input, 27 don’t apply/);
+assert.match(e.summary.innerHTML,/<b>246 rules checked<\/b>/);
+assert.match(e.summary.innerHTML,/16 rules found 17 issues · 199 found nothing · 31 not checked: 3 need your input, 28 don’t apply/);
 assert.match(e.summary.innerHTML,/17 findings · 2 high confidence/);
 assert.match(e.summary.innerHTML,/AI second opinion: <b>not used<\/b> for this review/);
 assert(!/Failed|Requires verification|Not evaluated/.test(e.summary.innerHTML));
@@ -48,7 +48,7 @@ assert.match(row('MSWSG-RULE-0009'),/Doesn’t apply/);assert.match(row('MSWSG-R
 for(const id of ['MSWSG-RULE-0009','MSWSG-RULE-0010','MSWSG-RULE-0002'])assert(!e.selfChecks.innerHTML.includes(id));
 
 // Rule table: all rules, plain reasons, filters, search, and links.
-assert.equal(rows(),245);assert.match(e.ruleChips.innerHTML,/All 245/);assert.match(e.ruleChips.innerHTML,/Found issues 16/);assert.match(e.ruleChips.innerHTML,/Needs your input 3/);assert.match(e.ruleChips.innerHTML,/Doesn’t apply 27/);assert.match(e.ruleChips.innerHTML,/No issues found 199/);
+assert.equal(rows(),246);assert.match(e.ruleChips.innerHTML,/All 246/);assert.match(e.ruleChips.innerHTML,/Found issues 16/);assert.match(e.ruleChips.innerHTML,/Needs your input 3/);assert.match(e.ruleChips.innerHTML,/Doesn’t apply 28/);assert.match(e.ruleChips.innerHTML,/No issues found 199/);
 assert.match(row('MSWSG-RULE-0016'),/Found issues<\/span><small class=muted>High confidence/);assert.match(row('MSWSG-RULE-0016'),/Found 1 issue with high confidence\./);
 assert.match(row('MSWSG-RULE-0045'),/Needs your answers about the published table/);
 assert.match(row('MSWSG-RULE-0007'),/Turned off/);
@@ -57,8 +57,8 @@ assert(e.ruleTable.innerHTML.indexOf('MSWSG-RULE-0016')<e.ruleTable.innerHTML.in
 click({group:'found'});assert.equal(rows(),16);assert.match(e.ruleChips.innerHTML,/data-group="found" aria-pressed="true"/);
 click({group:'input'});assert.equal(rows(),3);
 e.ruleSearch.value='heading';e.ruleSearch.oninput();assert.equal(rows(),0);assert.match(e.ruleTable.innerHTML,/No rules match/);
-click({group:'all'});assert(rows()>0&&rows()<245);assert(e.ruleTable.innerHTML.includes('Heading capitalization'));
-e.ruleSearch.value='';e.ruleSearch.oninput();assert.equal(rows(),245);
+click({group:'all'});assert(rows()>0&&rows()<246);assert(e.ruleTable.innerHTML.includes('Heading capitalization'));
+e.ruleSearch.value='';e.ruleSearch.oninput();assert.equal(rows(),246);
 click({rule:'MSWSG-RULE-0016'});
 assert.equal(state('currentRoute'),'review');assert.equal(e.findingSearch.value,'MSWSG-RULE-0016');assert.equal(state('findingFilter').size,0);
 assert.match(e.heading.textContent,/1 of 17|1 finding|17 findings/);assert(e.cards.innerHTML.includes('MSWSG-RULE-0016'));assert(!e.cards.innerHTML.includes('MSWSG-RULE-0008'));

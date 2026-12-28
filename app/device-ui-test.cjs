@@ -61,6 +61,11 @@ const store=memoryStore();
 {const p=load(html,{store});assert.equal(p.run('docType'),'user','a saved type is ignored while the choice is hidden');assert.equal(p.e.guideGoogle.checked,true);assert.equal(p.e.setGuideFirst.value,'Google');p.run("setDocType('user');setGuide('Google',false);setPreferredGuide('Microsoft')")}
 
 // Exception: stored data is untrusted. Invalid values and profiles are ignored, names are escaped, and other versions are skipped.
+{const store=memoryStore(JSON.stringify({version:1,remember:true,vendor:'Organization',activeTeamProfile:'Own',
+  teamProfiles:[{version:1,name:'Own',enabledRules:['ORG-001'],protectedTerms:[],productTerms:[{name:'Contoso Backup',avoid:['CB']}]},{version:1,name:'Bad names',enabledRules:[],protectedTerms:[],productTerms:[{name:'',avoid:[]}]}]}));
+ // Positive: product names come back with their team profile. Negative: a profile with an invalid name list is skipped.
+ const p=load(html,{store});assert.equal(p.e.vendor.value,'Organization');assert.deepEqual(p.run('allProducts()'),[{name:'Contoso Backup',avoid:['CB']}]);assert.equal(p.run('organizationProfiles.length'),2);
+}
 {const bad=memoryStore(JSON.stringify({version:1,remember:true,theme:'neon',docType:'constructor',guides:['Apple','other'],preferredGuide:'Mars',audience:'experts',vendor:'Mars',formerNames:'yes',contextChecks:1,wordExtras:null,
   teamProfiles:[{version:1,name:'Bad rules',enabledRules:['MSWSG-RULE-0001'],protectedTerms:[]},{version:1,name:'Approved software conventions',enabledRules:[],protectedTerms:[]},
    {version:1,name:'<img src=x onerror=alert(1)>',enabledRules:['ORG-001'],protectedTerms:['X']},{version:1,name:'<IMG SRC=X ONERROR=ALERT(1)>',enabledRules:[],protectedTerms:[]},{extra:true}],activeTeamProfile:'Missing'}));

@@ -9,14 +9,14 @@ The starting settings suit most documents, so you can review right away. **Revie
 - **Style guides**. Select **Microsoft**, **Google**, or both. Your team conventions apply on top of every guide.
 - **If guides disagree, follow**. This choice appears when you select more than one guide. For example, Microsoft and Google spell `filename` differently. The guide you choose wins, and the other guide's conflicting findings are left out.
 - **Audience**. Choose **Technical** for developers, IT admins, and other specialists. Choose **General** for everyone else, which adds checks for jargon and abbreviations. Only Microsoft rules use this setting.
-- **Cloud provider**. Choose one only if your document covers a single provider. Otherwise, keep **All providers**.
+- **Product-specific terms**. **All products** checks your own product names and the names of AWS, Azure, Google Cloud, and VMware services. To check fewer cloud names, choose one provider or **Your products only**. To add your names, click **Add your product names**. See [Customize reviews](#help/customize-reviews).
 
 A finding that several sources share is shown once, with the name of each source.
 
 > [!NOTE]
-> Google checks cover 384 word list entries, such as *click on*, *e.g.*, and *file name*. They don't cover Google's other topics yet, such as headings, dates, numbers, and links. Context checks and AI suggestions need the Microsoft guide.
+> Google checks cover 384 word list entries, such as *click on* and *e.g.*, and 243 rules from other topics, such as headings, lists, links, dates, and numbers. They don't cover rules that need a person's judgment, or rules about code samples and site design. A few rules apply only to Markdown, such as the markup for italic, so they're left out for Word and text files. Context checks and AI suggestions need the Microsoft guide.
 
-Click **Done** to close the panel. If you change a setting after a review, the button is **Re-run review** instead: click it to update the findings. **Reset** returns to the starting settings and keeps your protected names and team conventions. For more options, see [Customize reviews](#help/customize-reviews).
+Click **Done** to close the panel. If you change a setting after a review, the button is **Re-run review** instead: click it to update the findings. **Reset** returns to the starting settings and keeps your product names, protected names, and team conventions. For more options, see [Customize reviews](#help/customize-reviews).
 
 ## Open, paste, or type content
 

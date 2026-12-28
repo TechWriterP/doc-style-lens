@@ -40,7 +40,7 @@ assert(html.indexOf('id=audit')>html.indexOf('id=viewCoverage'));assert(html.ind
 assert(!html.includes('id=filePanel'));
 
 // Positive: the settings button names the style guide, and its tooltip lists every setting.
-assert.equal(e.settingsSummary.textContent,'Microsoft');assert.equal(e.settingsButton.title,'Review settings: Microsoft · Technical · All clouds');assert.equal(e.settingsReset.hidden,true);
+assert.equal(e.settingsSummary.textContent,'Microsoft');assert.equal(e.settingsButton.title,'Review settings: Microsoft · Technical · All products');assert.equal(e.settingsReset.hidden,true);
 // The type of documentation has no checks of its own, so it's hidden and never named. With its switch on, it is shown and named.
 assert.equal(e.docTypeRow.hidden,true);setDocType('api');assert.equal(e.settingsSummary.textContent,'Microsoft');vm.runInThisContext('docTypeChoice=true');setDocType('api');assert.equal(e.docTypeRow.hidden,false);
 e.audience.value='general';e.vendor.value='AWS';e.vendor.onchange();

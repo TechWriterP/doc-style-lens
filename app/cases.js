@@ -52,7 +52,7 @@ for(let [n,k] of [[45,'balancedWidths'],[46,'distinctHeader'],[49,'persistentHea
 const out=[];
 // Google rules run in their own pass and have their own test, google-test.cjs.
 for(let [id,x] of Object.entries(db.rules).filter(([id])=>!id.startsWith('GDSG-'))){
- let n=Number(id.slice(-4)),word=id.includes('WORD'),opts={team:id!=='MSWSG-RULE-0007'&&id!=='MSWSG-WORD-0002',audience:word&&[6,96,101].includes(n)?'general':'technical'};
+ let n=Number(id.slice(-4)),word=id.includes('WORD'),opts={team:id!=='MSWSG-RULE-0007'&&id!=='MSWSG-WORD-0002',audience:word&&[6,96,101].includes(n)?'general':'technical',...(id==='ORG-011'?{productTerms:[{name:'Contoso Backup',avoid:[]}]}:{})};
  let c=cases[id]||(id.includes('RULE')&&cases[n])||pair(x.tests.flag,x.tests.accept,opts);
  let key=(word?'W':id.startsWith('ORG')?'O':'R')+Number(id.split('-').at(-1));
  if(['W6','W96','W101','W22'].includes(key)){c.except=c.bad;c.exceptOptions={audience:key==='W22'?'general':'technical'}}
@@ -60,7 +60,7 @@ for(let [id,x] of Object.entries(db.rules).filter(([id])=>!id.startsWith('GDSG-'
  for(let [kind,text,options] of [['flag',c.bad,c.options],['accept',c.good,c.goodOptions],['exception',except,c.exceptOptions]]){
   let a=review(text,db,options),row=a.execution.find(x=>x.id===id),ok=(row.count>0)===(kind==='flag');
   if(kind==='accept'&&row.status!=='Passed')throw Error(id+' '+row.status);if(!ok)console.log(id,kind,text,row.status);
-  if(a.execution.length!==245||!row)throw Error('Incomplete register')
+  if(a.execution.length!==246||!row)throw Error('Incomplete register')
   out.push({id,kind,text,options,actual:row.status,pass:ok})
  }
 }
