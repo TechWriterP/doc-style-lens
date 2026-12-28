@@ -136,8 +136,8 @@ async function scenario(b,name,fn){
    const marked=()=>b.eval("result.findings.map(f=>f.before).join()");assert.equal(await marked(),'Click on,filename');
    await b.q("setPreferredGuide('Google')");await b.click('#run');await b.waitFor(findings(2),'2 findings');assert.equal(await marked(),'Click on,file name');
    await b.click(await pickFinding(b,'[data-accept]'));await b.waitFor(findings(1),'1 finding after Accept');assert.match(await b.eval("document.getElementById('source').value"),/^Click the link\./);
-   await b.eval("location.hash='#coverage'");await b.waitFor("/only the word list/.test(document.getElementById('summary').textContent)",'the word list statement');
-   await b.eval("location.hash='#rules'");await b.waitFor("document.querySelectorAll('#libRows .lib-row').length===629",'629 rules');
+   await b.eval("location.hash='#coverage'");await b.waitFor("/384 word list entries and 243 rules/.test(document.getElementById('summary').textContent)",'the statement of what Google checks cover');
+   await b.eval("location.hash='#rules'");await b.waitFor("document.querySelectorAll('#libRows .lib-row').length===873",'873 rules');
    // The choices are remembered. Return to the starting settings for the scenarios that follow.
    await b.reload();assert.deepEqual(await b.eval("[docType,guidesOn.join(),guidePreferred]"),['user','Microsoft,Google','Google']);
    await b.q("setGuide('Google',false);setPreferredGuide('Microsoft')");await b.open(fileUrl);
@@ -687,7 +687,7 @@ async function scenario(b,name,fn){
    await pick('#reviewTour','review');await b.waitFor("document.getElementById('tourDialog').open&&$('tourCount').textContent==='Step 1 of 8'",'the main tour from Review');
    await b.key('Escape');await b.waitFor("!document.getElementById('tourDialog').open&&currentRoute==='review'",'Review after the tour');
    // Another tour from Review's picker opens that view and returns to Review, with focus on the Tour button.
-   await pick('#reviewTour','review','settings');await b.waitFor("document.getElementById('tourDialog').open&&currentRoute==='settings'&&$('tourCount').textContent==='Settings · Step 1 of 4'",'the Settings tour from Review');
+   await pick('#reviewTour','review','settings');await b.waitFor("document.getElementById('tourDialog').open&&currentRoute==='settings'&&$('tourCount').textContent==='Settings · Step 1 of 5'",'the Settings tour from Review');
    await b.key('Escape');await b.waitFor("!document.getElementById('tourDialog').open&&currentRoute==='review'",'Review after the Settings tour');
    assert.equal(await b.eval("document.activeElement.id"),'reviewTour','focus returns to Review\'s Tour button');
    // Exception: Esc and Cancel close the picker, start nothing, and return focus to the button.

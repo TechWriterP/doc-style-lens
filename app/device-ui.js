@@ -1,10 +1,10 @@
 // ---------- Remembered settings and the installable web app ----------
 // Settings can be kept in this browser's local storage so that they survive a reload. Only settings are stored:
-// the style guides, audience, cloud provider, review options, theme, editor layout, saved team profiles, and whether
+// the style guides, audience, product-specific terms, review options, theme, editor layout, saved team profiles, and whether
 // the tour was seen. Document text,
 // findings, decisions, and names added for this session only are never stored. Stored values are untrusted data:
 // each value is checked, and anything unknown or invalid is ignored.
-const STORE_KEY='docstylelens.settings',STORE_VERSION=1,STORE_VENDORS=['All','AWS','Azure','Google Cloud','VMware'];
+const STORE_KEY='docstylelens.settings',STORE_VERSION=1,STORE_VENDORS=['All','Organization','AWS','Azure','Google Cloud','VMware'];
 const STORE_BLOCKED='This browser doesn’t allow saving here. Settings last until you close this page.';
 let storeOn=true,storeReady=false,storeError='',installPrompt=null,tourSeen=false;
 function storeArea(){try{return globalThis.localStorage||null}catch{return null}}

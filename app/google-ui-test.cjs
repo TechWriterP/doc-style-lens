@@ -15,7 +15,7 @@ const {e,run}=load(),review=t=>{e.source.value=t;e.source.oninput?.();e.run.oncl
 review(text);
 // Start: User Documentation with Microsoft and team conventions, no Google rules, and no question about disagreements.
 assert.equal(e.docUser.checked,true);assert.equal(e.guideMicrosoft.checked,true);assert.equal(e.guideGoogle.checked,false);assert.equal(e.guideFirstRow.hidden,true);
-assert.equal(run('result.execution.length'),245);assert(!e.findingFilters.innerHTML.includes('src:Google'));assert.equal(run('result.documentType'),'User Documentation');
+assert.equal(run('result.execution.length'),246);assert(!e.findingFilters.innerHTML.includes('src:Google'));assert.equal(run('result.documentType'),'User Documentation');
 for(const id of ['setGuideApple','setGuideOpenAPI'])assert.match(html,new RegExp('<input type=checkbox id='+id+' disabled>'));
 assert.match(html,/id=docUser checked><span><b>User Documentation<\/b>/);assert.match(html,/id=docApi><span><b>API Documentation<\/b>/);
 // Type of documentation: hidden until it has checks of its own. With its switch on, both controls stay in step, the report names it, and the page says that API pages use the same rules for now.
@@ -25,27 +25,29 @@ e.run.onclick();assert.equal(run('result.documentType'),'API Documentation');ass
 
 // Google without Microsoft: Google rules and team conventions. Microsoft settings are off and say why.
 e.guideGoogle.onchange({target:{checked:true}});e.setGuideMicrosoft.onchange({target:{checked:false}});e.run.onclick();
-assert.equal(run('result.profile'),'Google + Team');assert.deepEqual([...new Set(list().map(x=>x[0]))].sort(),['Google','Team']);assert.equal(run('result.execution.length'),394);
+assert.equal(run('result.profile'),'Google + Team');assert.deepEqual([...new Set(list().map(x=>x[0]))].sort(),['Google','Team']);assert.equal(run('result.execution.length'),638);
 assert(run("result.findings.some(f=>f.id==='ORG-007')"));assert(!e.cards.innerHTML.includes('auth-ms'));
 for(const id of ['audience','setAudience','contextAuto'])assert.equal(e[id].disabled,true,id);assert(!e.vendor.disabled&&!e.historyMode.disabled);
-assert.match(e.settingsWho.innerHTML,/<span>Google<\/span>/);assert(!/audience|Context checks/.test(e.settingsWho.innerHTML));assert.equal(e.audienceGeneral.disabled,true);assert.equal(e.audienceHelp.hidden,false);assert.equal(run('settingsSummary()'),'Google · All clouds');
+assert.match(e.settingsWho.innerHTML,/<span>Google<\/span>/);assert(!/audience|Context checks/.test(e.settingsWho.innerHTML));assert.equal(e.audienceGeneral.disabled,true);assert.equal(e.audienceHelp.hidden,false);assert.equal(run('settingsSummary()'),'Google · All products');
 // Exception: the last guide can't be turned off, and a planned guide can't be turned on.
 run("setGuide('Google',false)");assert.deepEqual(run('guidesOn'),['Google']);assert.equal(e.guideGoogle.checked,true);run("setGuide('Apple',true)");assert.deepEqual(run('guidesOn'),['Google']);e.run.onclick();
 // A replacement is a one-click fix. Advice never replaces text by itself and never becomes a draft.
 for(const [literal,after] of run("result.findings.filter(f=>f.authority==='Google').map(f=>[f.literal,quickReplacement(f)])"))assert.equal(after!==null,literal);
+// A dash is hard to see in a change, so the finding names it.
+{const cards=t=>{review(t);return e.cards.innerHTML};assert.match(cards('The parts are here:\n\n- Region - a place\n- Zone: a part'),/Replace the hyphen after <b>Region<\/b> with a colon/);assert.match(cards('The job is quick — most days.'),/Remove the spaces around the em dash/);assert.match(cards('The job is quick – most days.'),/Replace the en dash after <b>quick<\/b> with an em dash/);review(text)}
 // Coverage names what Google checks don't cover. Context checks and AI requests need Microsoft rules.
-run('statusPanel()');assert.match(e.summary.innerHTML,/394 rules checked/);assert.match(e.summary.innerHTML,/For Google, this review checks only the word list/);assert(!e.summary.innerHTML.includes('AI second opinion'));
+run('statusPanel()');assert.match(e.summary.innerHTML,/638 rules checked/);assert.match(e.summary.innerHTML,/For Google, this review checks 384 word list entries and 243 rules from other topics/);assert(!e.summary.innerHTML.includes('AI second opinion'));
 assert.match(e.contextStatus.textContent,/only when Microsoft is one of your style guides/);assert.equal(e.runContext.hidden,true);
 run('showPacket(0)');assert.equal(e.aiEmpty.hidden,false);assert.equal(e.aiFlow.hidden,true);assert.match(e.aiEmpty.textContent,/only when Microsoft is one of your style guides/);assert.equal(run('packet'),null);
 // The rule library starts with the rules of the selected guides and marks the others.
 run("showRoute('rules')");const rows=()=>[...e.libRows.innerHTML.matchAll(/data-librule="([^"]+)"/g)].map(m=>m[1]),click=d=>e.viewRules.onclick({target:{dataset:d}});
-assert.equal(rows().length,394);click({librule:'GDSG-WORD-0098'});assert.match(e.libDetail.innerHTML,/used under CC BY 4\.0, shortened/);assert.match(e.libDetail.innerHTML,/data-librule="MSWSG-WORD-0001">.*Differs/);
+assert.equal(rows().length,638);click({librule:'GDSG-WORD-0098'});assert.match(e.libDetail.innerHTML,/used under CC BY 4\.0, shortened/);assert.match(e.libDetail.innerHTML,/data-librule="MSWSG-WORD-0001">.*Differs/);
 click({librule:'MSWSG-RULE-0005'});assert.match(e.libDetail.innerHTML,/Microsoft isn’t one of your selected style guides/);
-const fixes=run('[...libFixesNow()].filter(([id])=>GoogleStyle.owns(id))');assert.equal(fixes.length,384);assert(!fixes.some(([,k])=>k==='draft'));
+const fixes=run('[...libFixesNow()].filter(([id])=>GoogleStyle.owns(id))');assert.equal(fixes.length,627);assert(!fixes.some(([,k])=>k==='draft'));
 
 // Both guides: shared findings appear once with every source, and the filters count them for each source.
 e.guideMicrosoft.onchange({target:{checked:true}});assert.equal(e.guideFirstRow.hidden,false);assert.equal(e.setGuideFirstRow.hidden,false);assert.equal(e.audience.disabled,false);assert.equal(e.audienceGeneral.disabled,false);assert.equal(e.audienceHelp.hidden,true);
-review('Please open the filename and the file name.\n\nClick on the link.');assert.equal(run('result.profile'),'Microsoft + Google + Team');assert.equal(run('result.execution.length'),629);
+review('Please open the filename and the file name.\n\nClick on the link.');assert.equal(run('result.profile'),'Microsoft + Google + Team');assert.equal(run('result.execution.length'),873);
 const please=run("result.findings.filter(f=>f.before==='Please')");assert.equal(please.length,1);assert.equal(please[0].authority,'Microsoft');assert.deepEqual(please[0].also,[{id:'GDSG-WORD-0407',authority:'Google'}]);
 assert.match(e.cards.innerHTML,/auth-ms">Microsoft<\/span><span class="auth auth-google">Google/);assert.match(e.cards.innerHTML,/also <button class=link-button data-openrule="GDSG-WORD-0407"/);
 run("setFindingFilter('src:Google');render()");assert(e.cards.innerHTML.includes('Please'));run('setFindingFilter();render()');e.findingSearch.value='GDSG-WORD-0407';run('render()');assert.match(e.notice.textContent,/^1 shown/);e.findingSearch.value='';

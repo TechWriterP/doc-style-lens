@@ -12,7 +12,7 @@ const PLEASE_REQUEST=(()=>{
  return 'please(?= (?:'+common+')\\b)|'+start+'please'+next+'|(?<=\\b(?:can|could|would|will) you )please'+next+'|(?<![“"‘\'(]|\\bto )please(?=\\s+(?:'+more+')\\b)|(?<=, )(?<!\\b(?:yes|no|thanks), )please(?=\\s*(?:[.!?]|$))';
 })();
 const PLEASE_JUSTIFIED=/sorry|apolog|unfortunately|inconvenien|failed|error|unable|couldn.t|went wrong|timed out|unavailable|not responding|connection (?:was|is) lost/i;
-function review(input,db,{team=true,provider="All",history=false,protectedTerms=[],audience="technical",layout={},documentInfo=null,guide="microsoft"}={}){
+function review(input,db,{team=true,provider="All",history=false,protectedTerms=[],productTerms=[],audience="technical",layout={},documentInfo=null,guide="microsoft"}={}){
  // A Google review runs only the Google rules, so Microsoft rules and team conventions never mix with them.
  const googleOnly=guide==="google",google=typeof GoogleStyle==="object"?GoogleStyle:require("./google");if(googleOnly)team=false;
  const guideIds=Object.keys(db.rules).filter(id=>google.owns(id)===googleOnly);
@@ -72,7 +72,26 @@ function review(input,db,{team=true,provider="All",history=false,protectedTerms=
  }
  const blank=s=>' '.repeat(s.length);
  let fence='',yaml=lines[0]?.trim()==='---'&&lines.slice(1).some(l=>/^(---|\.\.\.)\s*$/.test(l)),comment=false,tableEnd=-1;
- const literals=[...new Set(protectedTerms.map(x=>x.trim()).filter(Boolean))].sort((a,b)=>b.length-a.length)
+ // The organization's own product names. Any other capitalization of a name, and each form to avoid, becomes the name.
+ // A form in capitals, such as CB, matches only in capitals, so it isn't found inside ordinary words or text.
+ const productForms=new Map(),capitalForms=new Map(),spelling=s=>s.toLowerCase().replace(/[^\p{L}\p{N}]/gu,'');
+ for(const p of productTerms){productForms.set(p.name.toLowerCase(),p.name);for(const a of p.avoid||[])a===a.toUpperCase()&&a!==a.toLowerCase()?capitalForms.set(a,p.name):productForms.set(a.toLowerCase(),p.name)}
+ const productRE=[[productForms,'giu'],[capitalForms,'gu']].filter(([m])=>m.size).map(([m,flags])=>[m,new RegExp('(?<![\\p{L}\\p{N}_-]|[\\p{L}\\p{N}_][./@\\\\])(?:'+[...m.keys()].sort((a,b)=>b.length-a.length).map(quote).join('|')+')(?![\\p{L}\\p{N}_-]|[./@\\\\][\\p{L}\\p{N}_])',flags)]);
+ const productHits=[],PRODUCT=org(11);if(productTerms.length&&!googleOnly)active.add(PRODUCT);
+ // Finds the wrong forms on a line, and hides protected names. A wrong form inside a longer protected name is left alone,
+ // and a protected name inside a longer wrong form stays visible, so that the whole form can be replaced.
+ function maskNames(line,i){
+  const names=protectedRE?[...line.matchAll(protectedRE)].map(m=>[m.index,m.index+m[0].length]):[],hits=[];
+  for(const [forms,re] of productRE)for(const m of line.matchAll(re)){
+   const name=forms.get(forms===capitalForms?m[0]:m[0].toLowerCase()),from=m.index,to=from+m[0].length;
+   if(!name||m[0]===name||names.some(([a,b])=>a<=from&&b>=to)||hits.some(h=>h.from<to&&from<h.to))continue;
+   hits.push({line:i,from,to,name});
+  }
+  productHits.push(...hits);
+  for(const [a,b] of names)if(!hits.some(h=>h.from<=a&&h.to>=b))line=line.slice(0,a)+blank(line.slice(a,b))+line.slice(b);
+  return line;
+ }
+ const literals=[...new Set([...protectedTerms,...productTerms.map(p=>p.name)].map(x=>x.trim()).filter(Boolean))].sort((a,b)=>b.length-a.length)
  const protectedRE=literals.length?new RegExp('(?<![\\p{L}\\p{N}_])(?:'+literals.map(quote).join('|')+')(?![\\p{L}\\p{N}_])','gu'):null
  let inList=false;
  const fmt=typeof markdownInfo==='function'?{markdownInfo,attachLocations}:require('./formats');
@@ -88,7 +107,7 @@ function review(input,db,{team=true,provider="All",history=false,protectedTerms=
   if(/^ {0,3}(?:[-+*]|\d+[.)]) +/.test(line))inList=true;
   else if(/^\S/.test(line))inList=false;
   if(!/^\s*\[\^/.test(lines[i])&&!(inList&&/^ +(?:[-+*]|\d+[.)]) +/.test(line))&&/^(?: {4}|\t|\s*\[.+?\]:\s)/.test(lines[i]))return skip('Indented, reference or HTML line')
-  return (protectedRE?line.replace(protectedRE,blank):line).replace(/(`+).*?\1|!\[[^\]]*\]\([^)]*\)|\]\((?:[^()]|\([^)]*\))*\)|https?:\/\/\S+|<[^>]+>|\{\{.*?\}\}|\*\*[^*]+\*\*|__[^_]+__|[\w.+-]+@[\w.-]+|(?:^|\s)(?:[A-Za-z]:\\|\/)[^\s]+|\b\w+_\w+\b/g,blank)
+  return maskNames(line,i).replace(/(`+).*?\1|!\[[^\]]*\]\([^)]*\)|\]\((?:[^()]|\([^)]*\))*\)|https?:\/\/\S+|<[^>]+>|\{\{.*?\}\}|\*\*[^*]+\*\*|__[^_]+__|[\w.+-]+@[\w.-]+|(?:^|\s)(?:[A-Za-z]:\\|\/)[^\s]+|\b\w+_\w+\b/g,blank)
  });
  const skipped=new Set(skips.map(x=>x.line));
  const divider=s=>s&&s.includes('|')&&/^\s*\|?\s*:?-+:?\s*(?:\|\s*:?-+:?\s*)*\|?\s*$/.test(s);
@@ -106,7 +125,7 @@ function review(input,db,{team=true,provider="All",history=false,protectedTerms=
    add(j,org(generic?6:5),0,lines[j].length,generic?'Name the information or omit a redundant lead-in.':'Explain how readers can use this information.','Check the heading and context first. Keep the introduction if it already explains the purpose.')
   }
  }
- if(googleOnly)google.scan({safe,lines,db,add});
+ if(googleOnly)google.scan({safe,lines,db,add,parsed,skips,format:documentInfo?.format||'Markdown'});
  else for(let i=0;i<lines.length;i++){
   const s=safe[i],raw=lines[i];if(!raw.trim())continue;
   if(!skipped.has(i+1))for(const m of raw.matchAll(/!\[\s*\]\([^)]+\)/g)){
@@ -172,15 +191,26 @@ function review(input,db,{team=true,provider="All",history=false,protectedTerms=
    if(v!==want)add(i,org(choice?2:1),m.index,m[0].length,/^[A-Z]/.test(m[0])?want[0].toUpperCase()+want.slice(1):want)
   }
  }
- const extra=googleOnly?{tables:[],reason:()=>''}:(typeof extended==='function'?extended:require('./extended'))({lines,safe,active,team,db,add,rid,wid,org,layout,audience,skips,setext:parsed.setext});
+ const extra=googleOnly?{tables:[],reason:id=>google.reason(id,documentInfo?.format,db)}:(typeof extended==='function'?extended:require('./extended'))({lines,safe,active,team,db,add,rid,wid,org,layout,audience,skips,setext:parsed.setext});
+ // A listed product name decides its own spelling, so no other rule comments on the same words.
+ const wrongNames=productHits.filter(h=>safe[h.line].slice(h.from,h.to)===lines[h.line].slice(h.from,h.to));
+ if(wrongNames.length){
+  const kept=findings.filter(f=>!wrongNames.some(h=>h.line===f.line-1&&h.from<f.column+f.before.length-1&&f.column-1<h.to&&f.column-1>=h.from&&f.column-1+f.before.length<=h.to));
+  findings.splice(0,findings.length,...kept);
+ }
+ if(!googleOnly)for(const h of wrongNames){
+  const s=lines[h.line],before=s.slice(h.from,h.to),former=spelling(before)!==spelling(h.name);
+  if(former&&(history||/\b(?:formerly|previously|legacy|historical|renamed|formerly known)\b/i.test(s.slice(0,h.from).split(/[.!?]/).pop()+s.slice(h.to).split(/[.!?]/)[0])))continue;
+  add(h.line,PRODUCT,h.from,before.length,h.name,former?'Your product list says to use this name instead. Keep the old form only in text about earlier versions.':'Your product list has this spelling and capitalization.');
+ }
  const hasText=safe.some(s=>s.trim()),hasImage=lines.some((s,i)=>!skipped.has(i+1)&&/!\[[^\]]*\]\(/.test(s)),execution=guideIds.map(id=>{
  const hits=findings.filter(x=>x.id===id);
- const reason=!active.has(id)?'Profile or provider excluded':!hasText&&!(id===rid(23)&&hasImage)?'No reviewable content':extra.reason(id);
+ const reason=id===PRODUCT&&!active.has(id)?'No product names added':!active.has(id)?'Profile or provider excluded':!hasText&&!(id===rid(23)&&hasImage)?'No reviewable content':extra.reason(id);
  const status=hits.some(x=>x.confidence==='High')?'Failed':hits.length?'Requires verification':reason==='Missing layout observations'||reason==='No reviewable content'?'Not evaluated':reason?'Not applicable':'Passed';
  return {id,status,reason:(hits.length&&reason!=='Missing layout observations'?'':reason)|| (hits.length?'Inspect finding':'No match in scanned content'),count:hits.length}
  });
  findings.sort((a,b)=>a.line-b.line||a.column-b.column);
- const output={version:'0.4.0-prototype',blocks:parsed.blocks,parseWarnings:parsed.warnings,execution,audience,layout,tableLines:extra.tables,aiStatus:'Not evaluated',scope:'Partial pattern coverage. Confirm context before editing. Inline masks are not included in the skipped line count.',profile:googleOnly?'Google':team?'Software documentation':'Microsoft',provider,history,lines:lines.length,skips,checks:[...active],inactive:guideIds.filter(id=>!active.has(id)),findings}
+ const output={version:'0.4.0-prototype',blocks:parsed.blocks,parseWarnings:parsed.warnings,execution,audience,layout,tableLines:extra.tables,aiStatus:'Not evaluated',scope:'Partial pattern coverage. Confirm context before editing. Inline masks are not included in the skipped line count.',profile:googleOnly?'Google':team?'Software documentation':'Microsoft',provider,history,...(productTerms.length?{productTerms}:{}),lines:lines.length,skips,checks:[...active],inactive:guideIds.filter(id=>!active.has(id)),findings}
  Object.defineProperty(output,'reviewText',{value:safe});return fmt.attachLocations(output,documentInfo)
 }
 if(typeof module!=='undefined')module.exports=review;

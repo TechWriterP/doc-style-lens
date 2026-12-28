@@ -17,8 +17,10 @@ const plainReasons={
  'No supported list':'This document has no lists or numbered steps.',
  'No supported table':'This document has no tables.',
  'No Markdown image':'This document has no images.',
- 'Profile or provider excluded':'Turned off by the profile or cloud provider in Review settings.',
+ 'Profile or provider excluded':'Turned off by the profile or by Product-specific terms in Review settings.',
+ 'No product names added':'You haven’t added product names of your own in Settings.',
  'Different audience or profile':'Turned off for the selected audience or because of a team convention.',
+ 'Different file type':'Applies only to Markdown, and this is another type of file.',
  'Preferred guide differs':'Your preferred guide or a team convention asks for something else here.',
  'Organization profile excluded':'Turned off in the team profile.',
  'No reviewable content':'There’s no text to review.',
@@ -125,7 +127,7 @@ function statusPanel(){
  $('summary').innerHTML='<p class=cov-answer-line><b>'+total+' rules checked</b> <span>· '+found+(found===1?' rule':' rules')+' found '+findings+(findings===1?' issue':' issues')+' · '+ok+' found nothing · '+(input+na)+' not checked'+(input+na?(input?': '+input+' need your input, '+na+' don’t apply':': they don’t apply to this document'):'')+'</span></p>'+
   '<div class=cov-bar aria-hidden=true>'+Object.keys(n).map(k=>n[k]?'<i class="'+coverageGroups[k][1]+'" style="width:'+(n[k]/total*100).toFixed(2)+'%"></i>':'').join('')+'</div>'+
   '<div class=cov-groups role=group aria-label="Filter rules by result">'+Object.entries(coverageGroups).map(([k,[label,cls]])=>'<button data-group="'+k+'"><strong>'+n[k]+'</strong><b><span class="cov-swatch '+cls+'"></span>'+label+'</b><small>'+sub[k]+'</small></button>').join('')+'</div>'+
-  (result.checks.some(GoogleStyle.owns)?'<p class=cov-scope><b>For Google, this review checks only the word list.</b> The other topics of the Google developer documentation style guide, such as headings, dates, numbers, and links, aren’t checked yet. Check them yourself in the <a target="_blank" rel="noopener noreferrer" href="https://developers.google.com/style">published guide ↗</a>.</p>':'')+
+  (result.checks.some(GoogleStyle.owns)?'<p class=cov-scope><b>For Google, this review checks '+result.checks.filter(id=>id.startsWith('GDSG-WORD-')).length+' word list entries and '+result.checks.filter(id=>GoogleStyle.owns(id)&&!id.startsWith('GDSG-WORD-')).length+' rules from other topics.</b> The guide has more rules. The others need a person’s judgment, or are about code samples and site design. Check them yourself in the <a target="_blank" rel="noopener noreferrer" href="https://developers.google.com/style">published guide ↗</a>.</p>':'')+
   (!reviewedMicrosoft()?'':'<p class=cov-ai>AI second opinion: <b>'+(replied?replied+' of '+sections+(sections===1?' section':' sections'):'not used')+'</b>'+(replied?'':' for this review')+' · <button class=link data-route=ai>Open AI</button></p>');
 }
 function coverageClick(e){

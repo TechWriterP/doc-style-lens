@@ -1,17 +1,48 @@
 'use strict';
 const OrganizationProfiles=(()=>{
  const version=1,defaultName='Approved software conventions';
+ // ORG-011 checks the organization's own product names. It runs whenever a review has names, so it isn't a convention to turn on or off.
+ const PRODUCT_RULE='ORG-011',textOK=t=>typeof t==='string'&&!!t.trim()&&t.trim().length<=120&&!/[\x00-\x1f\x7f]/.test(t);
+ // Each entry has the correct name and, optionally, the forms to avoid. A form can lead to only one name.
+ function products(value){
+  const fail=text=>{throw Error(text)};
+  if(!Array.isArray(value)||value.some(p=>!p||typeof p!=='object'||Array.isArray(p)||Object.keys(p).some(k=>k!=='name'&&k!=='avoid')||p.avoid!==undefined&&!Array.isArray(p.avoid)))fail('Invalid product names. Give each product a name and, optionally, a list of forms to avoid.');
+  if(value.length>100)fail('Keep at most 100 product names.');
+  const list=value.map(p=>{
+   const forms=p.avoid||[];
+   if(![p.name,...forms].every(textOK)||p.name.trim().length<2||forms.some(t=>t.trim().length<2))fail('Use 2 to 120 characters on one line for each product name and each form to avoid.');
+   if(forms.length>20)fail('Keep at most 20 forms to avoid for each product name.');
+   const name=p.name.trim(),seen=new Set([name.toLowerCase()]);
+   // Every other capitalization of the name is already checked, so it isn't kept as a form.
+   return {name,avoid:forms.map(t=>t.trim()).filter(t=>!seen.has(t.toLowerCase())&&seen.add(t.toLowerCase()))};
+  }),owner=new Map();
+  for(const p of list){const k=p.name.toLowerCase();if(owner.has(k))fail('“'+p.name+'” is listed more than once.');owner.set(k,p.name)}
+  for(const p of list)for(const t of p.avoid){const k=t.toLowerCase();if(owner.has(k))fail('“'+t+'” can’t be a form to avoid for “'+p.name+'”, because it’s already used for “'+owner.get(k)+'”.');owner.set(k,p.name)}
+  return list;
+ }
+ // Joins the names for this session with those in the team profile. When they disagree, the first list wins.
+ function joinProducts(first=[],second=[]){
+  const list=products(first),taken=new Set(list.flatMap(p=>[p.name,...p.avoid]).map(t=>t.toLowerCase()));
+  for(const p of products(second)){
+   const same=list.find(x=>x.name===p.name);if(!same&&taken.has(p.name.toLowerCase()))continue;
+   taken.add(p.name.toLowerCase());const avoid=p.avoid.filter(t=>!taken.has(t.toLowerCase()));avoid.forEach(t=>taken.add(t.toLowerCase()));
+   same?same.avoid.push(...avoid):list.push({name:p.name,avoid});
+  }
+  return list;
+ }
  function validate(value,db){
-  const fail=()=>{throw Error('Invalid organization profile. Use version 1, a name, enabledRules, and protectedTerms only.')};
-  if(!value||typeof value!=='object'||Array.isArray(value)||Object.keys(value).sort().join(',')!=='enabledRules,name,protectedTerms,version'||value.version!==version)fail();
+  const fail=()=>{throw Error('Invalid organization profile. Use version 1, a name, enabledRules, protectedTerms, and, optionally, productTerms only.')};
+  if(!value||typeof value!=='object'||Array.isArray(value)||Object.keys(value).filter(k=>k!=='productTerms').sort().join(',')!=='enabledRules,name,protectedTerms,version'||value.version!==version)fail();
   if(typeof value.name!=='string'||!value.name.trim()||value.name.length>80||/[\x00-\x1f\x7f]/.test(value.name))fail();
-  if(!Array.isArray(value.enabledRules)||value.enabledRules.length>10||value.enabledRules.some(id=>typeof id!=='string'||!/^ORG-\d{3}$/.test(id)||!Object.hasOwn(db.rules,id))||new Set(value.enabledRules).size!==value.enabledRules.length)fail();
+  if(!Array.isArray(value.enabledRules)||value.enabledRules.length>10||value.enabledRules.some(id=>typeof id!=='string'||!/^ORG-\d{3}$/.test(id)||!Object.hasOwn(db.rules,id)||id===PRODUCT_RULE)||new Set(value.enabledRules).size!==value.enabledRules.length)fail();
   if(!Array.isArray(value.protectedTerms)||value.protectedTerms.length>100||value.protectedTerms.some(t=>typeof t!=='string'||!t.trim()||t.length>120||/[\x00-\x1f\x7f]/.test(t)))fail();
   const profile={version,name:value.name.trim(),enabledRules:[...value.enabledRules].sort(),protectedTerms:[...new Set(value.protectedTerms.map(t=>t.trim()))]};
+  // A profile without product names keeps the four original properties, so earlier versions can still open it.
+  const own=value.productTerms===undefined?[]:products(value.productTerms);if(own.length)profile.productTerms=own;
   if(new TextEncoder().encode(JSON.stringify(profile,null,2)).length>32768)throw Error('Keep the exported profile within 32 KiB.');
   return profile;
  }
- function defaults(db){return validate({version,name:defaultName,enabledRules:Object.keys(db.rules).filter(id=>id.startsWith('ORG-')),protectedTerms:[]},db)}
+ function defaults(db){return validate({version,name:defaultName,enabledRules:Object.keys(db.rules).filter(id=>id.startsWith('ORG-')&&id!==PRODUCT_RULE),protectedTerms:[]},db)}
  function parse(text,db){if(typeof text!=='string'||new TextEncoder().encode(text).length>32768)throw Error('Choose a profile JSON file no larger than 32 KiB.');let value;try{value=JSON.parse(text)}catch{throw Error('The profile file isn’t valid JSON. Export the profile again, or fix the file in a text editor.')}return validate(value,db)}
  // ---------- Several style guides in one review ----------
  // Microsoft rules and team conventions run together in one pass, and Google rules in another. The passes are then joined.
@@ -53,16 +84,16 @@ const OrganizationProfiles=(()=>{
   const on=GUIDES.filter(g=>guides.includes(g)),team=rest.team!==false,first=on.includes(preferred)?preferred:on[0],microsoft=on.includes('Microsoft');
   const engine=typeof review==='function'?review:require('./engine'),own=rest.organizationProfile;
   const base=runMicrosoft(input,db,rest),{organizationProfile,...plain}=rest;
-  const terms=[...(rest.protectedTerms||[]),...(team&&own?validate(own,db).protectedTerms:[])];
+  const terms=[...(rest.protectedTerms||[]),...(team&&own?validate(own,db).protectedTerms:[])],names=joinProducts(rest.productTerms,team&&own?validate(own,db).productTerms:[]);
   if(!microsoft){
    // Team conventions stay, and Microsoft rules and their questions leave the report.
-   const ours=id=>id.startsWith('ORG-')&&team;
+   const ours=id=>id.startsWith('ORG-')&&team||id===PRODUCT_RULE&&names.length>0;
    base.findings=base.findings.filter(f=>ours(f.id));base.execution=base.execution.filter(x=>ours(x.id));base.checks=base.checks.filter(ours);base.inactive=base.inactive.filter(ours);base.tableLines=[];
   }
   let report=base;
   if(on.includes('Google')){
-   const google=engine(input,db,{...plain,protectedTerms:terms,guide:'google'});
-   const check=(googleRules,text)=>googleRules?engine(text,db,{...plain,documentInfo:null,layout:{},protectedTerms:terms,guide:'google'}).findings:
+   const google=engine(input,db,{...plain,protectedTerms:terms,productTerms:names,guide:'google'});
+   const check=(googleRules,text)=>googleRules?engine(text,db,{...plain,documentInfo:null,layout:{},protectedTerms:terms,productTerms:names,guide:'google'}).findings:
     runMicrosoft(text,db,{...rest,documentInfo:null,layout:{}}).findings.filter(f=>microsoft||f.authority==='Team');
    report=join(base,google,db,first,check);
   }
@@ -75,9 +106,9 @@ const OrganizationProfiles=(()=>{
   const config=organizationProfile===undefined?null:validate(organizationProfile,db);
   const enabled=rest.team!==false&&config;
   const engine=typeof review==='function'?review:require('./engine');
-  const report=engine(input,db,{...rest,protectedTerms:[...(rest.protectedTerms||[]),...(enabled?config.protectedTerms:[])]});
+  const report=engine(input,db,{...rest,protectedTerms:[...(rest.protectedTerms||[]),...(enabled?config.protectedTerms:[])],productTerms:joinProducts(rest.productTerms,enabled?config.productTerms:[])});
   if(enabled){
-   const excluded=id=>id.startsWith('ORG-')&&!config.enabledRules.includes(id);
+   const excluded=id=>id.startsWith('ORG-')&&id!==PRODUCT_RULE&&!config.enabledRules.includes(id);
    report.findings=report.findings.filter(f=>!excluded(f.id));
    report.checks=report.checks.filter(id=>!excluded(id));report.inactive=report.execution.map(x=>x.id).filter(id=>!report.checks.includes(id));
    for(const row of report.execution)if(excluded(row.id)){row.status='Not applicable';row.reason='Organization profile excluded';row.count=0}
@@ -85,6 +116,6 @@ const OrganizationProfiles=(()=>{
   }else if(config)report.organizationProfile={...config,applied:false};
   return report;
  }
- return {validate,defaults,parse,run,defaultName,GUIDES};
+ return {validate,products,joinProducts,PRODUCT_RULE,defaults,parse,run,defaultName,GUIDES};
 })();
 if(typeof module!=='undefined')module.exports=OrganizationProfiles;
