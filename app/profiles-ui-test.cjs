@@ -17,7 +17,7 @@ const addTerm=(text,team=false)=>{e.termScopeTeam.checked=team;e.termScopeSessio
 const stale=()=>e.settingsStale.hidden===false;
 (async()=>{
  // Positive: the page summarizes the settings and lists every convention in plain words with its ID.
- assert.equal(e.heading.textContent,'17 findings');assert.match(e.settingsWho.innerHTML,/Microsoft.*Technical audience.*All clouds.*10 of 10 team conventions.*0 protected names.*Context checks on/);
+ assert.equal(e.heading.textContent,'17 findings');assert.match(e.settingsWho.innerHTML,/Microsoft.*Technical audience.*All products.*10 of 10 team conventions.*0 protected names.*Context checks on/);
  assert.equal((e.conventionList.innerHTML.match(/data-org=/g)||[]).length,10);assert.equal((e.conventionList.innerHTML.match(/ checked/g)||[]).length,10);
  assert.match(e.conventionList.innerHTML,/Click a control <span class="cov-tag set-team">ORG-001<\/span>/);assert.match(e.conventionList.innerHTML,/<code>Click Save\.<\/code>/);assert.match(e.conventionList.innerHTML,/Cloud terminology/);
  assert.match(e.organization.innerHTML,/Approved software conventions \(built-in\)/);assert.equal(e.removeOrganization.hidden,true);assert.equal(e.discardOrganization.hidden,true);assert.match(e.organizationState.innerHTML,/Profiles reset when you close this page/);
@@ -71,9 +71,35 @@ const stale=()=>e.settingsStale.hidden===false;
  assert.equal(e.allConventions.textContent,'Turn all off');e.allConventions.onclick();assert.match(e.settingsStaleText.innerHTML,/Team conventions turned off/);assert.match(e.settingsWho.innerHTML,/0 of 10 team conventions/);
  e.run.onclick();r=await report();assert.equal(r.profile,'Microsoft');assert.equal(r.organizationProfile.applied,false);assert(r.findings.some(x=>x.id==='MSWSG-RULE-0008'));assert(!r.findings.some(x=>x.id.startsWith('ORG-')));assert(r.checks.includes('MSWSG-RULE-0007'));
  assert.equal(e.allConventions.textContent,'Turn all on');e.allConventions.onclick();assert.match(e.settingsWho.innerHTML,/10 of 10 team conventions/);e.run.onclick();
- // Positive: a cloud provider limits cloud terminology checks and the list says which were not checked.
+ // Positive: choosing a provider limits cloud terminology checks and the list says which were not checked.
  e.setVendor.value='AWS';e.setVendor.onchange();assert.equal(e.vendor.value,'AWS');assert.match(e.settingsSummary.textContent,/AWS/);e.run.onclick();
- assert.match(e.conventionList.innerHTML,/Not checked because the cloud provider is AWS/);e.vendor.value='All';e.vendor.onchange();e.run.onclick();
+ assert.match(e.conventionList.innerHTML,/Not checked because Product-specific terms is set to AWS/);e.vendor.value='All';e.vendor.onchange();e.run.onclick();
+ // Positive: the organization's own names are checked with the correct name as a one-click fix, and the setting says so.
+ assert.match(e.vendorOwnText.textContent,/haven’t added/);assert.equal(e.productList.hidden,true);
+ const addName=(name,avoid='',team=false)=>{e.productScopeTeam.checked=team;e.productScopeSession.checked=!team;e.productName.value=name;e.productAvoid.value=avoid;return e.addProduct.onclick()};
+ for(const id of ['productScopeTeam','productScopeSession'])document.getElementById(id);
+ const text='Open contoso backup. Use Contoso Saver & AWS EC2. In order to test.',ours=()=>vm.runInThisContext("result.findings.filter(f=>f.id==='ORG-011').map(f=>f.before+'>'+f.change).join()"),earlier=e.source.value;
+ input(text);assert.equal(ours(),'');
+ assert.equal(addName('Contoso Backup','Contoso Saver, CB'),true);assert(stale());assert.match(e.settingsStaleText.innerHTML,/Product name “Contoso Backup” added/);
+ assert.match(e.settingsWho.innerHTML,/1 product name</);assert.match(e.vendorOwnText.textContent,/^1 product name of your own is checked/);assert.match(e.productList.innerHTML,/<b>Contoso Backup<\/b>.*This session.*Contoso Saver/);
+ e.rerunReview.onclick();assert.equal(ours(),'contoso backup>Contoso Backup,Contoso Saver>Contoso Backup');assert.match(e.cards.innerHTML,/<del>contoso backup<\/del>/);
+ // Positive: Your products only leaves out the cloud names. Exception: turning all conventions off keeps the organization's names.
+ assert(vm.runInThisContext("result.findings.some(f=>f.id==='ORG-007')"));e.vendor.value='Organization';e.vendor.onchange();assert.match(e.settingsSummary.textContent,/Your products only/);e.run.onclick();
+ assert(!vm.runInThisContext("result.findings.some(f=>f.id==='ORG-007')"));assert.equal(ours().split(',').length,2);e.vendor.value='All';e.vendor.onchange();
+ e.allConventions.onclick();e.run.onclick();assert.equal(ours().split(',').length,2);e.allConventions.onclick();e.run.onclick();
+ // Positive: accepting a finding writes the correct name.
+ e.cards.onclick({target:{dataset:{accept:vm.runInThisContext("String(result.findings.findIndex(f=>f.id==='ORG-011'))")}}});assert.match(e.source.value,/^Open Contoso Backup\./);
+ // Negative: an empty name, a form that already leads to another name, and markup are refused or shown as text.
+ assert.equal(addName('  '),false);assert.match(e.productState.textContent,/Enter the correct name/);
+ assert.equal(addName('Contoso Mail','CB'),false);assert.match(e.productState.textContent,/already used for “Contoso Backup”/);assert.equal(addName('Contoso Mail','CB',true),false);assert.match(e.productState.textContent,/in the names for this session/);
+ assert.equal(addName('<img src=x>'),true);assert(e.productList.innerHTML.includes('&lt;img src=x&gt;')&&!e.productList.innerHTML.includes('<img'));
+ const drop=(product,form,scope='session')=>e.productList.onclick({target:{dataset:{product:String(product),scope,...(form===undefined?{}:{form:String(form)})}}});
+ drop(1);drop(0,1);assert(!e.productList.innerHTML.includes('<code>CB'));drop(0);assert.equal(e.productList.hidden,true);
+ // Positive: a pasted list, saved with the team profile and exported. An empty list leaves the original profile format.
+ e.productScopeTeam.checked=true;e.productName.onpaste({clipboardData:{getData:()=>'Contoso Backup = Contoso Saver, CB\nContoso Mail\n'},preventDefault(){}});
+ assert.match(e.productCount.textContent,/0 this session · 2 in team profile/);assert.match(e.organizationState.innerHTML,/Unsaved changes/);
+ e.exportOrganization.onclick();assert.deepEqual(JSON.parse(await downloads.at(-1).blob.text()).productTerms,[{name:'Contoso Backup',avoid:['Contoso Saver','CB']},{name:'Contoso Mail',avoid:[]}]);
+ drop(1,undefined,'team');drop(0,undefined,'team');assert(!('productTerms' in vm.runInThisContext('organizationDraft')));assert(!/Unsaved changes/.test(e.organizationState.innerHTML));e.productScopeTeam.checked=false;input(earlier);
  e.setAudience.value='general';e.setAudience.onchange();assert.equal(e.audience.value,'general');assert.match(e.settingsStaleText.innerHTML,/Audience changed to General/);e.audience.value='technical';e.audience.onchange();e.run.onclick();
  // Negative: the Word import option never marks the review out of date.
  e.extras.checked=true;e.extras.onchange();assert(!stale());assert.match(e.toastMessage.textContent,/next time you import/);e.extras.checked=false;
@@ -128,5 +154,5 @@ const stale=()=>e.settingsStale.hidden===false;
  for(let n=0;n<19;n++)await importProfile({...saved,name:'Team '+n});
  e.run.onclick();const full=await report();await importProfile({...saved,name:'Overflow'});assert.match(e.organizationState.innerHTML,/at most 20/);assert.deepEqual(await report(),full);
  await e.organizationFile.onchange({target:{files:[{size:32769,text:async()=>{throw Error('Should not read oversized file')}}]}});assert.match(e.organizationState.innerHTML,/32 KiB/);
- console.log('Settings summary, out-of-date findings, protected names, convention switches, Save as profile, Microsoft isolation, cloud provider, imports, Word invalidation, approval provenance, and session limits checks passed');
+ console.log('Settings summary, out-of-date findings, protected names, convention switches, Save as profile, Microsoft isolation, product-specific terms, your product names, imports, Word invalidation, approval provenance, and session limits checks passed');
 })().catch(err=>{console.error(err);process.exitCode=1});

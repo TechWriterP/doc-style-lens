@@ -2,9 +2,34 @@
 
 This folder lists the rules in the [Google developer documentation style guide](https://developers.google.com/style). It's the source for the Google checks in Doc Style Lens.
 
-The **Google** style guide setting checks 384 of the 600 word list entries. Their checks are in [app/baseline/google-words.json](../../../app/baseline/google-words.json). The app doesn't check the other 216 entries or any of the topic rules in RULES.md yet. The app doesn't read the files in this folder.
+The **Google** style guide setting checks 384 of the 600 word list entries and 351 of the 905 topic rules. The checks are in [google-words.json](../../../app/baseline/google-words.json), [google-rules.json](../../../app/baseline/google-rules.json), and [google-topics.js](../../../app/google-topics.js). The app doesn't read the files in this folder.
 
 The catalog was made from the guide as published on December 25, 2026.
+
+## What the app checks
+
+Every topic rule in [RULES.md](RULES.md) has a status in its **In the app** column:
+
+| Status | Topic rules | Meaning |
+| --- | --- | --- |
+| Checked | 243 | The app has a check with the same ID. |
+| Covered | 108 | Another check finds the problem, such as a word list entry or a rule on another page that says the same thing. |
+| No | 554 | The app doesn't check the rule, and the column gives the reason. |
+
+The reasons are as follows:
+
+| Reason | Topic rules |
+| --- | --- |
+| Needs a person's judgment | 183 |
+| A pattern would flag too much correct text, or miss most problems | 143 |
+| Concerns code samples, commands, or code comments | 78 |
+| Concerns site design, HTML, or CSS | 64 |
+| Depends on the meaning of the text | 47 |
+| Concerns markup or spacing that the app doesn't review | 21 |
+| Needs the product, its UI, or other documents | 15 |
+| Allows something, so there's nothing to flag | 3 |
+
+A check finds only some forms of a problem. **What this check can miss** in the rule library states the limit of each one.
 
 ## Files
 

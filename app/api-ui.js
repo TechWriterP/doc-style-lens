@@ -52,7 +52,8 @@ function apiReview(){
  try{
   const team=apiWording&&conventionsOn();
   api.report=OrganizationProfiles.run(api.source,db,{organizationProfile:team?organizationActive():undefined,documentInfo:{format:'OpenAPI'},audience:$('audience').value||'technical',team,guides:apiGuides(),preferred:preferredGuide(),documentType:'api',provider:$('vendor').value,history:$('historyMode').checked,
-   protectedTerms:conventionsOn()?sessionTerms:[...sessionTerms,...organizationDraft.protectedTerms]});
+   protectedTerms:conventionsOn()?sessionTerms:[...sessionTerms,...organizationDraft.protectedTerms],
+   productTerms:!apiWording?[]:conventionsOn()?sessionProducts:allProducts()});
   api.parts=apiParts(OpenApi.open(api.source));api.settings=apiSettings();apiKeys();apiPlace();
   if(api.pick&&!api.parts.some(p=>p.id===api.pick))api.pick='';
  }catch(e){api.error=e.message}

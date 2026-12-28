@@ -26,7 +26,7 @@ Selecting, editing, saving, importing, or removing a profile marks an existing r
 
 ## File format and CLI
 
-Try [organization-profile.example.json](organization-profile.example.json). The file contains exactly these four properties:
+Try [organization-profile.example.json](organization-profile.example.json). The file contains exactly these four properties, and can also contain productTerms:
 
 ```json
 {
@@ -38,6 +38,17 @@ Try [organization-profile.example.json](organization-profile.example.json). The 
 ```
 
 The name must contain 1–80 characters after requiring nonblank text. Unknown fields, unsupported versions, unknown or Microsoft rule IDs, duplicate rule IDs, control characters, nontext phrases, and empty phrases are rejected. There can be at most 100 phrases, each at most 120 UTF-16 code units. Normalized phrases are deduplicated. Imported files and formatted exports must fit within 32 KiB of UTF-8 text. A file that isn't valid JSON is rejected with "The profile file isn't valid JSON. Export the profile again, or fix the file in a text editor." JSON is parsed as data; profile files contain no executable conditions, regular expressions, or replacement code. Severity and new rule definitions are outside this format.
+
+The optional productTerms property lists the organization's product names for ORG-011. Each entry has a name and, optionally, a list of forms to avoid:
+
+```json
+"productTerms": [
+  { "name": "Contoso Backup", "avoid": ["Contoso Saver", "CB"] },
+  { "name": "Contoso Mail" }
+]
+```
+
+There can be at most 100 names, each with at most 20 forms. Names and forms have 2 to 120 characters on one line. A form can lead to only one name. Names and forms are literal text, never regular expressions. ORG-011 runs whenever a review has product names, so it isn't listed in enabledRules, and **Turn all off** doesn't turn it off. With --microsoft, it doesn't run. A profile without product names is exported with the original four properties. Versions earlier than 1.2.0 reject a profile that contains productTerms.
 
 ```sh
 node cli.js sample.md --organization=organization-profile.example.json
@@ -51,4 +62,4 @@ Without --organization, CLI behavior is unchanged. With --microsoft, a valid sup
 
 Review JSON records the full normalized organizationProfile plus applied. Findings CSV appends organizationProfile and organizationProfileApplied columns. A CSV with no findings contains only its header; export JSON for a complete configuration record. Rule status exports identify exclusions but do not embed the entire profile. Writer change logs record the profile at approval time. Native Word findings retain their existing rule provenance; full profile configuration is retained in the JSON report and change log, not in Word package settings.
 
-Profiles are local configurations, kept in the page session or, when Remember settings is on, in this browser's local storage. They are not access controls, signed policy packages, or centrally managed organization settings. They do not add new checks or product terminology records. The default rule inventory remains 245 IDs, and a clean report retains the existing coverage limitations.
+Profiles are local configurations, kept in the page session or, when Remember settings is on, in this browser's local storage. They are not access controls, signed policy packages, or centrally managed organization settings. They do not add new checks or product terminology records. The Microsoft and team rule inventory has 246 IDs, and a clean report retains the existing coverage limitations.

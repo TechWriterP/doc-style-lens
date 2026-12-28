@@ -7,7 +7,7 @@
 const STYLE_GUIDES=[
  {id:'msft',name:'Microsoft Writing Style Guide',short:'Microsoft',prefixes:['MSWSG-'],publisher:'Microsoft',role:'base',url:'https://learn.microsoft.com/en-us/style-guide/welcome/',source:'Rules cite pages of the guide and link to its web pages.',tag:'auth-ms'},
  {id:'team',name:'Team conventions',short:'Team',prefixes:['ORG-'],publisher:'Your organization',role:'team',url:'',source:'Approved software conventions, the built-in team profile, and any profile you import.',tag:'auth-team'},
- {id:'google',name:'Google developer documentation style guide',short:'Google',prefixes:['GDSG-'],publisher:'Google',role:'base',url:'https://developers.google.com/style',source:'Word list entries, selected and shortened from the guide. The other topics aren’t checked yet.',license:'Based on work by Google, used under CC BY 4.0',licenseUrl:'https://creativecommons.org/licenses/by/4.0/',tag:'auth-google'},
+ {id:'google',name:'Google developer documentation style guide',short:'Google',prefixes:['GDSG-'],publisher:'Google',role:'base',url:'https://developers.google.com/style',source:'Word list entries and topic rules, selected and shortened from the guide. Rules that need a person’s judgment aren’t included.',license:'Based on work by Google, used under CC BY 4.0',licenseUrl:'https://creativecommons.org/licenses/by/4.0/',tag:'auth-google'},
  {id:'apple',name:'Apple Style Guide',short:'Apple',prefixes:['ASG-'],publisher:'Apple',role:'planned',url:'https://support.apple.com/guide/applestyleguide/welcome/web',tag:'auth-apple'},
  {id:'openapi',name:'OpenAPI Specification',short:'OpenAPI',prefixes:['OAS-'],publisher:'OpenAPI Initiative',role:'base',url:'https://spec.openapis.org/oas/latest.html',source:'Checks for API files, on the API files page. They cover every object in versions 2.0, 3.0, 3.1, and 3.2 of the specification.',tag:'auth-openapi'}
 ];
@@ -38,11 +38,13 @@ function libraryRules(){
 const libGuidesWithRules=rules=>STYLE_GUIDES.filter(g=>rules.some(r=>r.guide===g.id));
 // A team convention is checked only when the profile includes team conventions and the convention is on.
 function libInProfile(r){
+ if(r.id===OrganizationProfiles.PRODUCT_RULE)return allProducts().length>0;
  if(r.guide==='team')return organizationActive().enabledRules.includes(r.id);
  return r.guide==='openapi'||reviewGuides().includes(r.guide);
 }
 function libProfileNote(r){
  if(libInProfile(r))return '';
+ if(r.id===OrganizationProfiles.PRODUCT_RULE)return 'Add your product names in Settings to use this check.';
  if(r.guide==='team')return 'This convention is turned off in Settings.';
  return guideById(r.guide).short+' isn’t one of your selected style guides, so this rule isn’t checked.';
 }
@@ -72,7 +74,7 @@ function libFixType(rule,profile){
  if(!flag||guideOf(rule.id).id==='openapi')return 'judgment';
  for(const shape of LIB_SHAPES)for(const audience of ['technical','general']){
   const text=shape(flag);let f;
-  try{f=OrganizationProfiles.run(text,db,{organizationProfile:profile,audience,team:true,guide,provider:'All',history:false}).findings.find(x=>x.id===rule.id)}catch{f=null}
+  try{f=OrganizationProfiles.run(text,db,{organizationProfile:profile,audience,team:true,guide,provider:'All',history:false,productTerms:rule.id===OrganizationProfiles.PRODUCT_RULE?[{name:rule.example,avoid:[]}]:[]}).findings.find(x=>x.id===rule.id)}catch{f=null}
   if(!f)continue;
   if(quickReplacement(f)!==null)return 'oneclick';
   let d=null;try{d=Drafts.suggest(f,text,findingRange(text,f))}catch{d=null}
@@ -95,7 +97,7 @@ function libStartFixes(){
   if(libFixJob!==step)return;
   for(const end=Math.min(ids.length,at+12);at<end;at++)found.set(ids[at],libFixType(db.rules[ids[at]],profile));
   if(at<ids.length){setTimeout(step,0);return}
-  libFixes=found;libFixJob=null;if(currentRoute==='rules')rulesPanel();
+  libFixes=found;libFixJob=null;if(currentRoute==='rules'){rulesPanel();tourReflow()}
  };
  libFixJob=step;setTimeout(step,0);
 }
@@ -115,7 +117,7 @@ function rulesPanel(){
  libStartFixes();
  $('libStats').innerHTML='<span><b>'+rules.length+'</b> rules from '+withRules.length+(withRules.length===1?' source':' sources')+'</span>'+withRules.map(g=>'<span>'+libTag(g.id)+' '+rules.filter(r=>r.guide===g.id).length+'</span>').join('')+
   (found?'<span class=muted>·</span><span>Last review: '+result.findings.length+(result.findings.length===1?' finding':' findings')+' from '+found.size+(found.size===1?' rule':' rules')+'</span>':'<span class=muted>·</span><span class=muted>'+(result?'Re-run the review to see which rules found issues.':'Review a document to see which rules found issues.')+'</span>');
- $('libProfile').innerHTML='<span class=muted>Your reviews check</span> '+guidesOn.map(g=>'<b>'+esc(guideById(GUIDE_IDS[g]).name)+'</b>'+(g==='Google'?' <span class=muted>(word list)</span>':'')).join(' <span class=muted>+</span> ')+(conventionsOn()?' <span class=muted>+</span> <b>Team conventions</b>':'')+'<span class=muted>. API files also check</span> <b>OpenAPI</b> <button class=link-button data-libsettings>Change in Settings</button>';
+ $('libProfile').innerHTML='<span class=muted>Your reviews check</span> '+guidesOn.map(g=>'<b>'+esc(guideById(GUIDE_IDS[g]).name)+'</b>').join(' <span class=muted>+</span> ')+(conventionsOn()?' <span class=muted>+</span> <b>Team conventions</b>':'')+'<span class=muted>. API files also check</span> <b>OpenAPI</b> <button class=link-button data-libsettings>Change in Settings</button>';
  $('libCountRules').textContent=rules.length;$('libCountGuides').textContent=STYLE_GUIDES.length;$('libCountNames').textContent=libProductNames().length;
  for(const b of document.querySelectorAll?.('[data-libtab]')||[])b.setAttribute('aria-selected',String(b.dataset.libtab===libTab));
  for(const [tab,id] of [['rules','libRules'],['guides','libGuides'],['compare','libCompare'],['names','libNames'],['other','libOther']])$(id).hidden=libTab!==tab;
@@ -175,10 +177,10 @@ function libDetail(rules,found){
   (r.guide!=='team'?'<section><h3>In other guides</h3>'+(rel.length?'<div class=lib-rel>'+rel.map(([id,how])=>{const o=rules.find(x=>x.id===id);return '<button data-librule="'+esc(id)+'">'+libTag(o.guide)+'<span>'+esc(o.title)+'<small>'+esc(o.guidance)+'</small></span><span class="lib-'+(how==='differs'?'differ">Differs':'agree">Agrees')+'</span></button>'}).join('')+'</div>':'<p class=muted>'+(libGuidesWithRules(rules).filter(x=>x.id!=='team').length>1?'No matching rule in the other guides.':'Only one style guide has rules. Matching rules from other guides will appear here when guides are added.')+'</p>')+'</section>':'')+
   '<section><h3>Details</h3><dl class=lib-facts><dt>Style guide</dt><dd>'+esc(g.name)+(g.license?'<br><span class=muted>'+esc(g.license)+', shortened</span>':'')+'</dd><dt>Severity</dt><dd>'+r.severity+'</dd>'+(r.scope?'<dt>Applies to</dt><dd>'+esc(sentence(r.scope))+'</dd>':'')+
   '<dt>Fix</dt><dd>'+(fix?'<b class="lib-fix is-'+fix+'">'+LIB_FIX[fix][0]+'</b><br><span class=muted>'+LIB_FIX[fix][1]+'</span>':'<span class=muted>Working it out…</span>')+'</dd>'+
-  (r.guide==='team'?'<dt>Status</dt><dd>'+(libInProfile(r)?'On':'Off')+' in '+esc(organizationActive().name)+'</dd>':'')+
+  (r.guide==='team'?'<dt>Status</dt><dd>'+(r.id===OrganizationProfiles.PRODUCT_RULE?(libInProfile(r)?'On, with '+productTotal():'Off until you add product names'):(libInProfile(r)?'On':'Off')+' in '+esc(organizationActive().name))+'</dd>':'')+
   (pages?'<dt>Evidence</dt><dd>'+pages+'</dd>':'')+'</dl></section>'+
   '<section><h3>'+(r.guide==='openapi'?'In your API file':'In this document')+'</h3>'+(r.guide==='openapi'?libApiHtml(r):!libInProfile(r)?'<p class="lib-doc is-none">Not checked with your current settings.</p>':found?(n?'<p class=lib-doc><span><b>'+n+(n===1?' finding':' findings')+'</b> in this review</span><button data-libshow="'+esc(r.id)+'">Show in Review →</button></p>':'<p class="lib-doc is-none">No findings in this review.</p>'):'<p class="lib-doc is-none">'+(result?'Re-run the review to see findings for this rule.':'Review a document to see findings for this rule.')+'</p>')+'</section>'+
-  '<p class=lib-actions>'+(r.reference?'<a target="_blank" rel="noopener noreferrer" href="'+esc(r.reference)+'">'+(r.guide==='team'?'Vendor reference ↗':'Guidance ↗')+'</a>':'')+'<span class=grow></span><button data-libcopy="'+esc(r.id)+'">Copy rule ID</button>'+(r.guide==='team'?'<button data-libsettings>'+(libInProfile(r)?'Turn off in Settings…':'Open Settings…')+'</button>':'')+'</p>'+
+  '<p class=lib-actions>'+(r.reference?'<a target="_blank" rel="noopener noreferrer" href="'+esc(r.reference)+'">'+(r.guide==='team'&&r.id!==OrganizationProfiles.PRODUCT_RULE?'Vendor reference ↗':'Guidance ↗')+'</a>':'')+'<span class=grow></span><button data-libcopy="'+esc(r.id)+'">Copy rule ID</button>'+(r.guide==='team'?'<button data-libsettings>'+(libInProfile(r)&&r.id!==OrganizationProfiles.PRODUCT_RULE?'Turn off in Settings…':'Open Settings…')+'</button>':'')+'</p>'+
   '</div>';
 }
 function libGuidesPanel(rules){
@@ -218,7 +220,8 @@ function libComparePanel(rules){
 // Product name catalogs, one per domain. A later domain, such as security or databases, adds a catalog here.
 // Each name has a vendor and the naming convention that checks it.
 const NAME_CATALOGS=[
- {domain:'Cloud services',names:()=>db.cloud.map(c=>({name:c.title,vendor:c.provider,rule:c.rule}))}
+ {domain:'Cloud services',names:()=>db.cloud.map(c=>({name:c.title,vendor:c.provider,rule:c.rule}))},
+ {domain:'Your products',names:()=>allProducts().map(p=>({name:p.name,vendor:'Your organization',rule:OrganizationProfiles.PRODUCT_RULE}))}
 ];
 function libProductNames(){return NAME_CATALOGS.flatMap(c=>c.names().map(n=>({...n,domain:c.domain})))}
 function libNamesPanel(){

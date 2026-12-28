@@ -13,10 +13,36 @@ Doc Style Lens uses [semantic versioning](https://semver.org/), starting with ve
 - **Edit here** opens the editor at the place where text is missing or a value is wrong. Accepted changes are refused if they would break the file.
 - An [OpenAPI rule book](docs/development/openapi/README.md) brings together 38 objects, 262 fields, and 379 statements from the four versions, and says which check covers each statement.
 - The command line runs the OpenAPI checks on API files by default. `--guides` changes that.
-- The rule library lists 700 rules from four sources, and `--guides` also accepts `openapi`.
+- The rule library lists 944 rules from four sources, and `--guides` also accepts `openapi`.
 - The checks don't open other files that the API file refers to, and they cover the common keywords of JSON Schema, not all of its rules. Context checks and AI suggestions aren't available for API files.
 
 openapi-test.cjs, openapi-check-test.cjs, and a browser-test.cjs scenario cover these changes. The YAML reader gave the same result as Ruby's YAML parser on nine published API files. The checks were compared with the official JSON schemas on 7,541 altered files, and the example check with an independent validator on GitHub's API file. Observed in headless Chrome 159.0.8154.113 on macOS, opened through the file URL: the API files page at 1,440 by 900 pixels in the light and dark themes, at 1,000 by 800 pixels in the dark theme, and at 390 by 844 pixels in the light theme.
+## 1.2.0 (December 28, 2026)
+
+The **Google** guide now checks much more than its word list, and reviews can check your organization's own product names.
+
+### Your product names
+
+- **Cloud provider** is now **Product-specific terms**, and it covers your own products. **All products** checks your product names and the names of cloud services. **Your products only** leaves out the cloud names. You can still choose AWS, Azure, Google Cloud, or VMware.
+- **Your product names** in **Settings** lists each correct name and the forms to avoid, such as an old name. Every review finds those forms and any other capitalization of the name, and offers the correct name as a one-click fix (ORG-011), with any style guide. Code, bold text, web addresses, and text about earlier versions are left alone.
+- Names are saved with the team profile, or kept for the session only. Paste a list to add several. Earlier profiles work without changes, but versions earlier than 1.2.0 can't open a profile that contains product names.
+- On the command line, `--organization` uses the product names in the profile, and `--provider=Organization` leaves out the cloud names.
+
+### Google topic rules
+
+- **Google** checks 243 rules from the topics of the Google developer documentation style guide, in addition to 384 word list entries. They cover headings, lists, procedures, tables, links, images, dates and times, numbers, units, punctuation, hyphens, capitalization, inclusive language, grammar, and examples.
+- 114 of the new rules offer a one-click fix, such as *10x faster* to *10 times faster*. The other 129 give advice and never replace text by themselves. A fix that would change code, bold text, or a link target isn't offered.
+- Each rule in the rule library has an example, its exceptions, a link to the guide, and what its check can miss. **Compare guides** shows the new rules beside the matching Microsoft rules.
+- Rules that apply only to Markdown, such as the markup for italic, are left out for Word and text files, and **Coverage** says so.
+- A file name such as `config.yaml` is no longer read as words, so *config* isn't flagged in it.
+- The tour of the **Rules** view keeps its highlight around the search box when the filters finish loading.
+- When a change replaces a dash, the finding names it, as in *Replace the hyphen after Region with a colon*.
+- The rule library lists 873 rules from three sources.
+- The [catalog of the Google guide](docs/development/google-style/README.md) gives a status for each of its 905 topic rules. The app checks 351 of them, some through another check. For each of the other 554, the catalog gives the reason. Most of them need a person's judgment, or are about code samples or site design.
+
+If you don't select **Google** or add product names, your findings are unchanged. The 235 Microsoft rules, the 10 team conventions, and the starting settings are the same as in 1.1.1.
+
+google-test.cjs reviews an example, a corrected example, and exceptions for the topic rules, and rule-limits-test.cjs confirms the stated limits. The checks were also tried on 23 public documents with about 58,000 words, and patterns that flagged correct text were changed. An AI assistant judged those results from samples. A person hasn't reviewed the rules yet. Observed in headless Chrome 159 on macOS, opened through the file URL at 1,440 by 900 pixels: a review with the Google guide, the **Review settings** panel, **Coverage**, and the rule library. Also observed: adding two product names, their findings in a Microsoft review, and the settings at 420 pixels wide and in the dark theme.
 
 ## 1.1.1 (December 28, 2026)
 

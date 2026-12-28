@@ -2,7 +2,7 @@
 // Coverage limits in the rule library: every rule states what its check can miss, and every listed problem really isn't flagged.
 const assert=require('node:assert/strict'),db=require('./inventory.json'),review=require('./engine'),{RULE_LIMITS,RULE_LIMIT_WORD,RULE_LIMIT_GOOGLE,RULE_LIMIT_OTHER,ruleLimit}=require('./rule-limits');
 const microsoftOnly=new Set(['MSWSG-RULE-0007','MSWSG-WORD-0002']),generalAudience=new Set(['MSWSG-WORD-0006','MSWSG-WORD-0096','MSWSG-WORD-0101']);
-const options=id=>({team:!microsoftOnly.has(id),audience:generalAudience.has(id)?'general':'technical'});
+const options=id=>({team:!microsoftOnly.has(id),audience:generalAudience.has(id)?'general':'technical',...(id==='ORG-011'?{productTerms:[{name:'Contoso Backup',avoid:[]}]}:{})});
 const problems=[];let checks=0;
 const check=(ok,message)=>{checks++;if(!ok)problems.push(message)};
 
@@ -16,7 +16,7 @@ for(const id of Object.keys(db.rules)){
 for(const id of Object.keys(RULE_LIMITS))check(!!db.rules[id],id+' is not a rule');
 // Negative: the check doesn't flag the problems listed as missed. If this fails, the check improved: update the limit.
 for(const [id,[,...misses]] of Object.entries(RULE_LIMITS))for(const miss of misses){
- const report=review(miss,db,options(id));
+ const report=review(miss,db,id.startsWith('GDSG-')?{guide:'google'}:options(id));
  check(report.checks.includes(id),id+' did not run for: '+miss);
  check(!report.findings.some(f=>f.id===id),id+' now flags: '+miss);
 }

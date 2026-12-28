@@ -219,4 +219,4 @@ function extended(env){
  return {reason,tables:tables.map(x=>x.i+1)}
 }
 extended.headingWords={brand:HEADING_BRAND,small:HEADING_SMALL};
-if(typeof module!=='undefined')module.exports=extended;
+if(typeof module!=='undefined')module.exports=Object.assign(extended,{headingTitleCase});

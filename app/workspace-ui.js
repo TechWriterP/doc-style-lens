@@ -199,11 +199,13 @@ function undoLast(){
 // ---------- Findings list ----------
 // Change lines name punctuation and spacing fixes in words, so "Remove the period after migration" replaces a struck-out dot.
 const PUNCTUATION={'.':'period',',':'comma',':':'colon',';':'semicolon','…':'ellipsis','!':'exclamation mark','?':'question mark'};
+const DASHES={'-':'a hyphen','--':'a double hyphen','–':'an en dash','—':'an em dash'};
 function swapHtml(f,after){
  const before=f.before,prev=(f.context.slice(0,f.column-1).match(/(\S+)\s*$/)||['',''])[1],word=prev.replace(/[^\p{L}\p{N}-]+$/u,'')||prev;
  if(/^\s+$/.test(before)&&/^ ?$/.test(after)){const p=PUNCTUATION[prev.slice(-1)];return (after?'Use one space':'Remove the space')+' after '+(p?'the '+p:'<b>'+esc(prev)+'</b>')}
  if(PUNCTUATION[before]&&after==='')return 'Remove the '+PUNCTUATION[before]+(word?' after <b>'+esc(word)+'</b>':'');
  if(PUNCTUATION[before]&&PUNCTUATION[after]){const p=PUNCTUATION[after];return 'Replace the '+PUNCTUATION[before]+' with '+(/^[aeiou]/.test(p)?'an ':'a ')+p}
+ if(DASHES[before.trim()]&&(DASHES[after]||PUNCTUATION[after.trim()]))return DASHES[before.trim()]===DASHES[after]?'Remove the spaces around the '+DASHES[after].replace(/^an? /,''):'Replace the '+DASHES[before.trim()].replace(/^an? /,'')+(word?' after <b>'+esc(word.replace(/^\*+/,''))+'</b>':'')+' with '+(DASHES[after]||'a '+PUNCTUATION[after.trim()]);
  const lead=before.length<=2?(f.context.slice(0,f.column-1).match(/\S{1,24}$/)||[''])[0]:'',show=s=>esc(/^\s+$/.test(s)?s.replace(/ /g,'␣'):s);
  if(after==='')return '<span class=swap-label>Remove</span> '+esc(lead)+'<del>'+show(before)+'</del>';
  return esc(lead)+'<del>'+show(before)+'</del><span class=arrow aria-label=" to "> → </span>'+esc(lead)+'<ins>'+show(after)+'</ins>';
@@ -212,7 +214,7 @@ let askRuleKey='';
 function findingRow(f,i,keys,index){
  const r=db.rules[f.id]||{title:f.id},k=f.column-1,quick=quickReplacement(f),ignored=ignoredFindings.has(keys.get(f)),active=findingKey(f)===activeKey,changed=changedFindings.has(f),draft=quick===null&&active&&!changed?findingDraft(f):null;
  const source=sourceOf(f),summary=quick===null?esc(r.title):swapHtml(f,quick),held=changed?' disabled title="The text on this line changed. Re-run the review first."':'';
- const vendor=f.id.startsWith('ORG-0')&&Number(f.id.slice(-3))>=7;
+ const vendor=f.id.startsWith('ORG-0')&&Number(f.id.slice(-3))>=7&&f.id!==OrganizationProfiles.PRODUCT_RULE;
  let actions;
  if(ignored)actions='<button data-restore="'+i+'">Restore</button>';
  else if(askRuleKey===findingKey(f)){const n=result.findings.filter(x=>x.id===f.id&&!ignoredFindings.has(keys.get(x))).length;
@@ -605,10 +607,10 @@ $('docClear').onclick=()=>{closePopovers();return clearDocument()};
 // An empty document has nothing to review, so the button stays quiet until there is text.
 function reviewDue(due){const b=$('run');due=due&&!!src.value.trim();if(b){b.className=due?'primary':'';b.dataset.due=String(due)}}
 function settingsSummary(){
- const audience=$('audience').value==='general'?'General':'Technical',cloud=$('vendor').value&&$('vendor').value!=='All'?$('vendor').value:'All clouds';
+ const audience=$('audience').value==='general'?'General':'Technical',cloud=productLabel();
  const text=[docTypeChoice?DOC_TYPES[docType]:'',guideNames(),usesGuide('Microsoft')?audience:'',cloud].filter(Boolean).join(' · ');
  // The button names the style guides, and then only the choices that differ from the starting settings. Its tooltip lists them all.
- $('settingsSummary').textContent=[guideNames(),docTypeChoice&&docType==='api'?'API':'',usesGuide('Microsoft')&&audience==='General'?'General audience':'',cloud==='All clouds'?'':cloud].filter(Boolean).join(' · ');$('settingsButton').title='Review settings: '+text;return text;
+ $('settingsSummary').textContent=[guideNames(),docTypeChoice&&docType==='api'?'API':'',usesGuide('Microsoft')&&audience==='General'?'General audience':'',cloud==='All products'?'':cloud].filter(Boolean).join(' · ');$('settingsButton').title='Review settings: '+text;return text;
 }
 const popovers=[['settingsButton','settingsPanel'],['openMenuButton','openMenu'],['exportShortcut','exportMenu'],['moreMenuButton','moreMenu'],['libDownload','libDownloadMenu'],['headingButton','headingMenu']];
 function openPopover(){return popovers.find(([,panel])=>$(panel).hidden===false)}
@@ -622,6 +624,8 @@ function togglePopover(button,panel){
 for(const [button,panel] of popovers)$(button).onclick=e=>{e?.stopPropagation?.();togglePopover(button,panel)};
 document.addEventListener?.('click',e=>{if(openPopover()&&!e.target?.closest?.('.menu-wrap'))closePopovers()});
 $('settingsLink').onclick=$('settingsApi').onclick=()=>closePopovers();
+// Opens Settings at the list of product names, ready for typing.
+$('vendorOwnLink').onclick=e=>{e?.preventDefault?.();closePopovers();goRoute('settings');setTimeout(()=>{$('productCard').scrollIntoView?.({block:'start'});$('productName').focus?.({preventScroll:true})},0)};
 // Done closes the panel. When a change made the findings out of date, the same button reviews again.
 $('settingsDone').onclick=()=>{const again=result&&settingsStale;closePopovers(true);if(again)$('rerunReview').onclick()};
 // Arrow keys move through the items of each document menu; choosing an item closes its menu.
