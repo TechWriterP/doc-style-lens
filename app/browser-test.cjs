@@ -60,7 +60,8 @@ async function launch(){
   async size(width,height){await send('Emulation.setDeviceMetricsOverride',{width,height,deviceScaleFactor:1,mobile:false})},
   async open(url){await send('Page.navigate',{url});await b.waitFor("document.readyState==='complete'&&document.getElementById('boot')?.textContent==='Ready.'",'the app to start',15000)},
   // A hard reload (ignoreCache) bypasses the service worker, so the online-version scenario uses a normal reload.
-  async reload(hard=true){await send('Page.reload',{ignoreCache:hard});await sleep(300);await b.waitFor("document.readyState==='complete'&&document.getElementById('boot')?.textContent==='Ready.'",'the app to restart',15000)},
+  // On a slow computer, the old page can still be there and say Ready after the reload starts, so it's marked and the wait ends only on a new page.
+  async reload(hard=true){await b.eval('window.beforeReload=true');await send('Page.reload',{ignoreCache:hard});await sleep(300);await b.waitFor("!window.beforeReload&&document.readyState==='complete'&&document.getElementById('boot')?.textContent==='Ready.'",'the app to restart',15000)},
   async click(selector){
    const box=await b.eval(`(()=>{const e=document.querySelector(${JSON.stringify(selector)});if(!e)return null;e.scrollIntoView({block:'center'});
     // A link that wraps has a bounding box whose middle can fall between its two lines, so click its first line box.

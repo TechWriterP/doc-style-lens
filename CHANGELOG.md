@@ -2,7 +2,7 @@
 
 Doc Style Lens uses [semantic versioning](https://semver.org/), starting with version 1.0.0. The version is shown at the bottom of the **Help** view.
 
-## 1.1.1 (December 26, 2026)
+## 1.1.1 (December 28, 2026)
 
 The settings for a review are easier to understand. The rules are unchanged.
 
