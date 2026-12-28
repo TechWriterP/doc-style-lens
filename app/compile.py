@@ -31,7 +31,7 @@ def guide_pages():
         pages.append(dict(slug=re.sub(r'^\d+-','',f.stem),title=first[2:].strip(),markdown=text))
     return pages
 # The release version shown in Help. Change it together with the top release in CHANGELOG.md.
-VERSION='1.1.0'
+VERSION='1.1.1'
 def render(inventory,site=False):
     template=P('ui.html').read_text()
     licenses=(P('SAX-LICENSE.md').read_text()+'\n'+P('MARKED-LICENSE.md').read_text()).replace('--','—')

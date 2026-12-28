@@ -5,7 +5,7 @@
 **Review technical documentation against the Microsoft Writing Style Guide, the Google developer documentation word list, and your team's conventions, in your browser, offline.**
 
 [![Verify and publish](https://github.com/TechWriterP/doc-style-lens/actions/workflows/pages.yml/badge.svg)](https://github.com/TechWriterP/doc-style-lens/actions/workflows/pages.yml)
-[![Version 1.1.0](https://img.shields.io/badge/version-1.1.0-087c70)](CHANGELOG.md)
+[![Version 1.1.1](https://img.shields.io/badge/version-1.1.1-087c70)](CHANGELOG.md)
 [![License: PolyForm Noncommercial 1.0.0](https://img.shields.io/badge/license-PolyForm%20Noncommercial-1c3046)](LICENSE.md)
 [![Works offline](https://img.shields.io/badge/works-offline-0f7a4f)](#privacy-and-security)
 
@@ -48,7 +48,7 @@ It runs entirely in your browser. There's no account, no server, and no upload: 
 
 - **Create** a new draft in Markdown and rich text side by side, then send it to Review.
 - Save **team profiles** that choose conventions and protected names, and share them as JSON files.
-- Choose **User Documentation** or **API Documentation**, one or more **style guides** (Microsoft, Google, or both), a technical or general audience, and a cloud provider.
+- Choose one or more **style guides** (Microsoft, Google, or both), a technical or general audience, and a cloud provider.
 
 ### Learn
 

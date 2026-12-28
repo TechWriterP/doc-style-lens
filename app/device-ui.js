@@ -1,6 +1,6 @@
 // ---------- Remembered settings and the installable web app ----------
 // Settings can be kept in this browser's local storage so that they survive a reload. Only settings are stored:
-// the type of documentation, style guides, audience, cloud provider, review options, theme, editor layout, saved team profiles, and whether
+// the style guides, audience, cloud provider, review options, theme, editor layout, saved team profiles, and whether
 // the tour was seen. Document text,
 // findings, decisions, and names added for this session only are never stored. Stored values are untrusted data:
 // each value is checked, and anything unknown or invalid is ignored.
@@ -40,7 +40,7 @@ function restoreSettings(){
  if(v.remember===false){storeOn=false;return}
  const root=document.documentElement;
  if(root&&(v.theme==='dark'||v.theme==='light'))root.dataset.theme=v.theme;
- if(Object.hasOwn(DOC_TYPES,v.docType))docType=v.docType;
+ if(docTypeChoice&&Object.hasOwn(DOC_TYPES,v.docType))docType=v.docType;
  chooseGuides(v.guides);
  if(OrganizationProfiles.GUIDES.includes(v.preferredGuide))guidePreferred=v.preferredGuide;
  if(v.audience==='general'||v.audience==='technical')$('audience').value=v.audience;

@@ -14,20 +14,21 @@ const text='Please click on the link.\n\nThe file name uses e.g. a prefix. Use A
 const {e,run}=load(),review=t=>{e.source.value=t;e.source.oninput?.();e.run.onclick()},list=()=>run('result.findings.map(f=>[f.authority,f.before])');
 review(text);
 // Start: User Documentation with Microsoft and team conventions, no Google rules, and no question about disagreements.
-assert.equal(e.docType.value,'user');assert.equal(e.guideMicrosoft.checked,true);assert.equal(e.guideGoogle.checked,false);assert.equal(e.guideFirstRow.hidden,true);
+assert.equal(e.docUser.checked,true);assert.equal(e.guideMicrosoft.checked,true);assert.equal(e.guideGoogle.checked,false);assert.equal(e.guideFirstRow.hidden,true);
 assert.equal(run('result.execution.length'),245);assert(!e.findingFilters.innerHTML.includes('src:Google'));assert.equal(run('result.documentType'),'User Documentation');
-for(const id of ['guideApple','guideOpenAPI','setGuideApple','setGuideOpenAPI'])assert.match(html,new RegExp('<input type=checkbox id='+id+' disabled>'));
-assert.match(html,/<option value=user>User Documentation<\/option><option value=api>API Documentation<\/option>/);
-// Type of documentation: both controls stay in step, the report names it, and the page says that API pages use the same rules for now.
-const before=list();e.setDocApi.onchange();assert.equal(e.docType.value,'api');assert.match(e.setDocHelp.textContent,/doesn’t have checks of its own yet/);assert.match(e.settingsStaleText.innerHTML,/changed to API Documentation/);
-e.run.onclick();assert.equal(run('result.documentType'),'API Documentation');assert.deepEqual(list(),before);e.docType.value='user';e.docType.onchange();assert.equal(e.setDocUser.checked,true);
+for(const id of ['setGuideApple','setGuideOpenAPI'])assert.match(html,new RegExp('<input type=checkbox id='+id+' disabled>'));
+assert.match(html,/id=docUser checked><span><b>User Documentation<\/b>/);assert.match(html,/id=docApi><span><b>API Documentation<\/b>/);
+// Type of documentation: hidden until it has checks of its own. With its switch on, both controls stay in step, the report names it, and the page says that API pages use the same rules for now.
+assert.equal(e.docTypeRow.hidden,true);assert.equal(e.setDocRow.hidden,true);assert.match(html,/id=docTypeRow hidden>/);assert.match(html,/id=setDocRow hidden>/);assert(!e.settingsWho.innerHTML.includes('Documentation'));run('docTypeChoice=true');
+const before=list();e.setDocApi.onchange();assert.equal(e.docApi.checked,true);assert.match(e.setDocHelp.textContent,/doesn’t have checks of its own yet/);assert.match(e.settingsStaleText.innerHTML,/changed to API Documentation/);
+e.run.onclick();assert.equal(run('result.documentType'),'API Documentation');assert.deepEqual(list(),before);e.docUser.onchange();assert.equal(e.setDocUser.checked,true);run('docTypeChoice=false');e.run.onclick();
 
 // Google without Microsoft: Google rules and team conventions. Microsoft settings are off and say why.
 e.guideGoogle.onchange({target:{checked:true}});e.setGuideMicrosoft.onchange({target:{checked:false}});e.run.onclick();
 assert.equal(run('result.profile'),'Google + Team');assert.deepEqual([...new Set(list().map(x=>x[0]))].sort(),['Google','Team']);assert.equal(run('result.execution.length'),394);
 assert(run("result.findings.some(f=>f.id==='ORG-007')"));assert(!e.cards.innerHTML.includes('auth-ms'));
 for(const id of ['audience','setAudience','contextAuto'])assert.equal(e[id].disabled,true,id);assert(!e.vendor.disabled&&!e.historyMode.disabled);
-assert.match(e.settingsWho.innerHTML,/<span>Google<\/span>/);assert(!/audience|Context checks/.test(e.settingsWho.innerHTML));assert.equal(run('settingsSummary()'),'User Documentation · Google · All clouds');
+assert.match(e.settingsWho.innerHTML,/<span>Google<\/span>/);assert(!/audience|Context checks/.test(e.settingsWho.innerHTML));assert.equal(e.audienceGeneral.disabled,true);assert.equal(e.audienceHelp.hidden,false);assert.equal(run('settingsSummary()'),'Google · All clouds');
 // Exception: the last guide can't be turned off, and a planned guide can't be turned on.
 run("setGuide('Google',false)");assert.deepEqual(run('guidesOn'),['Google']);assert.equal(e.guideGoogle.checked,true);run("setGuide('Apple',true)");assert.deepEqual(run('guidesOn'),['Google']);e.run.onclick();
 // A replacement is a one-click fix. Advice never replaces text by itself and never becomes a draft.
@@ -43,7 +44,7 @@ click({librule:'MSWSG-RULE-0005'});assert.match(e.libDetail.innerHTML,/Microsoft
 const fixes=run('[...libFixesNow()].filter(([id])=>GoogleStyle.owns(id))');assert.equal(fixes.length,384);assert(!fixes.some(([,k])=>k==='draft'));
 
 // Both guides: shared findings appear once with every source, and the filters count them for each source.
-e.guideMicrosoft.onchange({target:{checked:true}});assert.equal(e.guideFirstRow.hidden,false);assert.equal(e.setGuideFirstRow.hidden,false);assert.equal(e.audience.disabled,false);
+e.guideMicrosoft.onchange({target:{checked:true}});assert.equal(e.guideFirstRow.hidden,false);assert.equal(e.setGuideFirstRow.hidden,false);assert.equal(e.audience.disabled,false);assert.equal(e.audienceGeneral.disabled,false);assert.equal(e.audienceHelp.hidden,true);
 review('Please open the filename and the file name.\n\nClick on the link.');assert.equal(run('result.profile'),'Microsoft + Google + Team');assert.equal(run('result.execution.length'),629);
 const please=run("result.findings.filter(f=>f.before==='Please')");assert.equal(please.length,1);assert.equal(please[0].authority,'Microsoft');assert.deepEqual(please[0].also,[{id:'GDSG-WORD-0407',authority:'Google'}]);
 assert.match(e.cards.innerHTML,/auth-ms">Microsoft<\/span><span class="auth auth-google">Google/);assert.match(e.cards.innerHTML,/also <button class=link-button data-openrule="GDSG-WORD-0407"/);

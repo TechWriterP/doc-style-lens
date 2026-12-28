@@ -36,7 +36,7 @@ The navigation rail on the left opens the views. On a narrow screen, the rail mo
 | **Settings** | Choose review options, protected names, and team conventions. |
 | **Help** | Search and read this guide, and take the tour. |
 
-The top bar appears in every view. **Review settings** in the top bar summarizes the profile, audience, and cloud provider. The **Private** badge is a reminder that reviews run in your browser. **Help for this view** (**?**) opens the guide topic for the view that you're in. The theme button switches between light and dark themes.
+The top bar appears in every view. **Review settings** names the style guide in use and opens the settings for a review. The **Private** badge is a reminder that reviews run in your browser. **Help for this view** (**?**) opens the guide topic for the view that you're in. The theme button switches between light and dark themes.
 
 Switching views never changes your review, so you can move between views at any time.
 
