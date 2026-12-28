@@ -49,7 +49,7 @@ It runs entirely in your browser. There's no account, no server, and no upload: 
 
 - **Create** a new draft in Markdown and rich text side by side, then send it to Review.
 - Save **team profiles** that choose conventions and protected names, and share them as JSON files.
-- Choose **User Documentation** or **API Documentation**, one or more **style guides** (Microsoft, Google, or both), a technical or general audience, and a cloud provider.
+- Choose one or more **style guides** (Microsoft, Google, or both), a technical or general audience, and a cloud provider.
 
 ### Learn
 
