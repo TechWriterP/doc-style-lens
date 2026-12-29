@@ -16,10 +16,10 @@ for i,j,a,c,scope in [(178,1,'command line tool','command-line tool','when comma
 for x in o['entries']:
  x['reference']=x.get('url') or s[int(x['related'][0][-4:])-1]['url']
 w.append(dict(id='MSWSG-RULE-0072',title='Product name capitalization',scope='Known product names in prose',guidance='Use the established spelling and capitalization of a product name.',exception='Keep exact labels, filenames and code. Check the product edition.',severity='Minor',method='Hybrid',autofix=False,status='Source matched',authority='Microsoft',sources=['SRC-0900'],anchor='P0977-001',page=977,reference=s[899]['url'],tests=dict(flag='Concierto migrate',accept='Concierto Migrate')))
-g=read('google-words')['entries']+read('google-rules')['entries']
-data=dict(rules={x['id']:x for x in w+t+o['entries']+g},cloud=o['cloud_terms'],new=t[129:]+w[-1:])
+g=read('google-words')['entries']+read('google-rules')['entries'];a=read('openapi-rules')['entries']+read('api-style-rules')['entries']
+data=dict(rules={x['id']:x for x in w+t+o['entries']+g+a},cloud=o['cloud_terms'],new=t[129:]+w[-1:])
 P('inventory.json').write_text(json.dumps(data,ensure_ascii=False))
-print(len(w),len(t),len(o['entries']),len(data['new']),len(g))
+print(len(w),len(t),len(o['entries']),len(data['new']),len(g),len(a))
 js=lambda x:json.dumps(x,ensure_ascii=False).replace('</','<\\/')
 # The user guide: one page per Markdown file in guide/, in file-name order. The number prefix sets the order and is
 # left out of the page address, so 02-review-a-document.md opens at #help/review-a-document.
@@ -31,11 +31,11 @@ def guide_pages():
         pages.append(dict(slug=re.sub(r'^\d+-','',f.stem),title=first[2:].strip(),markdown=text))
     return pages
 # The release version shown in Help. Change it together with the top release in CHANGELOG.md.
-VERSION='1.2.0'
+VERSION='2.0.0'
 def render(inventory,site=False):
     template=P('ui.html').read_text()
     licenses=(P('SAX-LICENSE.md').read_text()+'\n'+P('MARKED-LICENSE.md').read_text()).replace('--','—')
-    engine='\n;'.join(P(name).read_text() for name in ('sax.js','marked.js','docx.js','formats.js','extended.js','google-topics.js','google.js','engine.js'))
+    engine='\n;'.join(P(name).read_text() for name in ('sax.js','marked.js','docx.js','formats.js','extended.js','google-topics.js','google.js','engine.js','yaml.js','openapi-spec.js','openapi-add.js','openapi-check.js','openapi-style.js','openapi.js'))
     engine=engine.replace('<script>','script tag').replace('this.sax = {}','globalThis.sax = {}')
     replacements={
         'APP_VERSION':VERSION,
@@ -43,6 +43,8 @@ def render(inventory,site=False):
         'WORKSPACE_UI_CODE':P('workspace-ui.js').read_text(),
         'MARKDOWN_EDIT_UI_CODE':P('markdown-edit-ui.js').read_text(),
         'COMPOSE_UI_CODE':P('compose-ui.js').read_text(),
+        'API_UI_CODE':P('api-ui.js').read_text(),
+        'API_SAMPLE_TEXT':js(P('api-sample.yaml').read_text()),
         'DEVICE_UI_CODE':P('device-ui.js').read_text(),
         # Only the online build links its web app manifest; the standalone file stays one self-contained page.
         'SITE_HEAD':SITE_HEAD if site else '',
@@ -101,7 +103,7 @@ import hashlib
 brand=lambda name:P('brand/'+name).read_bytes()
 site=P('site'); site.mkdir(exist_ok=True)
 page=render(data,site=True)
-manifest=dict(name='Doc Style Lens',short_name='Doc Style Lens',description='Review technical documentation against the Microsoft Writing Style Guide and your team conventions. Reviews run in your browser.',
+manifest=dict(name='Doc Style Lens',short_name='Doc Style Lens',description='Review technical documentation against the Microsoft and Google style guides and your team conventions, and check OpenAPI files. Reviews run in your browser.',
     id='./',start_url='./',scope='./',display='standalone',background_color='#f5f7fa',theme_color='#102c43',
     icons=[dict(src='icon.svg',sizes='any',type='image/svg+xml'),dict(src='icon-192.png',sizes='192x192',type='image/png'),dict(src='icon-512.png',sizes='512x512',type='image/png'),dict(src='icon-maskable-512.png',sizes='512x512',type='image/png',purpose='maskable')])
 files={'index.html':page.encode(),'manifest.webmanifest':(json.dumps(manifest,indent=1,ensure_ascii=False)+'\n').encode(),'icon.svg':brand('icon.svg'),

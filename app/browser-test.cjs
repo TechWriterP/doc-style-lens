@@ -129,7 +129,7 @@ async function scenario(b,name,fn){
    assert.equal(await b.q("const p=$('settingsPanel');return p.scrollWidth<=p.clientWidth"),true);await b.click('#settingsDone');await b.size(1440,900);await sleep(150);
    // Settings shows the same choices, and nothing in the controls is cut off.
    await b.eval("location.hash='#settings'");await b.waitFor("!document.getElementById('viewSettings').hidden",'Settings');
-   assert.deepEqual(await b.q("return ['setGuideMicrosoft','setGuideGoogle','setGuideApple','setGuideOpenAPI'].map(id=>[document.getElementById(id).checked,document.getElementById(id).disabled])"),[[true,false],[true,false],[false,true],[false,true]]);
+   assert.deepEqual(await b.q("return ['setGuideMicrosoft','setGuideGoogle','setGuideApple'].map(id=>[document.getElementById(id).checked,document.getElementById(id).disabled])"),[[true,false],[true,false],[false,true]]);
    assert.equal(await b.q("return [...document.querySelectorAll('.set-field select,.guide-list span')].every(s=>s.scrollWidth<=s.clientWidth+1)"),true);
    await b.eval("location.hash='#review'");await b.waitFor("!document.getElementById('viewReview').hidden",'Review');
    await b.click('#run');await b.waitFor(findings(2),'2 findings');
@@ -137,10 +137,39 @@ async function scenario(b,name,fn){
    await b.q("setPreferredGuide('Google')");await b.click('#run');await b.waitFor(findings(2),'2 findings');assert.equal(await marked(),'Click on,file name');
    await b.click(await pickFinding(b,'[data-accept]'));await b.waitFor(findings(1),'1 finding after Accept');assert.match(await b.eval("document.getElementById('source').value"),/^Click the link\./);
    await b.eval("location.hash='#coverage'");await b.waitFor("/384 word list entries and 243 rules/.test(document.getElementById('summary').textContent)",'the statement of what Google checks cover');
-   await b.eval("location.hash='#rules'");await b.waitFor("document.querySelectorAll('#libRows .lib-row').length===873",'873 rules');
+   await b.eval("location.hash='#rules'");await b.waitFor("document.querySelectorAll('#libRows .lib-row').length===884",'884 rules');
    // The choices are remembered. Return to the starting settings for the scenarios that follow.
    await b.reload();assert.deepEqual(await b.eval("[docType,guidesOn.join(),guidePreferred]"),['user','Microsoft,Google','Google']);
    await b.q("setGuide('Google',false);setPreferredGuide('Microsoft')");await b.open(fileUrl);
+  });
+  await scenario(b,'API files page: open, choose a component, fix, check, and export',async()=>{
+   // An API file that's opened from the Review page goes to the API files page.
+   await b.open(fileUrl);await b.files('#file',[path.join(__dirname,'openapi-sample.yaml')]);
+   await b.waitFor("currentRoute==='api'&&!!api.report&&api.report.findings.some(f=>f.authority==='OpenAPI')",'the API files page');
+   assert.equal(await b.eval("document.getElementById('apiVersion').textContent"),'OpenAPI 3.1.0');
+   await b.click('#apiParts [data-fold=paths]');await b.click('#apiParts [data-part="paths//orders/get"]');assert.match(await b.eval("document.getElementById('apiHeading').textContent"),/in GET \/orders$/);
+   assert.equal(await b.eval("(()=>{const c=document.getElementById('apiCode').getBoundingClientRect(),l=[...document.querySelectorAll('.api-line.is-part')][0].getBoundingClientRect();return l.top>=c.top&&l.bottom<=c.bottom})()"),true);
+   // Edit here opens the editor with the parameter name selected. Typing a description there clears the finding.
+   await b.q("apiActivate(apiRows.find(f=>f.id==='OAS-RULE-0004'))");await b.click('#apiCards .is-active [data-edit]');
+   assert.deepEqual(await b.q("const s=document.getElementById('apiSource');return [api.mode,document.activeElement===s,s.value.slice(s.selectionStart,s.selectionEnd)]"),['edit',true,'limit']);
+   await b.type('limit\n          description: The number of orders to return.');await b.click('#apiRun');
+   await b.waitFor("!!api.report&&!api.stale&&!api.report.findings.some(f=>f.id==='OAS-RULE-0004')",'the finding to clear');
+   // Add puts the field in the file, and typing replaces the placeholder.
+   await b.q("apiMode('review');apiChoose('');apiActivate(apiRows.find(f=>f.id==='OAS-RULE-0002'))");await b.click('#apiCards .is-active [data-add]');
+   assert.equal(await b.eval("(()=>{const s=document.getElementById('apiSource');return document.activeElement===s&&s.value.slice(s.selectionStart,s.selectionEnd)})()"),'<Verb and object, such as List orders>');
+   await b.type('Create an order');await b.click('#apiRun');await b.waitFor("!!api.report&&!api.stale&&!api.report.findings.some(f=>f.id==='OAS-RULE-0002')",'the added summary');assert.match(await b.eval('api.source'),/\n      summary: Create an order\n/);
+   // An error in the file names the line, and the text stays.
+   await b.q("const s=document.getElementById('apiSource');window.kept=s.value;apiMode('edit');s.value=s.value.replace('summary: List orders','summary: List: orders');s.oninput()");await b.click('#apiRun');
+   await b.waitFor("/^Line 19: /.test(document.getElementById('apiError').textContent)",'the line of the error');await b.q("apiSetSource(window.kept);apiMode('review')");
+   await b.click('#apiChecksTab');assert.match(await b.eval("document.getElementById('apiCards').textContent"),/version 3\.1/);await b.click('#apiFindingsTab');
+   await b.q("apiSetSource(api.source.replace('The order ID.','In order to find it, use the ID.'));apiChoose('')");await b.click('#apiAcceptAll');assert.match(await b.eval("api.source"),/To call the API/);await b.click('#apiUndo');assert.match(await b.eval("api.source"),/In order to call/);
+   // Style advice is marked as advice, and its fix can be accepted. Google adds its rules for reference text.
+   await b.q("apiSetSource(api.source.replace('summary: List orders','summary: List orders.'));apiActivate(apiRows.find(f=>f.id==='OAS-RULE-0076'))");assert.match(await b.eval("document.querySelector('#apiCards .is-active').textContent"),/Advice, not a requirement/);
+   await b.click('#apiCards .is-active [data-accept]');assert.match(await b.eval("api.source"),/summary: List orders\n/);
+   await b.q("setGuide('Google',true);showRoute('api')");assert.equal(await b.eval("api.report.findings.some(f=>f.id==='GDSG-RULE-0535'&&f.change==='Gets')"),true);await b.q("setGuide('Google',false);showRoute('api')");
+   // The page fits the window, and only the panes scroll.
+   assert.equal(await b.eval("(()=>{const m=document.getElementById('workspace');return m.scrollHeight<=m.clientHeight+1&&document.documentElement.scrollWidth<=innerWidth})()"),true);
+   await b.q("api.start=api.source");await b.open(fileUrl);
   });
   await scenario(b,'Type and review',async()=>{
    await b.click('#source');await b.type('In order to start, open the web site.');
@@ -363,7 +392,7 @@ async function scenario(b,name,fn){
   });
   await scenario(b,'Narrow window: no sideways scrolling',async()=>{
    await b.size(760,1000);
-   for(const nav of ['navWorkspace','navWord','navAI','navCoverage','navRules','navSettings','navHelp']){
+   for(const nav of ['navWorkspace','navApi','navWord','navAI','navCoverage','navRules','navSettings','navHelp']){
     await b.click('#'+nav);await sleep(150);const over=await b.eval('document.documentElement.scrollWidth-innerWidth');assert(over<=0,nav+' scrolls sideways by '+over+' px');
    }
    await b.click('#navWorkspace');await b.size(1440,900);
@@ -394,7 +423,7 @@ async function scenario(b,name,fn){
   await scenario(b,'Lists: every list item is in a list, and Coverage answers keep keyboard focus',async()=>{
    // The document has a table, so Coverage shows its table layout questions.
    await b.q("$('source').value='## Regions\\n\\nUse these regions.\\n\\n| Region | Code |\\n| --- | --- |\\n| East | 1 |\\n\\n1. Open the job.\\n2. Run it.';$('source').oninput();$('run').click();return 1");
-   for(const nav of ['navWorkspace','navWord','navAI','navRules','navSettings','navHelp','navCoverage']){
+   for(const nav of ['navWorkspace','navApi','navWord','navAI','navRules','navSettings','navHelp','navCoverage']){
     await b.click('#'+nav);await sleep(100);
     assert.deepEqual(await b.q("return [...document.querySelectorAll('li')].filter(e=>!e.parentElement.matches('ul,ol,menu')).map(e=>e.parentElement.id||e.parentElement.className)"),[],nav+' has list items outside a list');
    }
@@ -409,7 +438,7 @@ async function scenario(b,name,fn){
    // 640 by 360 is a 1280 by 720 window at 200% zoom. 320 by 256 is 1280 by 1024 at 400%.
    for(const [w,h,least] of [[640,360,.78],[720,450,.82],[960,540,.9],[320,256,.65]]){
     await b.size(w,h);
-    for(const nav of ['navWorkspace','navWord','navAI','navCoverage','navRules','navSettings','navHelp']){
+    for(const nav of ['navWorkspace','navApi','navWord','navAI','navCoverage','navRules','navSettings','navHelp']){
      await b.click('#'+nav);await sleep(100);
      const [share,over]=await b.q("const m=document.getElementById('workspace').getBoundingClientRect(),s=document.querySelector('.set-savebar'),r=s.getBoundingClientRect();return [(m.height-(getComputedStyle(s).position==='sticky'?r.height:0))/innerHeight,document.documentElement.scrollWidth-innerWidth]");
      assert(share>=least,nav+' at '+w+' by '+h+' keeps only '+Math.round(share*100)+'% of the height');assert(over<=0,nav+' at '+w+' by '+h+' scrolls sideways by '+over+' px');
@@ -574,7 +603,7 @@ async function scenario(b,name,fn){
    await b.click('#tourSkip');await b.waitFor("!document.getElementById('tourDialog').open",'Skip tour');
    assert.deepEqual(await b.q("return [$('source').value,document.getElementById('viewReview').dataset.mode]"),['Click on the Save button.','edit']);
    // Help: the rail opens the Help home page, with a task card for each page.
-   await b.click('#navHelp');await b.waitFor("!document.getElementById('viewHelp').hidden&&!document.getElementById('helpHome').hidden&&document.querySelectorAll('#helpCards a').length===8",'the Help home page');
+   await b.click('#navHelp');await b.waitFor("!document.getElementById('viewHelp').hidden&&!document.getElementById('helpHome').hidden&&document.querySelectorAll('#helpCards a').length===9",'the Help home page');
    // Search filters the topics as you type, and Enter opens the first result at its topic, marked in On this page.
    await b.click('#helpSearch');await b.type('tracked changes');
    await b.waitFor("document.getElementById('helpBrowse').hidden&&document.querySelector('#helpResultList a')?.getAttribute('href')==='#help/save-and-export/export-a-word-copy-with-tracked-changes'",'search results');
@@ -601,7 +630,7 @@ async function scenario(b,name,fn){
    await b.waitFor(topicVisible,'the topic scrolled into view');
    await b.q("document.getElementById('workspace').scrollTop=0;scrollTo(0,0);return 1");assert.equal(await b.eval(topicVisible),false,'the topic is out of view before the second click');
    await b.click('#helpToc a[href="#help/fix-findings/compare-with-the-original-text"]');await b.waitFor(topicVisible,'the same topic again');
-   await b.click('#helpPager a[href="#help/review-a-document"]');await b.waitFor("location.hash==='#help/review-a-document'&&/Review a document/.test(document.querySelector('#helpPage h1')?.textContent)",'the previous page link');
+   await b.click('#helpPager a[href="#help/review-an-api-file"]');await b.waitFor("location.hash==='#help/review-an-api-file'&&/Review an API file/.test(document.querySelector('#helpPage h1')?.textContent)",'the previous page link');
    await b.click('#helpPage a[href="#help/reference/keyboard-shortcuts"]');await b.waitFor("location.hash==='#help/reference/keyboard-shortcuts'&&/Reference/.test(document.querySelector('#helpPage h1').textContent)",'a link inside a guide page');
    await b.click('#helpPage .help-crumbs a[href="#help"]');await b.waitFor("location.hash==='#help'&&!document.getElementById('helpHome').hidden",'the breadcrumb back to Help home');
    // The tour from Help home returns to Help home when it ends.

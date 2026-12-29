@@ -16,11 +16,11 @@ review(text);
 // Start: User Documentation with Microsoft and team conventions, no Google rules, and no question about disagreements.
 assert.equal(e.docUser.checked,true);assert.equal(e.guideMicrosoft.checked,true);assert.equal(e.guideGoogle.checked,false);assert.equal(e.guideFirstRow.hidden,true);
 assert.equal(run('result.execution.length'),246);assert(!e.findingFilters.innerHTML.includes('src:Google'));assert.equal(run('result.documentType'),'User Documentation');
-for(const id of ['setGuideApple','setGuideOpenAPI'])assert.match(html,new RegExp('<input type=checkbox id='+id+' disabled>'));
+for(const id of ['setGuideApple'])assert.match(html,new RegExp('<input type=checkbox id='+id+' disabled>'));
 assert.match(html,/id=docUser checked><span><b>User Documentation<\/b>/);assert.match(html,/id=docApi><span><b>API Documentation<\/b>/);
-// Type of documentation: hidden until it has checks of its own. With its switch on, both controls stay in step, the report names it, and the page says that API pages use the same rules for now.
+// Type of documentation: hidden until it has checks of its own. With its switch on, both controls stay in step, the report names it, and the page says where OpenAPI files go.
 assert.equal(e.docTypeRow.hidden,true);assert.equal(e.setDocRow.hidden,true);assert.match(html,/id=docTypeRow hidden>/);assert.match(html,/id=setDocRow hidden>/);assert(!e.settingsWho.innerHTML.includes('Documentation'));run('docTypeChoice=true');
-const before=list();e.setDocApi.onchange();assert.equal(e.docApi.checked,true);assert.match(e.setDocHelp.textContent,/doesn’t have checks of its own yet/);assert.match(e.settingsStaleText.innerHTML,/changed to API Documentation/);
+const before=list();e.setDocApi.onchange();assert.equal(e.docApi.checked,true);assert.match(e.setDocHelp.textContent,/use the API files page/);assert.match(e.settingsStaleText.innerHTML,/changed to API Documentation/);
 e.run.onclick();assert.equal(run('result.documentType'),'API Documentation');assert.deepEqual(list(),before);e.docUser.onchange();assert.equal(e.setDocUser.checked,true);run('docTypeChoice=false');e.run.onclick();
 
 // Google without Microsoft: Google rules and team conventions. Microsoft settings are off and say why.
@@ -41,9 +41,9 @@ assert.match(e.contextStatus.textContent,/only when Microsoft is one of your sty
 run('showPacket(0)');assert.equal(e.aiEmpty.hidden,false);assert.equal(e.aiFlow.hidden,true);assert.match(e.aiEmpty.textContent,/only when Microsoft is one of your style guides/);assert.equal(run('packet'),null);
 // The rule library starts with the rules of the selected guides and marks the others.
 run("showRoute('rules')");const rows=()=>[...e.libRows.innerHTML.matchAll(/data-librule="([^"]+)"/g)].map(m=>m[1]),click=d=>e.viewRules.onclick({target:{dataset:d}});
-assert.equal(rows().length,638);click({librule:'GDSG-WORD-0098'});assert.match(e.libDetail.innerHTML,/used under CC BY 4\.0, shortened/);assert.match(e.libDetail.innerHTML,/data-librule="MSWSG-WORD-0001">.*Differs/);
+assert.equal(rows().length,649);click({librule:'GDSG-WORD-0098'});assert.match(e.libDetail.innerHTML,/used under CC BY 4\.0, shortened/);assert.match(e.libDetail.innerHTML,/data-librule="MSWSG-WORD-0001">.*Differs/);
 click({librule:'MSWSG-RULE-0005'});assert.match(e.libDetail.innerHTML,/Microsoft isn’t one of your selected style guides/);
-const fixes=run('[...libFixesNow()].filter(([id])=>GoogleStyle.owns(id))');assert.equal(fixes.length,627);assert(!fixes.some(([,k])=>k==='draft'));
+const fixes=run('[...libFixesNow()].filter(([id])=>GoogleStyle.owns(id))');assert.equal(fixes.length,638);assert(!fixes.some(([,k])=>k==='draft'));
 
 // Both guides: shared findings appear once with every source, and the filters count them for each source.
 e.guideMicrosoft.onchange({target:{checked:true}});assert.equal(e.guideFirstRow.hidden,false);assert.equal(e.setGuideFirstRow.hidden,false);assert.equal(e.audience.disabled,false);assert.equal(e.audienceGeneral.disabled,false);assert.equal(e.audienceHelp.hidden,true);

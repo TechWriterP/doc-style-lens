@@ -47,7 +47,8 @@ const OrganizationProfiles=(()=>{
  // ---------- Several style guides in one review ----------
  // Microsoft rules and team conventions run together in one pass, and Google rules in another. The passes are then joined.
  // Team conventions win over every guide. Between guides, the preferred one wins, so a fix never leads to a finding that asks to undo it.
- const GUIDES=['Microsoft','Google'];
+ // OpenAPI checks only API files. Its rules are about missing documentation, so they never disagree with a guide about wording.
+ const GUIDES=['Microsoft','Google','OpenAPI'],WORDING=['Microsoft','Google'];
  const literalChange=f=>{const after=(typeof literalSuggestion==='function'?literalSuggestion:require('./changes').literalSuggestion)(f);return after===f.before?null:after};
  const overlaps=(a,b)=>a.line===b.line&&a.column<b.column+b.before.length&&b.column<a.column+a.before.length;
  const applied=(f,after)=>f.context.slice(0,f.column-1)+after+f.context.slice(f.column-1+f.before.length);
@@ -78,10 +79,23 @@ const OrganizationProfiles=(()=>{
   return base;
  }
  function run(input,db,options={}){
+  const {guides,documentType,...rest}=options,apiFile=rest.documentInfo?.format==='OpenAPI';
+  if(guides!==undefined&&(!Array.isArray(guides)||!guides.length||guides.some(g=>!GUIDES.includes(g))))throw Error('Choose at least one style guide: Microsoft, Google, or OpenAPI.');
+  const openapi=!!guides?.includes('OpenAPI');
+  if(!apiFile){
+   const report=guides===undefined?runMicrosoft(input,db,rest):runWording(input,db,options);
+   if(openapi)for(const id of Object.keys(db.rules).filter(id=>id.startsWith('OAS-'))){report.execution.push({id,status:'Not applicable',reason:'Not an OpenAPI file',count:0});report.inactive.push(id)}
+   return report;
+  }
+  // Each title, summary, and description is reviewed on its own, as Markdown.
+  const api=typeof OpenApi==='object'?OpenApi:require('./openapi'),text={...options,documentInfo:null,layout:{}};
+  const own=rest.organizationProfile&&rest.team!==false?validate(rest.organizationProfile,db):null;
+  const names=[...(rest.protectedTerms||[]),...(own?.protectedTerms||[]),...joinProducts(rest.productTerms,own?.productTerms||[]).map(p=>p.name)];
+  return api.review(input,db,{checks:openapi,google:!!guides?.includes('Google'),names,key:JSON.stringify(text),prose:t=>guides===undefined?runMicrosoft(t,db,{...rest,documentInfo:null,layout:{}}):runWording(t,db,text)});
+ }
+ function runWording(input,db,options){
   const {guides,preferred,documentType,...rest}=options;
-  if(guides===undefined)return runMicrosoft(input,db,rest);
-  if(!Array.isArray(guides)||!guides.length||guides.some(g=>!GUIDES.includes(g)))throw Error('Choose at least one style guide: Microsoft or Google.');
-  const on=GUIDES.filter(g=>guides.includes(g)),team=rest.team!==false,first=on.includes(preferred)?preferred:on[0],microsoft=on.includes('Microsoft');
+  const all=GUIDES.filter(g=>guides.includes(g)),on=WORDING.filter(g=>guides.includes(g)),team=rest.team!==false,first=on.includes(preferred)?preferred:on[0],microsoft=on.includes('Microsoft');
   const engine=typeof review==='function'?review:require('./engine'),own=rest.organizationProfile;
   const base=runMicrosoft(input,db,rest),{organizationProfile,...plain}=rest;
   const terms=[...(rest.protectedTerms||[]),...(team&&own?validate(own,db).protectedTerms:[])],names=joinProducts(rest.productTerms,team&&own?validate(own,db).productTerms:[]);
@@ -98,8 +112,8 @@ const OrganizationProfiles=(()=>{
    report=join(base,google,db,first,check);
   }
   const conventions=team&&report.checks.some(id=>id.startsWith('ORG-'));
-  if(on.length>1||!microsoft)report.profile=[...on,...(conventions?['Team']:[])].join(' + ');
-  return Object.assign(report,{guides:on,preferredGuide:first,documentType:documentType==='api'?'API Documentation':'User Documentation'});
+  if(all.length>1||!microsoft)report.profile=[...all,...(conventions?['Team']:[])].join(' + ');
+  return Object.assign(report,{guides:all,preferredGuide:first||null,documentType:documentType==='api'?'API Documentation':'User Documentation'});
  }
  function runMicrosoft(input,db,options={}){
   const {organizationProfile,...rest}=options;
@@ -116,6 +130,6 @@ const OrganizationProfiles=(()=>{
   }else if(config)report.organizationProfile={...config,applied:false};
   return report;
  }
- return {validate,products,joinProducts,PRODUCT_RULE,defaults,parse,run,defaultName,GUIDES};
+ return {validate,products,joinProducts,PRODUCT_RULE,defaults,parse,run,defaultName,GUIDES,WORDING};
 })();
 if(typeof module!=='undefined')module.exports=OrganizationProfiles;

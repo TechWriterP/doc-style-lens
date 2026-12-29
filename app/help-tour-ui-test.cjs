@@ -8,7 +8,7 @@
 const assert=require('node:assert/strict'),fs=require('node:fs'),vm=require('node:vm'),path=require('node:path'),{execFileSync}=require('node:child_process');
 const htmlPath=process.argv[2]||'docstylelens.html',html=fs.readFileSync(htmlPath,'utf8'),KEY='docstylelens.settings';
 // The Help home page shows the release version from compile.py, as MAJOR.MINOR.PATCH, and no unfilled placeholder.
-{const v=html.match(/<p class=help-version>Doc Style Lens <span id=appVersion>([^<]+)<\/span><\/p>/);if(!v||!/^\d+\.\d+\.\d+$/.test(v[1])||html.includes('APP_VERSION'))throw new Error('Help version');
+{const v=html.match(/<p class=help-version>Doc Style Lens <span id=appVersion>([^<]+)<\/span><\/p>/);if(!v||!/^\d+\.\d+\.\d+(-dev)?$/.test(v[1])||html.includes('APP_VERSION'))throw new Error('Help version');
  const declared=fs.readFileSync('compile.py','utf8').match(/^VERSION='([^']+)'/m)[1];if(v[1]!==declared)throw new Error('Help version differs from compile.py')}
 function memoryStore(initial){const data=new Map(initial?[[KEY,initial]]:[]);return {data,getItem:k=>data.has(k)?data.get(k):null,setItem(k,v){data.set(k,String(v))},removeItem(k){data.delete(k)}}}
 function load({store}={}){
@@ -26,7 +26,7 @@ function load({store}={}){
 {const p=load(),{e,run}=p;
  const pages=run('Help.pages.map(x=>({slug:x.slug,title:x.title,lead:Help.lead(x),topics:Help.topics(x).map(t=>t.id)}))');
  // Positive: the eight guide pages are embedded in file order, and the number prefix is left out of the address.
- assert.deepEqual(pages.map(x=>x.slug),['get-started','review-a-document','fix-findings','create-documentation','save-and-export','go-further','customize-reviews','reference']);
+ assert.deepEqual(pages.map(x=>x.slug),['get-started','review-a-document','review-an-api-file','fix-findings','create-documentation','save-and-export','go-further','customize-reviews','reference']);
  for(const x of pages){assert(x.topics.length>=2,x.slug+' has topics');assert.equal(new Set(x.topics).size,x.topics.length,x.slug+' topic IDs are unique');
   assert(x.lead.length>20&&x.lead.length<160&&/\.$/.test(x.lead),x.slug+' starts with a one-sentence lead for its task card: '+x.lead)}
  const known=new Set(pages.flatMap(x=>[x.slug,...x.topics.map(t=>x.slug+'/'+t)]));
@@ -150,14 +150,14 @@ function load({store}={}){
  assert.match(html,/<div class=shortcut-bar>.*<button id=reviewTour class="link-button tour-button" data-tour-menu=review aria-haspopup=dialog aria-expanded=false aria-controls=tourMenu><svg[^>]*>.*?<\/svg>Tour<\/button><button id=showShortcuts/);
  // Every Tour button looks the same as Review's: the same classes, icon, and label.
  const tourButtons=[...html.matchAll(/<button (?:id=reviewTour )?class="link-button tour-button" data-tour-menu=\w+ aria-haspopup=dialog aria-expanded=false aria-controls=tourMenu>(<svg[^>]*>.*?<\/svg>Tour)<\/button>/g)].map(m=>m[1]);
- assert.equal(tourButtons.length,7,'seven Tour buttons');assert.equal(new Set(tourButtons).size,1,'every Tour button has the same icon and label');
+ assert.equal(tourButtons.length,8,'eight Tour buttons');assert.equal(new Set(tourButtons).size,1,'every Tour button has the same icon and label');
  assert.equal(run("startTour('review')"),true);assert.equal(e.tourCount.textContent,'Step 1 of 8','Review starts the main tour');assert.equal(run('currentRoute'),'review');
  for(let i=0;i<7;i++)e.tourNext.onclick();assert.equal(e.tourHelp.hidden,false,'the main tour keeps Open Help');e.tourNext.onclick();
  assert.equal(run('tourSeen'),true,'taking it from Review counts as the main tour');assert.equal(run('src.value'),'');
 }
 // The tour picker: each view's Tour button opens it with that view's tour chosen, and any tour can be started from it.
 {const p=load(),{e,run,raw}=p;
- const order=['review','create','export','ai','coverage','rules','settings'];
+ const order=['review','api','create','export','ai','coverage','rules','settings'];
  const menu=html.match(/<div id=tourMenu [^]*?<\/form><\/div>/)?.[0]||'';
  assert(menu.startsWith('<div id=tourMenu class=tour-menu role=dialog aria-labelledby=tourMenuTitle hidden><form id=tourMenuForm><fieldset><legend id=tourMenuTitle>Choose a tour</legend>'),'the picker is a labeled dialog with a radio group');
  assert.deepEqual([...menu.matchAll(/<input type=radio name=tourView value=(\w+)>/g)].map(m=>m[1]),order,'the picker lists every tour in rail order');
@@ -169,9 +169,9 @@ function load({store}={}){
  // Positive: the open view's tour is chosen, the button says the picker is open, and focus moves to the chosen tour.
  const coverage=button('coverage');click(coverage);
  assert.equal(e.tourMenu.hidden,false);assert.equal(coverage.attrs['aria-expanded'],'true');
- assert.deepEqual(radios.filter(r=>r.checked).map(r=>r.value),['coverage']);assert.equal(radios[4].focused,true);
+ assert.deepEqual(radios.filter(r=>r.checked).map(r=>r.value),['coverage']);assert.equal(radios[5].focused,true);
  // Choosing another tour and clicking Start tour starts that tour, after focus goes back to the Tour button.
- radios[4].checked=false;radios[5].checked=true;e.tourMenuForm.onsubmit({preventDefault(){}});
+ radios[5].checked=false;radios[6].checked=true;e.tourMenuForm.onsubmit({preventDefault(){}});
  assert.equal(e.tourMenu.hidden,true);assert.equal(coverage.attrs['aria-expanded'],'false');assert.equal(coverage.focused,1);
  assert.equal(run('tourActive()'),true);assert.equal(run('currentRoute'),'rules');assert.equal(e.tourCount.textContent,'Rules · Step 1 of 5');
  // Negative: the picker doesn't open during a tour.
@@ -203,7 +203,7 @@ function load({store}={}){
  assert.equal(run('showMe("nope")'),false);assert.equal(run('showMe("constructor")'),false);assert.equal(run('tourActive()'),false);
 }
 // The guide is for writers: it has no developer instructions, and it describes the controls by their labels.
-{const guide=fs.readdirSync(path.join(__dirname,'guide')).filter(f=>f.endsWith('.md'));assert.equal(guide.length,8);
+{const guide=fs.readdirSync(path.join(__dirname,'guide')).filter(f=>f.endsWith('.md'));assert.equal(guide.length,9);
  for(const f of guide){const text=fs.readFileSync(path.join(__dirname,'guide',f),'utf8');
   assert(!/verify\.py|compile\.py|node cli\.js|inventory\.json/.test(text),f+' has developer instructions');
   // Dogfooding: each guide page passes this app's own review with the default software profile.

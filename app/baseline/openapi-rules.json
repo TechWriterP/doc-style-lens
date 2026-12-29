@@ -1,0 +1,1590 @@
+{
+ "source": "OpenAPI Specification 3.2.1, 3.1.2, 3.0.4, and 2.0",
+ "note": "Guidance is written for Doc Style Lens. It says where the specification requires a field and where this tool recommends it.",
+ "entries": [
+  {
+   "id": "OAS-RULE-0001",
+   "title": "API description",
+   "guidance": "Add a description of the whole API. It’s the first thing that readers see in most published references. The specification makes this field optional.",
+   "exception": "Skip this check for a small internal file that nobody publishes.",
+   "tests": {
+    "flag": "info:\n  title: Orders API",
+    "accept": "info:\n  title: Orders API\n  description: Create, track, and cancel orders."
+   },
+   "severity": "Minor",
+   "status": "guidance",
+   "authority": "OpenAPI",
+   "topic": "api",
+   "related": [],
+   "reference": "https://spec.openapis.org/oas/v3.1.2.html#info-object",
+   "versions": [
+    "2.0",
+    "3.0",
+    "3.1",
+    "3.2"
+   ]
+  },
+  {
+   "id": "OAS-RULE-0002",
+   "title": "Operation summary",
+   "guidance": "Give every operation a short summary. Documentation tools usually show it as the title of the operation. The specification makes this field optional.",
+   "exception": "Skip this check if your documentation tool builds titles from another field.",
+   "tests": {
+    "flag": "get:\n  operationId: listOrders",
+    "accept": "get:\n  summary: List orders"
+   },
+   "severity": "Minor",
+   "status": "guidance",
+   "authority": "OpenAPI",
+   "topic": "api",
+   "related": [],
+   "reference": "https://spec.openapis.org/oas/v3.1.2.html#operation-object",
+   "versions": [
+    "2.0",
+    "3.0",
+    "3.1",
+    "3.2"
+   ]
+  },
+  {
+   "id": "OAS-RULE-0003",
+   "title": "Operation description",
+   "guidance": "Describe how each operation behaves. A summary alone rarely covers conditions, limits, and side effects. The specification makes this field optional.",
+   "exception": "A simple operation might need only a summary.",
+   "tests": {
+    "flag": "get:\n  summary: List orders",
+    "accept": "get:\n  summary: List orders\n  description: Returns up to 100 orders, newest first."
+   },
+   "severity": "Minor",
+   "status": "guidance",
+   "authority": "OpenAPI",
+   "topic": "api",
+   "related": [],
+   "reference": "https://spec.openapis.org/oas/v3.1.2.html#operation-object",
+   "versions": [
+    "2.0",
+    "3.0",
+    "3.1",
+    "3.2"
+   ]
+  },
+  {
+   "id": "OAS-RULE-0004",
+   "title": "Parameter description",
+   "guidance": "Describe every parameter and header. The name alone doesn’t tell readers about the format, the limits, or the default. The specification makes this field optional.",
+   "exception": "A parameter that refers to another definition is checked at that definition.",
+   "tests": {
+    "flag": "- name: limit\n  in: query",
+    "accept": "- name: limit\n  in: query\n  description: The number of orders to return."
+   },
+   "severity": "Minor",
+   "status": "guidance",
+   "authority": "OpenAPI",
+   "topic": "api",
+   "related": [],
+   "reference": "https://spec.openapis.org/oas/v3.1.2.html#parameter-object",
+   "versions": [
+    "2.0",
+    "3.0",
+    "3.1",
+    "3.2"
+   ]
+  },
+  {
+   "id": "OAS-RULE-0005",
+   "title": "Request body description",
+   "guidance": "Describe what the request body contains and when it’s needed. The specification makes this field optional.",
+   "exception": "Skip this check if the operation description already explains the request body.",
+   "tests": {
+    "flag": "requestBody:\n  required: true",
+    "accept": "requestBody:\n  description: The order to create."
+   },
+   "severity": "Suggestion",
+   "status": "guidance",
+   "authority": "OpenAPI",
+   "topic": "api",
+   "related": [],
+   "reference": "https://spec.openapis.org/oas/v3.1.2.html#request-body-object",
+   "versions": [
+    "3.0",
+    "3.1",
+    "3.2"
+   ]
+  },
+  {
+   "id": "OAS-RULE-0006",
+   "title": "Response description",
+   "guidance": "Describe every response. OpenAPI 3.1 and earlier versions require this field. In version 3.2, it’s optional.",
+   "exception": "In version 3.2, a response summary can take the place of a description.",
+   "tests": {
+    "flag": "'200':\n  content: {}",
+    "accept": "'200':\n  description: The list of orders."
+   },
+   "severity": "Major",
+   "status": "guidance",
+   "authority": "OpenAPI",
+   "topic": "api",
+   "related": [],
+   "reference": "https://spec.openapis.org/oas/v3.1.2.html#response-object",
+   "versions": [
+    "2.0",
+    "3.0",
+    "3.1",
+    "3.2"
+   ]
+  },
+  {
+   "id": "OAS-RULE-0007",
+   "title": "Property descriptions",
+   "guidance": "Describe the properties of each schema. Readers use them to build requests and to read responses. The specification makes this field optional.",
+   "exception": "A property that refers to another schema isn’t counted.",
+   "tests": {
+    "flag": "properties:\n  status:\n    type: string",
+    "accept": "properties:\n  status:\n    type: string\n    description: The delivery status."
+   },
+   "severity": "Minor",
+   "status": "guidance",
+   "authority": "OpenAPI",
+   "topic": "api",
+   "related": [],
+   "reference": "https://spec.openapis.org/oas/v3.1.2.html#schema-object",
+   "versions": [
+    "2.0",
+    "3.0",
+    "3.1",
+    "3.2"
+   ]
+  },
+  {
+   "id": "OAS-RULE-0008",
+   "title": "Request and response examples",
+   "guidance": "Add an example for request and response content. Readers often copy the example first. An example in the schema, or in one of its properties, also counts. The specification makes examples optional.",
+   "exception": "Only JSON, XML, YAML, and form content is checked. Content whose schema is in another file isn’t checked.",
+   "tests": {
+    "flag": "application/json:\n  schema:\n    type: object",
+    "accept": "application/json:\n  example:\n    status: shipped"
+   },
+   "severity": "Minor",
+   "status": "guidance",
+   "authority": "OpenAPI",
+   "topic": "api",
+   "related": [],
+   "reference": "https://spec.openapis.org/oas/v3.1.2.html#media-type-object",
+   "versions": [
+    "2.0",
+    "3.0",
+    "3.1",
+    "3.2"
+   ],
+   "anchors": {
+    "2.0": "response-object",
+    "3.0": "media-type-object",
+    "3.1": "media-type-object",
+    "3.2": "media-type-object"
+   }
+  },
+  {
+   "id": "OAS-RULE-0009",
+   "title": "Tag description",
+   "guidance": "Describe each tag. Many documentation tools show the description at the start of a group of operations. The specification makes this field optional.",
+   "exception": "Skip this check if your documentation tool doesn’t show tag descriptions.",
+   "tests": {
+    "flag": "tags:\n  - name: orders",
+    "accept": "tags:\n  - name: orders\n    description: Create and track orders."
+   },
+   "severity": "Suggestion",
+   "status": "guidance",
+   "authority": "OpenAPI",
+   "topic": "api",
+   "related": [],
+   "reference": "https://spec.openapis.org/oas/v3.1.2.html#tag-object",
+   "versions": [
+    "2.0",
+    "3.0",
+    "3.1",
+    "3.2"
+   ]
+  },
+  {
+   "id": "OAS-RULE-0010",
+   "title": "Undeclared tag",
+   "guidance": "Declare each tag in the tags list, so that you can describe it and set its order. The specification doesn’t require every tag to be declared.",
+   "exception": "Skip this check if the order and the description of tags don’t matter.",
+   "tests": {
+    "flag": "get:\n  tags: [orders]",
+    "accept": "tags:\n  - name: orders"
+   },
+   "severity": "Suggestion",
+   "status": "guidance",
+   "authority": "OpenAPI",
+   "topic": "api",
+   "related": [],
+   "reference": "https://spec.openapis.org/oas/v3.1.2.html#tag-object",
+   "versions": [
+    "2.0",
+    "3.0",
+    "3.1",
+    "3.2"
+   ]
+  },
+  {
+   "id": "OAS-RULE-0011",
+   "title": "Operation ID",
+   "guidance": "Give every operation an operationId. Tools use it for links and for names in generated code. The specification makes this field optional.",
+   "exception": "Skip this check if none of your tools use operation IDs.",
+   "tests": {
+    "flag": "get:\n  summary: List orders",
+    "accept": "get:\n  operationId: listOrders"
+   },
+   "severity": "Suggestion",
+   "status": "guidance",
+   "authority": "OpenAPI",
+   "topic": "api",
+   "related": [],
+   "reference": "https://spec.openapis.org/oas/v3.1.2.html#operation-object",
+   "versions": [
+    "2.0",
+    "3.0",
+    "3.1",
+    "3.2"
+   ]
+  },
+  {
+   "id": "OAS-RULE-0012",
+   "title": "Duplicate operation ID",
+   "guidance": "Use each operationId only once. The specification requires it to be unique among all operations in the API.",
+   "exception": "There are no exceptions. Uppercase and lowercase letters count as different.",
+   "tests": {
+    "flag": "operationId: listOrders",
+    "accept": "operationId: listOpenOrders"
+   },
+   "severity": "Major",
+   "status": "guidance",
+   "authority": "OpenAPI",
+   "topic": "api",
+   "related": [],
+   "reference": "https://spec.openapis.org/oas/v3.1.2.html#operation-object",
+   "versions": [
+    "2.0",
+    "3.0",
+    "3.1",
+    "3.2"
+   ]
+  },
+  {
+   "id": "OAS-RULE-0013",
+   "title": "Deprecated without guidance",
+   "guidance": "When something is deprecated, tell readers what to do. The deprecated field says only that readers should stop using it.",
+   "exception": "Skip this check if there’s no replacement and no date yet.",
+   "tests": {
+    "flag": "deprecated: true\ndescription: Lists orders.",
+    "accept": "deprecated: true\ndescription: Lists orders. Use GET /v2/orders instead."
+   },
+   "severity": "Minor",
+   "status": "guidance",
+   "authority": "OpenAPI",
+   "topic": "api",
+   "related": [],
+   "reference": "https://spec.openapis.org/oas/v3.1.2.html#operation-object",
+   "versions": [
+    "2.0",
+    "3.0",
+    "3.1",
+    "3.2"
+   ]
+  },
+  {
+   "id": "OAS-RULE-0014",
+   "title": "Description repeats the summary",
+   "guidance": "Don’t repeat the summary as the description. The specification describes the summary as short and the description as a verbose explanation.",
+   "exception": "If there’s nothing to add, remove the description.",
+   "tests": {
+    "flag": "summary: List orders\ndescription: List orders.",
+    "accept": "summary: List orders\ndescription: Returns up to 100 orders, newest first."
+   },
+   "severity": "Minor",
+   "status": "guidance",
+   "authority": "OpenAPI",
+   "topic": "api",
+   "related": [],
+   "reference": "https://spec.openapis.org/oas/v3.1.2.html#operation-object",
+   "versions": [
+    "2.0",
+    "3.0",
+    "3.1",
+    "3.2"
+   ]
+  },
+  {
+   "id": "OAS-RULE-0015",
+   "title": "Error responses",
+   "guidance": "Document the errors of each operation. The specification says that documentation is expected to cover a successful response and any known errors.",
+   "exception": "Skip this check if the operation has no known errors. A default response counts as an error response.",
+   "tests": {
+    "flag": "responses:\n  '200':\n    description: The order.",
+    "accept": "responses:\n  '200':\n    description: The order.\n  '404':\n    description: The order doesn’t exist."
+   },
+   "severity": "Minor",
+   "status": "guidance",
+   "authority": "OpenAPI",
+   "topic": "api",
+   "related": [],
+   "reference": "https://spec.openapis.org/oas/v3.1.2.html#responses-object",
+   "versions": [
+    "2.0",
+    "3.0",
+    "3.1",
+    "3.2"
+   ]
+  },
+  {
+   "id": "OAS-RULE-0016",
+   "title": "Server description",
+   "guidance": "When an API has more than one server, describe each one, so that readers know which to use. The specification makes this field optional.",
+   "exception": "A single server isn’t checked.",
+   "tests": {
+    "flag": "servers:\n  - url: https://api.example.com\n  - url: https://test.example.com",
+    "accept": "servers:\n  - url: https://api.example.com\n    description: Production"
+   },
+   "severity": "Suggestion",
+   "status": "guidance",
+   "authority": "OpenAPI",
+   "topic": "api",
+   "related": [],
+   "reference": "https://spec.openapis.org/oas/v3.1.2.html#server-object",
+   "versions": [
+    "3.0",
+    "3.1",
+    "3.2"
+   ]
+  },
+  {
+   "id": "OAS-RULE-0017",
+   "title": "Unknown field",
+   "guidance": "Use only the fields that the specification defines for each object in the version of the file. Start the name of your own field with x-.",
+   "exception": "From version 3.1, a schema can have other keywords, so an unknown one there is only a warning.",
+   "tests": {
+    "flag": "info:\n  titel: Orders API",
+    "accept": "info:\n  title: Orders API\n  x-owner: Orders team"
+   },
+   "severity": "Major",
+   "status": "guidance",
+   "authority": "OpenAPI",
+   "topic": "api",
+   "related": [],
+   "versions": [
+    "2.0",
+    "3.0",
+    "3.1",
+    "3.2"
+   ],
+   "reference": "https://spec.openapis.org/oas/v3.1.2.html#openapi-object",
+   "anchors": {
+    "2.0": "swagger-object",
+    "3.0": "openapi-object",
+    "3.1": "openapi-object",
+    "3.2": "openapi-object"
+   }
+  },
+  {
+   "id": "OAS-RULE-0018",
+   "title": "Missing required field",
+   "guidance": "Include every field that the specification requires for an object.",
+   "exception": "A missing response description has its own check, Response description.",
+   "tests": {
+    "flag": "info:\n  title: Orders API",
+    "accept": "info:\n  title: Orders API\n  version: 1.0.0"
+   },
+   "severity": "Major",
+   "status": "guidance",
+   "authority": "OpenAPI",
+   "topic": "api",
+   "related": [],
+   "versions": [
+    "2.0",
+    "3.0",
+    "3.1",
+    "3.2"
+   ],
+   "reference": "https://spec.openapis.org/oas/v3.1.2.html#openapi-object",
+   "anchors": {
+    "2.0": "swagger-object",
+    "3.0": "openapi-object",
+    "3.1": "openapi-object",
+    "3.2": "openapi-object"
+   }
+  },
+  {
+   "id": "OAS-RULE-0019",
+   "title": "Wrong type of value",
+   "guidance": "Give each field the type of value that the specification asks for. In YAML, put text that looks like a number or a date in quotation marks.",
+   "exception": "A field that accepts any value, such as example or default, has no fixed type.",
+   "tests": {
+    "flag": "version: 1.0",
+    "accept": "version: \"1.0\""
+   },
+   "severity": "Major",
+   "status": "guidance",
+   "authority": "OpenAPI",
+   "topic": "api",
+   "related": [],
+   "versions": [
+    "2.0",
+    "3.0",
+    "3.1",
+    "3.2"
+   ],
+   "reference": "https://spec.openapis.org/oas/v3.1.2.html#format"
+  },
+  {
+   "id": "OAS-RULE-0020",
+   "title": "Value not allowed",
+   "guidance": "Where the specification lists the allowed values of a field, use one of them, with the same spelling and case.",
+   "exception": "The list differs by version. For example, cookie parameters came with version 3.0.",
+   "tests": {
+    "flag": "in: querys",
+    "accept": "in: query"
+   },
+   "severity": "Major",
+   "status": "guidance",
+   "authority": "OpenAPI",
+   "topic": "api",
+   "related": [],
+   "versions": [
+    "2.0",
+    "3.0",
+    "3.1",
+    "3.2"
+   ],
+   "reference": "https://spec.openapis.org/oas/v3.1.2.html#parameter-object"
+  },
+  {
+   "id": "OAS-RULE-0021",
+   "title": "URL or email format",
+   "guidance": "Enter a valid URL or email address in the fields that need one.",
+   "exception": "A URL can be relative, unless the specification asks for a complete one.",
+   "tests": {
+    "flag": "url: www.example.com/my docs",
+    "accept": "url: https://www.example.com/my-docs"
+   },
+   "severity": "Major",
+   "status": "guidance",
+   "authority": "OpenAPI",
+   "topic": "api",
+   "related": [],
+   "versions": [
+    "2.0",
+    "3.0",
+    "3.1",
+    "3.2"
+   ],
+   "reference": "https://spec.openapis.org/oas/v3.1.2.html#contact-object"
+  },
+  {
+   "id": "OAS-RULE-0022",
+   "title": "Duplicate key",
+   "guidance": "Use each key only once in an object. Tools keep one of the values, and which one can differ.",
+   "exception": "The same key can appear in different objects.",
+   "tests": {
+    "flag": "get:\n  summary: List orders\n  summary: Get orders",
+    "accept": "get:\n  summary: List orders\n  description: Lists the orders."
+   },
+   "severity": "Major",
+   "status": "guidance",
+   "authority": "OpenAPI",
+   "topic": "api",
+   "related": [],
+   "versions": [
+    "2.0",
+    "3.0",
+    "3.1",
+    "3.2"
+   ],
+   "reference": "https://spec.openapis.org/oas/v3.1.2.html#format"
+  },
+  {
+   "id": "OAS-RULE-0023",
+   "title": "Broken reference",
+   "guidance": "Make each reference lead to something that exists, and to the kind of object that belongs in that place.",
+   "exception": "A reference to another file isn’t opened.",
+   "tests": {
+    "flag": "$ref: \"#/components/schemas/Ordr\"",
+    "accept": "$ref: \"#/components/schemas/Order\""
+   },
+   "severity": "Major",
+   "status": "guidance",
+   "authority": "OpenAPI",
+   "topic": "api",
+   "related": [],
+   "versions": [
+    "2.0",
+    "3.0",
+    "3.1",
+    "3.2"
+   ],
+   "reference": "https://spec.openapis.org/oas/v3.1.2.html#reference-object"
+  },
+  {
+   "id": "OAS-RULE-0024",
+   "title": "Reference not allowed here",
+   "guidance": "Use a reference only where the specification allows one. Elsewhere, write the object in full.",
+   "exception": "Some tools accept references in more places. Other tools can fail.",
+   "tests": {
+    "flag": "get:\n  $ref: orders.yaml",
+    "accept": "/orders:\n  $ref: orders.yaml"
+   },
+   "severity": "Major",
+   "status": "guidance",
+   "authority": "OpenAPI",
+   "topic": "api",
+   "related": [],
+   "versions": [
+    "2.0",
+    "3.0",
+    "3.1",
+    "3.2"
+   ],
+   "reference": "https://spec.openapis.org/oas/v3.1.2.html#reference-object"
+  },
+  {
+   "id": "OAS-RULE-0025",
+   "title": "Ignored fields next to a reference",
+   "guidance": "Don’t add fields next to a reference. Tools ignore them.",
+   "exception": "From version 3.1, summary and description are allowed next to a reference, and a schema can have any keyword next to one.",
+   "tests": {
+    "flag": "$ref: \"#/components/schemas/Order\"\ndescription: The new order.",
+    "accept": "$ref: \"#/components/schemas/Order\""
+   },
+   "severity": "Minor",
+   "status": "guidance",
+   "authority": "OpenAPI",
+   "topic": "api",
+   "related": [],
+   "versions": [
+    "2.0",
+    "3.0",
+    "3.1",
+    "3.2"
+   ],
+   "reference": "https://spec.openapis.org/oas/v3.1.2.html#reference-object"
+  },
+  {
+   "id": "OAS-RULE-0026",
+   "title": "No paths, components, or webhooks",
+   "guidance": "Include at least one of paths, components, or webhooks.",
+   "exception": "Versions 2.0 and 3.0 require paths, so see Missing required field.",
+   "tests": {
+    "flag": "openapi: 3.1.0\ninfo:\n  title: Orders API\n  version: 1.0.0",
+    "accept": "openapi: 3.1.0\ninfo:\n  title: Orders API\n  version: 1.0.0\npaths: {}"
+   },
+   "severity": "Major",
+   "status": "guidance",
+   "authority": "OpenAPI",
+   "topic": "api",
+   "related": [],
+   "versions": [
+    "3.1",
+    "3.2"
+   ],
+   "reference": "https://spec.openapis.org/oas/v3.1.2.html#openapi-object"
+  },
+  {
+   "id": "OAS-RULE-0027",
+   "title": "Server variables",
+   "guidance": "Define each {variable} of a server URL in variables, and use each variable that you define.",
+   "exception": "An unused variable is a smaller problem, because clients ignore it.",
+   "tests": {
+    "flag": "url: https://{region}.example.com",
+    "accept": "url: https://{region}.example.com\nvariables:\n  region:\n    default: eu"
+   },
+   "severity": "Major",
+   "status": "guidance",
+   "authority": "OpenAPI",
+   "topic": "api",
+   "related": [],
+   "versions": [
+    "3.0",
+    "3.1",
+    "3.2"
+   ],
+   "reference": "https://spec.openapis.org/oas/v3.1.2.html#server-object"
+  },
+  {
+   "id": "OAS-RULE-0028",
+   "title": "Server address",
+   "guidance": "Write the server address in the form that the version allows. In version 2.0, host has no scheme or path, and basePath starts with a slash. From version 3.1, the URL has no query or fragment.",
+   "exception": "A relative server URL is allowed from version 3.0.",
+   "tests": {
+    "flag": "host: https://api.example.com/v1",
+    "accept": "host: api.example.com\nbasePath: /v1\nschemes: [https]"
+   },
+   "severity": "Major",
+   "status": "guidance",
+   "authority": "OpenAPI",
+   "topic": "api",
+   "related": [],
+   "versions": [
+    "2.0",
+    "3.0",
+    "3.1",
+    "3.2"
+   ],
+   "reference": "https://spec.openapis.org/oas/v3.1.2.html#server-object",
+   "anchors": {
+    "2.0": "swagger-object",
+    "3.0": "server-object",
+    "3.1": "server-object",
+    "3.2": "server-object"
+   }
+  },
+  {
+   "id": "OAS-RULE-0029",
+   "title": "Server variable values",
+   "guidance": "If a server variable has a list of values, include its default in the list.",
+   "exception": "A variable without a list can have any default.",
+   "tests": {
+    "flag": "enum: [eu, us]\ndefault: asia",
+    "accept": "enum: [eu, us]\ndefault: eu"
+   },
+   "severity": "Major",
+   "status": "guidance",
+   "authority": "OpenAPI",
+   "topic": "api",
+   "related": [],
+   "versions": [
+    "3.0",
+    "3.1",
+    "3.2"
+   ],
+   "reference": "https://spec.openapis.org/oas/v3.1.2.html#server-variable-object"
+  },
+  {
+   "id": "OAS-RULE-0030",
+   "title": "Path without a slash",
+   "guidance": "Start every path with a slash (/).",
+   "exception": "A field that starts with x- isn’t a path.",
+   "tests": {
+    "flag": "paths:\n  orders: {}",
+    "accept": "paths:\n  /orders: {}"
+   },
+   "severity": "Major",
+   "status": "guidance",
+   "authority": "OpenAPI",
+   "topic": "api",
+   "related": [],
+   "versions": [
+    "2.0",
+    "3.0",
+    "3.1",
+    "3.2"
+   ],
+   "reference": "https://spec.openapis.org/oas/v3.1.2.html#paths-object"
+  },
+  {
+   "id": "OAS-RULE-0031",
+   "title": "Identical paths",
+   "guidance": "Don’t define two paths that differ only in the names of their parameters. Clients can’t tell them apart.",
+   "exception": "Paths such as /orders/new and /orders/{id} are different.",
+   "tests": {
+    "flag": "/orders/{id}: {}\n/orders/{name}: {}",
+    "accept": "/orders/{id}: {}\n/customers/{id}: {}"
+   },
+   "severity": "Major",
+   "status": "guidance",
+   "authority": "OpenAPI",
+   "topic": "api",
+   "related": [],
+   "versions": [
+    "2.0",
+    "3.0",
+    "3.1",
+    "3.2"
+   ],
+   "reference": "https://spec.openapis.org/oas/v3.1.2.html#paths-object"
+  },
+  {
+   "id": "OAS-RULE-0032",
+   "title": "Path parameters",
+   "guidance": "Define a path parameter for each {name} in the path, and use the same name in both places.",
+   "exception": "A parameter can be defined for the whole path or for one operation.",
+   "tests": {
+    "flag": "/orders/{orderId}:\n  get:\n    parameters:\n    - name: id\n      in: path",
+    "accept": "/orders/{orderId}:\n  get:\n    parameters:\n    - name: orderId\n      in: path"
+   },
+   "severity": "Major",
+   "status": "guidance",
+   "authority": "OpenAPI",
+   "topic": "api",
+   "related": [],
+   "versions": [
+    "2.0",
+    "3.0",
+    "3.1",
+    "3.2"
+   ],
+   "reference": "https://spec.openapis.org/oas/v3.1.2.html#path-templating"
+  },
+  {
+   "id": "OAS-RULE-0033",
+   "title": "Path parameter not required",
+   "guidance": "Set required to true for each path parameter.",
+   "exception": "Parameters in other places are optional unless you say otherwise.",
+   "tests": {
+    "flag": "name: orderId\nin: path",
+    "accept": "name: orderId\nin: path\nrequired: true"
+   },
+   "severity": "Major",
+   "status": "guidance",
+   "authority": "OpenAPI",
+   "topic": "api",
+   "related": [],
+   "versions": [
+    "2.0",
+    "3.0",
+    "3.1",
+    "3.2"
+   ],
+   "reference": "https://spec.openapis.org/oas/v3.1.2.html#parameter-object"
+  },
+  {
+   "id": "OAS-RULE-0034",
+   "title": "Duplicate parameters",
+   "guidance": "List each parameter only once. A name and a location together identify a parameter.",
+   "exception": "An operation can replace a parameter of its path by listing it again.",
+   "tests": {
+    "flag": "parameters:\n- {name: limit, in: query}\n- {name: limit, in: query}",
+    "accept": "parameters:\n- {name: limit, in: query}\n- {name: limit, in: header}"
+   },
+   "severity": "Major",
+   "status": "guidance",
+   "authority": "OpenAPI",
+   "topic": "api",
+   "related": [],
+   "versions": [
+    "2.0",
+    "3.0",
+    "3.1",
+    "3.2"
+   ],
+   "reference": "https://spec.openapis.org/oas/v3.1.2.html#operation-object"
+  },
+  {
+   "id": "OAS-RULE-0035",
+   "title": "Schema or content",
+   "guidance": "Give a parameter or a header either schema or content, not both. If you use content, include exactly one media type.",
+   "exception": "Version 2.0 uses type instead.",
+   "tests": {
+    "flag": "name: limit\nin: query",
+    "accept": "name: limit\nin: query\nschema:\n  type: integer"
+   },
+   "severity": "Major",
+   "status": "guidance",
+   "authority": "OpenAPI",
+   "topic": "api",
+   "related": [],
+   "versions": [
+    "3.0",
+    "3.1",
+    "3.2"
+   ],
+   "reference": "https://spec.openapis.org/oas/v3.1.2.html#parameter-object"
+  },
+  {
+   "id": "OAS-RULE-0036",
+   "title": "Ignored headers",
+   "guidance": "Don’t define Accept, Content-Type, or Authorization as header parameters, or Content-Type as a response header. Tools ignore them.",
+   "exception": "Describe them with content types and security schemes.",
+   "tests": {
+    "flag": "name: Authorization\nin: header",
+    "accept": "name: X-Request-ID\nin: header"
+   },
+   "severity": "Minor",
+   "status": "guidance",
+   "authority": "OpenAPI",
+   "topic": "api",
+   "related": [],
+   "versions": [
+    "3.0",
+    "3.1",
+    "3.2"
+   ],
+   "reference": "https://spec.openapis.org/oas/v3.1.2.html#parameter-object"
+  },
+  {
+   "id": "OAS-RULE-0037",
+   "title": "Parameter style",
+   "guidance": "Use a style that the location of the parameter allows. For example, a path parameter can use matrix, label, or simple.",
+   "exception": "In version 2.0, this check covers the collection format multi.",
+   "tests": {
+    "flag": "in: path\nstyle: form",
+    "accept": "in: path\nstyle: simple"
+   },
+   "severity": "Major",
+   "status": "guidance",
+   "authority": "OpenAPI",
+   "topic": "api",
+   "related": [],
+   "versions": [
+    "2.0",
+    "3.0",
+    "3.1",
+    "3.2"
+   ],
+   "reference": "https://spec.openapis.org/oas/v3.1.2.html#style-values",
+   "anchors": {
+    "2.0": "parameter-object",
+    "3.0": "style-values",
+    "3.1": "style-values",
+    "3.2": "style-values"
+   }
+  },
+  {
+   "id": "OAS-RULE-0038",
+   "title": "Conflicting example fields",
+   "guidance": "Use example or examples, not both. In an example, use only the fields that can appear together.",
+   "exception": "In version 3.2, dataValue can go with serializedValue or externalValue.",
+   "tests": {
+    "flag": "example: 10\nexamples:\n  small:\n    value: 5",
+    "accept": "examples:\n  small:\n    value: 5"
+   },
+   "severity": "Major",
+   "status": "guidance",
+   "authority": "OpenAPI",
+   "topic": "api",
+   "related": [],
+   "versions": [
+    "3.0",
+    "3.1",
+    "3.2"
+   ],
+   "reference": "https://spec.openapis.org/oas/v3.1.2.html#example-object"
+  },
+  {
+   "id": "OAS-RULE-0039",
+   "title": "Empty value setting",
+   "guidance": "Avoid allowEmptyValue. It works only for query parameters, and a later version is likely to remove it.",
+   "exception": "In version 2.0, it’s allowed for query and form parameters.",
+   "tests": {
+    "flag": "in: query\nallowEmptyValue: true",
+    "accept": "in: query\nschema:\n  type: string"
+   },
+   "severity": "Minor",
+   "status": "guidance",
+   "authority": "OpenAPI",
+   "topic": "api",
+   "related": [],
+   "versions": [
+    "2.0",
+    "3.0",
+    "3.1",
+    "3.2"
+   ],
+   "reference": "https://spec.openapis.org/oas/v3.1.2.html#parameter-object"
+  },
+  {
+   "id": "OAS-RULE-0040",
+   "title": "Body and form parameters",
+   "guidance": "Use one body parameter or form parameters, but not both. Put a file in form data, and list multipart/form-data in consumes.",
+   "exception": "From version 3.0, use a request body instead.",
+   "tests": {
+    "flag": "- {name: order, in: body}\n- {name: note, in: formData}",
+    "accept": "- {name: file, in: formData, type: file}"
+   },
+   "severity": "Major",
+   "status": "guidance",
+   "authority": "OpenAPI",
+   "topic": "api",
+   "related": [],
+   "versions": [
+    "2.0"
+   ],
+   "reference": "https://spec.openapis.org/oas/v2.0.html#parameter-object"
+  },
+  {
+   "id": "OAS-RULE-0041",
+   "title": "Query string parameter",
+   "guidance": "Describe a querystring parameter with content, use only one, and don’t combine it with query parameters.",
+   "exception": "Earlier versions don’t have this location.",
+   "tests": {
+    "flag": "- {name: filter, in: querystring}\n- {name: limit, in: query}",
+    "accept": "- name: filter\n  in: querystring\n  content:\n    application/x-www-form-urlencoded: {}"
+   },
+   "severity": "Major",
+   "status": "guidance",
+   "authority": "OpenAPI",
+   "topic": "api",
+   "related": [],
+   "versions": [
+    "3.2"
+   ],
+   "reference": "https://spec.openapis.org/oas/v3.2.1.html#parameter-object"
+  },
+  {
+   "id": "OAS-RULE-0042",
+   "title": "Request body with GET, HEAD, or DELETE",
+   "guidance": "Don’t give a GET, HEAD, or DELETE operation a request body. Its meaning isn’t defined, and many tools ignore it.",
+   "exception": "From version 3.1, it’s permitted but should be avoided.",
+   "tests": {
+    "flag": "delete:\n  requestBody: {}",
+    "accept": "delete:\n  parameters: []"
+   },
+   "severity": "Minor",
+   "status": "guidance",
+   "authority": "OpenAPI",
+   "topic": "api",
+   "related": [],
+   "versions": [
+    "3.0",
+    "3.1",
+    "3.2"
+   ],
+   "reference": "https://spec.openapis.org/oas/v3.1.2.html#operation-object"
+  },
+  {
+   "id": "OAS-RULE-0043",
+   "title": "Additional operations",
+   "guidance": "In additionalOperations, list only the methods that have no field of their own.",
+   "exception": "Write the method with the capital letters that the request uses.",
+   "tests": {
+    "flag": "additionalOperations:\n  POST: {}",
+    "accept": "additionalOperations:\n  LINK: {}"
+   },
+   "severity": "Major",
+   "status": "guidance",
+   "authority": "OpenAPI",
+   "topic": "api",
+   "related": [],
+   "versions": [
+    "3.2"
+   ],
+   "reference": "https://spec.openapis.org/oas/v3.2.1.html#path-item-object"
+  },
+  {
+   "id": "OAS-RULE-0044",
+   "title": "Response codes",
+   "guidance": "Include at least one response. Use a status code, a range such as 4XX, or default, and put codes in quotation marks.",
+   "exception": "Version 2.0 has no ranges and doesn’t ask for quotation marks.",
+   "tests": {
+    "flag": "responses:\n  200: {}",
+    "accept": "responses:\n  \"200\": {}"
+   },
+   "severity": "Major",
+   "status": "guidance",
+   "authority": "OpenAPI",
+   "topic": "api",
+   "related": [],
+   "versions": [
+    "2.0",
+    "3.0",
+    "3.1",
+    "3.2"
+   ],
+   "reference": "https://spec.openapis.org/oas/v3.1.2.html#responses-object"
+  },
+  {
+   "id": "OAS-RULE-0045",
+   "title": "Links",
+   "guidance": "Identify the linked operation with operationId or operationRef, not both. Make sure that the operation exists.",
+   "exception": "An operation in another file isn’t checked.",
+   "tests": {
+    "flag": "operationId: getOrdr",
+    "accept": "operationId: getOrder"
+   },
+   "severity": "Major",
+   "status": "guidance",
+   "authority": "OpenAPI",
+   "topic": "api",
+   "related": [],
+   "versions": [
+    "3.0",
+    "3.1",
+    "3.2"
+   ],
+   "reference": "https://spec.openapis.org/oas/v3.1.2.html#link-object"
+  },
+  {
+   "id": "OAS-RULE-0046",
+   "title": "Component names",
+   "guidance": "Use only letters, digits, periods, hyphens, and underscores in the name of a component.",
+   "exception": "Version 2.0 has no such rule.",
+   "tests": {
+    "flag": "schemas:\n  Order item: {}",
+    "accept": "schemas:\n  OrderItem: {}"
+   },
+   "severity": "Major",
+   "status": "guidance",
+   "authority": "OpenAPI",
+   "topic": "api",
+   "related": [],
+   "versions": [
+    "3.0",
+    "3.1",
+    "3.2"
+   ],
+   "reference": "https://spec.openapis.org/oas/v3.1.2.html#components-object"
+  },
+  {
+   "id": "OAS-RULE-0047",
+   "title": "Unused component",
+   "guidance": "Remove a component that nothing uses, or refer to it.",
+   "exception": "Keep it if another file uses it. A file that has only components is skipped. The specification doesn’t forbid unused components.",
+   "tests": {
+    "flag": "components:\n  schemas:\n    OldOrder: {}",
+    "accept": "components:\n  schemas:\n    Order: {}"
+   },
+   "severity": "Suggestion",
+   "status": "guidance",
+   "authority": "OpenAPI",
+   "topic": "api",
+   "related": [],
+   "versions": [
+    "2.0",
+    "3.0",
+    "3.1",
+    "3.2"
+   ],
+   "reference": "https://spec.openapis.org/oas/v3.1.2.html#components-object",
+   "anchors": {
+    "2.0": "swagger-object",
+    "3.0": "components-object",
+    "3.1": "components-object",
+    "3.2": "components-object"
+   }
+  },
+  {
+   "id": "OAS-RULE-0048",
+   "title": "List without items",
+   "guidance": "Describe what a list contains with items.",
+   "exception": "From version 3.1, items is optional in a schema.",
+   "tests": {
+    "flag": "type: array",
+    "accept": "type: array\nitems:\n  type: string"
+   },
+   "severity": "Major",
+   "status": "guidance",
+   "authority": "OpenAPI",
+   "topic": "api",
+   "related": [],
+   "versions": [
+    "2.0",
+    "3.0"
+   ],
+   "reference": "https://spec.openapis.org/oas/v3.0.4.html#schema-object"
+  },
+  {
+   "id": "OAS-RULE-0049",
+   "title": "Read-only and write-only",
+   "guidance": "Don’t mark a property as both read-only and write-only.",
+   "exception": "In version 2.0, this check reports a read-only property that’s also required.",
+   "tests": {
+    "flag": "readOnly: true\nwriteOnly: true",
+    "accept": "readOnly: true"
+   },
+   "severity": "Major",
+   "status": "guidance",
+   "authority": "OpenAPI",
+   "topic": "api",
+   "related": [],
+   "versions": [
+    "2.0",
+    "3.0",
+    "3.1",
+    "3.2"
+   ],
+   "reference": "https://spec.openapis.org/oas/v3.1.2.html#schema-object"
+  },
+  {
+   "id": "OAS-RULE-0050",
+   "title": "Default and listed values",
+   "guidance": "Make the default match the type and the limits of the schema. Give each value in enum the type of the schema.",
+   "exception": "From version 3.1, a default that doesn’t match is only a warning.",
+   "tests": {
+    "flag": "type: integer\ndefault: ten",
+    "accept": "type: integer\ndefault: 10"
+   },
+   "severity": "Major",
+   "status": "guidance",
+   "authority": "OpenAPI",
+   "topic": "api",
+   "related": [],
+   "versions": [
+    "2.0",
+    "3.0",
+    "3.1",
+    "3.2"
+   ],
+   "reference": "https://spec.openapis.org/oas/v3.1.2.html#schema-object"
+  },
+  {
+   "id": "OAS-RULE-0051",
+   "title": "Example doesn’t match the schema",
+   "guidance": "Make each example valid for its schema, so that readers can copy it.",
+   "exception": "Only JSON content is compared. Other content types can show data in another form.",
+   "tests": {
+    "flag": "type: integer\nexample: ten",
+    "accept": "type: integer\nexample: 10"
+   },
+   "severity": "Minor",
+   "status": "guidance",
+   "authority": "OpenAPI",
+   "topic": "api",
+   "related": [],
+   "versions": [
+    "2.0",
+    "3.0",
+    "3.1",
+    "3.2"
+   ],
+   "reference": "https://spec.openapis.org/oas/v3.1.2.html#media-type-object",
+   "anchors": {
+    "2.0": "schema-object",
+    "3.0": "media-type-object",
+    "3.1": "media-type-object",
+    "3.2": "media-type-object"
+   }
+  },
+  {
+   "id": "OAS-RULE-0052",
+   "title": "Discriminator",
+   "guidance": "Define the discriminator property in each schema, make it required, and map its values to schemas that exist.",
+   "exception": "In version 3.2, the property can be optional if you add defaultMapping.",
+   "tests": {
+    "flag": "discriminator:\n  propertyName: kind\nproperties:\n  type: {}",
+    "accept": "discriminator:\n  propertyName: kind\nrequired: [kind]\nproperties:\n  kind: {}"
+   },
+   "severity": "Minor",
+   "status": "guidance",
+   "authority": "OpenAPI",
+   "topic": "api",
+   "related": [],
+   "versions": [
+    "2.0",
+    "3.0",
+    "3.1",
+    "3.2"
+   ],
+   "reference": "https://spec.openapis.org/oas/v3.1.2.html#discriminator-object",
+   "anchors": {
+    "2.0": "schema-object",
+    "3.0": "discriminator-object",
+    "3.1": "discriminator-object",
+    "3.2": "discriminator-object"
+   }
+  },
+  {
+   "id": "OAS-RULE-0053",
+   "title": "Required property not described",
+   "guidance": "Describe each property that the schema requires. An undescribed one is often a spelling mistake.",
+   "exception": "A schema that combines or extends another one can require a property from it. The specification allows undescribed properties.",
+   "tests": {
+    "flag": "required: [id, nmae]\nproperties:\n  id: {}\n  name: {}",
+    "accept": "required: [id, name]\nproperties:\n  id: {}\n  name: {}"
+   },
+   "severity": "Minor",
+   "status": "guidance",
+   "authority": "OpenAPI",
+   "topic": "api",
+   "related": [],
+   "versions": [
+    "2.0",
+    "3.0",
+    "3.1",
+    "3.2"
+   ],
+   "reference": "https://spec.openapis.org/oas/v3.1.2.html#schema-object"
+  },
+  {
+   "id": "OAS-RULE-0054",
+   "title": "Pattern isn’t valid",
+   "guidance": "Write a pattern as a valid regular expression, in the form that JavaScript uses.",
+   "exception": "Leave out the slashes around the expression.",
+   "tests": {
+    "flag": "pattern: \"[a-z\"",
+    "accept": "pattern: \"^[a-z]+$\""
+   },
+   "severity": "Minor",
+   "status": "guidance",
+   "authority": "OpenAPI",
+   "topic": "api",
+   "related": [],
+   "versions": [
+    "2.0",
+    "3.0",
+    "3.1",
+    "3.2"
+   ],
+   "reference": "https://spec.openapis.org/oas/v3.1.2.html#schema-object"
+  },
+  {
+   "id": "OAS-RULE-0055",
+   "title": "XML settings",
+   "guidance": "Use the XML settings only where they apply, and give the namespace as a complete address.",
+   "exception": "In version 3.2, nodeType replaces attribute and wrapped.",
+   "tests": {
+    "flag": "type: string\nxml:\n  wrapped: true",
+    "accept": "type: array\nxml:\n  wrapped: true"
+   },
+   "severity": "Minor",
+   "status": "guidance",
+   "authority": "OpenAPI",
+   "topic": "api",
+   "related": [],
+   "versions": [
+    "2.0",
+    "3.0",
+    "3.1",
+    "3.2"
+   ],
+   "reference": "https://spec.openapis.org/oas/v3.1.2.html#xml-object"
+  },
+  {
+   "id": "OAS-RULE-0056",
+   "title": "Encoding settings",
+   "guidance": "Use encoding only with multipart or form content, and only for properties that the schema has.",
+   "exception": "In version 3.2, a name that the schema doesn’t have is only a warning.",
+   "tests": {
+    "flag": "application/json:\n  encoding:\n    file: {}",
+    "accept": "multipart/form-data:\n  schema:\n    properties:\n      file: {}\n  encoding:\n    file: {}"
+   },
+   "severity": "Major",
+   "status": "guidance",
+   "authority": "OpenAPI",
+   "topic": "api",
+   "related": [],
+   "versions": [
+    "3.0",
+    "3.1",
+    "3.2"
+   ],
+   "reference": "https://spec.openapis.org/oas/v3.1.2.html#media-type-object"
+  },
+  {
+   "id": "OAS-RULE-0057",
+   "title": "Content type name",
+   "guidance": "Name each content type with a type and a subtype, such as application/json.",
+   "exception": "Ranges such as image/* are allowed.",
+   "tests": {
+    "flag": "content:\n  json: {}",
+    "accept": "content:\n  application/json: {}"
+   },
+   "severity": "Minor",
+   "status": "guidance",
+   "authority": "OpenAPI",
+   "topic": "api",
+   "related": [],
+   "versions": [
+    "2.0",
+    "3.0",
+    "3.1",
+    "3.2"
+   ],
+   "reference": "https://spec.openapis.org/oas/v3.1.2.html#media-types",
+   "anchors": {
+    "2.0": "mime-types",
+    "3.0": "media-types",
+    "3.1": "media-types",
+    "3.2": "media-types"
+   }
+  },
+  {
+   "id": "OAS-RULE-0058",
+   "title": "Undefined security scheme",
+   "guidance": "Define each security scheme that an operation or the API requires.",
+   "exception": "In version 3.2, a requirement can also be the address of a scheme.",
+   "tests": {
+    "flag": "security:\n- apiKy: []",
+    "accept": "security:\n- apiKey: []"
+   },
+   "severity": "Major",
+   "status": "guidance",
+   "authority": "OpenAPI",
+   "topic": "api",
+   "related": [],
+   "versions": [
+    "2.0",
+    "3.0",
+    "3.1",
+    "3.2"
+   ],
+   "reference": "https://spec.openapis.org/oas/v3.1.2.html#security-requirement-object"
+  },
+  {
+   "id": "OAS-RULE-0059",
+   "title": "Security scopes",
+   "guidance": "List only scopes that the scheme defines. Leave the list empty for schemes without scopes.",
+   "exception": "From version 3.1, the list can name roles for the other types.",
+   "tests": {
+    "flag": "security:\n- apiKey: [read]",
+    "accept": "security:\n- apiKey: []"
+   },
+   "severity": "Major",
+   "status": "guidance",
+   "authority": "OpenAPI",
+   "topic": "api",
+   "related": [],
+   "versions": [
+    "2.0",
+    "3.0",
+    "3.1",
+    "3.2"
+   ],
+   "reference": "https://spec.openapis.org/oas/v3.1.2.html#security-requirement-object"
+  },
+  {
+   "id": "OAS-RULE-0060",
+   "title": "Security scheme fields",
+   "guidance": "Include the fields that the type of the security scheme and its flows require.",
+   "exception": "Each type and flow has its own fields.",
+   "tests": {
+    "flag": "type: apiKey\nname: X-Key",
+    "accept": "type: apiKey\nname: X-Key\nin: header"
+   },
+   "severity": "Major",
+   "status": "guidance",
+   "authority": "OpenAPI",
+   "topic": "api",
+   "related": [],
+   "versions": [
+    "2.0",
+    "3.0",
+    "3.1",
+    "3.2"
+   ],
+   "reference": "https://spec.openapis.org/oas/v3.1.2.html#security-scheme-object"
+  },
+  {
+   "id": "OAS-RULE-0061",
+   "title": "Duplicate tag",
+   "guidance": "Declare each tag only once.",
+   "exception": "Many operations can use the same tag.",
+   "tests": {
+    "flag": "tags:\n- name: Orders\n- name: Orders",
+    "accept": "tags:\n- name: Orders\n- name: Customers"
+   },
+   "severity": "Major",
+   "status": "guidance",
+   "authority": "OpenAPI",
+   "topic": "api",
+   "related": [],
+   "versions": [
+    "2.0",
+    "3.0",
+    "3.1",
+    "3.2"
+   ],
+   "reference": "https://spec.openapis.org/oas/v3.1.2.html#openapi-object",
+   "anchors": {
+    "2.0": "swagger-object",
+    "3.0": "openapi-object",
+    "3.1": "openapi-object",
+    "3.2": "openapi-object"
+   }
+  },
+  {
+   "id": "OAS-RULE-0062",
+   "title": "Parent tag",
+   "guidance": "Declare the parent of each tag, and don’t let parents go in a circle.",
+   "exception": "Earlier versions have no parent tags.",
+   "tests": {
+    "flag": "tags:\n- name: Returns\n  parent: Order",
+    "accept": "tags:\n- name: Orders\n- name: Returns\n  parent: Orders"
+   },
+   "severity": "Major",
+   "status": "guidance",
+   "authority": "OpenAPI",
+   "topic": "api",
+   "related": [],
+   "versions": [
+    "3.2"
+   ],
+   "reference": "https://spec.openapis.org/oas/v3.2.1.html#tag-object"
+  },
+  {
+   "id": "OAS-RULE-0063",
+   "title": "Deprecated field",
+   "guidance": "Replace a field that the specification has deprecated.",
+   "exception": "The field still works, so you can change it later.",
+   "tests": {
+    "flag": "type: string\nexample: Priya",
+    "accept": "type: string\nexamples: [Priya]"
+   },
+   "severity": "Suggestion",
+   "status": "guidance",
+   "authority": "OpenAPI",
+   "topic": "api",
+   "related": [],
+   "versions": [
+    "3.1",
+    "3.2"
+   ],
+   "reference": "https://spec.openapis.org/oas/v3.1.2.html#schema-object"
+  },
+  {
+   "id": "OAS-RULE-0064",
+   "title": "No successful response",
+   "guidance": "If an operation has only one response, make it the response for a successful call.",
+   "exception": "A default response is accepted.",
+   "tests": {
+    "flag": "responses:\n  \"404\": {}",
+    "accept": "responses:\n  \"200\": {}"
+   },
+   "severity": "Minor",
+   "status": "guidance",
+   "authority": "OpenAPI",
+   "topic": "api",
+   "related": [],
+   "versions": [
+    "2.0",
+    "3.0",
+    "3.1",
+    "3.2"
+   ],
+   "reference": "https://spec.openapis.org/oas/v3.1.2.html#responses-object"
+  },
+  {
+   "id": "OAS-RULE-0065",
+   "title": "Setting without effect",
+   "guidance": "Remove settings that cancel each other or do nothing. In version 3.0, nullable needs a type in the same schema. From version 3.1, a license has identifier or url, not both.",
+   "exception": "To allow null together with a reference, add the type to the schema that you refer to.",
+   "tests": {
+    "flag": "nullable: true\nallOf: []",
+    "accept": "type: string\nnullable: true"
+   },
+   "severity": "Minor",
+   "status": "guidance",
+   "authority": "OpenAPI",
+   "topic": "api",
+   "related": [],
+   "versions": [
+    "3.0",
+    "3.1",
+    "3.2"
+   ],
+   "reference": "https://spec.openapis.org/oas/v3.1.2.html#schema-object"
+  },
+  {
+   "id": "OAS-RULE-0066",
+   "title": "Runtime expression",
+   "guidance": "Write runtime expressions in the form that the specification defines, such as $request.body#/id.",
+   "exception": "A fixed value that doesn’t start with a dollar sign isn’t an expression.",
+   "tests": {
+    "flag": "orderId: $response.id",
+    "accept": "orderId: $response.body#/id"
+   },
+   "severity": "Major",
+   "status": "guidance",
+   "authority": "OpenAPI",
+   "topic": "api",
+   "related": [],
+   "versions": [
+    "3.0",
+    "3.1",
+    "3.2"
+   ],
+   "reference": "https://spec.openapis.org/oas/v3.1.2.html#runtime-expressions"
+  },
+  {
+   "id": "OAS-RULE-0067",
+   "title": "Unregistered status code",
+   "guidance": "Use registered HTTP status codes.",
+   "exception": "Keep the code if your server really returns it.",
+   "tests": {
+    "flag": "\"299\": {}",
+    "accept": "\"200\": {}"
+   },
+   "severity": "Minor",
+   "status": "guidance",
+   "authority": "OpenAPI",
+   "topic": "api",
+   "related": [],
+   "versions": [
+    "2.0",
+    "3.0",
+    "3.1",
+    "3.2"
+   ],
+   "reference": "https://spec.openapis.org/oas/v3.1.2.html#http-status-codes"
+  },
+  {
+   "id": "OAS-RULE-0068",
+   "title": "Unregistered authentication scheme",
+   "guidance": "For the type http, use a registered authentication scheme, such as basic or bearer.",
+   "exception": "Keep the name if your server really uses it.",
+   "tests": {
+    "flag": "type: http\nscheme: token",
+    "accept": "type: http\nscheme: bearer"
+   },
+   "severity": "Minor",
+   "status": "guidance",
+   "authority": "OpenAPI",
+   "topic": "api",
+   "related": [],
+   "versions": [
+    "3.0",
+    "3.1",
+    "3.2"
+   ],
+   "reference": "https://spec.openapis.org/oas/v3.1.2.html#security-scheme-object"
+  },
+  {
+   "id": "OAS-RULE-0069",
+   "title": "Long summary",
+   "guidance": "Keep an operation summary shorter than 120 characters.",
+   "exception": "Later versions have no limit, but a short summary is still easier to read.",
+   "tests": {
+    "flag": "summary: Returns the list of all the orders that the customer has made since the account was created, with the newest order first and the oldest last",
+    "accept": "summary: List orders"
+   },
+   "severity": "Suggestion",
+   "status": "guidance",
+   "authority": "OpenAPI",
+   "topic": "api",
+   "related": [],
+   "versions": [
+    "2.0"
+   ],
+   "reference": "https://spec.openapis.org/oas/v2.0.html#operation-object"
+  },
+  {
+   "id": "OAS-RULE-0070",
+   "title": "YAML without an equal in JSON",
+   "guidance": "Use only the YAML that JSON can also express. Avoid custom tags, merge keys (<<), and values such as .inf.",
+   "exception": "Anchors and aliases are fine, because tools can replace them with a copy.",
+   "tests": {
+    "flag": "order:\n  <<: *base",
+    "accept": "order:\n  type: object"
+   },
+   "severity": "Minor",
+   "status": "guidance",
+   "authority": "OpenAPI",
+   "topic": "api",
+   "related": [],
+   "versions": [
+    "3.0",
+    "3.1",
+    "3.2"
+   ],
+   "reference": "https://spec.openapis.org/oas/v3.1.2.html#format"
+  },
+  {
+   "id": "OAS-RULE-0071",
+   "title": "Request body without content",
+   "guidance": "Include at least one content type in a request body.",
+   "exception": "Version 3.0 has no such advice.",
+   "tests": {
+    "flag": "requestBody:\n  content: {}",
+    "accept": "requestBody:\n  content:\n    application/json: {}"
+   },
+   "severity": "Minor",
+   "status": "guidance",
+   "authority": "OpenAPI",
+   "topic": "api",
+   "related": [],
+   "versions": [
+    "3.1",
+    "3.2"
+   ],
+   "reference": "https://spec.openapis.org/oas/v3.1.2.html#request-body-object"
+  }
+ ]
+}

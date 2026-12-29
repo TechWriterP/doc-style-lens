@@ -2,6 +2,29 @@
 
 Doc Style Lens uses [semantic versioning](https://semver.org/), starting with version 1.0.0. The version is shown at the bottom of the **Help** view.
 
+## 2.0.0 (December 29, 2026)
+
+Doc Style Lens now checks OpenAPI files as well as documents. Reviews of documents are unchanged.
+
+### API files
+
+- The new **API files** page reviews OpenAPI files (.yaml, .yml, or .json), versions 2.0, 3.0, 3.1, and 3.2. It lists every component with its number of findings, shows the file with the findings marked, and has its own document, undo steps, and exports. A file that's opened on the Review page moves there.
+- 71 checks use the rules of the version that the file names. 55 cover the specification: unknown and missing fields, types, allowed values, references, paths and parameters, responses, schemas, examples, security, tags, links, and more. 16 cover the documentation, such as missing descriptions, summaries, examples, and error responses.
+- 11 more checks give advice about style. They find descriptions that only repeat a name, summaries without a verb, with mixed verb forms, with a period, in title case, or longer than 80 characters, and names of paths, parameters, properties, schemas, and operation IDs that don't follow the main style of the file. The page marks them as advice, not requirements.
+- With the **Google** guide, 11 rules for API reference text also run, such as *Creates*, not *Create*, a capital letter and a period in descriptions, both values of a true or false field, and the default value. Problems that are common in a whole file are one finding with a count.
+- Five of these 22 checks offer a one-click fix. None of them changes a name.
+- **Checks** lists every check with its result and counts the objects that were checked.
+- **Check the writing** also reviews titles, summaries, and descriptions with your style guides and team conventions. Names, values, examples, and code are left alone.
+- When a field is missing, the finding names the field and the object, and shows the lines to add with their line numbers, in the YAML or JSON style of the file. **Add** puts them in the file and selects the placeholder. A placeholder that's left in the file still counts as missing.
+- **Edit here** opens the editor at the place where text is missing or a value is wrong. Accepted changes are refused if they would break the file.
+- An [OpenAPI rule book](docs/development/openapi/README.md) brings together 38 objects, 262 fields, and 379 statements from the four versions, and says which check covers each statement.
+- The tour of the **Rules** view moves its highlight in the same step as the page when the filters finish loading.
+- The command line runs the OpenAPI checks on API files by default. `--guides` changes that.
+- The rule library lists 966 rules from four sources, and `--guides` also accepts `openapi`.
+- The checks don't open other files that the API file refers to, and they cover the common keywords of JSON Schema, not all of its rules. Context checks and AI suggestions aren't available for API files.
+
+openapi-test.cjs, openapi-check-test.cjs, api-style-test.cjs, openapi-add-test.cjs, and a browser-test.cjs scenario cover these changes. The YAML reader gave the same result as Ruby's YAML parser on nine published API files. The checks were compared with the official JSON schemas on 7,541 altered files, and the example check with an independent validator on GitHub's API file. Observed in headless Chrome 159.0.8154.113 on macOS, opened through the file URL: the API files page at 1,440 by 900 pixels in the light and dark themes, at 1,000 by 800 pixels in the dark theme, and at 390 by 844 pixels in the light theme. Also observed, with Google selected: the style findings and the **Checks** tab at 1,440 by 900 pixels, a Google finding in the dark theme, and the list of findings at 390 by 844 pixels. Findings about missing fields, with the lines to add, were observed at 1,440 by 900 pixels in the light and dark themes and at 390 by 844 pixels. 4,143 additions to 271 files, most of them made by removing fields, kept the file valid and every other value unchanged. The style checks were tried on six published API files, and patterns that flagged correct text were changed. A person hasn't reviewed the new rules yet.
+
 ## 1.2.0 (December 28, 2026)
 
 The **Google** guide now checks much more than its word list, and reviews can check your organization's own product names.

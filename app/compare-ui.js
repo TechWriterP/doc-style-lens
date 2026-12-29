@@ -21,7 +21,7 @@ function renderCompare(){
  $('compareSummary').textContent=n?n+(n===1?' change':' changes')+' · '+approved+' approved · '+typed+' typed'+(mixed?' · '+mixed+' combined':'')+' · compared with the original text':'No changes from the original text.';
  if(previewOn){
   // Formatted comparison: both sides go through the same safe Markdown renderer as Preview mode.
-  const format=/\.txt$/i.test(filename)||imported?.format==='TXT'?'TXT':'Markdown';
+  const format=previewFormat();
   $('compareBody').innerHTML=Compare.formatted(comparison,compareHunks,t=>Preview.render(t,{format}));
   if(typeof keyboardScroll==='function')keyboardScroll($('compareBody'));
  }else $('compareBody').innerHTML=Compare.render(comparison,compareHunks,{layout:compareLayout,only:compareOnly});

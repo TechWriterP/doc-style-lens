@@ -1,0 +1,78 @@
+# A small API description for tests. The company and the API are invented.
+openapi: 3.1.0
+info:
+  title: Orders API
+  version: 1.0.0
+  description: >-
+    Create and track orders. In order to call the API,
+    you need a key.
+servers:
+  - url: https://api.example.com
+    description: Production
+  - url: https://test.example.com
+tags:
+  - name: orders
+    description: Create, track and cancel orders.
+paths:
+  /orders:
+    get:
+      summary: List orders
+      description: 'Lists the customer''s orders. Please use e.g. the `e.g.` filter.'
+      operationId: listOrders
+      tags: [orders, search]
+      parameters:
+        - name: limit
+          in: query
+          schema: {type: integer, example: 20}
+        - $ref: '#/components/parameters/Page'
+      responses:
+        '200':
+          description: "The \"filename\" of the export, e.g. a CSV file."
+          content:
+            application/json:
+              schema:
+                type: array
+                items: {$ref: '#/components/schemas/Order'}
+    post:
+      operationId: listOrders
+      requestBody:
+        content:
+          application/json:
+            schema: {$ref: '#/components/schemas/NewOrder'}
+      responses:
+        '201': {description: The order was created.}
+        default:
+          content: {}
+  /orders/{id}:
+    get:
+      summary: Get an order
+      description: Get an order.
+      deprecated: true
+      parameters:
+        - {name: id, in: path, required: true, description: The order ID., schema: {type: string}}
+      responses:
+        '200': {description: The order.}
+        '404': {description: The order doesn't exist.}
+components:
+  parameters:
+    Page:
+      name: page
+      in: query
+      description: |
+        The page to return.
+
+        ```
+        Please click on e.g. this code.
+        ```
+      schema: {type: integer}
+  schemas:
+    Order:
+      type: object
+      properties:
+        id: {type: string, description: The order ID., example: a1}
+        status: {type: string, enum: [e.g., okay]}
+        total: {type: number}
+    NewOrder:
+      type: object
+      properties:
+        note: {type: string, description: A note for the driver.}

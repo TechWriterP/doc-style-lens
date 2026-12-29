@@ -3,7 +3,9 @@
 let wordSession=null;
 function invalidateWordExport(){$('wordReport').innerHTML='';$('wordReport').hidden=true;wordStatus()}
 const fileStem=()=>(filename||'docstylelens').replace(/^.*[\\/]/,'').replace(/\.[^.]*$/,'');
-const copyName=()=>fileStem()+'-reviewed.'+(/\.txt$/i.test(filename)?'txt':'md');
+// Text files keep their type. Other files become a Markdown review copy.
+const copyExtension=()=>/\.txt$/i.test(filename)?'txt':'md';
+const copyName=()=>fileStem()+'-reviewed.'+copyExtension();
 const wordName=()=>fileStem()+'-reviewed.docx';
 // The ignore keys cover the whole review, so build them once for the list.
 const openFindings=()=>{const keys=ignoreKeys();return (result?.findings||[]).filter(f=>!isIgnored(f,keys))};

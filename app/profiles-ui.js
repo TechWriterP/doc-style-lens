@@ -22,10 +22,12 @@ const conventionIds=()=>Object.keys(db.rules).filter(id=>id.startsWith('ORG-')&&
 let docTypeChoice=false;
 const DOC_TYPES={user:'User Documentation',api:'API Documentation'};
 let docType='user',guidesOn=['Microsoft'],guidePreferred='Microsoft';
-const usesGuide=name=>guidesOn.includes(name),preferredGuide=()=>usesGuide(guidePreferred)?guidePreferred:guidesOn[0];
+const usesGuide=name=>guidesOn.includes(name),severalGuides=()=>guidesOn.length>1;
+const preferredGuide=()=>usesGuide(guidePreferred)?guidePreferred:guidesOn[0];
 const guideNames=()=>guidesOn.join(' + '),conventionsOn=()=>organizationActive().enabledRules.length>0;
 // Stored and typed values are checked here, so an unknown or planned guide is never used.
-function chooseGuides(names){const next=OrganizationProfiles.GUIDES.filter(g=>Array.isArray(names)&&names.includes(g));if(!next.length)return false;guidesOn=next;return true}
+// OpenAPI rules are for the API files page, where they’re always on.
+function chooseGuides(names){const next=OrganizationProfiles.WORDING.filter(g=>Array.isArray(names)&&names.includes(g));if(!next.length)return false;guidesOn=next;return true}
 const productLabel=()=>({All:'All products',Organization:'Your products only'})[$('vendor').value||'All']||$('vendor').value;
 
 function settingsChanged(what){
@@ -35,7 +37,7 @@ function settingsChanged(what){
  $('csv').disabled=$('json').disabled=$('audit').disabled=true;reviewDue(true);stats();render();settingsPanel();
 }
 function settingsPanel(){
- const microsoft=usesGuide('Microsoft'),google=usesGuide('Google'),audience=$('audience').value||'technical',several=guidesOn.length>1;
+ const microsoft=usesGuide('Microsoft'),google=usesGuide('Google'),audience=$('audience').value||'technical',several=severalGuides(),api=docType==='api';
  // The top bar and the Settings page show the same choices.
  $('docTypeRow').hidden=$('setDocRow').hidden=!docTypeChoice;
  $('docUser').checked=docType==='user';$('docApi').checked=docType==='api';$('docTypeHelp').hidden=docType!=='api';
@@ -43,15 +45,15 @@ function settingsPanel(){
  $('audienceTechnical').disabled=$('audienceGeneral').disabled=!microsoft;$('audienceHelp').hidden=microsoft;
  $('settingsReset').hidden=startingSettings();$('settingsDone').textContent=result&&settingsStale?'Re-run review':'Done';
  $('setDocUser').checked=docType==='user';$('setDocApi').checked=docType==='api';
- for(const at of ['guide','setGuide'])for(const name of OrganizationProfiles.GUIDES)$(at+name).checked=usesGuide(name);
+ for(const at of ['guide','setGuide'])for(const name of OrganizationProfiles.WORDING)$(at+name).checked=usesGuide(name);
  for(const at of ['guideFirst','setGuideFirst']){$(at).value=preferredGuide();$(at+'Row').hidden=!several}
  $('setAudience').value=audience;$('setVendor').value=$('vendor').value||'All';
  $('audience').disabled=$('setAudience').disabled=$('contextAuto').disabled=!microsoft;
- $('setDocHelp').textContent=docType==='api'?'For API reference and developer pages. API Documentation doesn’t have checks of its own yet, so it uses the same rules as User Documentation.':'For guides, procedures, and other pages for people who use the product.';
+ $('setDocHelp').textContent=api?'For API guides and other pages for developers. To review an OpenAPI file (YAML or JSON), use the API files page.':'For guides, procedures, and other pages for people who use the product.';
  $('setGuidesHelp').textContent='Your team conventions apply on top of every guide, and they win when a guide disagrees.';
  $('setAudienceHelp').textContent=microsoft?'General readers get extra checks for jargon and abbreviations.':'Used only by Microsoft rules, and Microsoft isn’t selected.';
  $('contextAutoHelp').textContent=microsoft?'Repeated introductions and steps, mixed list items, and steps that span screens.':'Context checks use Microsoft rules, and Microsoft isn’t selected.';
- conventionList();productPanel();termChips();organizationBar();
+ conventionList();productPanel();termChips();organizationBar();apiNote();
  const on=organizationDraft.enabledRules.length,protectedCount=sessionTerms.length+organizationDraft.protectedTerms.length;
  $('settingsWho').innerHTML='<b>Reviewing as:</b> '+[docTypeChoice?DOC_TYPES[docType]:'',guideNames()+(several?', '+preferredGuide()+' first':''),microsoft?(audience==='general'?'General':'Technical')+' audience':'',productLabel(),allProducts().length?productTotal():'',on+' of '+conventionIds().length+' team conventions',protectedCount+(protectedCount===1?' protected name':' protected names'),$('historyMode').checked?'Former names allowed':'',!microsoft?'':contextChecks?'Context checks on':'Context checks off'].filter(Boolean).map(s=>'<span>'+esc(s)+'</span>').join('');
  $('settingsStale').hidden=!settingsStale;
@@ -147,13 +149,20 @@ $('replaceDialog').onclose=()=>settleReplace(false);
 const keepUnsaved=()=>!organizationDirty()||confirm('Discard unsaved changes to the team conventions?');
 
 // Review settings: the page controls and the top-bar popover share one set of values.
-function setDocType(value){docType=Object.hasOwn(DOC_TYPES,value)?value:'user';settingsChanged('Documentation type changed to '+DOC_TYPES[docType])}
+function setDocType(value){
+ docType=Object.hasOwn(DOC_TYPES,value)?value:'user';
+ settingsChanged('Documentation type changed to '+DOC_TYPES[docType])}
+// Above the document: API text that was pasted here can move to its own page.
+function apiNote(){
+ const box=$('apiNote'),on=apiFile();box.innerHTML=on?'This text is an OpenAPI file. <button id=apiMove class=link-button>Open on the API files page</button>':'';box.hidden=!on;
+}
+$('apiNote').onclick=e=>{if((e.target.closest?.('button')||e.target).id==='apiMove'&&apiOpen(src.value))goRoute('api')};
 function setGuide(name,on){
  // A review needs at least one guide, so the last one stays selected.
  if(!chooseGuides(on?[...guidesOn,name]:guidesOn.filter(g=>g!==name))){settingsPanel();toast('Keep at least one style guide selected.');return}
  settingsChanged('Style guides changed to '+guideNames());
 }
-function setPreferredGuide(name){guidePreferred=OrganizationProfiles.GUIDES.includes(name)?name:'Microsoft';settingsChanged('When guides disagree, '+preferredGuide()+' now wins')}
+function setPreferredGuide(name){guidePreferred=OrganizationProfiles.WORDING.includes(name)?name:'Microsoft';settingsChanged('When guides disagree, '+preferredGuide()+' now wins')}
 $('docUser').onchange=()=>setDocType('user');
 $('docApi').onchange=()=>setDocType('api');
 // The hidden audience list holds the value that the panel and the Settings page share.
@@ -163,7 +172,7 @@ $('settingsReset').onclick=()=>{docType='user';guidesOn=['Microsoft'];guidePrefe
 $('setDocUser').onchange=()=>setDocType('user');
 $('setDocApi').onchange=()=>setDocType('api');
 for(const at of ['guide','setGuide']){
- for(const name of OrganizationProfiles.GUIDES)$(at+name).onchange=e=>setGuide(name,e.target.checked);
+ for(const name of OrganizationProfiles.WORDING)$(at+name).onchange=e=>setGuide(name,e.target.checked);
  $(at+'First').onchange=e=>setPreferredGuide(e.target.value);
 }
 function setAllConventions(on){organizationDraft.enabledRules=on?conventionIds():[];settingsChanged('Team conventions turned '+(on?'on':'off'))}

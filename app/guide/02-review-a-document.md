@@ -6,8 +6,8 @@ Choose review settings, bring in your content, and read the findings.
 
 The starting settings suit most documents, so you can review right away. **Review settings** in the top bar names the style guide in use, and any other setting that you changed. To see or change the settings, click **Review settings**. [Show me](#show/settings)
 
-- **Style guides**. Select **Microsoft**, **Google**, or both. Your team conventions apply on top of every guide.
-- **If guides disagree, follow**. This choice appears when you select more than one guide. For example, Microsoft and Google spell `filename` differently. The guide you choose wins, and the other guide's conflicting findings are left out.
+- **Style guides**. Select **Microsoft**, **Google**, or both. Your team conventions apply on top of every guide. To review an OpenAPI file, see [Review an API file](#help/review-an-api-file).
+- **If guides disagree, follow**. This choice appears when you select both Microsoft and Google. For example, Microsoft and Google spell `filename` differently. The guide you choose wins, and the other guide's conflicting findings are left out.
 - **Audience**. Choose **Technical** for developers, IT admins, and other specialists. Choose **General** for everyone else, which adds checks for jargon and abbreviations. Only Microsoft rules use this setting.
 - **Product-specific terms**. **All products** checks your own product names and the names of AWS, Azure, Google Cloud, and VMware services. To check fewer cloud names, choose one provider or **Your products only**. To add your names, click **Add your product names**. See [Customize reviews](#help/customize-reviews).
 
@@ -54,7 +54,7 @@ Doc Style Lens understands Markdown structure, such as headings, lists, tables, 
 After a review, the findings list shows each finding, and the document underlines the text that it applies to.
 
 - **Severity**. Each underline has a style and color that shows its severity. Major findings have a thick underline, Minor findings a thin underline, and Suggestions a dashed underline. The legend under the document explains the markers.
-- **Details**. Select a finding to see the passage, the reason, and the rule. **Guidance ↗** opens the published style guide. The source shows whether the rule comes from the Microsoft Writing Style Guide or a team convention.
+- **Details**. Select a finding to see the passage, the reason, and the rule. **Guidance ↗** opens the published style guide. The source shows whether the rule comes from a style guide or a team convention.
 - **Filters**. Use the filter chips above the list to show only certain severities, sources, or origins. Chips in the same group widen the list. Chips in different groups narrow it. To find a word or rule ID, enter it in **Search findings**. **Clear filters** shows every finding again.
 - **What was checked**. This link opens **Coverage**, which lists the rules that were checked and the checks you need to do yourself.
 - **Check N yourself**. When some checks depend on your judgment, such as table layout, this link shows how many there are. It opens **Check these yourself** in **Coverage**.

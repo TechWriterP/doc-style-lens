@@ -39,6 +39,7 @@ Use the following table to check whether Doc Style Lens can open your file.
 | Markdown (.md, .markdown) | UTF-8 encoding. Code, link targets, and HTML are protected and not reviewed. |
 | MDX (.mdx) | UTF-8 encoding. Components and expressions are protected and never run. |
 | Text (.txt) | UTF-8 encoding. |
+| OpenAPI (.yaml, .yml, .json) | UTF-8 encoding. Versions 2.0 and 3.x. Reviewed on the **API files** page. Other YAML and JSON files can't be opened. |
 
 Rules match patterns, not meaning. A review can miss problems, and some findings need your judgment. Check the items under **Check these yourself** in **Coverage**.
 
@@ -51,6 +52,10 @@ Open the file in a recent version of Chrome, Edge, or Safari with JavaScript tur
 ### A text file doesn't open
 
 Save it with UTF-8 encoding, and open it again.
+
+### An API file doesn't open
+
+The message gives the line where reading stopped. Fix the file, and open it again. If the message says that the file isn't an OpenAPI description, open the main file, which has the `openapi` or `swagger` field.
 
 ### Paste or Copy doesn't work
 

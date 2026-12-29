@@ -5,6 +5,7 @@
 // ---------- Views (hash routes inside the single offline file) ----------
 const routes={
  review:['navWorkspace','viewReview','Document review'],
+ api:['navApi','viewApi','API files'],
  create:['navCreate','viewCreate','Create documentation'],
  export:['navWord','viewExport','Export'],
  ai:['navAI','viewAI','AI assistance'],
@@ -14,7 +15,7 @@ const routes={
  help:['navHelp','viewHelp','Help']
 };
 // Help for this view: the guide page and topic that the top bar's help link opens for each view. Help itself has none.
-const VIEW_HELP={review:'review-a-document',create:'create-documentation',export:'save-and-export',ai:'go-further/ask-ai-for-a-second-opinion',
+const VIEW_HELP={review:'review-a-document',api:'review-an-api-file',create:'create-documentation',export:'save-and-export',ai:'go-further/ask-ai-for-a-second-opinion',
  coverage:'go-further/see-what-was-checked',rules:'go-further/browse-the-rule-library',settings:'customize-reviews'};
 function contextHelp(name){
  const link=$('contextHelp'),path=VIEW_HELP[name];if(!link)return;
@@ -37,6 +38,7 @@ function showRoute(name,focus=true){
  }
  document.title=routes[name][2]+' · Doc Style Lens';contextHelp(name);
  if(name==='review')paneLayout();
+ if(name==='api')apiEnter();
  if(name==='ai')aiRefresh();
  if(name==='coverage')statusPanel();
  if(name==='rules')rulesPanel();
@@ -88,6 +90,7 @@ function setDocMode(mode){
 }
 // When only one pane fits, turning Preview on opens the Preview tab.
 function setPreview(on,tab='preview'){previewOn=!!on;editorTab=tab;setDocMode(docMode)}
+// An API file has no Markdown layout of its own, so it’s shown as plain text.
 const previewFormat=()=>/\.txt$/i.test(filename)||imported?.format==='TXT'?'TXT':'Markdown';
 // Finding ranges for the formatted Review: the same quoted-text check as the annotated view, without overlaps.
 function previewFindingRanges(){
@@ -150,7 +153,7 @@ $('themeToggle').onclick=()=>{
 let activeKey='',activePos=0,lastVisible=[],findingFilter=new Set(),showIgnored=false,ignoredFindings=new Set(),undoStack=[];
 // Filter chips: severity, source, and origin. Chips in one group widen the list; chips in different groups narrow it.
 // The style guide or team that a finding comes from, with its label color and its full name.
-const SOURCES={Microsoft:['auth-ms','Microsoft Writing Style Guide'],Google:['auth-google','Google developer documentation style guide'],Team:['auth-team','Team convention']};
+const SOURCES={Microsoft:['auth-ms','Microsoft Writing Style Guide'],Google:['auth-google','Google developer documentation style guide'],OpenAPI:['auth-openapi','OpenAPI check'],Team:['auth-team','Team convention']};
 const sourceOf=f=>Object.hasOwn(SOURCES,f.authority)?f.authority:'Microsoft';
 // A finding that several sources share lists each of them once.
 const sourcesOf=f=>[...new Set([sourceOf(f),...(f.also||[]).map(sourceOf)])];
@@ -324,7 +327,7 @@ function mapTextChanges(){
 function textEdited(){
  if(!result||!reviewBase){reset();return}
  syncComparison();
- if(imported&&src.value!==imported.text){imported=null;$('docState').textContent='Edited copy. Findings use source lines only.'}
+ if(imported&&src.value!==imported.text){imported=null;$('docState').textContent=editedNote()}
  if(sourceKey!==src.value){sourceKey=src.value;evidence={}}
  mapTextChanges();reviewRevision++;invalidateWriter();invalidateWordExport();clearAI();
  $('csv').disabled=$('json').disabled=$('audit').disabled=reviewOutdated();
@@ -540,7 +543,7 @@ const hasUnexported=()=>!!src.value.trim()&&src.value!==keptText;
 // Text pasted over the whole document still exists where it came from, so it counts as kept until it changes.
 src.onpaste=()=>{pastingAll=src.selectionStart===0&&src.selectionEnd===src.value.length};
 src.oninput=()=>{textEdited();if(pastingAll)keepText();pastingAll=false};
-globalThis.addEventListener?.('beforeunload',e=>{if(!hasUnexported()&&!composeDirty())return;e.preventDefault();e.returnValue=true});
+globalThis.addEventListener?.('beforeunload',e=>{if(!hasUnexported()&&!composeDirty()&&api.source===api.start)return;e.preventDefault();e.returnValue=true});
 // ---------- Copy, paste, and clear the review copy ----------
 // Copy exports the current review copy, including approved changes. Paste and Clear replace it, so they use the same confirmation as opening a file.
 function selectSource(){const pane=$('markdownPane'),was=[src.hidden,pane.hidden];src.hidden=pane.hidden=false;src.focus?.();src.select?.();return was}
@@ -573,7 +576,7 @@ function showEmptyDocument(){
  setCards('<div class=start-empty><h3>Start a review</h3><p>Paste or type your content in the document, then click <b>Review content</b>. To see the formatted page while you write Markdown, use the live preview.</p>'+
   '<p class=start-actions><button data-start=write>Write with live preview</button></p><p>You can also:</p>'+
   '<p class=start-actions><button data-start=open>Open file…</button><button data-start=paste>Paste text</button><button class=quiet data-start=sample>Load sample document</button></p>'+
-  '<p class=muted>Word, Markdown, MDX, and text files are supported. Reviews run in your browser.</p>'+
+  '<p class=muted>Word, Markdown, MDX, and text files are supported. OpenAPI files open on the API files page. Reviews run in your browser.</p>'+
   // Offered once. Not now, or finishing the tour, hides it; Help and the shortcuts list can still start the tour.
   (tourSeen?'':'<div class=tour-offer><p><b>New to Doc Style Lens?</b> Take a two-minute tour of the main features. You can take it again from Help.</p>'+
   '<p class=start-actions><button class=primary data-start=tour>Take the tour</button><button class=quiet data-start=notour>Not now</button></p></div>')+'</div>');
@@ -620,7 +623,7 @@ function togglePopover(button,panel){
 }
 for(const [button,panel] of popovers)$(button).onclick=e=>{e?.stopPropagation?.();togglePopover(button,panel)};
 document.addEventListener?.('click',e=>{if(openPopover()&&!e.target?.closest?.('.menu-wrap'))closePopovers()});
-$('settingsLink').onclick=()=>closePopovers();
+$('settingsLink').onclick=$('settingsApi').onclick=()=>closePopovers();
 // Opens Settings at the list of product names, ready for typing.
 $('vendorOwnLink').onclick=e=>{e?.preventDefault?.();closePopovers();goRoute('settings');setTimeout(()=>{$('productCard').scrollIntoView?.({block:'start'});$('productName').focus?.({preventScroll:true})},0)};
 // Done closes the panel. When a change made the findings out of date, the same button reviews again.
@@ -651,9 +654,10 @@ function workspaceKey(e){
  if(e.key==='Escape'&&$('comparePopover').hidden===false){e.preventDefault?.();closeComparePopover(true);return}
  // Escape in a search box clears the text and its results together. Browsers differ: Chrome clears only the text, and Safari clears nothing.
  if(e.key==='Escape'){if(target.type==='search'&&target.value){e.preventDefault?.();target.value='';target.oninput?.()}if(typing)target.blur?.();return}
- if((e.metaKey||e.ctrlKey)&&!e.altKey&&!e.shiftKey&&e.key.toLowerCase()==='s'){e.preventDefault?.();closePopovers();if(currentRoute==='create')composeExport();else mainExport();return}
+ if((e.metaKey||e.ctrlKey)&&!e.altKey&&!e.shiftKey&&e.key.toLowerCase()==='s'){e.preventDefault?.();closePopovers();if(currentRoute==='create')composeExport();else if(currentRoute==='api')$('apiExportFile').onclick();else mainExport();return}
  if(typing)return;
  if(currentRoute==='create')return;
+ if(currentRoute==='api'){apiKey(e);return}
  if((e.metaKey||e.ctrlKey)&&!e.altKey&&!e.shiftKey&&e.key.toLowerCase()==='z'){e.preventDefault?.();undoLast();return}
  if(currentRoute==='rules'&&e.key==='/'&&!e.metaKey&&!e.ctrlKey&&!e.altKey&&!openPopover()){e.preventDefault?.();if(libTab!=='rules'){libTab='rules';rulesPanel()}$('libSearch').focus?.();return}
  if(e.metaKey||e.ctrlKey||e.altKey||currentRoute!=='review'||openPopover()||$('shortcutHelp').open||$('bulkDialog').open)return;

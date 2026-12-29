@@ -40,6 +40,15 @@ const SHOW_ME={
 // selectors or elements; a step whose targets aren't visible shows its card in the middle of the window.
 const tourCardOf=sel=>document.querySelector?.(sel)?.closest?.('.view-card')||sel;
 const VIEW_TOURS={
+ api:{name:'API files',steps:[
+  {title:'Open an API file',target:()=>['.api-actions'],
+   text:'Click <b>Open file</b> to open an OpenAPI file (YAML or JSON), or <b>Load sample</b> to see how the page works. Versions 2.0, 3.0, 3.1, and 3.2 are supported. The file stays in this browser.'},
+  {title:'Choose a component',target:()=>['.api-side'],prepare:()=>apiPane('parts'),
+   text:'After the review, every part of the file is listed here with its number of findings: servers, tags, operations, schemas, and the other components. Select one to see only its findings.'},
+  {title:'Read and edit the file',target:()=>['.api-main'],prepare:()=>apiPane('file'),
+   text:'<b>Review</b> marks each finding in the file. <b>Edit</b> lets you type. <b>Check the writing</b> also reviews titles, summaries, and descriptions with your style guides.'},
+  {title:'Work through the findings',target:()=>['.api-findings'],prepare:()=>apiPane('findings'),
+   text:'Select a finding to see what to do. If a field is missing, the finding shows the lines to add, and one click adds them. <b>Edit here</b> opens the editor at the right place. <b>Checks</b> lists every check and its result.'}]},
  create:{name:'Create',steps:[
   {title:'Start or open a draft',target:()=>['.compose-actions'],
    text:'These icons are, in order, <b>New draft</b>, <b>Open Markdown…</b>, <b>Copy Markdown</b>, and <b>Export Markdown</b>. Point to an icon to see its name. Start a draft or open a Markdown, MDX, or text file, and copy or export it to save your work. The draft isn’t saved in the browser, so export it before you close the page.'},
@@ -80,7 +89,7 @@ const VIEW_TOURS={
   {title:'Rules, guides, and names',target:()=>['.lib-tabs'],
    text:'Use the tabs for the rules, the style guides, a comparison of guides, the product names, and other checks.'},
   {title:'Browse by guide and topic',target:()=>['.lib-side'],
-   text:'Show the rules from the Microsoft guide, the Google guide, or your team conventions, and choose a topic to narrow the list.'},
+   text:'Show the rules from the Microsoft guide, the Google guide, OpenAPI, or your team conventions, and choose a topic to narrow the list.'},
   {title:'Search and filter',target:()=>['.lib-tools'],
    text:'Search by title, ID, guidance, or example, or use the filter chips, such as severity, fix type, or <b>In this document</b>. Press <kbd>/</kbd> to search.'},
   {title:'Read a rule',target:()=>['#libRows'],

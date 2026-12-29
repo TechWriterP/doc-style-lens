@@ -1,0 +1,534 @@
+{
+ "source": "Google developer documentation style guide (GDSG-, CC BY 4.0) and advice from Doc Style Lens (OAS-)",
+ "note": "Style checks for API files. app/openapi-style.js has the checks. GDSG- rules run on API files when Google is selected. Guidance is shortened, and examples are written for Doc Style Lens.",
+ "entries": [
+  {
+   "id": "GDSG-RULE-0535",
+   "title": "Verb form in operation descriptions",
+   "guidance": "Start the description of an operation with a verb that says what the operation does: Creates, not Create.",
+   "exception": "A word that’s used as a noun, such as List of orders, isn’t a verb.",
+   "tests": {
+    "flag": "get:\n  description: Return the orders of the customer.",
+    "accept": "get:\n  description: Returns the orders of the customer."
+   },
+   "severity": "Minor",
+   "status": "guidance",
+   "authority": "Google",
+   "topic": "api",
+   "related": [],
+   "api": true,
+   "fix": true,
+   "versions": [
+    "2.0",
+    "3.0",
+    "3.1",
+    "3.2"
+   ],
+   "reference": "https://developers.google.com/style/reference-verbs"
+  },
+  {
+   "id": "GDSG-RULE-0733",
+   "title": "Schema description opening",
+   "guidance": "Don’t start with this object or this schema. Say what the object is, with information that its name doesn’t give.",
+   "exception": "A later sentence can refer to this object.",
+   "tests": {
+    "flag": "Order:\n  description: This object contains an order.",
+    "accept": "Order:\n  description: An order from one customer."
+   },
+   "severity": "Suggestion",
+   "status": "guidance",
+   "authority": "Google",
+   "topic": "api",
+   "related": [],
+   "api": true,
+   "fix": false,
+   "versions": [
+    "2.0",
+    "3.0",
+    "3.1",
+    "3.2"
+   ],
+   "reference": "https://developers.google.com/style/api-reference-comments#classes_interfaces_structs"
+  },
+  {
+   "id": "GDSG-RULE-0741",
+   "title": "Operation description opening",
+   "guidance": "Start the description of an operation with a verb that suits it, such as Adds, Gets, Updates, or Deletes. Leave out openings such as This endpoint.",
+   "exception": "A later sentence can refer to the endpoint.",
+   "tests": {
+    "flag": "get:\n  description: This endpoint returns the orders.",
+    "accept": "get:\n  description: Returns the orders."
+   },
+   "severity": "Minor",
+   "status": "guidance",
+   "authority": "Google",
+   "topic": "api",
+   "related": [],
+   "api": true,
+   "fix": true,
+   "versions": [
+    "2.0",
+    "3.0",
+    "3.1",
+    "3.2"
+   ],
+   "reference": "https://developers.google.com/style/api-reference-comments#description"
+  },
+  {
+   "id": "GDSG-RULE-0745",
+   "title": "Capital and period in descriptions",
+   "guidance": "Capitalize the first word of a parameter description, and end the description with a period. This check also covers headers and properties.",
+   "exception": "A name or a value in code, such as `limit`, keeps its own capitalization. A description that ends with a list, a table, or a code block needs no period.",
+   "tests": {
+    "flag": "- name: limit\n  description: the number of orders to return",
+    "accept": "- name: limit\n  description: The number of orders to return."
+   },
+   "severity": "Minor",
+   "status": "guidance",
+   "authority": "Google",
+   "topic": "api",
+   "related": [],
+   "api": true,
+   "fix": true,
+   "versions": [
+    "2.0",
+    "3.0",
+    "3.1",
+    "3.2"
+   ],
+   "reference": "https://developers.google.com/style/api-reference-comments#parameters"
+  },
+  {
+   "id": "GDSG-RULE-0746",
+   "title": "Article in descriptions",
+   "guidance": "Start the description of a parameter that isn’t true or false with The or A. This check also covers headers and properties, and gives one finding for the whole file.",
+   "exception": "For a true or false value, start with True if or If true.",
+   "tests": {
+    "flag": "- name: limit\n  description: Number of orders to return.",
+    "accept": "- name: limit\n  description: The number of orders to return."
+   },
+   "severity": "Suggestion",
+   "status": "guidance",
+   "authority": "Google",
+   "topic": "api",
+   "related": [],
+   "api": true,
+   "fix": false,
+   "versions": [
+    "2.0",
+    "3.0",
+    "3.1",
+    "3.2"
+   ],
+   "reference": "https://developers.google.com/style/api-reference-comments#parameters"
+  },
+  {
+   "id": "GDSG-RULE-0747",
+   "title": "True and false settings",
+   "guidance": "For a true or false parameter that sets behavior, say what happens if it’s true and if it’s false. This check also covers headers and properties.",
+   "exception": "For a value that reports a state, write True if, and then false otherwise.",
+   "tests": {
+    "flag": "- name: notify\n  description: Customer notification.\n  schema: {type: boolean}",
+    "accept": "- name: notify\n  description: If true, sends an email to the customer. If false, sends nothing.\n  schema: {type: boolean}"
+   },
+   "severity": "Minor",
+   "status": "guidance",
+   "authority": "Google",
+   "topic": "api",
+   "related": [],
+   "api": true,
+   "fix": false,
+   "versions": [
+    "2.0",
+    "3.0",
+    "3.1",
+    "3.2"
+   ],
+   "reference": "https://developers.google.com/style/api-reference-comments#parameters"
+  },
+  {
+   "id": "GDSG-RULE-0748",
+   "title": "True and false states",
+   "guidance": "For a true or false value that reports a state, write True if, and then false otherwise.",
+   "exception": "For a parameter that sets behavior, write If true, and then what happens if it’s false.",
+   "tests": {
+    "flag": "paid:\n  type: boolean\n  description: True if the order is paid.",
+    "accept": "paid:\n  type: boolean\n  description: True if the order is paid, and false otherwise."
+   },
+   "severity": "Suggestion",
+   "status": "guidance",
+   "authority": "Google",
+   "topic": "api",
+   "related": [],
+   "api": true,
+   "fix": false,
+   "versions": [
+    "2.0",
+    "3.0",
+    "3.1",
+    "3.2"
+   ],
+   "reference": "https://developers.google.com/style/api-reference-comments#parameters"
+  },
+  {
+   "id": "GDSG-RULE-0749",
+   "title": "True and false without code font",
+   "guidance": "Don’t put true and false in code font or quotation marks in the description of a true or false value. This check gives one finding for the whole file.",
+   "exception": "In other text, such as a guide, use code font for a Boolean value.",
+   "tests": {
+    "flag": "paid:\n  type: boolean\n  description: \"`true` if the order is paid, and `false` otherwise.\"",
+    "accept": "paid:\n  type: boolean\n  description: True if the order is paid, and false otherwise."
+   },
+   "severity": "Suggestion",
+   "status": "guidance",
+   "authority": "Google",
+   "topic": "api",
+   "related": [],
+   "api": true,
+   "fix": false,
+   "versions": [
+    "2.0",
+    "3.0",
+    "3.1",
+    "3.2"
+   ],
+   "reference": "https://developers.google.com/style/api-reference-comments#parameters"
+  },
+  {
+   "id": "GDSG-RULE-0750",
+   "title": "Default value in descriptions",
+   "guidance": "Explain what happens by default, and give the value after Default:, as in Default: 20. This check covers parameters, headers, and properties that have a default.",
+   "exception": "Skip this check if your documentation tool always shows the default next to the description.",
+   "tests": {
+    "flag": "- name: limit\n  description: The number of orders to return.\n  schema: {type: integer, default: 20}",
+    "accept": "- name: limit\n  description: \"The number of orders to return. Default: 20.\"\n  schema: {type: integer, default: 20}"
+   },
+   "severity": "Suggestion",
+   "status": "guidance",
+   "authority": "Google",
+   "topic": "api",
+   "related": [],
+   "api": true,
+   "fix": false,
+   "versions": [
+    "2.0",
+    "3.0",
+    "3.1",
+    "3.2"
+   ],
+   "reference": "https://developers.google.com/style/api-reference-comments#parameters"
+  },
+  {
+   "id": "GDSG-RULE-0751",
+   "title": "Response description opening",
+   "guidance": "Start the description of a returned value with The. For a true or false value, write True if, and then false otherwise. This check covers successful responses that return content, and gives one finding for the whole file.",
+   "exception": "A response without content can say what happened, such as Deleted.",
+   "tests": {
+    "flag": "'200':\n  description: OK\n  content: {}",
+    "accept": "'200':\n  description: The orders of the customer.\n  content: {}"
+   },
+   "severity": "Suggestion",
+   "status": "guidance",
+   "authority": "Google",
+   "topic": "api",
+   "related": [],
+   "api": true,
+   "fix": false,
+   "versions": [
+    "2.0",
+    "3.0",
+    "3.1",
+    "3.2"
+   ],
+   "reference": "https://developers.google.com/style/api-reference-comments#return_values"
+  },
+  {
+   "id": "GDSG-RULE-0754",
+   "title": "Replacement in the first sentence",
+   "guidance": "For anything deprecated, say in the first sentence what to use instead.",
+   "exception": "If the description doesn’t say what to do at all, OAS-RULE-0013 finds it.",
+   "tests": {
+    "flag": "get:\n  deprecated: true\n  description: Returns the orders. Use GET /v2/orders instead.",
+    "accept": "get:\n  deprecated: true\n  description: Use GET /v2/orders instead. Returns the orders."
+   },
+   "severity": "Minor",
+   "status": "guidance",
+   "authority": "Google",
+   "topic": "api",
+   "related": [],
+   "api": true,
+   "fix": false,
+   "versions": [
+    "2.0",
+    "3.0",
+    "3.1",
+    "3.2"
+   ],
+   "reference": "https://developers.google.com/style/api-reference-comments#deprecations"
+  },
+  {
+   "id": "OAS-RULE-0072",
+   "title": "Description repeats the name",
+   "guidance": "Say something in the description that the name doesn’t. This is advice from Doc Style Lens. The specification doesn’t ask for it.",
+   "exception": "A well-known name, such as country, might need no more than a short description.",
+   "tests": {
+    "flag": "- name: account_id\n  description: The account ID.",
+    "accept": "- name: account_id\n  description: The account that the order belongs to."
+   },
+   "severity": "Minor",
+   "status": "guidance",
+   "authority": "OpenAPI",
+   "topic": "api",
+   "related": [],
+   "advice": true,
+   "fix": false,
+   "versions": [
+    "2.0",
+    "3.0",
+    "3.1",
+    "3.2"
+   ],
+   "reference": "https://spec.openapis.org/oas/v3.1.2.html#parameter-object"
+  },
+  {
+   "id": "OAS-RULE-0073",
+   "title": "Summary without a verb",
+   "guidance": "Start the summary of an operation with a verb. It’s usually the title of the operation in the published reference. This is advice from Doc Style Lens. The specification doesn’t ask for it.",
+   "exception": "Skip this check if your organization uses nouns for all titles.",
+   "tests": {
+    "flag": "get:\n  summary: This endpoint lists orders",
+    "accept": "get:\n  summary: List orders"
+   },
+   "severity": "Suggestion",
+   "status": "guidance",
+   "authority": "OpenAPI",
+   "topic": "api",
+   "related": [],
+   "advice": true,
+   "fix": false,
+   "versions": [
+    "2.0",
+    "3.0",
+    "3.1",
+    "3.2"
+   ],
+   "reference": "https://spec.openapis.org/oas/v3.1.2.html#operation-object"
+  },
+  {
+   "id": "OAS-RULE-0074",
+   "title": "Verb form in summaries",
+   "guidance": "Use the same verb form in every summary. This check finds the form that most summaries use, and flags the others. This is advice from Doc Style Lens. The specification doesn’t ask for it.",
+   "exception": "If both forms are equally common, the check suggests the short form, such as List.",
+   "tests": {
+    "flag": "a:\n  summary: List orders\nb:\n  summary: Creates an order",
+    "accept": "a:\n  summary: List orders\nb:\n  summary: Create an order"
+   },
+   "severity": "Suggestion",
+   "status": "guidance",
+   "authority": "OpenAPI",
+   "topic": "api",
+   "related": [],
+   "advice": true,
+   "fix": true,
+   "versions": [
+    "2.0",
+    "3.0",
+    "3.1",
+    "3.2"
+   ],
+   "reference": "https://spec.openapis.org/oas/v3.1.2.html#operation-object"
+  },
+  {
+   "id": "OAS-RULE-0075",
+   "title": "Long summary",
+   "guidance": "Keep a summary to 80 characters or fewer. Navigation menus often cut off longer ones. This is advice from Doc Style Lens. The specification doesn’t ask for it.",
+   "exception": "In version 2.0, a summary of 120 characters or more is a problem of its own, OAS-RULE-0069.",
+   "tests": {
+    "flag": "get:\n  summary: List the orders of a customer with the delivery status, the total price, and the payment method",
+    "accept": "get:\n  summary: List the orders of a customer"
+   },
+   "severity": "Suggestion",
+   "status": "guidance",
+   "authority": "OpenAPI",
+   "topic": "api",
+   "related": [],
+   "advice": true,
+   "fix": false,
+   "versions": [
+    "2.0",
+    "3.0",
+    "3.1",
+    "3.2"
+   ],
+   "reference": "https://spec.openapis.org/oas/v3.1.2.html#operation-object"
+  },
+  {
+   "id": "OAS-RULE-0076",
+   "title": "Period after a summary",
+   "guidance": "Don’t end a summary with a period, because it’s used as a title. This is advice from Doc Style Lens. The specification doesn’t ask for it.",
+   "exception": "An abbreviation keeps its period.",
+   "tests": {
+    "flag": "get:\n  summary: List orders.",
+    "accept": "get:\n  summary: List orders"
+   },
+   "severity": "Suggestion",
+   "status": "guidance",
+   "authority": "OpenAPI",
+   "topic": "api",
+   "related": [],
+   "advice": true,
+   "fix": true,
+   "versions": [
+    "2.0",
+    "3.0",
+    "3.1",
+    "3.2"
+   ],
+   "reference": "https://spec.openapis.org/oas/v3.1.2.html#operation-object"
+  },
+  {
+   "id": "OAS-RULE-0077",
+   "title": "Capital letters in summaries",
+   "guidance": "Use sentence case in summaries. Capitalize only the first word and names. This is advice from Doc Style Lens. The specification doesn’t ask for it.",
+   "exception": "Protected names, your product names, and words in capitals are left alone.",
+   "tests": {
+    "flag": "get:\n  summary: List Customer Orders",
+    "accept": "get:\n  summary: List customer orders"
+   },
+   "severity": "Suggestion",
+   "status": "guidance",
+   "authority": "OpenAPI",
+   "topic": "api",
+   "related": [],
+   "advice": true,
+   "fix": false,
+   "versions": [
+    "2.0",
+    "3.0",
+    "3.1",
+    "3.2"
+   ],
+   "reference": "https://spec.openapis.org/oas/v3.1.2.html#operation-object"
+  },
+  {
+   "id": "OAS-RULE-0078",
+   "title": "Path naming",
+   "guidance": "Use one naming style for the fixed parts of paths, such as kebab-case. This check finds the style that most of them use, and flags the others. This is advice from Doc Style Lens. The specification doesn’t ask for it.",
+   "exception": "Changing a published path breaks the code that uses it. Keep the name, or change it in a new version of the API.",
+   "tests": {
+    "flag": "/order-items: {}\n/price-lists: {}\n/gift-cards: {}\n/taxRates: {}",
+    "accept": "/order-items: {}\n/price-lists: {}\n/gift-cards: {}\n/tax-rates: {}"
+   },
+   "severity": "Suggestion",
+   "status": "guidance",
+   "authority": "OpenAPI",
+   "topic": "api",
+   "related": [],
+   "advice": true,
+   "fix": false,
+   "versions": [
+    "2.0",
+    "3.0",
+    "3.1",
+    "3.2"
+   ],
+   "reference": "https://spec.openapis.org/oas/v3.1.2.html#paths-object"
+  },
+  {
+   "id": "OAS-RULE-0079",
+   "title": "Parameter naming",
+   "guidance": "Use one naming style for parameters. This check finds the style that most query, path, and form parameters use, and flags the others. This is advice from Doc Style Lens. The specification doesn’t ask for it.",
+   "exception": "Header and cookie names follow other customs, so they aren’t checked. Changing a published name breaks the code that uses it.",
+   "tests": {
+    "flag": "- name: page_size\n- name: page_token\n- name: sort_order\n- name: createdAfter",
+    "accept": "- name: page_size\n- name: page_token\n- name: sort_order\n- name: created_after"
+   },
+   "severity": "Suggestion",
+   "status": "guidance",
+   "authority": "OpenAPI",
+   "topic": "api",
+   "related": [],
+   "advice": true,
+   "fix": false,
+   "versions": [
+    "2.0",
+    "3.0",
+    "3.1",
+    "3.2"
+   ],
+   "reference": "https://spec.openapis.org/oas/v3.1.2.html#parameter-object"
+  },
+  {
+   "id": "OAS-RULE-0080",
+   "title": "Property naming",
+   "guidance": "Use one naming style for properties. This check finds the style that most properties use, and flags the others. This is advice from Doc Style Lens. The specification doesn’t ask for it.",
+   "exception": "Changing a published name breaks the code that uses it. Keep names that another standard defines.",
+   "tests": {
+    "flag": "order_id: {}\ncreated_at: {}\nunit_price: {}\ntaxRate: {}",
+    "accept": "order_id: {}\ncreated_at: {}\nunit_price: {}\ntax_rate: {}"
+   },
+   "severity": "Suggestion",
+   "status": "guidance",
+   "authority": "OpenAPI",
+   "topic": "api",
+   "related": [],
+   "advice": true,
+   "fix": false,
+   "versions": [
+    "2.0",
+    "3.0",
+    "3.1",
+    "3.2"
+   ],
+   "reference": "https://spec.openapis.org/oas/v3.1.2.html#schema-object"
+  },
+  {
+   "id": "OAS-RULE-0081",
+   "title": "Schema naming",
+   "guidance": "Use one naming style for schemas. This check finds the style that most schemas use, and flags the others. This is advice from Doc Style Lens. The specification doesn’t ask for it.",
+   "exception": "Schema names can appear in generated code, so a change can affect the people who use it.",
+   "tests": {
+    "flag": "Order: {}\nNewOrder: {}\nInvoice: {}\npriceList: {}",
+    "accept": "Order: {}\nNewOrder: {}\nInvoice: {}\nPriceList: {}"
+   },
+   "severity": "Suggestion",
+   "status": "guidance",
+   "authority": "OpenAPI",
+   "topic": "api",
+   "related": [],
+   "advice": true,
+   "fix": false,
+   "versions": [
+    "2.0",
+    "3.0",
+    "3.1",
+    "3.2"
+   ],
+   "reference": "https://spec.openapis.org/oas/v3.1.2.html#components-object"
+  },
+  {
+   "id": "OAS-RULE-0082",
+   "title": "Operation ID naming",
+   "guidance": "Use one naming style for operation IDs. This check finds the style that most of them use, and flags the others. This is advice from Doc Style Lens. The specification doesn’t ask for it.",
+   "exception": "IDs with other characters, such as orders/list, aren’t judged. Changing an ID changes the names in generated code.",
+   "tests": {
+    "flag": "a: {operationId: listOrders}\nb: {operationId: getOrder}\nc: {operationId: createOrder}\nd: {operationId: delete_order}",
+    "accept": "a: {operationId: listOrders}\nb: {operationId: getOrder}\nc: {operationId: createOrder}\nd: {operationId: deleteOrder}"
+   },
+   "severity": "Suggestion",
+   "status": "guidance",
+   "authority": "OpenAPI",
+   "topic": "api",
+   "related": [],
+   "advice": true,
+   "fix": false,
+   "versions": [
+    "2.0",
+    "3.0",
+    "3.1",
+    "3.2"
+   ],
+   "reference": "https://spec.openapis.org/oas/v3.1.2.html#operation-object"
+  }
+ ]
+}
