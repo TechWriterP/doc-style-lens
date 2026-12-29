@@ -48,7 +48,7 @@ const VIEW_TOURS={
   {title:'Read and edit the file',target:()=>['.api-main'],prepare:()=>apiPane('file'),
    text:'<b>Review</b> marks each finding in the file. <b>Edit</b> lets you type. <b>Check the writing</b> also reviews titles, summaries, and descriptions with your style guides.'},
   {title:'Work through the findings',target:()=>['.api-findings'],prepare:()=>apiPane('findings'),
-   text:'Select a finding to see what to do and a link to the specification. <b>Edit here</b> opens the editor at the right place. <b>Checks</b> lists every check and its result.'}]},
+   text:'Select a finding to see what to do. If a field is missing, the finding shows the lines to add, and one click adds them. <b>Edit here</b> opens the editor at the right place. <b>Checks</b> lists every check and its result.'}]},
  create:{name:'Create',steps:[
   {title:'Start or open a draft',target:()=>['.compose-actions'],
    text:'These icons are, in order, <b>New draft</b>, <b>Open Markdown…</b>, <b>Copy Markdown</b>, and <b>Export Markdown</b>. Point to an icon to see its name. Start a draft or open a Markdown, MDX, or text file, and copy or export it to save your work. The draft isn’t saved in the browser, so export it before you close the page.'},

@@ -6,7 +6,7 @@ const OpenApi=(()=>{
  const yaml=()=>typeof SourceYaml==='object'?SourceYaml:require('./yaml');
  const fixes=()=>typeof literalSuggestion==='function'?literalSuggestion:require('./changes').literalSuggestion;
  const prefix='OAS-',owns=id=>id.startsWith(prefix),oid=n=>'OAS-RULE-'+String(n).padStart(4,'0');
- const spec=()=>typeof OpenApiSpec==='object'?OpenApiSpec:require('./openapi-spec'),conform=()=>typeof OpenApiCheck==='object'?OpenApiCheck:require('./openapi-check');
+ const spec=()=>typeof OpenApiSpec==='object'?OpenApiSpec:require('./openapi-spec'),conform=()=>typeof OpenApiCheck==='object'?OpenApiCheck:require('./openapi-check'),style=()=>typeof OpenApiStyle==='object'?OpenApiStyle:require('./openapi-style'),adder=()=>typeof OpenApiAdd==='object'?OpenApiAdd:require('./openapi-add');
  // Maps in version 2.0 whose names the writer chooses. A name that starts with x- isn't an extension there.
  const NAMED=/^(?:Headers|(?:Parameters |Responses |Security )?Definitions|Security Requirement)$/;
  const TEXT=/^(?:summary|description)$/,TITLED={Info:1,Schema:1},SIMPLE=/^(?:string|boolean|number|integer|any)$/;
@@ -70,7 +70,10 @@ const OpenApi=(()=>{
  function structure(d,db,add){
   const Y=yaml(),has=(n,name)=>!!Y.get(n,name),seen=new Map(),tried=new Set();
   const old=d.version.startsWith('2'),loose=/^3\.(?:[2-9]|\d\d)/.test(d.version);
-  const missing=(n,name)=>{const v=Y.get(n,name);return !v||v.type==='scalar'&&v.style!=='alias'&&!d.text(v).trim()};
+  const missing=(n,name)=>{const v=Y.get(n,name);return !v||v.type==='scalar'&&v.style!=='alias'&&(!d.text(v).trim()||adder().placeholder(d.text(v)))};
+  // Something to add: the message names the field and the object, and the steps say what to put where.
+  const target=o=>{const last=o.kind==='info'?'info':o.where.split(' · ').at(-1);return last.replace(/^(Parameter|Header|Response|Schema|Property|Request body|Content|Tag|Server)\b ?(.*)$/,(_,t,name)=>'the '+t.toLowerCase()+(name?' “'+name+'”':''))};
+  const need=(n,at,o,field,value,hint,more={})=>flag(n,at,o.where,(has(o.node,field)?'Fill in “':'Add “')+field+'” '+(has(o.node,field)?'in ':'to ')+target(o)+'. '+hint,{add:[{into:o.node,field,value}],...more});
   const flag=(n,at,where,change,more={})=>add({id:oid(n),node:at,where,change,...more}),checked=n=>tried.add(oid(n));
   // The rules of the specification. A broken requirement is certain, and advice needs the writer's judgment.
   const sure=n=>db.rules[oid(n)]?.severity==='Major';
@@ -94,45 +97,45 @@ const OpenApi=(()=>{
   const declared=new Set((Y.get(d.root,'tags')?.items||[]).map(t=>value(d,t,'name'))),noted=new Set(),servers=Y.get(d.root,'servers')?.items?.length||0;
   const visit=o=>{
    const n=o.node,key=o.key||n;if(o.ref&&o.kind!=='pathItem'&&!(o.kind==='schema'&&!old&&!/^3\.0/.test(d.version)))return;
-   if(o.kind==='info'){checked(1);if(missing(n,'description'))flag(1,key,o.where,'Describe what the API does, who it’s for, and what readers need before they start.')}
+   if(o.kind==='info'){checked(1);if(missing(n,'description'))need(1,key,o,'description','<What the API does and who it is for>','Say what the API does, who it’s for, and what readers need before they start.')}
    if(o.kind==='operation'){
     const summary=value(d,n,'summary'),description=value(d,n,'description'),id=Y.get(n,'operationId'),name=value(d,n,'operationId');
-    checked(2);if(missing(n,'summary'))flag(2,key,o.where,'Add a short summary that says what the operation does.');
-    checked(3);if(missing(n,'description'))flag(3,key,o.where,'Add a description that explains the behavior, limits, and side effects.');
+    checked(2);if(missing(n,'summary'))need(2,key,o,'summary','<Verb and object, such as List orders>','Say what the operation does in a few words.');
+    checked(3);if(missing(n,'description'))need(3,key,o,'description','<What the operation does, its limits, and its side effects>','Explain the behavior, limits, and side effects.');
     if(summary&&description){checked(14);if(plain(summary)===plain(description))flag(14,Y.pair(n,'description').key,o.where,'Say more than the summary does, such as conditions, limits, or side effects.')}
-    checked(11);if(missing(n,'operationId'))flag(11,key,o.where,'Add an operationId that is unique in the API.');
+    checked(11);if(missing(n,'operationId'))need(11,key,o,'operationId','<uniqueOperationName>','Use a name that no other operation in the API has.');
     else{checked(12);if(seen.has(name))flag(12,id,o.where,'Use a different operationId. '+seen.get(name)+' already uses “'+name+'”.',{confidence:'High'});else seen.set(name,o.where)}
     for(const t of Y.get(n,'tags')?.items||[]){
      if(t.type!=='scalar'||t.style==='alias')continue;const tag=d.text(t).trim();if(!tag)continue;checked(10);
-     if(!declared.has(tag)&&!noted.has(tag)){noted.add(tag);flag(10,t,o.where,'Declare the “'+tag+'” tag in the tags list, and describe it there.')}
+     if(!declared.has(tag)&&!noted.has(tag)){noted.add(tag);flag(10,t,o.where,'Add “'+tag+'” to the tags list at the top level of the file, and describe it there.',{add:[{into:d.root,field:'tags',item:{name:tag,description:'<What the operations with this tag do>'}}]})}
     }
     const responses=Y.get(n,'responses');
-    if(responses?.type==='map'&&responses.items.length&&!has(responses,'$ref')){checked(15);if(!responses.items.some(r=>/^(?:[45]|default$)/i.test(r.name)))flag(15,Y.pair(n,'responses').key,o.where,'Document the errors that callers can expect, such as 400 or 404.')}
+    if(responses?.type==='map'&&responses.items.length&&!has(responses,'$ref')){checked(15);if(!responses.items.some(r=>/^(?:[45]|default$)/i.test(r.name)))flag(15,Y.pair(n,'responses').key,o.where,'Add a response to “responses” in '+o.where+' for each error that callers can expect, such as 400 or 404.',{add:[{into:responses,field:'400',value:{description:'<When this error is returned>'}}]})}
    }
    if((o.kind==='operation'||o.kind==='parameter'||o.kind==='header'||o.kind==='schema')&&value(d,n,'deprecated')==='true'){
-    checked(13);if(!REPLACEMENT.test(value(d,n,'description')+' '+value(d,n,'summary')))flag(13,Y.pair(n,'deprecated').key,o.where,'Tell readers what to use instead, or when it will be removed.');
+    checked(13);if(!REPLACEMENT.test(value(d,n,'description')+' '+value(d,n,'summary'))){const at=Y.pair(n,'deprecated').key,hint='Tell readers what to use instead, or when it will be removed.';if(missing(n,'description'))need(13,at,o,'description','<What to use instead, and when this will be removed>',hint);else flag(13,at,o.where,'Change “description” in '+target(o)+'. '+hint)};
    }
-   if(o.kind==='parameter'||o.kind==='header'){checked(4);if(missing(n,'description'))flag(4,o.key||Y.get(n,'name')||n,o.where,'Describe the value: what it controls, its format, and its default.')}
-   if(o.kind==='requestBody'){checked(5);if(missing(n,'description'))flag(5,key,o.where,'Describe what the request body contains.')}
-   if(o.kind==='response'){checked(6);if(missing(n,'description')&&!(loose&&!missing(n,'summary')))flag(6,key,o.where,'Describe what the response means and when it’s returned.',loose?{severity:'Minor'}:{confidence:'High'})}
+   if(o.kind==='parameter'||o.kind==='header'){checked(4);if(missing(n,'description'))need(4,o.key||Y.get(n,'name')||n,o,'description','<What the value controls, its format, and its default>','Say what the value controls, its format, and its default.')}
+   if(o.kind==='requestBody'){checked(5);if(missing(n,'description'))need(5,key,o,'description','<What the request body contains>','Say what the request body contains.')}
+   if(o.kind==='response'){checked(6);if(missing(n,'description')&&!(loose&&!missing(n,'summary')))need(6,key,o,'description','<When this response is returned>','Say what the response means and when it’s returned.',loose?{severity:'Minor'}:{confidence:'High'})}
    if(o.kind==='schema'){
     const all=(Y.get(n,'properties')?.items||[]).filter(p=>p.value.type==='map'&&!has(p.value,'$ref')&&!['allOf','anyOf','oneOf'].some(k=>(Y.get(p.value,k)?.items||[]).some(x=>has(x,'$ref'))));
     if(all.length){
-     checked(7);const none=all.filter(p=>missing(p.value,'description')).map(p=>p.name);
-     if(none.length)flag(7,Y.pair(n,'properties').key,o.where,'Describe '+(none.length===1?'this property: ':'these '+none.length+' properties: ')+none.slice(0,8).join(', ')+(none.length>8?', and '+(none.length-8)+' more':'')+'.');
+     checked(7);const open=all.filter(p=>missing(p.value,'description')),none=open.map(p=>p.name);
+     if(none.length)flag(7,Y.pair(n,'properties').key,o.where,'Add “description” to '+(none.length===1?'this property: ':'these '+none.length+' properties: ')+none.slice(0,8).join(', ')+(none.length>8?', and '+(none.length-8)+' more':'')+'. Say what each value means.',{add:open.map(p=>({into:p.value,field:'description',value:'<What this property holds>'}))});
     }
    }
    if(o.kind==='mediaType'&&o.parent.kind!=='parameter'&&o.parent.kind!=='header'&&o.key&&FORMATS.test(d.text(o.key))){
     const s=Y.get(n,'schema')||Y.get(n,'itemSchema');if(Y.get(s,'properties')?.items?.length===0)return;
-    const found=has(n,'example')||has(n,'examples')||(s?example(s):false);
-    if(found!==null){checked(8);if(!found)flag(8,key,o.where,'Add an example that shows realistic values.')}
+    const left=adder().find(d,Y.get(n,'example')),found=!left&&(has(n,'example')||has(n,'examples')||(s?example(s):false));
+    if(found!==null){checked(8);if(!found){const v=s?adder().sample(d,s,resolve):undefined;flag(8,key,o.where,(left?'Fill in “example” in ':'Add “example” to ')+target(o)+'. Show realistic values.',left||v!==undefined?{add:[{into:n,field:'example',value:v}]}:{})}}
    }
    if(old&&(o.kind==='response'||o.kind==='parameter')&&has(n,'schema')){
     const found=has(n,'examples')||has(n,'x-example')||example(Y.get(n,'schema'));
-    if(found!==null){checked(8);if(!found)flag(8,Y.pair(n,'schema').key,o.where,'Add an example that shows realistic values.')}
+    if(found!==null){checked(8);if(!found)flag(8,Y.pair(n,'schema').key,o.where,'Add an example to '+target(o)+', or to its schema. Show realistic values.')}
    }
-   if(o.kind==='tag'){checked(9);if(missing(n,'description'))flag(9,Y.get(n,'name')||n,o.where,'Say which operations the tag groups.')}
-   if(o.kind==='server'&&o.parent.kind==='root'&&servers>1){checked(16);if(missing(n,'description'))flag(16,Y.get(n,'url')||n,o.where,'Say when to use this server, such as production or testing.')}
+   if(o.kind==='tag'){checked(9);if(missing(n,'description'))need(9,Y.get(n,'name')||n,o,'description','<What the operations with this tag do>','Say which operations the tag groups.')}
+   if(o.kind==='server'&&o.parent.kind==='root'&&servers>1){checked(16);if(missing(n,'description'))need(16,Y.get(n,'url')||n,o,'description','<When to use this server>','Say when to use it, such as for production or testing.')}
   };
   walk(d,{object:visit});return {tried,outside};
  }
@@ -145,7 +148,7 @@ const OpenApi=(()=>{
  const RANK={Failed:4,'Requires verification':3,Passed:2,'Not evaluated':1,'Not applicable':0};
  // Reviews of unchanged text are reused, so a review after a small edit is quick.
  let memory={key:'',db:null,texts:new Map()};
- function review(source,db,{prose,checks=true,key=''}){
+ function review(source,db,{prose,checks=true,google=false,names=[],key=''}){
   const d=read(source),lines=source.split('\n'),starts=[0];for(const l of lines)starts.push(starts.at(-1)+l.length+1);
   const lineAt=at=>{let a=0,b=lines.length-1;while(a<b){const m=(a+b+1)>>1;if(starts[m]<=at)a=m;else b=m-1}return a};
   const safe=lines.map(l=>new Array(l.length).fill(' ')),base=prose(''),rows=new Map(base.execution.map(x=>[x.id,{...x}])),findings=[],warnings=[],fresh=new Map(),fixed=fixes();
@@ -168,21 +171,30 @@ const OpenApi=(()=>{
   }});
   memory={key,db,texts:fresh};
   for(const row of rows.values())if(row.reason==='Missing layout observations'){row.status='Not applicable';row.reason='Layout in an API file'}
-  const own=Object.keys(db.rules).filter(owns).sort();
-  let other=0;if(checks){
-   const found=[];
-   const done=structure(d,db,x=>found.push(x)),tried=done.tried;other=done.outside;
+  // The checks of the file itself: the OpenAPI rules, and the Google rules for API reference text when Google is selected.
+  const own=Object.keys(db.rules).filter(id=>checks&&owns(id)||google&&db.rules[id].api).sort();
+  let other=0;if(own.length){
+   const found=[],tried=new Set();
+   if(checks){const done=structure(d,db,x=>found.push(x));other=done.outside;for(const id of done.tried)tried.add(id)}
+   style().run(d,walk,{google,advice:checks,names,checked:id=>tried.add(id),flag:(id,node,where,change,more={})=>found.push({id,node,where,change,...more})});
+   // Code, names, and quotation marks are protected. A fix that would cut through a protected passage becomes advice.
+   const masked=(l,c)=>/\S/.test(lines[l][c]||' ')&&safe[l][c]!==lines[l][c];
+   const cuts=(l,a,b)=>{let p=a-1,n=b;while(p>=0&&/[ \t]/.test(lines[l][p]))p--;while(/[ \t]/.test(lines[l][n]||''))n++;return masked(l,a)&&masked(l,p)||masked(l,b-1)&&masked(l,n)};
    for(const x of found){
     const start=x.node.start,line=lineAt(start),end=Math.max(start+1,Math.min(x.node.end,starts[line]+lines[line].length)),r=db.rules[x.id];
-    findings.push({line:line+1,column:start-starts[line]+1,id:x.id,authority:'OpenAPI',origin:'Pattern',severity:x.severity||r.severity,confidence:x.confidence||'Review',before:source.slice(start,end),change:x.change,why:r.guidance,context:lines[line],reference:reference(r,d.feature),location:x.where});
+    if(x.literal&&cuts(line,start-starts[line],end-starts[line])){x.literal=false;x.change='Change this to '+x.change}
+    const f={line:line+1,column:start-starts[line]+1,id:x.id,authority:owns(x.id)?'OpenAPI':'Google',origin:'Pattern',severity:x.severity||r.severity,confidence:x.confidence||'Review',before:source.slice(start,end),change:x.change,why:r.guidance,context:lines[line],reference:owns(x.id)?reference(r,d.feature):r.reference,location:x.where,...(x.literal===undefined?{}:{literal:x.literal})};
+    // What to add is worked out when the finding is opened. It isn't part of the exported report.
+    if(x.add)Object.defineProperty(f,'add',{value:{d,steps:x.add}});findings.push(f);
    }
+   const hitsOf=new Map();for(const f of findings)if(hitsOf.has(f.id))hitsOf.get(f.id).push(f);else hitsOf.set(f.id,[f]);
    for(const id of own){
-    const hits=findings.filter(f=>f.id===id);
+    const hits=hitsOf.get(id)||[];
     rows.set(id,{id,status:hits.some(f=>f.confidence==='High')?'Failed':hits.length?'Requires verification':tried.has(id)?'Passed':'Not applicable',reason:hits.length?'Inspect finding':tried.has(id)?'No match in scanned content':'Nothing of this kind in the API file',count:hits.length});
    }
   }
   findings.sort((a,b)=>a.line-b.line||a.column-b.column);
-  const report={...base,findings,execution:[...rows.values()],checks:[...base.checks,...(checks?own:[])],blocks:[],parseWarnings:warnings,tableLines:[],skips:[],lines:lines.length,
+  const report={...base,findings,execution:[...rows.values()],checks:[...base.checks,...own],blocks:[],parseWarnings:warnings,tableLines:[],skips:[],lines:lines.length,
    document:{format:'OpenAPI',warnings:[],sections:[],tables:[],images:[]},openapi:{version:d.version,textFields:fields,otherFiles:other,objects:counts(d)},scope:'Titles, summaries, and descriptions are reviewed as text. Names, values, examples, and code are not reviewed. References to other files are not opened.'};
   Object.defineProperty(report,'reviewText',{value:safe.map(l=>l.join(''))});return report;
  }
@@ -208,6 +220,11 @@ const OpenApi=(()=>{
   };
   same(before.root,now.root);
  }
- return {review,open,looksLike,fileName,checkChange,owns,walk};
+ // The text to add for a finding, or null when only the writer can choose it or when it would break the file.
+ function addition(f){
+  if(!f.add)return null;const p=adder().plan(f.add);if(!p)return null;p.next=adder().apply(f.add.d.source,p.edits);
+  try{open(p.next)}catch{return null}return p;
+ }
+ return {review,open,addition,looksLike,fileName,checkChange,owns,walk};
 })();
 if(typeof module!=='undefined')module.exports=OpenApi;

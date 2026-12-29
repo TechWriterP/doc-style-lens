@@ -193,10 +193,33 @@ const RULE_LIMITS=(()=>{
  [68,'Uses a built-in copy of the IANA list, so it can miss schemes that were registered later.'],
  [69,'Counts characters only.'],
  [70,'Can’t tell which YAML features your own tools support.'],
- [71,'Checks only whether the map has an entry.']
+ [71,'Checks only whether the map has an entry.'],
+ [72,'Compares only the words of the name and the description. It misses a description that repeats the name in other words, and it can flag a short description that’s enough.'],
+ [73,'Knows only common openings, such as “The,” “This,” and “Endpoint.” It misses other summaries that start with a noun.'],
+ [74,'Knows about 130 verbs, and leaves out summaries that start with any other word. It can mistake a noun, such as “Lists,” for a verb.'],
+ [75,'Counts characters only. It can’t tell whether a shorter summary is clear.'],
+ [76,'Looks only at the end of the summary. It leaves out abbreviations such as “etc.” and “U.S.”'],
+ [77,'Flags a summary only when every main word is capitalized and at least one of them also appears in lowercase in the file or is a common word. It can’t tell whether a word is a name.'],
+ [78,'Needs at least three names of two or more words. It can’t tell whether a name follows another standard, and it leaves out segments with a period, a colon, or a variable.'],
+ [79,'Needs at least three names that show a style. It leaves out header and cookie names, and names with brackets, periods, or other characters.'],
+ [80,'Needs at least three names that show a style. It treats all the schemas in the file as one group, so it can flag names that come from another system.'],
+ [81,'Needs at least three names that show a style. It checks only schemas, not other components.'],
+ [82,'Needs at least three names that show a style. It leaves out IDs with a slash, a period, or another character.']
  ]);
  // Google topic rules: baseline/google-rules.json and google-topics.js.
  put('GDSG-RULE-',4,[
+ // Rules for API files: openapi-style.js.
+ [535,'Knows about 130 verbs. It misses other verbs, and it doesn’t offer a fix when the first sentence has a second verb, as in “Create and track.”'],
+ [733,'Finds only openings such as “This object” and “The schema contains.” It can’t tell whether the description adds information to the name.'],
+ [741,'Finds only openings that name the endpoint, method, operation, or API. It misses other descriptions that don’t start with a verb.'],
+ [745,'Leaves out descriptions that start or end with a list, a table, a heading, or a code block. It checks only the first letter and the end, not each sentence.'],
+ [746,'Looks only at the first word, so it also counts descriptions that read well without an article. The finding is at the first one, and the count covers the file.'],
+ [747,'Looks for words such as true, false, whether, and if. It can’t tell whether the explanation is complete, and it finds only values with the boolean type.'],
+ [748,'Checks only descriptions that start with “True if” or “True when.” It misses other ways to report a state, such as “Whether the order is paid.”'],
+ [749,'Counts only descriptions of values with the boolean type. The finding is at the first one, and the count covers the file.'],
+ [750,'Checks only whether the description has the word “default.” It can’t tell whether the value in the text is right.'],
+ [751,'Looks only at the first word of descriptions of successful responses with content. The finding is at the first one, and the count covers the file.'],
+ [754,'Runs only when the description has a phrase such as “instead” or “replaced by.” It can’t tell whether the replacement exists.'],
  [11,'Flags the first use of an abbreviation of two to five capitals that has no spelled-out form in the document. It leaves about 200 well-known abbreviations alone, and it can flag names that it doesn’t know.','The team set an IOPS2 limit.'],
  [16,'Knows only API, HTML, XML, URL, USB, RAM, PDF, and AI, and only when the abbreviation follows in parentheses.','Use the application programming interface.'],
  [19,'Knows only 14 terms, such as Virtual Machine (VM), when the abbreviation follows in parentheses.','Create the Service Mesh (SM) first.'],

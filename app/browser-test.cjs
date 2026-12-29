@@ -137,7 +137,7 @@ async function scenario(b,name,fn){
    await b.q("setPreferredGuide('Google')");await b.click('#run');await b.waitFor(findings(2),'2 findings');assert.equal(await marked(),'Click on,file name');
    await b.click(await pickFinding(b,'[data-accept]'));await b.waitFor(findings(1),'1 finding after Accept');assert.match(await b.eval("document.getElementById('source').value"),/^Click the link\./);
    await b.eval("location.hash='#coverage'");await b.waitFor("/384 word list entries and 243 rules/.test(document.getElementById('summary').textContent)",'the statement of what Google checks cover');
-   await b.eval("location.hash='#rules'");await b.waitFor("document.querySelectorAll('#libRows .lib-row').length===873",'873 rules');
+   await b.eval("location.hash='#rules'");await b.waitFor("document.querySelectorAll('#libRows .lib-row').length===884",'884 rules');
    // The choices are remembered. Return to the starting settings for the scenarios that follow.
    await b.reload();assert.deepEqual(await b.eval("[docType,guidesOn.join(),guidePreferred]"),['user','Microsoft,Google','Google']);
    await b.q("setGuide('Google',false);setPreferredGuide('Microsoft')");await b.open(fileUrl);
@@ -154,11 +154,19 @@ async function scenario(b,name,fn){
    assert.deepEqual(await b.q("const s=document.getElementById('apiSource');return [api.mode,document.activeElement===s,s.value.slice(s.selectionStart,s.selectionEnd)]"),['edit',true,'limit']);
    await b.type('limit\n          description: The number of orders to return.');await b.click('#apiRun');
    await b.waitFor("!!api.report&&!api.stale&&!api.report.findings.some(f=>f.id==='OAS-RULE-0004')",'the finding to clear');
+   // Add puts the field in the file, and typing replaces the placeholder.
+   await b.q("apiMode('review');apiChoose('');apiActivate(apiRows.find(f=>f.id==='OAS-RULE-0002'))");await b.click('#apiCards .is-active [data-add]');
+   assert.equal(await b.eval("(()=>{const s=document.getElementById('apiSource');return document.activeElement===s&&s.value.slice(s.selectionStart,s.selectionEnd)})()"),'<Verb and object, such as List orders>');
+   await b.type('Create an order');await b.click('#apiRun');await b.waitFor("!!api.report&&!api.stale&&!api.report.findings.some(f=>f.id==='OAS-RULE-0002')",'the added summary');assert.match(await b.eval('api.source'),/\n      summary: Create an order\n/);
    // An error in the file names the line, and the text stays.
    await b.q("const s=document.getElementById('apiSource');window.kept=s.value;apiMode('edit');s.value=s.value.replace('summary: List orders','summary: List: orders');s.oninput()");await b.click('#apiRun');
    await b.waitFor("/^Line 19: /.test(document.getElementById('apiError').textContent)",'the line of the error');await b.q("apiSetSource(window.kept);apiMode('review')");
    await b.click('#apiChecksTab');assert.match(await b.eval("document.getElementById('apiCards').textContent"),/version 3\.1/);await b.click('#apiFindingsTab');
    await b.q("apiSetSource(api.source.replace('The order ID.','In order to find it, use the ID.'));apiChoose('')");await b.click('#apiAcceptAll');assert.match(await b.eval("api.source"),/To call the API/);await b.click('#apiUndo');assert.match(await b.eval("api.source"),/In order to call/);
+   // Style advice is marked as advice, and its fix can be accepted. Google adds its rules for reference text.
+   await b.q("apiSetSource(api.source.replace('summary: List orders','summary: List orders.'));apiActivate(apiRows.find(f=>f.id==='OAS-RULE-0076'))");assert.match(await b.eval("document.querySelector('#apiCards .is-active').textContent"),/Advice, not a requirement/);
+   await b.click('#apiCards .is-active [data-accept]');assert.match(await b.eval("api.source"),/summary: List orders\n/);
+   await b.q("setGuide('Google',true);showRoute('api')");assert.equal(await b.eval("api.report.findings.some(f=>f.id==='GDSG-RULE-0535'&&f.change==='Gets')"),true);await b.q("setGuide('Google',false);showRoute('api')");
    // The page fits the window, and only the panes scroll.
    assert.equal(await b.eval("(()=>{const m=document.getElementById('workspace');return m.scrollHeight<=m.clientHeight+1&&document.documentElement.scrollWidth<=innerWidth})()"),true);
    await b.q("api.start=api.source");await b.open(fileUrl);

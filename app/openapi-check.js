@@ -26,6 +26,7 @@ const OpenApiCheck=(()=>{
 
  // d is a parsed file from openapi.js, and walk visits its objects. add(rule, node, where, change, more) reports a finding.
  function run(d,walk,add,did){
+  const Add=typeof OpenApiAdd==='object'?OpenApiAdd:require('./openapi-add'),put=(into,field,value,more={})=>value===undefined?{}:{add:[{into,field,value,...more}]};
   const Y=yaml(),S=spec(),v=d.feature,old=v==='2.0',late=v==='3.1'||v==='3.2',now=v==='3.2',root=d.root;
   const get=(n,name)=>n?.type==='map'?d.target(Y.get(n,name)):undefined,has=(n,name)=>!!Y.get(n,name),key=(n,name)=>Y.pair(n,name)?.key||n,items=n=>n?.type==='seq'?n.items.map(d.target).filter(Boolean):[],pairs=n=>n?.type==='map'?n.items:[];
   const str=n=>n?.type==='scalar'?d.text(n).trim():'',val=(n,name)=>str(get(n,name)),yes=(n,name)=>val(n,name)==='true'&&d.kind(get(n,name))==='boolean',merged=n=>has(n,'<<');
@@ -127,7 +128,7 @@ const OpenApiCheck=(()=>{
     for(const m of [...METHODS.filter(m=>m!=='query'||now).map(m=>[m,item]),...pairs(get(item,'additionalOperations')).map(p=>[p.name,get(item,'additionalOperations')])]){
      const op=get(m[1],m[0]);if(op?.type!=='map'||has(op,'$ref'))continue;const where=m[0].toUpperCase()+' '+x.name,own=params(op),all=[...own,...shared];
      for(const p of own)if(p&&p.in==='path'&&p.name&&!names.includes(p.name))add(32,at(p),where,'The path doesn’t have {'+p.name+'}. Add it to the path, or remove the parameter.');
-     if(!all.includes(null)&&!merged(op))for(const name of new Set(names))if(!all.some(p=>p.in==='path'&&p.name===name))add(32,key(m[1],m[0]),where,'Add a path parameter for {'+name+'}.');
+     if(!all.includes(null)&&!merged(op))for(const name of new Set(names))if(!all.some(p=>p.in==='path'&&p.name===name))add(32,key(m[1],m[0]),where,'Add a path parameter for {'+name+'} to “parameters” in '+where+'.',{add:[{into:op,field:'parameters',item:{name,in:'path',required:true,description:'<What the value identifies>',...(old?{type:'string'}:{schema:{type:'string'}})}}]});
      if(now){did(41);const q=all.filter(p=>p?.in==='querystring');if(q.length>1)add(41,at(q[1]),where,'An operation can have only one querystring parameter.');if(q.length&&all.some(p=>p?.in==='query'))add(41,at(q[0]),where,'Don’t use a querystring parameter together with query parameters.')}
      if(old){const produces=get(op,'consumes')||get(root,'consumes');for(const p of all)if(p&&val(p.full,'type')==='file'){did(40);if(p.in!=='formData')add(40,at(p),where,'A file parameter must be in formData.');else if(!items(produces).some(c=>/^(?:multipart\/form-data|application\/x-www-form-urlencoded)$/.test(str(c))))add(40,at(p),where,'Add multipart/form-data to consumes, because the operation has a file parameter.')}}
     }
@@ -135,13 +136,13 @@ const OpenApiCheck=(()=>{
   }
   function responses(o){
    const n=o.node,codes=pairs(n).filter(x=>!x.name.startsWith('x-')&&x.name!=='<<');if(merged(n))return;did(44);did(67);
-   if(!codes.some(x=>x.name!=='default')&&!codes.length){add(44,o.key||n,o.where,'Add at least one response.');return}
+   if(!codes.some(x=>x.name!=='default')&&!codes.length){add(44,o.key||n,o.where,'Add at least one response to '+o.where+'.',put(n,'200',{description:'<What a successful call returns>'}));return}
    for(const x of codes)if(x.name!=='default'){
     if(!(old?/^[1-5]\d\d$/:/^[1-5](?:\d\d|XX)$/).test(x.name))add(44,x.key,o.where,quote(x.name)+' isn’t a status code. Use a code such as 200'+(old?'':', a range such as 4XX,')+' or default.');
     else if(/^\d+$/.test(x.name)&&!STATUS.has(x.name))add(67,x.key,o.where,'The status code '+x.name+' isn’t registered.');
    }
    const bare=codes.find(x=>x.key.style==='plain'&&/^\d+$/.test(x.name));if(!old&&bare)add(44,bare.key,o.where,'Put the status code in quotation marks: \''+bare.name+'\'.'+(codes.filter(x=>x.key.style==='plain'&&/^\d+$/.test(x.name)).length>1?' The other codes here need them too.':''));
-   if(codes.length===1){did(64);if(/^[45]/.test(codes[0].name))add(64,codes[0].key,o.where,'Add the response for a successful call.')}
+   if(codes.length===1){did(64);if(/^[45]/.test(codes[0].name))add(64,codes[0].key,o.where,'Add the response for a successful call to “responses” in '+o.where+'.',put(o.node,'200',{description:'<What a successful call returns>'}))}
   }
   const expression=t=>/^\$(?:url|method|statusCode|(?:request|response)\.(?:header\.[\w!#$%&'*+.^`|~-]+|(?:query|path)\..+|body(?:#(?:\/.*)?)?))$/.test(t);
   function encoding(o,media){
@@ -173,7 +174,7 @@ const OpenApiCheck=(()=>{
    Server(o){
     const n=o.node,url=val(n,'url'),names=[...url.matchAll(/\{([^{}]*)\}/g)].map(m=>m[1]),vars=get(n,'variables'),u=get(n,'url')||o.key||n;did(27);did(28);
     if(late&&/[?#]/.test(url.replace(/\{[^}]*\}/g,'')))add(28,u,o.where,'The server URL can’t have a query or a fragment.');
-    for(const x of new Set(names))if(!has(vars,x))add(27,u,o.where,'Define the variable {'+x+'} in variables.');
+    for(const x of new Set(names))if(!has(vars,x))add(27,u,o.where,'Define the variable {'+x+'} in “variables”, and give it a default.',vars?put(vars,x,{default:'<Default value>'}):put(o.node,'variables',{[x]:{default:'<Default value>'}}));
     for(const x of pairs(vars))if(url&&!names.includes(x.name)&&!x.name.startsWith('x-'))add(27,x.key,o.where,'The URL doesn’t use this variable.',{severity:'Minor',confidence:'Review'});
     const twice=names.find((a,i)=>names.indexOf(a)!==i);if(now&&twice!==undefined)add(27,u,o.where,'The URL has {'+twice+'} more than once.');
    },
@@ -187,9 +188,9 @@ const OpenApiCheck=(()=>{
    },
    Parameter(o){
     const n=o.node,where=val(n,'in'),name=val(n,'name');
-    if(where==='path'){did(33);if(!yes(n,'required')&&!merged(n))add(33,has(n,'required')?key(n,'required'):get(n,'name')||o.key||n,o.where,'Set “required: true”. A path parameter is always required.')}
+    if(where==='path'){did(33);if(!yes(n,'required')&&!merged(n))add(33,has(n,'required')?key(n,'required'):get(n,'name')||o.key||n,o.where,'Set “required: true”. A path parameter is always required.',put(n,'required',true,{replace:true}))}
     if(old){
-     if(where==='body'){did(18);if(!has(n,'schema')&&!merged(n))add(18,get(n,'name')||o.key||n,o.where,'Add “schema”. A body parameter requires it.')}else if(where){did(18);if(!has(n,'type')&&!merged(n))add(18,get(n,'name')||o.key||n,o.where,'Add “type”.')}
+     if(where==='body'){did(18);if(!has(n,'schema')&&!merged(n))add(18,get(n,'name')||o.key||n,o.where,'Add “schema”. A body parameter requires it.',put(n,'schema',{type:'object'}))}else if(where){did(18);if(!has(n,'type')&&!merged(n))add(18,get(n,'name')||o.key||n,o.where,'Add “type” to say what kind of value it is, such as string or integer.',put(n,'type','string'))}
      did(37);if(val(n,'collectionFormat')==='multi'&&!/^(?:query|formData)$/.test(where))add(37,get(n,'collectionFormat'),o.where,'“multi” is allowed only for query and form parameters.');simple(o);
     }else{
      content(o);did(36);if(where==='header'&&/^(?:accept|content-type|authorization)$/i.test(name))add(36,get(n,'name'),o.where,'Tools ignore a header parameter named '+name+'. Describe it with '+(/^auth/i.test(name)?'a security scheme.':'the content types.'));
@@ -216,11 +217,11 @@ const OpenApiCheck=(()=>{
    Components(o){for(const [f,type] of Object.entries(COMPONENTS))for(const x of pairs(get(o.node,f))){did(46);if(!/^[\w.-]+$/.test(x.name)||/[^\x00-\x7f]/.test(x.name))add(46,x.key,type+' '+x.name,'Use only letters A to Z, digits, periods, hyphens, and underscores in the name.')}},
    'Security Scheme'(o){
     const n=o.node,t=val(n,'type'),f=val(n,'flow'),need={apiKey:['name','in'],http:['scheme'],openIdConnect:['openIdConnectUrl'],oauth2:old?['flow','scopes',...(/^(?:implicit|accessCode)$/.test(f)?['authorizationUrl']:[]),...(/^(?:password|application|accessCode)$/.test(f)?['tokenUrl']:[])]:['flows']}[t]||[];did(60);
-    if(!merged(n))for(const x of need)if(!has(n,x))add(60,get(n,'type')||o.key||n,o.where,'Add '+quote(x)+'. '+(f?'The '+f+' flow':'The type '+t)+' requires it.');
+    if(!merged(n))for(const x of need)if(!has(n,x))add(60,get(n,'type')||o.key||n,o.where,'Add '+quote(x)+'. '+(f?'The '+f+' flow':'The type '+t)+' requires it.',put(n,x,Add.start('Security Scheme',x)));
     const s=val(n,'scheme');if(t==='http'&&s){did(68);if(!AUTH.has(s.toLowerCase()))add(68,get(n,'scheme'),o.where,quote(s)+' isn’t a registered authentication scheme. Common ones are basic and bearer.')}
     if(t==='http'&&/^bearer$/i.test(s)===false&&has(n,'bearerFormat')){add(60,key(n,'bearerFormat'),o.where,'“bearerFormat” applies only to the bearer scheme.',{severity:'Minor'})}
    },
-   'OAuth Flow'(o){const need={implicit:['authorizationUrl'],password:['tokenUrl'],clientCredentials:['tokenUrl'],authorizationCode:['authorizationUrl','tokenUrl'],deviceAuthorization:['deviceAuthorizationUrl','tokenUrl']}[o.field]||[];did(60);if(!merged(o.node))for(const x of need)if(!has(o.node,x))add(60,o.key||o.node,o.where,'Add '+quote(x)+'. The '+o.field+' flow requires it.')},
+   'OAuth Flow'(o){const need={implicit:['authorizationUrl'],password:['tokenUrl'],clientCredentials:['tokenUrl'],authorizationCode:['authorizationUrl','tokenUrl'],deviceAuthorization:['deviceAuthorizationUrl','tokenUrl']}[o.field]||[];did(60);if(!merged(o.node))for(const x of need)if(!has(o.node,x))add(60,o.key||o.node,o.where,'Add '+quote(x)+'. The '+o.field+' flow requires it.',put(o.node,x,Add.start(o.type,x)))},
    Discriminator(o){
     const s=o.parent?.node,name=val(o.node,'propertyName');if(!s||!name)return;did(52);discriminating(s,name,o,now&&has(o.node,'defaultMapping'));
     for(const x of [...pairs(get(o.node,'mapping')).map(m=>m.value),...(has(o.node,'defaultMapping')?[get(o.node,'defaultMapping')]:[])]){const t=str(x);if(!t)continue;const local=get(get(get(root,'components'),'schemas'),t);if(local){used.add('schemas/'+t);continue}if(t.startsWith('#')){if(pointer(t)){used.add(t.replace(/^#\/components\//,''));continue}}else if(/[/.:]/.test(t))continue;add(52,x,o.where,'The mapping leads to '+quote(t)+', which isn’t a schema in this file.')}
@@ -233,7 +234,7 @@ const OpenApiCheck=(()=>{
    },
    Schema(o){
     const n=o.node;if(n.type!=='map'||merged(n))return;const t=get(n,'type'),types=t?.type==='seq'?items(t).map(str):t?[str(t)]:[],where=o.where;
-    if(!late&&types.includes('array')){did(48);if(!has(n,'items')&&!has(n,'$ref'))add(48,get(n,'type'),where,'Add “items” to describe what the array contains.')}
+    if(!late&&types.includes('array')){did(48);if(!has(n,'items')&&!has(n,'$ref'))add(48,get(n,'type'),where,'Add “items” to describe what the array contains.',put(n,'items',{type:'string'}))}
     if(yes(n,'readOnly')&&yes(n,'writeOnly')){did(49);add(49,key(n,'writeOnly'),where,'Use “readOnly” or “writeOnly”, but not both.')}else if(has(n,'readOnly')||has(n,'writeOnly'))did(49);
     if(v==='3.0'&&yes(n,'nullable')){did(65);if(!t)add(65,key(n,'nullable'),where,'“nullable” has no effect without “type” in the same schema.',{severity:'Minor'})}
     if(late)did(63);if(late&&has(n,'example')){add(63,key(n,'example'),where,'“example” is deprecated in schemas from version 3.1. Use “examples”, which is a list.')}
@@ -253,12 +254,12 @@ const OpenApiCheck=(()=>{
    if(has(s,'properties'))test(s,'');else for(const x of parts.slice(0,50)){const name=val(x,'$ref').split('/').pop();test(x,name?' of '+name:'')}
   }
   function simple(o){
-   const n=o.node,t=val(n,'type');if(merged(n)||!t)return;did(48);if(t==='array'&&!has(n,'items'))add(48,get(n,'type'),o.where,'Add “items” to describe what the array contains.');
+   const n=o.node,t=val(n,'type');if(merged(n)||!t)return;did(48);if(t==='array'&&!has(n,'items'))add(48,get(n,'type'),o.where,'Add “items” to describe what the array contains.',put(n,'items',{type:'string'}));
    if(has(n,'default')){did(50);const m=mismatch(n,get(n,'default'));if(m)add(50,key(n,'default'),o.where,'The default doesn’t match the type: '+m.replace('schema','definition')+'.')}
   }
   function content(o){
    const n=o.node,c=get(n,'content'),s=has(n,'schema');if(merged(n))return;did(35);
-   if(c&&s)add(35,key(n,'content'),o.where,'Use “schema” or “content”, but not both.');else if(!c&&!s&&val(n,'in')!=='querystring')add(35,get(n,'name')||o.key||n,o.where,'Add “schema” or “content” to define the type of the value.');
+   if(c&&s)add(35,key(n,'content'),o.where,'Use “schema” or “content”, but not both.');else if(!c&&!s&&val(n,'in')!=='querystring')add(35,get(n,'name')||o.key||n,o.where,'Add “schema” or “content” to define the type of the value.',put(n,'schema',{type:'string'}));
    if(c?.type==='map'&&c.items.length!==1)add(35,key(n,'content'),o.where,'“content” must have exactly one media type here.');
   }
   function style(o,where){
@@ -297,7 +298,7 @@ const OpenApiCheck=(()=>{
     if(typed(x.value,type.replace(/[!?&]$/,''),x.key,where,name)){const t=d.target(x.value);allowed(t,o.type+'.'+name,where);if(table&&t.type==='seq'&&!t.items.length&&/^(?:allOf|anyOf|oneOf|prefixItems|type)$/.test(name))add(19,x.key,where,quote(name)+' must have at least one item.');if(URLS[o.type]?.includes(name))address(t,where,name)}
    }
    did(17);
-   if(fields&&!merged(n)&&!(o.type==='Path Item'&&o.ref)){const need=Object.entries(fields).filter(([,a])=>a[v]?.endsWith('!')).map(([k])=>k);if(need.length)did(18);for(const k of need)if(!has(n,k)&&!(o.type==='Response'&&k==='description'))add(18,o.key||(n.type==='map'&&n.items[0]?.key)||n,where,'Add '+quote(k)+'. It’s required in '+A(o.type==='Root'?'OpenAPI file':o.type+' Object')+'.')}
+   if(fields&&!merged(n)&&!(o.type==='Path Item'&&o.ref)){const need=Object.entries(fields).filter(([,a])=>a[v]?.endsWith('!')).map(([k])=>k);if(need.length)did(18);for(const k of need)if((!has(n,k)||Y.get(n,k).type==='scalar'&&Add.placeholder(str(Y.get(n,k))))&&!(o.type==='Response'&&k==='description'))add(18,o.key||(n.type==='map'&&n.items[0]?.key)||n,where,'Add '+quote(k)+'. It’s required in '+A(o.type==='Root'?'OpenAPI file':o.type+' Object')+'.',put(n,k,k==='name'||k==='in'||typeof S.fields[o.type]?.[k]!=='undefined'?Add.start(o.type,k):undefined))}
    ALLOW[o.type]?.(o);
   }});
   for(const r of refs){

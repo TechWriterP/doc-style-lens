@@ -1206,3 +1206,16 @@ dialog.tour.tour-center{background:rgba(10,22,34,.5)}
 .rail button span{white-space:nowrap}
 /* Nine buttons fit in one row at 200% zoom. */
 @media(max-height:600px) and (min-width:601px) and (max-width:760px){.rail button{gap:3px;padding:6px 2px;font-size:9.5px;min-width:0}}
+
+/* API files: the lines to add for something that's missing */
+.api-add-title{margin:10px 0 6px;font-weight:600}
+.api-add{border:1px solid var(--line);border-radius:8px;background:var(--card);padding:4px 0;font:12.5px/1.7 var(--mono)}
+.api-add-line{display:flex;padding-right:10px}
+.api-add-line.is-new{background:var(--ins-bg)}
+.api-add-number{flex:none;min-width:36px;padding-right:6px;text-align:right;color:var(--muted);user-select:none}
+.api-add-sign{flex:none;width:14px;color:var(--ins);font-weight:700;user-select:none}
+.api-add-line code{flex:1;min-width:0;font:inherit;background:none;padding:0;border:0;white-space:pre-wrap;overflow-wrap:anywhere}
+.api-add-line ins{color:var(--ins);text-decoration:none;font-weight:600}
+.api-add-gap{border-top:1px dashed var(--line);margin:4px 0}
+.api-add-example{margin:8px 0}
+.api-add-example code{font:12.5px/1.5 var(--mono);overflow-wrap:anywhere}

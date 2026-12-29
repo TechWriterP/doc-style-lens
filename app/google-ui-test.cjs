@@ -41,9 +41,9 @@ assert.match(e.contextStatus.textContent,/only when Microsoft is one of your sty
 run('showPacket(0)');assert.equal(e.aiEmpty.hidden,false);assert.equal(e.aiFlow.hidden,true);assert.match(e.aiEmpty.textContent,/only when Microsoft is one of your style guides/);assert.equal(run('packet'),null);
 // The rule library starts with the rules of the selected guides and marks the others.
 run("showRoute('rules')");const rows=()=>[...e.libRows.innerHTML.matchAll(/data-librule="([^"]+)"/g)].map(m=>m[1]),click=d=>e.viewRules.onclick({target:{dataset:d}});
-assert.equal(rows().length,638);click({librule:'GDSG-WORD-0098'});assert.match(e.libDetail.innerHTML,/used under CC BY 4\.0, shortened/);assert.match(e.libDetail.innerHTML,/data-librule="MSWSG-WORD-0001">.*Differs/);
+assert.equal(rows().length,649);click({librule:'GDSG-WORD-0098'});assert.match(e.libDetail.innerHTML,/used under CC BY 4\.0, shortened/);assert.match(e.libDetail.innerHTML,/data-librule="MSWSG-WORD-0001">.*Differs/);
 click({librule:'MSWSG-RULE-0005'});assert.match(e.libDetail.innerHTML,/Microsoft isn’t one of your selected style guides/);
-const fixes=run('[...libFixesNow()].filter(([id])=>GoogleStyle.owns(id))');assert.equal(fixes.length,627);assert(!fixes.some(([,k])=>k==='draft'));
+const fixes=run('[...libFixesNow()].filter(([id])=>GoogleStyle.owns(id))');assert.equal(fixes.length,638);assert(!fixes.some(([,k])=>k==='draft'));
 
 // Both guides: shared findings appear once with every source, and the filters count them for each source.
 e.guideMicrosoft.onchange({target:{checked:true}});assert.equal(e.guideFirstRow.hidden,false);assert.equal(e.setGuideFirstRow.hidden,false);assert.equal(e.audience.disabled,false);assert.equal(e.audienceGeneral.disabled,false);assert.equal(e.audienceHelp.hidden,true);

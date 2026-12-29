@@ -7127,8 +7127,8 @@
    "url": "https://developers.google.com/style/reference-verbs",
    "related": [],
    "app": {
-    "status": "not checked",
-    "reason": "The app doesn’t review code samples, commands, or code comments."
+    "status": "checked",
+    "scope": "API files"
    }
   },
   {
@@ -9792,8 +9792,8 @@
    "url": "https://developers.google.com/style/api-reference-comments#classes_interfaces_structs",
    "related": [],
    "app": {
-    "status": "not checked",
-    "reason": "The app doesn’t review code samples, commands, or code comments."
+    "status": "checked",
+    "scope": "API files"
    }
   },
   {
@@ -9805,8 +9805,11 @@
    "url": "https://developers.google.com/style/api-reference-comments#classes_interfaces_structs",
    "related": [],
    "app": {
-    "status": "not checked",
-    "reason": "The app doesn’t review code samples, commands, or code comments."
+    "status": "covered",
+    "by": [
+     "GDSG-WORD-0272",
+     "GDSG-WORD-0179"
+    ]
    }
   },
   {
@@ -9883,8 +9886,10 @@
    "url": "https://developers.google.com/style/api-reference-comments#methods",
    "related": [],
    "app": {
-    "status": "not checked",
-    "reason": "The app doesn’t review code samples, commands, or code comments."
+    "status": "covered",
+    "by": [
+     "GDSG-RULE-0579"
+    ]
    }
   },
   {
@@ -9896,8 +9901,8 @@
    "url": "https://developers.google.com/style/api-reference-comments#description",
    "related": [],
    "app": {
-    "status": "not checked",
-    "reason": "The app doesn’t review code samples, commands, or code comments."
+    "status": "checked",
+    "scope": "API files"
    }
   },
   {
@@ -9948,8 +9953,8 @@
    "url": "https://developers.google.com/style/api-reference-comments#parameters",
    "related": [],
    "app": {
-    "status": "not checked",
-    "reason": "The app doesn’t review code samples, commands, or code comments."
+    "status": "checked",
+    "scope": "API files"
    }
   },
   {
@@ -9961,8 +9966,8 @@
    "url": "https://developers.google.com/style/api-reference-comments#parameters",
    "related": [],
    "app": {
-    "status": "not checked",
-    "reason": "The app doesn’t review code samples, commands, or code comments."
+    "status": "checked",
+    "scope": "API files"
    }
   },
   {
@@ -9974,8 +9979,8 @@
    "url": "https://developers.google.com/style/api-reference-comments#parameters",
    "related": [],
    "app": {
-    "status": "not checked",
-    "reason": "The app doesn’t review code samples, commands, or code comments."
+    "status": "checked",
+    "scope": "API files"
    }
   },
   {
@@ -9987,8 +9992,8 @@
    "url": "https://developers.google.com/style/api-reference-comments#parameters",
    "related": [],
    "app": {
-    "status": "not checked",
-    "reason": "The app doesn’t review code samples, commands, or code comments."
+    "status": "checked",
+    "scope": "API files"
    }
   },
   {
@@ -10000,8 +10005,8 @@
    "url": "https://developers.google.com/style/api-reference-comments#parameters",
    "related": [],
    "app": {
-    "status": "not checked",
-    "reason": "The app doesn’t review code samples, commands, or code comments."
+    "status": "checked",
+    "scope": "API files"
    }
   },
   {
@@ -10013,8 +10018,8 @@
    "url": "https://developers.google.com/style/api-reference-comments#parameters",
    "related": [],
    "app": {
-    "status": "not checked",
-    "reason": "The app doesn’t review code samples, commands, or code comments."
+    "status": "checked",
+    "scope": "API files"
    }
   },
   {
@@ -10026,8 +10031,8 @@
    "url": "https://developers.google.com/style/api-reference-comments#return_values",
    "related": [],
    "app": {
-    "status": "not checked",
-    "reason": "The app doesn’t review code samples, commands, or code comments."
+    "status": "checked",
+    "scope": "API files"
    }
   },
   {
@@ -10065,8 +10070,8 @@
    "url": "https://developers.google.com/style/api-reference-comments#deprecations",
    "related": [],
    "app": {
-    "status": "not checked",
-    "reason": "The app doesn’t review code samples, commands, or code comments."
+    "status": "checked",
+    "scope": "API files"
    }
   },
   {

@@ -58,7 +58,7 @@ paths:
   /orders/{orderId}:
     get:
       tags: [Orders]
-      summary: Get an order
+      summary: Gets an order.
       description: Returns one order with its status and total.
       operationId: getOrder
       parameters:

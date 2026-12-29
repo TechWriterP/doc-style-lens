@@ -8,7 +8,7 @@ This folder brings together the rules of all the published feature versions of t
 | --- | --- |
 | [FIELDS.md](FIELDS.md) | 38 objects and 262 fields, with the type and the versions of each one |
 | [RULES.md](RULES.md) | 379 requirements and pieces of advice, with a link to each version |
-| [CHECKS.md](CHECKS.md) | The 71 checks in the app |
+| [CHECKS.md](CHECKS.md) | The 71 checks of the specification and the documentation, the 11 checks that give style advice, and the 11 Google rules for API reference text |
 | [catalog.json](catalog.json) | The fields and the statements as data |
 
 ## Sources
@@ -42,6 +42,7 @@ FIELDS.md is covered separately. Unknown field, Missing required field, and Wron
 - The status of each statement is an editorial decision. The project lead hasn’t reviewed the statuses, the wording of the checks, or their severity.
 - Checked means that a check exists. A check can still miss a case. The rule library in the app lists the limit of each check.
 - Schemas from version 3.1 use JSON Schema draft 2020-12. The checks cover its most common keywords, not all of its rules.
+- The Google guide wrote its rules for reference text about code. The project applies them to API files: a method is an operation, and a parameter is also a header or a property. A person hasn’t reviewed that choice or the results.
 - The checks don’t open other files that an API file refers to.
 
 ## Updates

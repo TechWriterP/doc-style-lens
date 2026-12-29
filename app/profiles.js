@@ -89,7 +89,9 @@ const OrganizationProfiles=(()=>{
   }
   // Each title, summary, and description is reviewed on its own, as Markdown.
   const api=typeof OpenApi==='object'?OpenApi:require('./openapi'),text={...options,documentInfo:null,layout:{}};
-  return api.review(input,db,{checks:openapi,key:JSON.stringify(text),prose:t=>guides===undefined?runMicrosoft(t,db,{...rest,documentInfo:null,layout:{}}):runWording(t,db,text)});
+  const own=rest.organizationProfile&&rest.team!==false?validate(rest.organizationProfile,db):null;
+  const names=[...(rest.protectedTerms||[]),...(own?.protectedTerms||[]),...joinProducts(rest.productTerms,own?.productTerms||[]).map(p=>p.name)];
+  return api.review(input,db,{checks:openapi,google:!!guides?.includes('Google'),names,key:JSON.stringify(text),prose:t=>guides===undefined?runMicrosoft(t,db,{...rest,documentInfo:null,layout:{}}):runWording(t,db,text)});
  }
  function runWording(input,db,options){
   const {guides,preferred,documentType,...rest}=options;

@@ -94,12 +94,40 @@ function apiAcceptAll(){
  $('apiState').textContent=use.length+(use.length===1?' change':' changes')+' accepted.'+(left?' '+left+(left===1?' was':' were')+' left out, because the change isn’t safe to make automatically.':'')+(use.length?' To take the set back, click Undo.':'');
 }
 function apiIgnore(list){api.undo.push({ignored:new Set(api.ignored)});for(const f of list)api.ignored.add(api.keys.get(f));api.active=null;apiPlace();apiShow()}
-function apiUndo(){const u=api.undo.pop();if(!u)return;if(u.ignored){api.ignored=u.ignored;apiPlace();apiShow()}else apiSetSource(u.source)}
+function apiUndo(){const u=api.undo.pop();if(!u)return;if(u.ignored){api.ignored=u.ignored;apiPlace();apiShow()}else{
+ // Text that was typed after an addition goes too, so the writer decides.
+ if(u.after!==undefined&&api.source!==u.after&&!confirm('Undo also removes the text that you typed after adding the field. Continue?')){api.undo.push(u);return}
+ apiSetSource(u.source)}}
 // Opens the editor at the finding, because only the writer knows the missing text.
 function apiEditHere(f){
  const at=api.starts[f.line-1]+f.column-1;apiMode('edit');apiPane('file');
  const box=$('apiSource');box.focus?.();box.setSelectionRange?.(at,at+f.before.length);box.scrollTop=Math.max(0,(f.line-5)*API_LINE);
  $('apiState').textContent='Line '+f.line+': '+f.change;
+}
+// What to add for a finding about something missing. It's worked out once for each open finding.
+const apiAdditions=new WeakMap();
+function apiAddition(f){if(!f.add)return null;if(!apiAdditions.has(f))apiAdditions.set(f,OpenApi.addition(f));return apiAdditions.get(f)}
+// The title of a finding says what's wrong when a field is missing.
+function apiTitle(f){const x=f.add?.steps;return x&&!x[0].item&&/^(?:Add|Fill in) “/.test(f.change)?(f.change.startsWith('Add')?'Missing ':'Placeholder in ')+x[0].field+(x.length>1?'s':''):db.rules[f.id].title}
+const apiFills=p=>p.edits.every(e=>e.to>e.from);
+function apiAddLabel(f,p){const {steps}=f.add,x=steps[0];return steps.length>1?(apiFills(p)?'Fill in ':'Add ')+steps.length+' fields':(apiFills(p)?'Fill in ':x.item?'Add to ':'Add ')+x.field}
+// The new lines as they'll look in the file, with their line numbers and the lines around them.
+function apiAddHtml(f,p){
+ const blocks=[];let shift=0;
+ for(const e of p.edits.slice(0,3)){const rows=OpenApiAdd.preview(f.add.d.source,e,shift),cut=rows.length>16;shift+=e.text.split('\n').length-1;
+  blocks.push((cut?rows.slice(0,15):rows).map(r=>'<div class="api-add-line'+(r.isNew?' is-new':'')+'"><span class=api-add-number>'+r.line+'</span><span class=api-add-sign aria-hidden=true>'+(r.isNew?'+':'')+'</span><code>'+r.parts.map(([t,n])=>{const text=t.length>160?t.slice(0,160)+'…':t;return n?'<ins>'+esc(text)+'</ins>':esc(text)}).join('')+'</code></div>').join('')+(cut?'<div class="api-add-line"><span class=api-add-number></span><span class=api-add-sign></span><code>…</code></div>':''))}
+ const first=OpenApiAdd.preview(f.add.d.source,p.edits[0]).find(r=>r.isNew)?.line,left=p.edits.length-3,r=db.rules[f.id],text=/^OAS-RULE-00(?:0[1-69]|1[136])$/.test(f.id)&&r.tests.accept.split('\n').map(l=>l.trim()).find(l=>l.startsWith(f.add.steps[0].field+':'));
+ return '<p class=api-add-title>'+(apiFills(p)?'Replace the highlighted text on line ':'Add this on line ')+first+'</p><div class=api-add role=group aria-label="'+(apiFills(p)?'Text to replace':'Lines to add')+'">'+blocks.join('<div class=api-add-gap></div>')+'</div>'+(left>0?'<p class=muted>And '+left+' more in the same way.</p>':'')+
+  (text?'<p class=api-add-example><b>For example</b> <code>'+esc(text)+'</code></p>':'');
+}
+// Adds the lines and selects the placeholder in the editor, so that the writer types over it.
+function apiAdd(f){
+ const p=apiAddition(f);if(!p||api.stale||f.add.d.source!==api.source)return;
+ if(p.next!==api.source){api.undo.push({source:api.source,after:p.next});api.source=p.next;$('apiSource').value=p.next;apiReview()}
+ apiMode('edit');apiPane('file');
+ const box=$('apiSource'),[a,b]=p.select,line=api.source.slice(0,a).split('\n').length,typed=OpenApiAdd.placeholder(api.source.slice(a,b));
+ box.focus?.();box.setSelectionRange?.(a,b);box.scrollTop=Math.max(0,(line-5)*API_LINE);box.scrollLeft=0;
+ $('apiState').textContent='Line '+line+': '+(typed?'Type your text over the selected placeholder':'Check the selected value')+', and then click Review file.';
 }
 function apiMode(mode){
  if(mode==='review'&&api.stale)apiReview();if(mode==='review'&&(api.error||!api.report))mode='edit';
@@ -147,14 +175,14 @@ function apiVisible(){
  return api.report?api.report.findings.filter(f=>apiInPart(f)&&(api.showIgnored||!apiIgnored(f))&&apiMatch(f)&&(!q||[db.rules[f.id].title,f.id,f.location,f.before,f.change].some(v=>String(v||'').toLowerCase().includes(q)))):[];
 }
 function apiRow(f,i){
- const r=db.rules[f.id],literal=literalSuggestion(f),quick=literal===f.before?null:literal,active=api.active===f,ignored=apiIgnored(f),k=f.column-1,near=Math.max(0,k-60),held=api.stale?' disabled title="Review the file again first."':'';
+ const r=db.rules[f.id],literal=literalSuggestion(f),quick=literal===f.before?null:literal,active=api.active===f,ignored=apiIgnored(f),add=active&&quick===null?apiAddition(f):null,k=f.column-1,near=Math.max(0,k-60),held=api.stale?' disabled title="Review the file again first."':'';
  return '<article class="finding '+sevClass(f.severity)+(active?' is-active':'')+(ignored?' is-ignored':'')+'" data-row="'+i+'">'+
-  '<div class=finding-line><span class="dot '+sevClass(f.severity)+'" role=img aria-label="'+esc(f.severity)+'" title="'+esc(f.severity)+'"></span><button class=finding-summary data-row="'+i+'" aria-expanded="'+active+'">'+(quick===null?esc(r.title):swapHtml(f,quick))+'</button><button class=loc data-line="'+i+'" title="Show line '+f.line+' in the file">Ln '+f.line+'</button></div>'+
+  '<div class=finding-line><span class="dot '+sevClass(f.severity)+'" role=img aria-label="'+esc(f.severity)+'" title="'+esc(f.severity)+'"></span><button class=finding-summary data-row="'+i+'" aria-expanded="'+active+'">'+(quick===null?esc(apiTitle(f)):swapHtml(f,quick))+'</button><button class=loc data-line="'+i+'" title="Show line '+f.line+' in the file">Ln '+f.line+'</button></div>'+
   '<div class=finding-sub>'+sourceTag(sourceOf(f))+esc(f.location||r.title)+(ignored?' · Ignored':'')+'</div>'+
-  (active?'<div class=finding-detail><div class=context>'+(near?'…':'')+esc(f.context.slice(near,k))+'<mark>'+esc(f.before)+'</mark>'+esc(f.context.slice(k+f.before.length,k+f.before.length+120))+'</div>'+(quick===null?'<p class=suggest><b>'+(f.authority==='OpenAPI'?'What to do':'Suggestion')+'</b> '+esc(f.change)+'</p>':'')+'<p>'+esc(f.why)+'</p>'+
-   '<p class=meta>'+esc(r.title)+' · <button class=link-button data-rule="'+esc(f.id)+'" title="Open this rule in the rule library">'+esc(f.id)+'</button> · <a target="_blank" rel="noopener noreferrer" href="'+esc(f.reference)+'">'+(f.authority==='OpenAPI'?'Specification':'Guidance')+' ↗</a></p>'+
+  (active?'<div class=finding-detail>'+(add?'':'<div class=context>'+(near?'…':'')+esc(f.context.slice(near,k))+'<mark>'+esc(f.before)+'</mark>'+esc(f.context.slice(k+f.before.length,k+f.before.length+120))+'</div>')+(quick===null?'<p class=suggest><b>'+(f.authority==='OpenAPI'?'What to do':'Suggestion')+'</b> '+esc(f.change)+'</p>':'')+(add?apiAddHtml(f,add)+'<details><summary>Why this matters</summary><p>'+esc(f.why)+'</p></details>':'<p>'+esc(f.why)+'</p>')+
+   '<p class=meta>'+esc(r.title)+' · <button class=link-button data-rule="'+esc(f.id)+'" title="Open this rule in the rule library">'+esc(f.id)+'</button> · <a target="_blank" rel="noopener noreferrer" href="'+esc(f.reference)+'">'+(f.authority==='OpenAPI'?'Specification':'Guidance')+' ↗</a>'+(r.advice?' · Advice, not a requirement':'')+'</p>'+
    '<details><summary>Exceptions</summary><p>'+esc(r.exception||'Confirm the intended meaning.')+'</p></details>'+
-   '<div class=actions>'+(ignored?'<button data-restore="'+i+'">Restore</button>':(quick!==null?'<button class=primary data-accept="'+i+'"'+held+'>Accept</button><button data-edit="'+i+'"'+held+'>Edit here</button>':'<button class=primary data-edit="'+i+'"'+held+'>Edit here</button>')+'<button class=quiet data-ignore="'+i+'"'+held+'>Ignore</button><button class=quiet data-ignorerule="'+i+'"'+held+'>Ignore all of this rule</button>')+'</div></div>':'')+'</article>';
+   '<div class=actions>'+(ignored?'<button data-restore="'+i+'">Restore</button>':(quick!==null?'<button class=primary data-accept="'+i+'"'+held+'>Accept</button><button data-edit="'+i+'"'+held+'>Edit here</button>':add?'<button class=primary data-add="'+i+'"'+held+'>'+esc(apiAddLabel(f,add))+'</button><button data-edit="'+i+'"'+held+'>Edit here</button>':'<button class=primary data-edit="'+i+'"'+held+'>Edit here</button>')+'<button class=quiet data-ignore="'+i+'"'+held+'>Ignore</button><button class=quiet data-ignorerule="'+i+'"'+held+'>Ignore all of this rule</button>')+'</div></div>':'')+'</article>';
 }
 let apiRows=[];
 function apiFindings(){
@@ -172,10 +200,10 @@ function apiFindings(){
 }
 // Every check with its result for this file, and the objects that were checked.
 function apiChecks(){
- const r=api.report,v=apiFeature(),rows=r.execution.filter(x=>OpenApi.owns(x.id)).map(x=>({...x,rule:db.rules[x.id]})),mine=x=>x.rule.versions.includes(v);
+ const r=api.report,v=apiFeature(),rows=r.execution.filter(x=>OpenApi.owns(x.id)||db.rules[x.id].api).map(x=>({...x,rule:db.rules[x.id]})),mine=x=>x.rule.versions.includes(v);
  const groups=[['Problems found',rows.filter(x=>x.count),'is-found'],['Passed',rows.filter(x=>!x.count&&mine(x)&&x.status==='Passed'),'is-passed'],['Nothing to check in this file',rows.filter(x=>!x.count&&mine(x)&&x.status!=='Passed'),''],['Not part of version '+v,rows.filter(x=>!x.count&&!mine(x)),'']];
  const objects=Object.entries(r.openapi.objects).filter(([k])=>k!=='Root').sort((a,b)=>b[1]-a[1]);
- return '<div class=api-checks><p>This file uses OpenAPI '+esc(r.openapi.version)+', so it’s checked against the rules of <b>version '+v+'</b> (release '+OpenApiSpec.versions[v]+').</p>'+
+ return '<div class=api-checks><p>This file uses OpenAPI '+esc(r.openapi.version)+', so it’s checked against the rules of <b>version '+v+'</b> (release '+OpenApiSpec.versions[v]+'). '+(r.guides?.includes('Google')?'It’s also checked against Google’s rules for API reference text.':'To add Google’s rules for API reference text, select <b>Google</b> in <a href="#settings">Settings</a>'+(apiWording?'.':', and turn on <b>Check the writing</b>.'))+'</p>'+
   groups.map(([name,list,look],i)=>list.length?'<details'+(i<1?' open':'')+'><summary>'+esc(name)+' <b>'+list.length+'</b></summary><ul>'+list.map(x=>'<li class="'+look+'"><button class=link-button data-rule="'+x.id+'">'+esc(x.rule.title)+'</button>'+(x.count?' <button class=link-button data-only="'+x.id+'">'+x.count.toLocaleString('en-US')+(x.count===1?' finding':' findings')+'</button>':'')+'</li>').join('')+'</ul></details>':'').join('')+
   '<details open><summary>Objects checked <b>'+objects.reduce((n,x)=>n+x[1],0).toLocaleString('en-US')+'</b></summary><ul class=api-objects>'+objects.map(([k,n])=>'<li><span>'+esc(k)+'</span><b>'+n.toLocaleString('en-US')+'</b></li>').join('')+'</ul></details>'+
   '<p class=muted>The checks don’t open other files, call the server, or tell whether a description is true. Fields that start with x- aren’t checked.</p></div>';
@@ -247,11 +275,12 @@ $('apiParts').onclick=e=>{const d=(e.target.closest?.('[data-part],[data-fold],[
  if(d.more!==undefined){api.all.add(d.more);apiTree();return}
  if(d.part!==undefined)apiChoose(d.part)};
 $('apiChips').onclick=e=>{const k=(e.target.closest?.('[data-chip]')||e.target).dataset?.chip;if(!k)return;if(k==='ignored')api.showIgnored=!api.showIgnored;else api.filter.has(k)?api.filter.delete(k):api.filter.add(k);api.limit=API_LIST;apiFindings()};
-$('apiCards').onclick=e=>{const d=(e.target.closest?.('[data-line],[data-accept],[data-edit],[data-ignore],[data-ignorerule],[data-restore],[data-rule],[data-only],[data-limit],summary,a,[data-row]')||e.target).dataset||{},at=k=>apiRows[Number(d[k])];
+$('apiCards').onclick=e=>{const d=(e.target.closest?.('[data-line],[data-accept],[data-add],[data-edit],[data-ignore],[data-ignorerule],[data-restore],[data-rule],[data-only],[data-limit],summary,a,[data-row]')||e.target).dataset||{},at=k=>apiRows[Number(d[k])];
  if(d.rule!==undefined)openRule(d.rule);
  else if(d.only!==undefined)apiRuleOnly(d.only);
  else if(d.limit!==undefined){api.limit+=API_LIST;apiFindings()}
  else if(d.accept!==undefined)apiAccept(at('accept'));
+ else if(d.add!==undefined)apiAdd(at('add'));
  else if(d.edit!==undefined)apiEditHere(at('edit'));
  else if(d.ignore!==undefined)apiIgnore([at('ignore')]);
  else if(d.ignorerule!==undefined){const id=at('ignorerule').id;apiIgnore(api.report.findings.filter(f=>f.id===id&&!apiIgnored(f)))}

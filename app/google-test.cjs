@@ -1,7 +1,7 @@
 'use strict';
 // Google review type: every word list and topic check, its exceptions, and its separation from the other review types.
 const assert=require('node:assert/strict'),db=require('./inventory.json'),{run,defaults}=require('./profiles'),{findingRange,planChange,applyChange,literalSuggestion}=require('./changes');
-const google=text=>run(text,db,{guide:'google'}),rules=Object.values(db.rules).filter(r=>r.id.startsWith('GDSG-'));
+const google=text=>run(text,db,{guide:'google'}),rules=Object.values(db.rules).filter(r=>r.id.startsWith('GDSG-')&&!r.api);
 const wrong=[];
 for(const r of rules){
  // Positive: each pattern finds its own example, and a fix leaves nothing for the same rule to flag.

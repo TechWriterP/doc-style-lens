@@ -80,7 +80,7 @@ CASES.forEach(([n,bad,good,exceptions],i)=>test('OAS-RULE-'+n+' case '+i,()=>{
  assert(scan(bad).found.some(f=>f.n===n),'flag\n'+bad+JSON.stringify(scan(bad).found));
  for(const [k,x] of [good,...exceptions].entries())assert.deepEqual(scan(x).found.filter(f=>f.n===n),[],(k?'exception ':'accept ')+k+'\n'+x);
 }));
-const rules=Object.values(db.rules).filter(r=>r.id.startsWith('OAS-'));
+const rules=Object.values(db.rules).filter(r=>r.id.startsWith('OAS-')&&!r.advice);
 test('every rule from 17 has a case',()=>{const have=new Set(CASES.map(c=>c[0]));assert.deepEqual(rules.map(r=>+r.id.slice(-4)).filter(n=>n>16&&!have.has(n)),[])});
 test('every rule names its versions and a section for each',()=>{for(const r of rules){assert(r.versions.length);for(const v of r.versions)assert(!r.anchors||r.anchors[v],r.id+v)}});
 

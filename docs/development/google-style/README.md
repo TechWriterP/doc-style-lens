@@ -2,7 +2,7 @@
 
 This folder lists the rules in the [Google developer documentation style guide](https://developers.google.com/style). It's the source for the Google checks in Doc Style Lens.
 
-The **Google** style guide setting checks 384 of the 600 word list entries and 351 of the 905 topic rules. The checks are in [google-words.json](../../../app/baseline/google-words.json), [google-rules.json](../../../app/baseline/google-rules.json), and [google-topics.js](../../../app/google-topics.js). The app doesn't read the files in this folder.
+The **Google** style guide setting checks 384 of the 600 word list entries and 364 of the 905 topic rules. 11 of them are about API reference text and run only on OpenAPI files. The checks are in [google-words.json](../../../app/baseline/google-words.json), [google-rules.json](../../../app/baseline/google-rules.json), and [google-topics.js](../../../app/google-topics.js). The checks for API files are in [api-style-rules.json](../../../app/baseline/api-style-rules.json) and [openapi-style.js](../../../app/openapi-style.js). The app doesn't read the files in this folder.
 
 The catalog was made from the guide as published on December 25, 2026.
 
@@ -12,9 +12,9 @@ Every topic rule in [RULES.md](RULES.md) has a status in its **In the app** colu
 
 | Status | Topic rules | Meaning |
 | --- | --- | --- |
-| Checked | 243 | The app has a check with the same ID. |
-| Covered | 108 | Another check finds the problem, such as a word list entry or a rule on another page that says the same thing. |
-| No | 554 | The app doesn't check the rule, and the column gives the reason. |
+| Checked | 254 | The app has a check with the same ID. |
+| Covered | 110 | Another check finds the problem, such as a word list entry or a rule on another page that says the same thing. |
+| No | 541 | The app doesn't check the rule, and the column gives the reason. |
 
 The reasons are as follows:
 
@@ -22,7 +22,7 @@ The reasons are as follows:
 | --- | --- |
 | Needs a person's judgment | 183 |
 | A pattern would flag too much correct text, or miss most problems | 143 |
-| Concerns code samples, commands, or code comments | 78 |
+| Concerns code samples, commands, or code comments | 65 |
 | Concerns site design, HTML, or CSS | 64 |
 | Depends on the meaning of the text | 47 |
 | Concerns markup or spacing that the app doesn't review | 21 |
