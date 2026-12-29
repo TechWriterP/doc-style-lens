@@ -2,7 +2,9 @@
 
 Doc Style Lens uses [semantic versioning](https://semver.org/), starting with version 1.0.0. The version is shown at the bottom of the **Help** view.
 
-## Unreleased
+## 2.0.0 (December 29, 2026)
+
+Doc Style Lens now checks OpenAPI files as well as documents. Reviews of documents are unchanged.
 
 ### API files
 
@@ -16,6 +18,7 @@ Doc Style Lens uses [semantic versioning](https://semver.org/), starting with ve
 - When a field is missing, the finding names the field and the object, and shows the lines to add with their line numbers, in the YAML or JSON style of the file. **Add** puts them in the file and selects the placeholder. A placeholder that's left in the file still counts as missing.
 - **Edit here** opens the editor at the place where text is missing or a value is wrong. Accepted changes are refused if they would break the file.
 - An [OpenAPI rule book](docs/development/openapi/README.md) brings together 38 objects, 262 fields, and 379 statements from the four versions, and says which check covers each statement.
+- The tour of the **Rules** view moves its highlight in the same step as the page when the filters finish loading.
 - The command line runs the OpenAPI checks on API files by default. `--guides` changes that.
 - The rule library lists 966 rules from four sources, and `--guides` also accepts `openapi`.
 - The checks don't open other files that the API file refers to, and they cover the common keywords of JSON Schema, not all of its rules. Context checks and AI suggestions aren't available for API files.

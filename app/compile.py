@@ -31,7 +31,7 @@ def guide_pages():
         pages.append(dict(slug=re.sub(r'^\d+-','',f.stem),title=first[2:].strip(),markdown=text))
     return pages
 # The release version shown in Help. Change it together with the top release in CHANGELOG.md.
-VERSION='2.0.0-dev'
+VERSION='2.0.0'
 def render(inventory,site=False):
     template=P('ui.html').read_text()
     licenses=(P('SAX-LICENSE.md').read_text()+'\n'+P('MARKED-LICENSE.md').read_text()).replace('--','—')
@@ -103,7 +103,7 @@ import hashlib
 brand=lambda name:P('brand/'+name).read_bytes()
 site=P('site'); site.mkdir(exist_ok=True)
 page=render(data,site=True)
-manifest=dict(name='Doc Style Lens',short_name='Doc Style Lens',description='Review technical documentation against the Microsoft Writing Style Guide and your team conventions. Reviews run in your browser.',
+manifest=dict(name='Doc Style Lens',short_name='Doc Style Lens',description='Review technical documentation against the Microsoft and Google style guides and your team conventions, and check OpenAPI files. Reviews run in your browser.',
     id='./',start_url='./',scope='./',display='standalone',background_color='#f5f7fa',theme_color='#102c43',
     icons=[dict(src='icon.svg',sizes='any',type='image/svg+xml'),dict(src='icon-192.png',sizes='192x192',type='image/png'),dict(src='icon-512.png',sizes='512x512',type='image/png'),dict(src='icon-maskable-512.png',sizes='512x512',type='image/png',purpose='maskable')])
 files={'index.html':page.encode(),'manifest.webmanifest':(json.dumps(manifest,indent=1,ensure_ascii=False)+'\n').encode(),'icon.svg':brand('icon.svg'),

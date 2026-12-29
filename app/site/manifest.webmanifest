@@ -1,7 +1,7 @@
 {
  "name": "Doc Style Lens",
  "short_name": "Doc Style Lens",
- "description": "Review technical documentation against the Microsoft Writing Style Guide and your team conventions. Reviews run in your browser.",
+ "description": "Review technical documentation against the Microsoft and Google style guides and your team conventions, and check OpenAPI files. Reviews run in your browser.",
  "id": "./",
  "start_url": "./",
  "scope": "./",
