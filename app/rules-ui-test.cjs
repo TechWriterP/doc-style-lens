@@ -23,9 +23,8 @@ const toggle=(id,checked)=>e.conventionList.onchange({target:{dataset:{org:id},c
  // The list starts with the guides of the review type. Google rules can be added, and Clear filters returns to the start.
  assert.match(e.libGuideFilter.innerHTML,/data-libguide="google" aria-pressed="false"><span/);assert.equal(e.libClear.hidden,true);
  click({libguide:'google'});assert.equal(rows().length,884);assert.equal(e.libClear.hidden,false);e.libClear.onclick();assert.equal(rows().length,246);
- // Planned guides are listed but can't be selected and have no rules.
- assert.match(e.libGuideFilter.innerHTML,/data-libguide="apple" aria-pressed="false" disabled/);
- click({libguide:'apple'},{disabled:true});assert.equal(rows().length,246);
+ // Every listed guide has rules and can be selected.
+ assert.deepEqual([...e.libGuideFilter.innerHTML.matchAll(/data-libguide="(\w+)"/g)].map(m=>m[1]),['msft','team','google','openapi','structure']);assert(!/disabled|Planned/.test(e.libGuideFilter.innerHTML));
  // Rule detail: guidance, flagged and correct examples, exceptions, evidence, and the guidance link.
  assert.match(e.libDetail.innerHTML,/Heading capitalization/);assert.match(e.libDetail.innerHTML,/<div class=is-bad><span aria-label="Flagged">✗<\/span><code>Configure Project Settings<\/code>/);
  assert.match(e.libDetail.innerHTML,/<div class=is-good><span aria-label="Correct">✓<\/span><code>Configure project settings<\/code>/);
@@ -103,7 +102,7 @@ const toggle=(id,checked)=>e.conventionList.onchange({target:{dataset:{org:id},c
 
  // Tabs: style guides, compare, product names, and other checks.
  click({libtab:'guides'});assert.equal(e.libGuides.hidden,false);assert.equal(e.libRules.hidden,true);
- assert.match(e.libGuides.innerHTML,/Selected<\/span><h2>Microsoft Writing Style Guide/);assert.match(e.libGuides.innerHTML,/Applied with every review/);assert.equal((e.libGuides.innerHTML.match(/>Planned</g)||[]).length,1);assert.match(e.libGuides.innerHTML,/Available · not selected<\/span><h2>Google developer documentation style guide/);assert.match(e.libGuides.innerHTML,/used under CC BY 4\.0/);
+ assert.match(e.libGuides.innerHTML,/Selected<\/span><h2>Microsoft Writing Style Guide/);assert.match(e.libGuides.innerHTML,/Applied with every review/);assert(!/Planned|Apple/.test(e.libGuides.innerHTML));assert.match(e.libGuides.innerHTML,/Available · not selected<\/span><h2>Google developer documentation style guide/);assert.match(e.libGuides.innerHTML,/used under CC BY 4\.0/);
  assert.match(e.libGuides.innerHTML,/<code>MSWSG-…<\/code>/);assert.match(e.libGuides.innerHTML,/How style guides work together/);
  // Independence and trademark notice: a short version on the Style guides tab, linking to the full notice in Settings.
  assert.match(e.libGuides.innerHTML,/<p class=lib-notice>Doc Style Lens is independent and isn’t affiliated with or endorsed by the publishers of these guides\./);assert.match(e.libGuides.innerHTML,/<a href="#settings">About Doc Style Lens in Settings<\/a>/);
@@ -130,7 +129,7 @@ const toggle=(id,checked)=>e.conventionList.onchange({target:{dataset:{org:id},c
  e.libCsv.onclick();let file=downloads.findLast(d=>d.name==='docstylelens-rules.csv');const csv=(await file.blob.text()).trim().split('\r\n');
  assert.equal(csv.length,983);assert(csv[0].includes('"license"'));assert(csv.some(r=>r.includes('GDSG-WORD-0098')&&r.includes('CC BY 4.0')));assert(csv[0].startsWith('"guide","id","title","topic","severity","fix"'));assert(csv.some(r=>r.startsWith('"Microsoft Writing Style Guide","MSWSG-WORD-0142","website","Word list","Minor","One-click fix"')));
  e.libJson.onclick();file=downloads.findLast(d=>d.name==='docstylelens-rules.json');const catalog=JSON.parse(await file.blob.text());
- assert.equal(catalog.rules.length,982);assert.deepEqual(catalog.styleGuides.map(g=>[g.id,g.rules]),[['msft',235],['team',11],['google',638],['apple',0],['openapi',82],['structure',16]]);
+ assert.equal(catalog.rules.length,982);assert.deepEqual(catalog.styleGuides.map(g=>[g.id,g.rules]),[['msft',235],['team',11],['google',638],['openapi',82],['structure',16]]);
  assert.equal(catalog.rules.find(r=>r.id==='MSWSG-RULE-0005').evidence,'SRC-0957 · page 1112');assert(catalog.rules.every(r=>r.checkLimits));assert(csv[0].endsWith('"evidence","checkLimits"'));
 
  // Multi-guide structure: a rule from a later guide joins by its ID prefix, stays separate, and compares with Microsoft.

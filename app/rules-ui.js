@@ -3,12 +3,11 @@
 // Style guides are a registry, so a later guide adds an entry and its rules without renaming existing IDs.
 
 // ---------- Style guide registry ----------
-// role: base (a style guide that a review can use), team (applied on top of every guide), planned (no rules yet).
+// role: base (a style guide that a review can use) or team (applied on top of every guide).
 const STYLE_GUIDES=[
  {id:'msft',name:'Microsoft Writing Style Guide',short:'Microsoft',prefixes:['MSWSG-'],publisher:'Microsoft',role:'base',url:'https://learn.microsoft.com/en-us/style-guide/welcome/',source:'Rules cite pages of the guide and link to its web pages.',tag:'auth-ms'},
  {id:'team',name:'Team conventions',short:'Team',prefixes:['ORG-'],publisher:'Your organization',role:'team',url:'',source:'Approved software conventions, the built-in team profile, and any profile you import.',tag:'auth-team'},
  {id:'google',name:'Google developer documentation style guide',short:'Google',prefixes:['GDSG-'],publisher:'Google',role:'base',url:'https://developers.google.com/style',source:'Word list entries and topic rules, selected and shortened from the guide. Rules that need a person’s judgment aren’t included. Rules for API reference text apply on the API files page.',license:'Based on work by Google, used under CC BY 4.0',licenseUrl:'https://creativecommons.org/licenses/by/4.0/',tag:'auth-google'},
- {id:'apple',name:'Apple Style Guide',short:'Apple',prefixes:['ASG-'],publisher:'Apple',role:'planned',url:'https://support.apple.com/guide/applestyleguide/welcome/web',tag:'auth-apple'},
  {id:'openapi',name:'OpenAPI Specification',short:'OpenAPI',prefixes:['OAS-'],publisher:'OpenAPI Initiative',role:'base',url:'https://spec.openapis.org/oas/latest.html',source:'Checks for API files, on the API files page. They cover every object in versions 2.0, 3.0, 3.1, and 3.2 of the specification, and add advice from this tool about descriptions, summaries, and names.',tag:'auth-openapi'},
  {id:'structure',name:'Topic structure',short:'Structure',prefixes:['STR-'],publisher:'Doc Style Lens, from Microsoft Learn templates',role:'base',url:'https://github.com/MicrosoftDocs/content-templates/tree/main/templates',source:'Checks for the sections of a topic, on the Structure tab of the Review page. They follow the public templates of Microsoft Learn for how-to, concept, quickstart, and tutorial topics, and common practice on Microsoft Learn for reference and troubleshooting topics. They aren’t part of the Microsoft Writing Style Guide.',tag:'auth-structure'}
 ];
@@ -17,7 +16,7 @@ const guideById=id=>STYLE_GUIDES.find(g=>g.id===id);
 const GUIDE_IDS={Microsoft:'msft',Google:'google',OpenAPI:'openapi'};
 const baseGuide=()=>GUIDE_IDS[preferredGuide()];
 const reviewGuides=()=>[...guidesOn.map(g=>GUIDE_IDS[g]),'team'];
-function guideOf(ruleId){return STYLE_GUIDES.find(g=>g.prefixes.some(p=>ruleId.startsWith(p)))||{id:'other',name:'Other rules',short:'Other',prefixes:[],role:'planned',tag:'auth-ms'}}
+function guideOf(ruleId){return STYLE_GUIDES.find(g=>g.prefixes.some(p=>ruleId.startsWith(p)))||{id:'other',name:'Other rules',short:'Other',prefixes:[],tag:'auth-ms'}}
 
 // ---------- Shared topics ----------
 // A rule can name its own topic; otherwise the topic comes from the section of the guide that the rule links to.
@@ -134,8 +133,8 @@ function rulesPanel(){
 let libShownIds=new Set();
 function libRulesPanel(rules,found,withRules){
  const q=$('libSearch').value.trim().toLowerCase(),groups=libGroups(found);
- $('libGuideFilter').innerHTML=STYLE_GUIDES.map(g=>{const n=rules.filter(r=>r.guide===g.id).length,on=!!n&&libGuidesOn.has(g.id);
-  return '<button class=lib-guide data-libguide="'+g.id+'" aria-pressed="'+on+'"'+(n?'':' disabled title="Planned. No rules yet."')+'><span class=lib-check aria-hidden=true>'+(on?'✓':'')+'</span><span class="lib-swatch '+g.id+'" aria-hidden=true></span><span>'+esc(g.short)+'</span><small>'+(n||'Planned')+'</small></button>'}).join('');
+ $('libGuideFilter').innerHTML=STYLE_GUIDES.map(g=>{const n=rules.filter(r=>r.guide===g.id).length,on=libGuidesOn.has(g.id);
+  return '<button class=lib-guide data-libguide="'+g.id+'" aria-pressed="'+on+'"><span class=lib-check aria-hidden=true>'+(on?'✓':'')+'</span><span class="lib-swatch '+g.id+'" aria-hidden=true></span><span>'+esc(g.short)+'</span><small>'+n+'</small></button>'}).join('');
  const pool=rules.filter(r=>libGuidesOn.has(r.guide));
  $('libTopics').innerHTML=LIB_TOPICS.map(([k,l])=>{const n=k==='all'?pool.length:pool.filter(r=>r.topic===k).length;return n||k==='all'||libTopic===k?(k==='team'?'<hr>':'')+'<button class=lib-topic data-libtopic="'+k+'" aria-pressed="'+(libTopic===k)+'"><span>'+l+'</span><small>'+n+'</small></button>':''}).join('');
  const base=pool.filter(r=>(libTopic==='all'||r.topic===libTopic)&&libSearchHit(r,q)&&(!libLetter||libTopic!=='words'||libFirst(r)===libLetter));
@@ -192,12 +191,11 @@ function libGuidesPanel(rules){
  const bars=list=>{const tp=LIB_TOPICS.filter(([k])=>k!=='all'&&k!=='team').map(([k,l])=>[l,list.filter(r=>r.topic===k).length]).filter(x=>x[1]),max=Math.max(1,...tp.map(x=>x[1]));
   return tp.length?'<div class=lib-bars>'+tp.map(([l,c])=>'<div><span>'+esc(l)+'</span><span class=lib-bar><i style="width:'+Math.round(c/max*100)+'%"></i></span><span>'+c+'</span></div>').join('')+'</div>':''};
  $('libGuides').innerHTML='<div class=lib-gcards>'+STYLE_GUIDES.map(g=>{const list=rules.filter(r=>r.guide===g.id);
-  const status=g.id==='structure'?'Used on the Structure tab':g.role==='team'?(conventionsOn()?'Applied with every review':'Turned off in Settings'):!list.length?'Planned':!reviewGuides().includes(g.id)?'Available · not selected':severalGuides()&&g.id===baseGuide()?'Selected · wins when guides disagree':'Selected',look=!list.length?'planned':reviewGuides().includes(g.id)?g.role:'available';
+  const status=g.id==='structure'?'Used on the Structure tab':g.role==='team'?(conventionsOn()?'Applied with every review':'Turned off in Settings'):!reviewGuides().includes(g.id)?'Available · not selected':severalGuides()&&g.id===baseGuide()?'Selected · wins when guides disagree':'Selected',look=reviewGuides().includes(g.id)?g.role:'available';
   return '<article class="view-card lib-gcard '+g.id+'"><span class="lib-status is-'+look+'">'+status+'</span><h2>'+esc(g.name)+'</h2>'+
-   '<dl class=lib-facts><dt>Publisher</dt><dd>'+esc(g.publisher)+'</dd><dt>Rule IDs</dt><dd><code>'+g.prefixes.map(esc).join(', ')+'…</code></dd><dt>Rules</dt><dd>'+(list.length||'None yet')+'</dd>'+(g.source?'<dt>Source</dt><dd>'+esc(g.source)+'</dd>':'')+(g.license?'<dt>License</dt><dd><a target="_blank" rel="noopener noreferrer" href="'+esc(g.licenseUrl)+'">'+esc(g.license)+' ↗</a></dd>':'')+'</dl>'+
+   '<dl class=lib-facts><dt>Publisher</dt><dd>'+esc(g.publisher)+'</dd><dt>Rule IDs</dt><dd><code>'+g.prefixes.map(esc).join(', ')+'…</code></dd><dt>Rules</dt><dd>'+list.length+'</dd>'+(g.source?'<dt>Source</dt><dd>'+esc(g.source)+'</dd>':'')+(g.license?'<dt>License</dt><dd><a target="_blank" rel="noopener noreferrer" href="'+esc(g.licenseUrl)+'">'+esc(g.license)+' ↗</a></dd>':'')+'</dl>'+
    (g.role!=='team'?bars(list):'')+
-   (list.length?'':'<p class=muted>Not added yet. Its rules will be taken from the published guide with links and evidence, tested with positive, negative, and exception cases, and kept separate from the other guides.</p>')+
-   '<p class=lib-actions>'+(list.length?'<button data-libbrowse="'+g.id+'">Browse rules</button>':'')+(g.url?'<a target="_blank" rel="noopener noreferrer" href="'+esc(g.url)+'">Guide ↗</a>':'')+'</p></article>'}).join('')+
+   '<p class=lib-actions>'+'<button data-libbrowse="'+g.id+'">Browse rules</button>'+(g.url?'<a target="_blank" rel="noopener noreferrer" href="'+esc(g.url)+'">Guide ↗</a>':'')+'</p></article>'}).join('')+
   '<article class="view-card lib-gcard is-add"><h2>Adding a style guide</h2><p class=muted>A later version can import a guide’s rules as a rule pack: a data file with the guide’s details, rules, examples, and evidence links. A pack is treated as data and checked before use; nothing in it runs. Each imported guide keeps its own ID prefix.</p></article></div>'+
   '<div class="view-card lib-how"><h2>How style guides work together</h2><ol>'+
   '<li>A review uses one or more style guides that you select. Their rules produce findings, and a finding that several guides share is shown once.</li>'+
@@ -211,7 +209,7 @@ function libGuidesPanel(rules){
 function libComparePanel(rules){
  // OpenAPI rules are about missing documentation, so they have nothing to compare with rules about wording.
  const guides=libGuidesWithRules(rules).filter(g=>g.id!=='team'&&g.id!=='openapi'&&g.id!=='structure');
- if(guides.length<2){$('libCompare').innerHTML='<div class=lib-empty-big><h2>Only one style guide has rules</h2><p>When another guide is added, such as Google or Apple, this tab shows topic by topic where the guides agree and where they differ, next to your team conventions.</p></div>';return}
+ if(guides.length<2){$('libCompare').innerHTML='<div class=lib-empty-big><h2>Only one style guide has rules</h2><p>When another guide is added, this tab shows topic by topic where the guides agree and where they differ, next to your team conventions.</p></div>';return}
  const cols=[...guides.map(g=>g.id),'team'],rows=new Map();
  for(const r of rules.filter(x=>x.guide==='msft'))for(const [id,how] of libRelations(r,rules)){const o=rules.find(x=>x.id===id);if(!rows.has(r.id))rows.set(r.id,{msft:r,differ:false});const row=rows.get(r.id);row[o.guide]=o;if(how==='differs')row.differ=true;
   // A convention that covers the same point as the other guide’s rule joins the row.

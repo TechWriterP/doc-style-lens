@@ -2,6 +2,12 @@
 
 Doc Style Lens uses [semantic versioning](https://semver.org/), starting with version 1.0.0. The version is shown at the bottom of the **Help** view.
 
+## Unreleased
+
+- The Apple style guide is no longer listed as planned in **Settings** and **Rules**. It had no rules, so findings are unchanged. The JSON rule catalog no longer lists it.
+
+Headless Chrome 159.0.8154.113 on macOS, opened through the file URL, shows **Microsoft** and **Google** in **Settings**, and five sources in **Rules**, with no planned entry.
+
 ## 2.1.1 (December 30, 2026)
 
 This version fixes problems found in a review of the whole project. The rules are unchanged.
