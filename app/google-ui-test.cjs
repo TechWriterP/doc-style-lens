@@ -1,5 +1,5 @@
 'use strict';
-// Type of documentation and style guides in the page: one guide, several guides, disagreements, shared findings, and the CLI.
+// Style guides in the page: one guide, several guides, disagreements, shared findings, and the CLI.
 const assert=require('node:assert/strict'),fs=require('node:fs'),vm=require('node:vm'),{spawnSync}=require('node:child_process');
 const html=fs.readFileSync(process.argv[2]||'docstylelens.html','utf8'),KEY='docstylelens.settings',data=new Map();
 const store={getItem:k=>data.has(k)?data.get(k):null,setItem(k,v){data.set(k,String(v))},removeItem(k){data.delete(k)}};
@@ -13,15 +13,10 @@ function load(){
 const text='Please click on the link.\n\nThe file name uses e.g. a prefix. Use AWS EC2.\n';
 const {e,run}=load(),review=t=>{e.source.value=t;e.source.oninput?.();e.run.onclick()},list=()=>run('result.findings.map(f=>[f.authority,f.before])');
 review(text);
-// Start: User Documentation with Microsoft and team conventions, no Google rules, and no question about disagreements.
-assert.equal(e.docUser.checked,true);assert.equal(e.guideMicrosoft.checked,true);assert.equal(e.guideGoogle.checked,false);assert.equal(e.guideFirstRow.hidden,true);
-assert.equal(run('result.execution.length'),246);assert(!e.findingFilters.innerHTML.includes('src:Google'));assert.equal(run('result.documentType'),'User Documentation');
+// Start: Microsoft and team conventions, no Google rules, and no question about disagreements.
+assert.equal(e.guideMicrosoft.checked,true);assert.equal(e.guideGoogle.checked,false);assert.equal(e.guideFirstRow.hidden,true);
+assert.equal(run('result.execution.length'),246);assert(!e.findingFilters.innerHTML.includes('src:Google'));assert.equal(run('result.documentType'),undefined);
 for(const id of ['setGuideApple'])assert.match(html,new RegExp('<input type=checkbox id='+id+' disabled>'));
-assert.match(html,/id=docUser checked><span><b>User Documentation<\/b>/);assert.match(html,/id=docApi><span><b>API Documentation<\/b>/);
-// Type of documentation: hidden until it has checks of its own. With its switch on, both controls stay in step, the report names it, and the page says where OpenAPI files go.
-assert.equal(e.docTypeRow.hidden,true);assert.equal(e.setDocRow.hidden,true);assert.match(html,/id=docTypeRow hidden>/);assert.match(html,/id=setDocRow hidden>/);assert(!e.settingsWho.innerHTML.includes('Documentation'));run('docTypeChoice=true');
-const before=list();e.setDocApi.onchange();assert.equal(e.docApi.checked,true);assert.match(e.setDocHelp.textContent,/use the API files page/);assert.match(e.settingsStaleText.innerHTML,/changed to API Documentation/);
-e.run.onclick();assert.equal(run('result.documentType'),'API Documentation');assert.deepEqual(list(),before);e.docUser.onchange();assert.equal(e.setDocUser.checked,true);run('docTypeChoice=false');e.run.onclick();
 
 // Google without Microsoft: Google rules and team conventions. Microsoft settings are off and say why.
 e.guideGoogle.onchange({target:{checked:true}});e.setGuideMicrosoft.onchange({target:{checked:false}});e.run.onclick();
@@ -62,7 +57,7 @@ review('Select **Save**. Use e.g. AWS EC2.');assert.equal(run("result.findings.f
 run('showPacket(0)');assert.equal(e.aiFlow.hidden,false);assert(!run('Object.keys(packet.rules)').some(id=>id.startsWith('GDSG-')));assert(!e.aiRuleList.innerHTML.includes('GDSG-'));
 
 // Remembered choices, and stored values that aren't valid.
-{const p=load();assert.deepEqual(p.run('[docType,guidesOn,guidePreferred]'),['user',['Microsoft','Google'],'Google'])}
+{const p=load();assert.deepEqual(p.run('[guidesOn,guidePreferred]'),[['Microsoft','Google'],'Google'])}
 for(const guides of [[],['Apple'],'Google',null,{}]){data.set(KEY,JSON.stringify({...JSON.parse(data.get(KEY)),guides}));assert.deepEqual(load().run('guidesOn'),['Microsoft'])}
 
 // No undo loops: applying every one-click fix ends for each rule's own examples, whichever guide is preferred.
@@ -74,8 +69,8 @@ for(const guides of [[],['Apple'],'Google',null,{}]){data.set(KEY,JSON.stringify
  // Negative: choosing Microsoft alone gives the same findings as before guides could be chosen.
  const sample=fs.readFileSync('sample.md','utf8');assert.deepEqual(P.run(sample,db,{organizationProfile,guides:['Microsoft']}).findings,P.run(sample,db,{organizationProfile}).findings)}
 
-// CLI: guides, the preferred guide, and the type of documentation. Combinations that don't make sense are refused.
+// CLI: guides, the preferred guide, and the type of documentation, which only names the report. Combinations that don't make sense are refused.
 const cli=(...args)=>spawnSync(process.execPath,['cli.js','-',...args],{input:'Open the filename and the file name.',encoding:'utf8'});
 {const r=JSON.parse(cli('--guides=microsoft,google','--first=google','--api').stdout);assert.deepEqual([r.guides,r.preferredGuide,r.documentType],[['Microsoft','Google'],'Google','API Documentation']);assert.deepEqual(r.findings.map(f=>f.before),['file name'])}
 for(const bad of [['--guides=apple'],['--guides='],['--guides=google','--first=microsoft'],['--guides=google','--microsoft']])assert.equal(cli(...bad).status,2,bad.join(' '));
-console.log('Type of documentation and style guides: settings, one and several guides, disagreements, shared findings, library, remembered choices, and CLI passed');
+console.log('Style guides: settings, one and several guides, disagreements, shared findings, library, remembered choices, and CLI passed');

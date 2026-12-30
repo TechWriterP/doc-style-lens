@@ -95,6 +95,7 @@ try{
  const cli=(...a)=>JSON.parse(execFileSync('node',['cli.js',...a],{encoding:'utf8',maxBuffer:1e8})),plain=cli(file),guess=cli(file,'--structure'),how=cli(file,'--structure=concept');
  assert(!('structure' in plain));assert.equal(guess.structure.type,'how-to');assert(guess.structure.suggestedBecause);assert.deepEqual(guess.structure.items.filter(x=>x.status==='Missing').map(x=>x.id),[id(4)]);
  assert.equal(how.structure.type,'concept');assert(!how.structure.suggestedBecause);const {structure,...rest}=guess;assert.deepEqual(rest,plain);
+ {const bad=path.join(path.dirname(file),'layout.json');fs.writeFileSync(bad,'{bad');const r=spawnSync('node',['cli.js',file,'--layout='+bad],{encoding:'utf8'});assert.equal(r.status,1);assert.match(r.stderr,/^The layout file isn’t valid JSON: .*\n$/)}
  for(const args of [[file,'--structure=other-type'],[file,'--structure='],[api,'--structure']])assert.notEqual(spawnSync('node',['cli.js',...args]).status,0,args.join(' '));
 }finally{fs.rmSync(dir,{recursive:true})}
 console.log('Topic structure: '+checks+' cases, '+added+' added sections, and the command line passed');

@@ -113,7 +113,7 @@ const OrganizationProfiles=(()=>{
   }
   const conventions=team&&report.checks.some(id=>id.startsWith('ORG-'));
   if(all.length>1||!microsoft)report.profile=[...all,...(conventions?['Team']:[])].join(' + ');
-  return Object.assign(report,{guides:all,preferredGuide:first||null,documentType:documentType==='api'?'API Documentation':'User Documentation'});
+  return Object.assign(report,{guides:all,preferredGuide:first||null,...(documentType?{documentType:documentType==='api'?'API Documentation':'User Documentation'}:{})});
  }
  function runMicrosoft(input,db,options={}){
   const {organizationProfile,...rest}=options;

@@ -12,7 +12,7 @@ vm.runInThisContext("$('sample').onclick()");
 const e=elements,input=text=>{e.source.value=text;e.source.oninput();e.run.onclick()},select=i=>{e.organization.selectedIndex=i;e.organization.onchange()},report=async()=>{e.json.onclick();return JSON.parse(await downloads.findLast(x=>x.name==='docstylelens-report.json').blob.text())};
 const importProfile=async value=>e.organizationFile.onchange({target:{files:[{size:JSON.stringify(value).length,text:async()=>JSON.stringify(value)}]}});
 const toggle=(id,checked)=>e.conventionList.onchange({target:{dataset:{org:id},checked}});
-for(const id of ['termScopeSession','termScopeTeam','setDocUser','setDocApi','allConventions'])document.getElementById(id);
+for(const id of ['termScopeSession','termScopeTeam','allConventions'])document.getElementById(id);
 const addTerm=(text,team=false)=>{e.termScopeTeam.checked=team;e.termScopeSession.checked=!team;e.termInput.value=text;e.termInput.onkeydown({key:'Enter',preventDefault(){}})};
 const stale=()=>e.settingsStale.hidden===false;
 (async()=>{
@@ -21,7 +21,7 @@ const stale=()=>e.settingsStale.hidden===false;
  assert.equal((e.conventionList.innerHTML.match(/data-org=/g)||[]).length,10);assert.equal((e.conventionList.innerHTML.match(/ checked/g)||[]).length,10);
  assert.match(e.conventionList.innerHTML,/Click a control <span class="cov-tag set-team">ORG-001<\/span>/);assert.match(e.conventionList.innerHTML,/<code>Click Save\.<\/code>/);assert.match(e.conventionList.innerHTML,/Cloud terminology/);
  assert.match(e.organization.innerHTML,/Approved software conventions \(built-in\)/);assert.equal(e.removeOrganization.hidden,true);assert.equal(e.discardOrganization.hidden,true);assert.match(e.organizationState.innerHTML,/Profiles reset when you close this page/);
- assert.equal(e.settingsStale.hidden,true);assert.equal(e.setDocUser.checked,true);
+ assert.equal(e.settingsStale.hidden,true);
 
  // Positive: a convention change keeps the findings, marks them out of date, and holds reports until the rerun.
  input('Select **Save**. In order to test.');assert(e.cards.innerHTML.includes('ORG-001'));assert.match(e.conventionList.innerHTML,/data-rule="ORG-001"/);

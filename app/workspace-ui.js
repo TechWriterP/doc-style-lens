@@ -151,7 +151,7 @@ $('themeToggle').onclick=()=>{
 };
 
 // ---------- Session view state: selection and Ignore ----------
-// Ignore hides a finding in this session only. Exports, counts in the heading, and rule status keep every finding.
+// Ignore hides a finding in this session only. Counts in the heading and rule status keep every finding. Exports leave it out, unless the writer includes ignored findings in reports.
 let activeKey='',activePos=0,lastVisible=[],findingFilter=new Set(),showIgnored=false,ignoredFindings=new Set(),undoStack=[];
 // Filter chips: severity, source, and origin. Chips in one group widen the list; chips in different groups narrow it.
 // The style guide or team that a finding comes from, with its label color and its full name.
@@ -183,7 +183,7 @@ function ignoreFindings(list){
  const keys=ignoreKeys(),added=list.map(f=>keys.get(f)).filter(k=>k&&!ignoredFindings.has(k));
  if(!added.length)return;
  added.forEach(k=>ignoredFindings.add(k));rememberUndo({kind:'ignore',keys:added});render();
- toast(added.length===1?'Finding ignored in this session. Exports still include it.':added.length+' findings ignored in this session. Exports still include them.',true);
+ toast(added.length===1?'Finding ignored in this session. Reports leave it out, unless you include ignored findings.':added.length+' findings ignored in this session. Reports leave them out, unless you include ignored findings.',true);
 }
 function restoreFindings(list){const keys=ignoreKeys();list.forEach(f=>ignoredFindings.delete(keys.get(f)));render()}
 function rememberUndo(entry){undoStack.push(entry);if(undoStack.length>100)undoStack.shift()}
@@ -611,9 +611,9 @@ $('docClear').onclick=()=>{closePopovers();return clearDocument()};
 function reviewDue(due){const b=$('run');due=due&&!!src.value.trim();if(b){b.className=due?'primary':'';b.dataset.due=String(due)}}
 function settingsSummary(){
  const audience=$('audience').value==='general'?'General':'Technical',cloud=productLabel();
- const text=[docTypeChoice?DOC_TYPES[docType]:'',guideNames(),usesGuide('Microsoft')?audience:'',cloud].filter(Boolean).join(' · ');
+ const text=[guideNames(),usesGuide('Microsoft')?audience:'',cloud].filter(Boolean).join(' · ');
  // The button names the style guides, and then only the choices that differ from the starting settings. Its tooltip lists them all.
- $('settingsSummary').textContent=[guideNames(),docTypeChoice&&docType==='api'?'API':'',usesGuide('Microsoft')&&audience==='General'?'General audience':'',cloud==='All products'?'':cloud].filter(Boolean).join(' · ');$('settingsButton').title='Review settings: '+text;return text;
+ $('settingsSummary').textContent=[guideNames(),usesGuide('Microsoft')&&audience==='General'?'General audience':'',cloud==='All products'?'':cloud].filter(Boolean).join(' · ');$('settingsButton').title='Review settings: '+text;return text;
 }
 const popovers=[['settingsButton','settingsPanel'],['openMenuButton','openMenu'],['exportShortcut','exportMenu'],['moreMenuButton','moreMenu'],['libDownload','libDownloadMenu'],['headingButton','headingMenu']];
 function openPopover(){return popovers.find(([,panel])=>$(panel).hidden===false)}

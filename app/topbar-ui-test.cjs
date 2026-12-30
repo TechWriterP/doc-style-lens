@@ -41,15 +41,13 @@ assert(!html.includes('id=filePanel'));
 
 // Positive: the settings button names the style guide, and its tooltip lists every setting.
 assert.equal(e.settingsSummary.textContent,'Microsoft');assert.equal(e.settingsButton.title,'Review settings: Microsoft · Technical · All products');assert.equal(e.settingsReset.hidden,true);
-// The type of documentation has no checks of its own, so it's hidden and never named. With its switch on, it is shown and named.
-assert.equal(e.docTypeRow.hidden,true);setDocType('api');assert.equal(e.settingsSummary.textContent,'Microsoft');vm.runInThisContext('docTypeChoice=true');setDocType('api');assert.equal(e.docTypeRow.hidden,false);
 e.audience.value='general';e.vendor.value='AWS';e.vendor.onchange();
-assert.equal(e.settingsSummary.textContent,'Microsoft · API · General audience · AWS');assert.equal(e.settingsReset.hidden,false);assert.match(e.settingsButton.title,/API Documentation · Microsoft · General · AWS/);
+assert.equal(e.settingsSummary.textContent,'Microsoft · General audience · AWS');assert.equal(e.settingsReset.hidden,false);assert.match(e.settingsButton.title,/Microsoft · General · AWS/);
 // Positive: a settings change makes Review content the primary action; reviewing makes it secondary again.
 assert.equal(e.run.className,'primary');assert.equal(e.run.dataset.due,'true');
 e.run.onclick();assert.equal(e.run.className,'');assert.equal(e.run.dataset.due,'false');
 e.source.value+=' More text.';e.source.oninput();assert.equal(e.run.className,'primary');
-setDocType('user');e.audience.value='technical';e.vendor.value='All';e.vendor.onchange();e.run.onclick();
+e.audience.value='technical';e.vendor.value='All';e.vendor.onchange();e.run.onclick();
 
 // Positive: the settings menu opens, reports its state, and moves focus to the first setting.
 e.settingsButton.onclick();assert.equal(e.settingsPanel.hidden,false);assert.equal(e.settingsButton.attrs['aria-expanded'],'true');
@@ -66,14 +64,14 @@ e.settingsButton.onclick();e.settingsButton.onclick();assert.equal(e.settingsPan
 e.settingsButton.onclick();assert.equal(e.settingsDone.textContent,'Done');let revision=state('result');e.settingsDone.onclick();assert.equal(e.settingsPanel.hidden,true);assert.equal(state('result'),revision);assert.equal(focused,'settingsButton');
 e.settingsButton.onclick();e.audienceGeneral.onchange();assert.equal(e.audience.value,'general');assert.equal(e.audienceGeneral.checked,true);assert.equal(e.setAudience.value,'general');assert.equal(e.settingsDone.textContent,'Re-run review');
 e.settingsDone.onclick();assert.equal(e.settingsPanel.hidden,true);assert.notEqual(state('result'),revision);assert.equal(state('result.audience'),'general');assert.equal(e.settingsDone.textContent,'Done');
-// Reset restores the five settings of the panel and nothing else, such as protected names and team conventions.
-e.docApi.onchange();e.guideGoogle.onchange({target:{checked:true}});e.guideFirst.onchange({target:{value:'Google'}});e.vendor.value='Azure';e.vendor.onchange();e.termInput.value='KeepMe';e.addTerm.onclick();const conventions=state('organizationDraft.enabledRules.length');
-e.settingsReset.onclick();assert.deepEqual(state('[docType,guidesOn.join(),guidePreferred]'),['user','Microsoft','Microsoft']);assert.equal(e.audience.value,'technical');assert.equal(e.vendor.value,'All');assert.equal(e.settingsReset.hidden,true);
+// Reset restores the settings of the panel and nothing else, such as protected names and team conventions.
+e.guideGoogle.onchange({target:{checked:true}});e.guideFirst.onchange({target:{value:'Google'}});e.vendor.value='Azure';e.vendor.onchange();e.termInput.value='KeepMe';e.addTerm.onclick();const conventions=state('organizationDraft.enabledRules.length');
+e.settingsReset.onclick();assert.deepEqual(state('[guidesOn.join(),guidePreferred]'),['Microsoft','Microsoft']);assert.equal(e.audience.value,'technical');assert.equal(e.vendor.value,'All');assert.equal(e.settingsReset.hidden,true);
 assert.deepEqual(state('sessionTerms'),['KeepMe']);assert.equal(state('organizationDraft.enabledRules.length'),conventions);vm.runInThisContext("sessionTerms.length=0");e.run.onclick();
 // Exception: with nothing reviewed yet, a change leaves the button as Done.
-e.docClear.onclick();e.docApi.onchange();assert.equal(e.settingsDone.textContent,'Done');assert.equal(e.docTypeHelp.hidden,false);e.settingsReset.onclick();assert.equal(e.docTypeHelp.hidden,true);e.sample.onclick();e.run.onclick();vm.runInThisContext('docTypeChoice=false');settingsPanel();
+e.docClear.onclick();e.audienceGeneral.onchange();assert.equal(e.settingsDone.textContent,'Done');e.settingsReset.onclick();e.sample.onclick();e.run.onclick();
 // Each choice in the panel explains itself, and guides that can't be used aren't there.
-{const panel=html.slice(html.indexOf('<div id=settingsPanel '),html.indexOf('<span class=privacy-badge'));assert.equal((panel.match(/<label class=choice>/g)||[]).length,6);assert.equal((panel.match(/<label class=choice>.*?<b>[^<]+<\/b><small>[^<]+<\/small>/g)||[]).length,6);assert(!/Planned| disabled/.test(panel))}
+{const panel=html.slice(html.indexOf('<div id=settingsPanel '),html.indexOf('<span class=privacy-badge'));assert.equal((panel.match(/<label class=choice>/g)||[]).length,4);assert.equal((panel.match(/<label class=choice>.*?<b>[^<]+<\/b><small>[^<]+<\/small>/g)||[]).length,4);assert(!/Planned| disabled/.test(panel))}
 
 // Positive: document actions work directly, and close an open settings panel first.
 e.settingsButton.onclick();e.sample.onclick();assert.equal(e.settingsPanel.hidden,true);assert.equal(e.source.value,state('example'));assert.equal(e.documentLabel.textContent,'Sample document');

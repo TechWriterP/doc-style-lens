@@ -41,12 +41,12 @@ const store=memoryStore();
  assert.match(p.e.organizationState.innerHTML,/Profile saved\. It’s kept on this device\. Export it to share it\./);
  p.e.themeToggle.onclick();
  const v=saved(store);
- assert.deepEqual({docType:v.docType,guides:v.guides,preferredGuide:v.preferredGuide,audience:v.audience,vendor:v.vendor,formerNames:v.formerNames,contextChecks:v.contextChecks,wordExtras:v.wordExtras,theme:v.theme,active:v.activeTeamProfile},
-  {docType:'user',guides:['Microsoft'],preferredGuide:'Microsoft',audience:'general',vendor:'Azure',formerNames:true,contextChecks:false,wordExtras:true,theme:p.document.documentElement.dataset.theme,active:'Docs team'});
+ assert.deepEqual({guides:v.guides,preferredGuide:v.preferredGuide,audience:v.audience,vendor:v.vendor,formerNames:v.formerNames,contextChecks:v.contextChecks,wordExtras:v.wordExtras,theme:v.theme,active:v.activeTeamProfile},
+  {guides:['Microsoft'],preferredGuide:'Microsoft',audience:'general',vendor:'Azure',formerNames:true,contextChecks:false,wordExtras:true,theme:p.document.documentElement.dataset.theme,active:'Docs team'});
  assert.deepEqual(v.teamProfiles.map(t=>[t.name,t.protectedTerms]),[['Docs team',['Contoso Cloud']]]);
  // Negative: no session-only names, document text, or findings are stored.
  const raw=store.getItem(KEY);assert(!raw.includes('Session Secret'));assert(!raw.includes('multi-cloud'));assert(!raw.includes('findings'));
- assert.deepEqual(Object.keys(v).sort(),['activeTeamProfile','audience','contextChecks','docType','formerNames','guides','preferredGuide','remember','splitPercent','syncScrolling','teamProfiles','theme','tourSeen','vendor','version','wordExtras']);
+ assert.deepEqual(Object.keys(v).sort(),['activeTeamProfile','audience','contextChecks','formerNames','guides','preferredGuide','remember','splitPercent','syncScrolling','teamProfiles','theme','tourSeen','vendor','version','wordExtras']);
  p.run("organizationMessage='';organizationBar()");assert.match(p.e.organizationState.innerHTML,/Profiles are kept on this device/)}
 
 // Reload: the saved settings apply before the first review.
@@ -56,9 +56,9 @@ const store=memoryStore();
  assert.equal(p.run('organizationProfiles[organizationIndex].name'),'Docs team');assert.deepEqual(p.run('organizationDraft.protectedTerms'),['Contoso Cloud']);
  assert.deepEqual(p.run('sessionTerms'),[]);assert.match(p.e.organization.innerHTML,/Docs team/);
  assert.equal(p.run('result.audience'),'general');assert.equal(p.run('result.provider'),'Azure');assert.equal(p.run('result.history'),true);
- // The type of documentation and the style guides are remembered too.
- p.run("setDocType('api');setGuide('Google',true);setPreferredGuide('Google')");assert.deepEqual([saved(store).docType,saved(store).guides,saved(store).preferredGuide],['api',['Microsoft','Google'],'Google'])}
-{const p=load(html,{store});assert.equal(p.run('docType'),'user','a saved type is ignored while the choice is hidden');assert.equal(p.e.guideGoogle.checked,true);assert.equal(p.e.setGuideFirst.value,'Google');p.run("setDocType('user');setGuide('Google',false);setPreferredGuide('Microsoft')")}
+ // The style guides are remembered too. A type of documentation that version 2.1.0 or earlier stored is ignored.
+ p.run("setGuide('Google',true);setPreferredGuide('Google')");assert.deepEqual([saved(store).guides,saved(store).preferredGuide],[['Microsoft','Google'],'Google'])}
+{const p=load(html,{store});assert.equal(p.e.guideGoogle.checked,true);assert.equal(p.e.setGuideFirst.value,'Google');p.run("setGuide('Google',false);setPreferredGuide('Microsoft')")}
 
 // Exception: stored data is untrusted. Invalid values and profiles are ignored, names are escaped, and other versions are skipped.
 {const store=memoryStore(JSON.stringify({version:1,remember:true,vendor:'Organization',activeTeamProfile:'Own',
@@ -70,7 +70,7 @@ const store=memoryStore();
   teamProfiles:[{version:1,name:'Bad rules',enabledRules:['MSWSG-RULE-0001'],protectedTerms:[]},{version:1,name:'Approved software conventions',enabledRules:[],protectedTerms:[]},
    {version:1,name:'<img src=x onerror=alert(1)>',enabledRules:['ORG-001'],protectedTerms:['X']},{version:1,name:'<IMG SRC=X ONERROR=ALERT(1)>',enabledRules:[],protectedTerms:[]},{extra:true}],activeTeamProfile:'Missing'}));
  const p=load(html,{store:bad});
- assert.equal(p.document.documentElement.dataset.theme,undefined);assert.deepEqual(p.run('[docType,guidesOn,guidePreferred]'),['user',['Microsoft'],'Microsoft']);assert.equal(p.e.audience.value,'');assert.equal(p.e.vendor.value,'All');
+ assert.equal(p.document.documentElement.dataset.theme,undefined);assert.deepEqual(p.run('[guidesOn,guidePreferred]'),[['Microsoft'],'Microsoft']);assert.equal(p.e.audience.value,'');assert.equal(p.e.vendor.value,'All');
  assert.equal(p.e.historyMode.checked,false);assert.equal(p.run('contextChecks'),true);assert.equal(p.e.extras.checked,false);
  assert.deepEqual(p.run('organizationProfiles.map(x=>x.name)'),['Approved software conventions','<img src=x onerror=alert(1)>']);assert.equal(p.run('organizationIndex'),0);
  assert(p.e.organization.innerHTML.includes('&lt;img src=x onerror=alert(1)&gt;'));assert(!p.e.organization.innerHTML.includes('<img'))}
@@ -85,6 +85,21 @@ for(const raw of ['{not json','[1,2]','"text"',JSON.stringify({version:2,remembe
 {const p=load(html,{store});assert.equal(p.e.rememberSettings.checked,false);assert.equal(p.e.audience.value,'');assert.equal(p.run('organizationProfiles.length'),1);
  // Turning it back on saves the current settings at once.
  p.e.rememberSettings.checked=true;p.e.rememberSettings.onchange({target:p.e.rememberSettings});assert.equal(saved(store).remember,true);assert.equal(saved(store).audience,'technical')}
+
+// Two tabs: a tab takes over what another tab saved, so its next save doesn't remove a profile. The browser tells every other tab with a storage event.
+{const store=memoryStore(),a=load(html,{store}),b=load(html,{store}),tell=t=>t.listeners.storage({key:KEY}),names=()=>saved(store).teamProfiles.map(t=>t.name);
+ const add=(t,name,terms)=>t.run('installOrganization(OrganizationProfiles.validate('+JSON.stringify({version:1,name,enabledRules:[],protectedTerms:terms})+',db))');
+ // Positive: a profile added in B is listed in A and survives A's next save. A keeps its own selected profile.
+ add(b,'Docs team',['Contoso']);tell(a);assert.match(a.e.organization.innerHTML,/Docs team/);assert.equal(a.run('organizationIndex'),0);a.e.themeToggle.onclick();assert.deepEqual(names(),['Docs team']);
+ // A selected profile that changes in B changes in A, and the review waits for a rerun.
+ a.run("organizationIndex=1;organizationDraft=cloneProfile(organizationProfiles[1])");add(b,'Docs team',['Fabrikam']);tell(a);assert.deepEqual(a.run('organizationDraft.protectedTerms'),['Fabrikam']);assert.match(a.run('settingsStale'),/changed in another tab/);
+ // Exception: unsaved edits stay when the profile is removed in B, and the removed profile doesn't come back.
+ a.run("organizationDraft.protectedTerms.push('Unsaved')");b.run("organizationProfiles.splice(1,1);organizationIndex=0;organizationDraft=cloneProfile(organizationProfiles[0]);saveSettings()");tell(a);
+ assert.deepEqual(a.run('organizationDraft.protectedTerms'),['Fabrikam','Unsaved']);assert.equal(a.run('organizationDirty()'),true);a.e.themeToggle.onclick();assert.deepEqual(names(),[]);
+ // Negative: another key, cleared storage, and damaged storage change nothing.
+ add(a,'Kept',[]);a.listeners.storage({key:'other'});store.removeItem(KEY);a.listeners.storage({key:null});tell(a);store.setItem(KEY,'{bad');tell(a);assert.equal(a.run('organizationProfiles.length'),2);
+ // Remember turned off in one tab stays off when another tab changes a setting.
+ a.run('saveSettings()');b.run('storeOn=false;saveSettings()');tell(a);assert.equal(a.e.rememberSettings.checked,false);a.e.themeToggle.onclick();assert.deepEqual(saved(store),{version:1,remember:false})}
 
 // Exception: a full or failing store shows the reason instead of breaking the page.
 {const full=memoryStore();full.setItem=()=>{throw Error('QuotaExceededError')};const p=load(html,{store:full});
