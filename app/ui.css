@@ -711,13 +711,6 @@ dialog .tools{justify-content:flex-end;margin-bottom:0}
 .set-field>span,.set-field legend{font-weight:600;font-size:13px;padding:0;margin-bottom:4px}
 .set-field small{color:var(--muted);font-size:12px}
 #viewSettings .set-field select{width:100%}
-.set-seg{display:grid;grid-template-columns:repeat(auto-fit,minmax(0,1fr));grid-auto-flow:column;border:1px solid var(--line);border-radius:8px;overflow:hidden}
-.set-seg label{position:relative;display:block;margin:0;cursor:pointer}
-#viewSettings .set-seg input{position:absolute;inset:0;opacity:0;margin:0;width:100%;height:100%;cursor:pointer}
-.set-seg span{display:block;padding:7px 8px;text-align:center;font-size:13px;font-weight:600;background:var(--card);height:100%}
-.set-seg label+label span{border-left:1px solid var(--line)}
-.set-seg input:checked+span{background:var(--teal);color:var(--teal-ink)}
-.set-seg input:focus-visible+span{outline:2px solid var(--focus);outline-offset:-2px}
 .set-chips{display:flex;flex-wrap:wrap;gap:6px;align-items:center;border:1px solid var(--line);border-radius:10px;padding:6px;background:var(--card)}
 .set-chips:focus-within{outline:2px solid var(--focus);outline-offset:1px}
 .set-chiplist{display:contents}

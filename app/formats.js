@@ -80,6 +80,13 @@ function attachLocations(report,doc){
  }
  return report
 }
+// A report quotes the line of each finding. Only the part around the finding is kept from a very long line, such as an API
+// file on one line. Otherwise the report repeats the whole file for every finding, and can become too large to create.
+function shortContext(f){
+ const s=f.context,at=f.column-1;if(typeof s!=='string'||s.length<=1000)return f;
+ const from=Math.max(0,at-200),to=Math.min(s.length,at+f.before.length+200);
+ return {...f,context:(from?'…':'')+s.slice(from,to)+(to<s.length?'…':'')};
+}
 async function importFile(name,bytes,opts={}){
  if(bytes.byteLength>33554432)throw Error('Select a file smaller than 32 MiB.');
  if(/\.docx$/i.test(name))return (typeof wordImport==='function'?wordImport:require('./docx'))(bytes,opts);
@@ -93,4 +100,4 @@ async function importFile(name,bytes,opts={}){
  if(/\.(?:ya?ml|json)$/i.test(name)){const {version}=(typeof OpenApi==='object'?OpenApi:require('./openapi')).open(text);return {text,format:'OpenAPI',version,warnings:[]}}
  return {text,format:/\.txt$/i.test(name)?'TXT':'Markdown',warnings:[]}
 }
-if(typeof module!=='undefined')module.exports={markdownInfo,attachLocations,importFile};
+if(typeof module!=='undefined')module.exports={markdownInfo,attachLocations,shortContext,importFile};

@@ -2,6 +2,23 @@
 
 Doc Style Lens uses [semantic versioning](https://semver.org/), starting with version 1.0.0. The version is shown at the bottom of the **Help** view.
 
+## 2.1.1 (December 30, 2026)
+
+This version fixes problems found in a review of the whole project. The rules are unchanged.
+
+- With Doc Style Lens open in two tabs, a team profile saved in one tab is no longer lost when the other tab saves a setting.
+- Nested lists imported from Word are now indented to match their parent item. Before, correct nested lists got a Markdown indentation finding (MSWSG-RULE-0033).
+- CSV and JSON reports, and the command-line report, now quote only the part around the finding when a line is longer than 1,000 characters. Before, a report for a large API file on one line could fail.
+- The message after **Ignore** now says that reports leave the finding out, unless you include ignored findings.
+- In the online version, opening another page of the site, such as a license file, no longer replaces the app's offline page.
+- Word files that give the full address of their comments or settings part can now be exported.
+- When a Word file can be reviewed but not exported, such as a digitally signed file, the import summary now says so at once.
+- A damaged Word file, or a `--layout` file that isn't valid JSON, now gets a clear message.
+- Word export is faster for long documents. A test file with 16,000 findings took 0.2 seconds instead of 5.
+- The hidden choice of documentation type is removed. JSON reports from the page no longer have `documentType`, which always said "User Documentation". The command-line option `--api` still works.
+
+Real-browser checks ran in headless Chrome 159.0.8154.113 on macOS, opened through the file URL, and from a local web server for the online version. They cover two tabs, the offline page, the import messages for signed and damaged Word files, and both reports for a one-line API file with 4,010 findings. For six test files, the exported Word copies were identical to those from version 2.1.0. Not tested: Safari, Firefox, and files made in Microsoft Word.
+
 ## 2.1.0 (December 30, 2026)
 
 Doc Style Lens now shows which sections a topic has and which ones it may need. Findings in documents are unchanged.

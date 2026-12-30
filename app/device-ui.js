@@ -15,7 +15,7 @@ function storeRead(){
 function storeSnapshot(){
  const theme=document.documentElement?.dataset?.theme;
  return {version:STORE_VERSION,remember:true,theme:theme==='dark'||theme==='light'?theme:'',
-  docType,guides:guidesOn.slice(),preferredGuide:guidePreferred,audience:$('audience').value==='general'?'general':'technical',
+  guides:guidesOn.slice(),preferredGuide:guidePreferred,audience:$('audience').value==='general'?'general':'technical',
   vendor:STORE_VENDORS.includes($('vendor').value)?$('vendor').value:'All',
   formerNames:!!$('historyMode').checked,contextChecks:!!contextChecks,wordExtras:!!$('extras').checked,
   splitPercent:Math.round(splitPercent),syncScrolling:syncOn,tourSeen:!!tourSeen,
@@ -32,6 +32,29 @@ function saveSettings(){
 }
 const remembering=()=>storeOn&&!storeError;
 const keepHint=()=>remembering()?'It’s kept on this device. Export it to share it.':'Export it to keep it after you close this page.';
+// Team profiles pass the same checks as an imported profile file. The built-in name and duplicates are skipped.
+function storedProfiles(v){
+ const names=new Set([OrganizationProfiles.defaultName.toLowerCase()]),list=[];
+ for(const p of Array.isArray(v.teamProfiles)?v.teamProfiles.slice(0,20):[]){
+  try{const profile=OrganizationProfiles.validate(p,db),key=profile.name.toLowerCase();if(names.has(key))continue;names.add(key);list.push(profile)}catch{}
+ }
+ return list;
+}
+// Each save writes the whole list of team profiles, so a tab first takes over what another tab saved. Otherwise its next
+// save would remove a profile that was added there. Edits that aren't saved stay, also when their profile was removed.
+function storeChanged(e){
+ if(e.key!==STORE_KEY)return;
+ const v=storeRead();if(!v||v.version!==STORE_VERSION)return;
+ storeOn=v.remember!==false;
+ if(storeOn){
+  const dirty=organizationDirty(),name=organizationProfiles[organizationIndex].name;
+  organizationProfiles=[organizationProfiles[0],...storedProfiles(v)];
+  organizationIndex=Math.max(0,organizationProfiles.findIndex(p=>p.name===name));organizationChoices();
+  if(!dirty&&organizationProfiles[organizationIndex].name===name&&organizationDirty()){organizationDraft=cloneProfile(organizationProfiles[organizationIndex]);settingsChanged('Team profile “'+name+'” changed in another tab')}
+ }
+ settingsPanel();storePanel();
+}
+globalThis.addEventListener?.('storage',storeChanged);
 function restoreSettings(){
  storeReady=true;
  if(!storeArea()){storeError=STORE_BLOCKED;return}
@@ -40,7 +63,6 @@ function restoreSettings(){
  if(v.remember===false){storeOn=false;return}
  const root=document.documentElement;
  if(root&&(v.theme==='dark'||v.theme==='light'))root.dataset.theme=v.theme;
- if(docTypeChoice&&Object.hasOwn(DOC_TYPES,v.docType))docType=v.docType;
  chooseGuides(v.guides);
  if(OrganizationProfiles.WORDING.includes(v.preferredGuide))guidePreferred=v.preferredGuide;
  if(v.audience==='general'||v.audience==='technical')$('audience').value=v.audience;
@@ -51,11 +73,7 @@ function restoreSettings(){
  if(Number.isInteger(v.splitPercent)&&v.splitPercent>=SPLIT_LIMIT&&v.splitPercent<=100-SPLIT_LIMIT)splitPercent=v.splitPercent;
  if(typeof v.syncScrolling==='boolean')$('syncScroll').checked=syncOn=v.syncScrolling;
  if(typeof v.tourSeen==='boolean')tourSeen=v.tourSeen;
- // Team profiles pass the same checks as an imported profile file. The built-in name and duplicates are skipped.
- const names=new Set([OrganizationProfiles.defaultName.toLowerCase()]);
- for(const p of Array.isArray(v.teamProfiles)?v.teamProfiles.slice(0,20):[]){
-  try{const profile=OrganizationProfiles.validate(p,db),key=profile.name.toLowerCase();if(names.has(key))continue;names.add(key);organizationProfiles.push(profile)}catch{}
- }
+ organizationProfiles.push(...storedProfiles(v));
  const index=typeof v.activeTeamProfile==='string'?organizationProfiles.findIndex((p,i)=>i&&p.name===v.activeTeamProfile):-1;
  organizationIndex=index>0?index:0;organizationDraft=cloneProfile(organizationProfiles[organizationIndex]);organizationChoices();
 }

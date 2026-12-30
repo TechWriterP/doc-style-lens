@@ -84,7 +84,10 @@ async function main(){
  await test('protected and signed packages are refused without removing protection',async()=>{
   const pkg=new ZIP(input),settings=await pkg.read('word/settings.xml'),locked=pkg.write({'word/settings.xml':settings.replace('</w:settings>','<w:documentProtection w:edit="readOnly" w:enforcement="1"/></w:settings>')});
   await assert.rejects(WordExport.prepare(await session(locked),[],s.doc.text,findings,options),/protected/);
-  assert.throws(()=>new ZIP(pkg.write({'_xmlsignatures/origin.sigs':'signed'})),/unsigned/);
+  // A signed file, or one that isn't stored in the standard way, is imported, and the import says at once that there's no Word export.
+  const signed=await session(pkg.write({'_xmlsignatures/origin.sigs':'signed'})),trailing=await session(Buffer.concat([input,Buffer.alloc(4)]));
+  for(const [x,why] of [[signed,/digitally signed/],[trailing,/standard way/]]){assert.equal(x.doc.text,s.doc.text);assert.match(x.doc.exportProblem,why);await assert.rejects(WordExport.prepare(x,[],x.doc.text,findings,options),why)}
+  assert.equal(s.doc.exportProblem,'');await assert.rejects(session(pkg.write({'word/vbaProject.bin':'x'})),/macro-free/);
  });
  await test('missing settings are created and wired for revisions',async()=>{
   const p=new ZIP(await simple(paragraph('Use web site.')));p.entries.delete('word/settings.xml');
@@ -93,14 +96,25 @@ async function main(){
   const source=await session(p.write({'word/_rels/document.xml.rels':rel,'[Content_Types].xml':ct})),h=byText(source.doc.text,'web site','website');
   const out=await WordExport.prepare(source,[h],h.afterSource,[],options);assert((await xml(out,'word/settings.xml')).includes('trackRevisions'));assert((await xml(out,'word/_rels/document.xml.rels')).includes('/settings'));assert((await xml(out,'[Content_Types].xml')).includes('/word/settings.xml'));
  });
+ await test('full addresses of the comments and settings parts are supported',async()=>{
+  const p=new ZIP(comments.bytes),rel=await p.read('word/_rels/document.xml.rels'),full=rel.replace(/Target="(comments|settings)\.xml"/g,'Target="/word/$1.xml"');assert.equal((full.match(/"\/word\//g)||[]).length,2);
+  const at=async rels=>{const source=await session(p.write({'word/_rels/document.xml.rels':rels,'word/document.xml':await new ZIP(await simple(paragraph('Use web site.'))).read('word/document.xml')})),h=byText(source.doc.text,'web site','website');return WordExport.prepare(source,[h],h.afterSource,[],options)};
+  const out=await at(full);assert.equal(out.report.trackedChanges,1);assert.equal(await xml(out,'word/_rels/document.xml.rels'),full);
+  // Negative: a part somewhere else is still refused.
+  await assert.rejects(at(full.replace('/word/comments.xml','/other/comments.xml')),/Nonstandard comments/);
+ });
  await test('unsupported hyperlinks and empty exports are explicit',async()=>{
   const h=byText(s.doc.text,'web site','website');await assert.rejects(WordExport.prepare(s,[h],h.afterSource,[],options),/structured content/);
   await assert.rejects(WordExport.prepare(s,[],s.doc.text,[],{...options,comments:false}),/No supported/);
  });
  await test('damaged XML CRC and malformed archives are rejected',async()=>{
-  assert.throws(()=>new ZIP(input.subarray(0,100)),/archive/);
+  assert.throws(()=>new ZIP(input.subarray(0,100)),/unencrypted/);
   const p=new ZIP(input);p.entries.get('word/document.xml').crc^=1;
-  await assert.rejects(new ZIP(p.write({})).read('word/document.xml'),/Damaged/);
+  await assert.rejects(new ZIP(p.write({})).read('word/document.xml'),/damaged/);
+  // A directory that points outside the file, and text that can't be decompressed, get the same clear message.
+  const outside=Buffer.from(input);outside.writeUInt32LE(input.length+999,outside.lastIndexOf('PK\x05\x06','latin1')+16);await assert.rejects(wordImport(outside),/damaged or incomplete/);
+  const broken=new ZIP(input);assert.equal(broken.entries.get('word/document.xml').method,8);broken.entries.get('word/document.xml').data=Uint8Array.from(broken.entries.get('word/document.xml').data).fill(255,0,40);await assert.rejects(wordImport(broken.write({})),/damaged or incomplete/);
+
  });
  // A Word part with a valid checksum but malformed XML, such as a file cut off mid-element, is refused at import and
  // at export. Before this check the well-formed prefix was imported silently and exported as a damaged .docx.

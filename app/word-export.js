@@ -88,10 +88,12 @@ const WordExport=(()=>{
   }
   if(text!==current)throw Error('Word export cannot include manual or unlogged edits. Reopen the Word file and use approved changes.');return {edits,tape};
  }
- function locate(targets,a,b){return targets.find(t=>a>=t.start&&b<=t.end&&b>a)}
+ // Targets are in document order and never overlap, so the last one that starts at or before a is the only candidate.
+ function locate(targets,a,b){let lo=0,hi=targets.length;while(lo<hi){const m=(lo+hi)>>1;if(targets[m].start<=a)lo=m+1;else hi=m}const t=targets[lo-1];return t&&b<=t.end&&b>a?t:undefined}
  async function prepare(session,history,current,findings,options={}){
   if(!session?.bytes||session.doc?.format!=='DOCX')throw Error('Open a Word document first.');
-  const ZIP=typeof DocxPackage!=='undefined'?DocxPackage:require('./zip'),pkg=new ZIP(session.bytes),original=await pkg.read('word/document.xml');
+  const ZIP=typeof DocxPackage!=='undefined'?DocxPackage:require('./zip'),pkg=new ZIP(session.bytes);if(pkg.problem)throw Error(pkg.problem);
+  const original=await pkg.read('word/document.xml');
   let tree=namespace(parse(original));if(tree.root.uri!==W)throw Error('Use a standard transitional Word document.');
   const settingsText=await pkg.read('word/settings.xml');let settings=settingsText?namespace(parse(settingsText)):parse('<w:settings xmlns:w="'+W+'"/>');
   if(settings.all.some(n=>n.uri===W&&n.tag==='documentProtection'&&!['0','false','off'].includes(n.a['w:enforcement'])))throw Error('This Word document is protected. Export from an unrestricted source copy.');
@@ -117,8 +119,9 @@ const WordExport=(()=>{
   // that Word cannot track becomes a comment, and the report lists it; otherwise the export stops.
   if(tracked&&fallback&&report.unsupportedEdits.some(x=>!report.fallbackEdits.some(y=>y.sequence===x.sequence)))throw Error('Tracked export is unavailable: '+report.unsupportedEdits.filter(x=>!report.fallbackEdits.some(y=>y.sequence===x.sequence)).map(x=>'Change '+x.sequence+': '+x.reason).join(' ')+' This change has no Word paragraph for a comment.');
   if(tracked&&!fallback&&report.unsupportedEdits.length)throw Error('Tracked export is unavailable: '+report.unsupportedEdits.map(x=>'Change '+x.sequence+': '+x.reason).join(' ')+' Clear Include approved edits as tracked changes to export comments instead, or use the Markdown review copy.');
+  const sourceLines=current.split('\n'),starts=[0];for(const l of sourceLines)starts.push(starts.at(-1)+l.length+1);
   if(include)for(const f of findings||[]){
-   const sourceLines=current.split('\n');let start=0;for(let i=0;i<f.line-1;i++)start+=sourceLines[i].length+1;start+=f.column-1;
+   const start=starts[f.line-1]+f.column-1;
    const quoted=tape.slice(start,start+f.before.length),a=quoted.length?quoted.reduce((n,x)=>Math.min(n,x.a),Infinity):-1,b=quoted.length?quoted.reduce((n,x)=>Math.max(n,x.b),-1):-1,t=locate(targets,a,b);
    if(!t||sourceLines[f.line-1]!==f.context||current.slice(start,start+f.before.length)!==f.before){report.unmappedFindings.push({rule:f.id,line:f.line,reason:'Finding has no supported body-paragraph anchor.'});continue}
    report.findingComments++;comments.push({t,text:f.id+' · '+f.authority+' · '+f.origin+'\nQuotation: '+f.before+'\nSuggestion for review: '+f.change+'\n'+f.why+(f.relatedLines?.length?'\nSupporting review-copy lines: '+f.relatedLines.join(', '):'')+'\nReference: '+f.reference});
@@ -129,7 +132,7 @@ const WordExport=(()=>{
   if(rels.root.uri!==R||types.root.uri!==T)throw Error('Unsupported package relationships or content types.');
   function relation(type,target){
    const found=rels.root.children.filter(n=>n.a.Type===REL+type);if(found.length>1)throw Error('Duplicate Word relationships.');
-   if(found.length){if(found[0].a.Target!==target||found[0].a.TargetMode==='External')throw Error('Nonstandard '+type+' relationship is unsupported.');return}
+   if(found.length){if(![target,'/word/'+target].includes(found[0].a.Target)||found[0].a.TargetMode==='External')throw Error('Nonstandard '+type+' relationship is unsupported.');return}
    let i=1;while(rels.root.children.some(n=>n.a.Id==='mswsg'+i))i++;
    rels=parse(append(rels,'<Relationship xmlns="'+R+'" Id="mswsg'+i+'" Type="'+REL+type+'" Target="'+target+'"/>'));
   }
@@ -159,7 +162,8 @@ const WordExport=(()=>{
    patches.push({start,end:start,text:ids.map(i=>'<w:commentRangeStart w:id="'+i+'"/>').join('')});
    patches.push({start:p.closeStart,end:p.closeStart,text:ids.slice().reverse().map(i=>'<w:commentRangeEnd w:id="'+i+'"/><w:r><w:commentReference w:id="'+i+'"/></w:r>').join('')});
   }
-  let document=tree.xml;for(const p of patches.sort((a,b)=>b.start-a.start||b.end-a.end))document=document.slice(0,p.start)+p.text+document.slice(p.end);
+  let document='',done=0;for(const p of patches.sort((a,b)=>b.start-a.start||b.end-a.end).reverse()){document+=tree.xml.slice(done,p.start)+p.text;done=p.end}
+  document+=tree.xml.slice(done);
   parts['word/document.xml']=document;
   if(comments.length){relation('comments','comments.xml');contentType('/word/comments.xml','application/vnd.openxmlformats-officedocument.wordprocessingml.comments+xml');parts['word/comments.xml']=append(commentTree,bodies)}
   if(operations.length){

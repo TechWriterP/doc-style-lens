@@ -41,6 +41,19 @@ let count=0;const has=(s,want,why)=>{for(const [k,v] of Object.entries(want))ass
  has(await summary(p(r('Text.')),{'word/header1.xml':part('hdr',p(r('Draft')))},{extras:true}),{headers:false,paragraphs:2},'extras');
  has(await summary(p(r('Text.')),{'word/comments.xml':'<w:comments'}),{comments:0,paragraphs:1},'damaged comments');
 
+ // Nested lists: each marker lines up with the text of its parent item, so the indentation rule has nothing to report.
+ const db=require('./inventory.json'),review=require('./engine'),li=(t,level,id)=>'<w:p><w:pPr><w:numPr><w:ilvl w:val="'+level+'"/><w:numId w:val="'+id+'"/></w:numPr></w:pPr>'+r(t)+'</w:p>';
+ const levels=f=>[0,1,2].map(i=>'<w:lvl w:ilvl="'+i+'"><w:numFmt w:val="'+f+'"/></w:lvl>').join(''),abs=(id,f)=>'<w:abstractNum w:abstractNumId="'+id+'">'+levels(f)+'</w:abstractNum>',num=id=>'<w:num w:numId="'+id+'"><w:abstractNumId w:val="'+id+'"/></w:num>';
+ const lists={'word/numbering.xml':part('numbering',abs(1,'bullet')+abs(2,'decimal')+num(1)+num(2))};
+ const list=async(body,want,why)=>{const d=await importFile('l.docx',word(body,lists));assert.deepEqual(d.text.split('\n'),want,why);assert(!review(d.text,db,{documentInfo:d}).findings.some(f=>f.id==='MSWSG-RULE-0033'),why);count++};
+ await list(li('A',0,1)+li('B',1,1)+li('C',2,1)+li('D',1,1)+li('E',0,1),['- A','  - B','    - C','  - D','- E'],'nested bullets');
+ await list([...Array(10)].map((_,i)=>li('S'+(i+1),0,2)).join('')+li('B',1,1)+li('C',1,1)+li('T',0,2),[...[...Array(10)].map((_,i)=>(i+1)+'. S'+(i+1)),'    - B','    - C','11. T'],'under step 10');
+ await list(li('A',0,1)+li('B',2,1)+li('C',2,1),['- A','  - B','  - C'],'skipped level');
+ // Exception: with no parent item, such as after a paragraph, each level keeps three spaces.
+ await list(li('A',0,1)+p(r('Text.'))+li('B',1,1)+li('C',2,1),['- A','Text.','   - B','     - C'],'no parent');
+ // Negative: Markdown that a writer indents wrongly still gets the finding.
+ assert(review('- A\n   - B\n   - C',db).findings.some(f=>f.id==='MSWSG-RULE-0033'));count++;
+
  // The page shows the summary, escapes the file name, uses singular counts, and hides an empty Left out line.
  const html=fs.readFileSync(process.argv[2]||'docstylelens.html','utf8'),elements={};
  const ids=new Set([...html.split('<script>')[0].matchAll(/\bid=(?:"([^"]+)"|'([^']+)'|([^\s>]+))/g)].map(m=>m[1]||m[2]||m[3]));

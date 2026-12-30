@@ -15,10 +15,10 @@ const cases={
 'ORG-005':['The table shows migration statuses.'+table,'Use the table to check readiness.'+table],
 'ORG-006':['## Migration prerequisites\nThe following list shows the migration prerequisites.'+list,'## Migration prerequisites'+list]
 };
-let results=[];
+let count=0;
 function test(id,text,expected,opt={}){
  const r=review(text,db,opt),actual=id==='*'?r.findings.length>0:r.findings.some(x=>x.id===id)
- assert.equal(actual,expected,JSON.stringify([id,text,r.findings.map(x=>x.id)]));results.push({id,text,expected,opt,actual})
+ assert.equal(actual,expected,JSON.stringify([id,text,r.findings.map(x=>x.id)]));count++
 }
 let ids=new Set(require('./previous.json'));
 for(let id of ids){
@@ -42,5 +42,4 @@ assert.equal(sample.findings.length,17);
 // Columns count UTF-16 code units, as documented in README.md: an emoji before the passage counts as 2.
 {const at=text=>review(text,db,{}).findings.find(f=>f.id==='MSWSG-WORD-0142').column;assert.equal(at('📚 Open the web site.'),at('Open the web site.')+3);assert.equal(at('é Open the web site.'),at('Open the web site.')+2)}
 for(let f of sample.findings){assert(f.reference.startsWith('https://'));assert.equal(f.context.slice(f.column-1,f.column-1+f.before.length),f.before)}
-fs.writeFileSync('results.json',JSON.stringify({enabled:[...ids],results},null,2))
-console.log(ids.size,results.length)
+console.log(ids.size,count)

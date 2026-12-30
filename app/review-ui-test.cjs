@@ -70,6 +70,7 @@ e.cards.onclick({target:{dataset:{accept:'0'}}});e.cards.onclick({target:{datase
 
  // Ignore hides findings in this session only. Reports leave ignored findings out unless the writer includes them.
  input(sample);e.cards.onclick({target:{dataset:{ignore:'0'}}});
+ assert.match(e.toastMessage.textContent,/Reports leave it out, unless you include ignored findings/);
  assert.equal(e.heading.textContent,'17 findings');assert.match(e.notice.textContent,/^16 shown/);assert.match(e.progressText.textContent,/1 ignored · 16 open/);
  assert.match(e.findingFilters.innerHTML,/Ignored <b>1<\/b>/);assert.match(e.annotated.innerHTML,/class="sev-Minor is-ignored/);
  e.json.onclick();e.csv.onclick();

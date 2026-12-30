@@ -121,7 +121,7 @@ async function scenario(b,name,fn){
    await b.open(fileUrl);await b.click('#source');await b.type('Click on the link. Open the filename and the file name.');
    // The top bar panel fits every choice, and the question about disagreements appears with the second guide.
    await b.click('#settingsButton');const visible=s=>b.eval(`(()=>{const r=document.querySelector('${s}').getBoundingClientRect();return r.width>0&&r.height>0&&r.right<=innerWidth&&r.bottom<=innerHeight})()`);
-   for(const s of ['#guideMicrosoft','#guideGoogle','#audienceGeneral','#vendor','#settingsDone'])assert.equal(await visible(s),true,s);assert.equal(await visible('#guideFirst'),false);assert.equal(await visible('#docUser'),false);
+   for(const s of ['#guideMicrosoft','#guideGoogle','#audienceGeneral','#vendor','#settingsDone'])assert.equal(await visible(s),true,s);assert.equal(await visible('#guideFirst'),false);
    await b.click('#guideGoogle');assert.equal(await visible('#guideFirst'),true);assert.equal(await visible('#settingsDone'),true);assert.equal(await b.eval("document.getElementById('settingsSummary').textContent"),'Microsoft + Google');
    // Done closes the panel and returns to its button. On a phone-size window, the panel fits the screen, scrolls inside, and keeps its finish button in view.
    await b.click('#settingsDone');assert.equal(await b.eval("document.getElementById('settingsPanel').hidden&&document.activeElement.id==='settingsButton'"),true);
@@ -139,7 +139,7 @@ async function scenario(b,name,fn){
    await b.eval("location.hash='#coverage'");await b.waitFor("/384 word list entries and 243 rules/.test(document.getElementById('summary').textContent)",'the statement of what Google checks cover');
    await b.eval("location.hash='#rules'");await b.waitFor("document.querySelectorAll('#libRows .lib-row').length===884",'884 rules');
    // The choices are remembered. Return to the starting settings for the scenarios that follow.
-   await b.reload();assert.deepEqual(await b.eval("[docType,guidesOn.join(),guidePreferred]"),['user','Microsoft,Google','Google']);
+   await b.reload();assert.deepEqual(await b.eval("[guidesOn.join(),guidePreferred]"),['Microsoft,Google','Google']);
    await b.q("setGuide('Google',false);setPreferredGuide('Microsoft')");await b.open(fileUrl);
   });
   await scenario(b,'API files page: open, choose a component, fix, check, and export',async()=>{
@@ -786,6 +786,16 @@ async function scenario(b,name,fn){
    assert.deepEqual(await b.q("return [document.getElementById('audience').value,document.getElementById('rememberSettings').checked]"),['technical',false]);
    await b.eval('localStorage.clear()');
   });
+  await scenario(b,'Two tabs: a team profile saved in one tab stays when the other tab saves',async()=>{
+   await b.open(fileUrl);await b.eval('localStorage.clear()');await b.reload();
+   const {targetId}=await b.send('Target.createTarget',{url:fileUrl}),{sessionId}=await b.send('Target.attachToTarget',{targetId,flatten:false});
+   try{
+    const profile={version:1,name:'Second tab',enabledRules:[],protectedTerms:['Contoso']},code="const wait=setInterval(()=>{if(document.getElementById('boot')?.textContent!=='Ready.')return;clearInterval(wait);installOrganization(OrganizationProfiles.validate("+JSON.stringify(profile)+",db))},50)";
+    await b.send('Target.sendMessageToTarget',{sessionId,message:JSON.stringify({id:1,method:'Runtime.evaluate',params:{expression:code}})});
+    await b.waitFor("document.getElementById('organization').textContent.includes('Second tab')",'the profile from the other tab');
+    await b.eval('saveSettings()');assert.deepEqual(await b.eval("JSON.parse(localStorage.getItem('docstylelens.settings')).teamProfiles.map(p=>p.name)"),['Second tab']);
+   }finally{await b.send('Target.closeTarget',{targetId});await b.eval('localStorage.clear()')}
+  });
   await scenario(b,'Online version: service worker, install, and offline',async()=>{
    if(!fs.existsSync(path.join(siteDir,'index.html')))throw Error('Build app/site first');
    const types={'.html':'text/html','.js':'text/javascript','.webmanifest':'application/manifest+json','.svg':'image/svg+xml','.png':'image/png','.md':'text/markdown'};
@@ -796,8 +806,10 @@ async function scenario(b,name,fn){
     await b.open(origin+'/');await b.waitFor("navigator.serviceWorker.ready.then(r=>r.active?.state==='activated')",'the service worker');
     await b.reload(false);await b.waitFor('!!navigator.serviceWorker.controller','the service worker to control the page');
     assert.deepEqual((await b.send('Page.getInstallabilityErrors')).installabilityErrors,[]);
+    // Another page on the site doesn't replace the app's offline page.
+    await b.send('Page.navigate',{url:origin+'/SAX-LICENSE.md'});await b.waitFor("/Blue Oak/.test(document.body.textContent)",'the license file');
     await b.send('Network.emulateNetworkConditions',{offline:true,latency:0,downloadThroughput:-1,uploadThroughput:-1});
-    await b.reload(false);assert.equal(await b.eval('navigator.onLine'),false);
+    await b.open(origin+'/');await b.reload(false);assert.equal(await b.eval('navigator.onLine'),false);
     await b.click('#cards [data-start=sample]');await b.waitFor(findings(17),'17 findings offline');
     await b.send('Network.emulateNetworkConditions',{offline:false,latency:0,downloadThroughput:-1,uploadThroughput:-1});
     // Offline page loads report failed requests to the console; they are expected here and cleared.

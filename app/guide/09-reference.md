@@ -35,7 +35,7 @@ Use the following table to check whether Doc Style Lens can open your file.
 
 | File type | What to know |
 |---|---|
-| Word (.docx) | Up to 32 MiB. Encrypted, signed, and macro-enabled files aren't supported. Doc Style Lens reviews a Markdown copy of the text. |
+| Word (.docx) | Up to 32 MiB, not encrypted and without macros. Signed files have no Word export. Doc Style Lens reviews a Markdown copy of the text. |
 | Markdown (.md, .markdown) | UTF-8 encoding. Code, link targets, and HTML are protected and not reviewed. |
 | MDX (.mdx) | UTF-8 encoding. Components and expressions are protected and never run. |
 | Text (.txt) | UTF-8 encoding. |

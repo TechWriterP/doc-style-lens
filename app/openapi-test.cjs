@@ -98,6 +98,14 @@ const imported=[];
   fs.writeFileSync(path.join(tmp,'x.json'),'{"a":1}');const no=cli([path.join(tmp,'x.json')]);assert.equal(no.status,1);assert.match(no.stderr,/isn’t an OpenAPI description/);
   assert.equal(JSON.parse(cli(['openapi-sample.yaml']).stdout).profile,'Microsoft + OpenAPI + Team');assert.equal(JSON.parse(cli(['openapi-sample.yaml','--guides=microsoft']).stdout).profile,'Software documentation');
   const c=cli(['openapi-sample.yaml','--context']);assert.equal(c.status,1);assert.match(c.stderr,/don’t cover OpenAPI files/);assert.equal(cli(['openapi-sample.yaml','--guides=openapi','--first=openapi']).status,2)});
+ test('reports of a file on one line',()=>{
+  const o={openapi:'3.0.3',info:{title:'T',version:'1'},paths:{}};for(let i=0;i<200;i++)o.paths['/a'+i]={get:{summary:'Get the e-mail '+i,responses:{200:{description:'OK'}}}};
+  const line=JSON.stringify(o),file=path.join(tmp,'line.json');fs.writeFileSync(file,line);
+  const out=cli([file]);assert.equal(out.status,0,out.stderr);const found=JSON.parse(out.stdout).findings;assert(found.length>=200);assert(out.stdout.length<2e6,'report size '+out.stdout.length);
+  for(const f of found){assert(f.context.length<=f.before.length+402);assert(f.context.includes(f.before));assert(line.includes(f.context.replace(/^…|…$/g,'')))}
+  // Negative: an ordinary line is quoted in full. Exception: 1,000 characters are kept, and the parts at both ends have one ellipsis.
+  const {shortContext}=require('./formats'),at=(context,column)=>shortContext({context,column,before:'x'}).context;
+  assert.equal(at('x'.repeat(1000),1).length,1000);assert.match(at('x'.repeat(1001),1),/^x{201}…$/);assert.match(at('x'.repeat(1001),1001),/^…x{201}$/)});
  fs.rmSync(tmp,{recursive:true});
 
  // ---------- Page, with simulated page objects ----------
