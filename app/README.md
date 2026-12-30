@@ -79,7 +79,7 @@ The preview updates a moment after you type, paste, use the toolbar, approve a c
 
 **Resize the panes.** Drag the divider, or press Tab to reach it and use these keys: Left Arrow and Right Arrow for small steps, Page Up and Page Down for large steps, and Home and End for the smallest and largest Markdown pane. Double-click the divider to make the panes equal. Your cursor, selection, and place in the text stay the same when the layout changes.
 
-**Use one pane at a time.** When the window is 900 pixels wide or less, or the document area is too narrow for two panes, **Write** and **Preview** tabs replace the panes. The **Document** and **Findings** tabs work as before.
+**Use one pane at a time.** When the window is 900 pixels wide or less, or the document area is too narrow for two panes, **Write** and **Preview** tabs replace the panes. The **Document** and **Results** tabs work as before.
 
 **Scroll both panes together.** Select **Sync scrolling** above the preview. It's off by default and is available when both panes show. The app matches the start and end of each block, and each list item and table row. Between those points, the position is an estimate, so a long wrapped paragraph or code block can be a few lines apart. Plain-text files and content that can't be matched scroll in proportion to their length.
 
@@ -133,6 +133,16 @@ The first table row is treated as a header. Word's repeat-header setting is incl
 ## Markdown and text
 
 Open a UTF-8 .md, .markdown, .mdx or .txt file, or paste text directly. A text file in another encoding, such as UTF-16 or Windows-1252, isn't opened; the message asks you to save it as UTF-8. Try advanced.md for a ten-finding example. Markdown uses a block lexer and column-preserving masks. Supported cases include Setext and ATX headings, task lists, nested lists, blockquotes, pipe tables, inline code, reference links, nested URL parentheses, YAML and TOML front matter, display math and Mermaid fences. Simple MDX imports, attributes, expressions and custom tags are masked without evaluating them. Complex JavaScript, HTML, multiline constructs, deeply nested markup and irregular tables may be skipped or misread. Plain text uses the original text patterns. Pasted input uses Markdown-aware review. Coordinates are one-based UTF-16 indices.
+
+## Topic structure
+
+The **Structure** tab on the Review page checks whether a topic has the sections that its type usually has. It suggests a type (how-to, concept, reference, troubleshooting, quickstart, or tutorial) and waits for you to confirm it. The list then shows every section, with its line or the text to add. **Add section** makes one approved change to the review copy and selects the placeholder. Items can be dismissed, restored, and undone in the session.
+
+The 16 rules, STR-RULE-0001 to 0016, are separate from the style guides. For how-to, concept, quickstart, and tutorial topics, they follow the public Microsoft Learn templates and link to them. For reference and troubleshooting topics, no public template was found, so they follow common practice on Microsoft Learn. They never join the findings, the number of findings, or Accept all.
+
+On the command line, add `--structure` to use the type that the document looks like, or name one, such as `--structure=how-to`. The JSON report then has a `structure` part. OpenAPI files aren't covered.
+
+Limits: the checks find sections, not mistakes in their content. A document with several titles isn't checked unless you select **Check as one topic**. In Word files, the text can only be copied. The type suggestion can be wrong, so confirm it.
 
 ## OpenAPI files
 
@@ -278,7 +288,7 @@ A rule that applies to the document and needs your judgment shows **No issues fo
 The **Rules** view lists every rule Doc Style Lens can check, with what it asks for, an example, and when it doesn't apply. It works before you review a document. Rules from each style guide stay separate from team conventions and keep their own IDs and evidence.
 
 - **Header.** The number of rules from each source, the result of the last review, and the style guides your reviews check, with a link to Settings. **Download rule catalog** downloads every rule as CSV or JSON, with its style guide, topic, severity, fix type, guidance, examples, exception, reference, evidence, and check limits.
-- **Style guides and topics.** Select the style guides to list: the Microsoft Writing Style Guide (235 rules), Team conventions (10 rules), the Google developer documentation style guide (384 word list entries, 243 topic rules, and 11 rules for API files), and the OpenAPI Specification (82 rules, used on the API files page). The list starts with your selected guides. Apple is listed as Planned and has no rules yet. Topics, such as Word list, Punctuation, and Lists, tables, and headings, work across guides. A topic comes from the section of the guide that the rule links to. The Word list has an A–Z index.
+- **Style guides and topics.** Select the style guides to list: the Microsoft Writing Style Guide (235 rules), Team conventions (10 rules), the Google developer documentation style guide (384 word list entries, 243 topic rules, and 11 rules for API files), the OpenAPI Specification (82 rules, used on the API files page), and Topic structure (16 rules, used on the Structure tab). The list starts with your selected guides. Apple is listed as Planned and has no rules yet. Topics, such as Word list, Punctuation, and Lists, tables, and headings, work across guides. A topic comes from the section of the guide that the rule links to. The Word list has an A–Z index.
 - **Search and filters.** Search matches the title, ID, guidance, examples, and exception. Filter chips narrow the list by severity, fix type, **In my profile**, and **In this document**. Chips in one group widen the list; chips in different groups narrow it. Press / to search while the Rules view is open. The detail panel shows the selected rule, or the first match when a search or filter hides that rule.
 - **Rule detail.** The guidance, a flagged (✗) and a correct (✓) example, when the rule doesn't apply, what the check can miss, matching rules in other guides, the style guide, severity, scope, fix type, and evidence pages, with a **Guidance ↗** link and **Copy rule ID**. After a review, **In this document** shows the number of findings and **Show in Review →** opens them. A team convention shows whether it is on, with a link to Settings.
 - **What this check can miss.** Checks match patterns, not meaning. This section says what the check looks for and, for most rules other than the word list, gives examples of problems that it doesn't flag, so you know what to check yourself. The text describes Doc Style Lens, not the style guide.

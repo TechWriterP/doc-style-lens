@@ -59,7 +59,7 @@
 </section>
 
 <section id=viewReview class=view data-mode=edit data-tab=document aria-label="Document review">
-<div class=review-tabs role=tablist aria-label="Review panes"><button id=tabDocument role=tab aria-selected=true>Document</button><button id=tabFindings role=tab aria-selected=false>Findings</button></div>
+<div class=review-tabs role=tablist aria-label="Review panes"><button id=tabDocument role=tab aria-selected=true>Document</button><button id=tabFindings role=tab aria-selected=false>Results</button></div>
 <div class=review-grid>
 <section class=doc-column id=documentPanel tabindex=-1 aria-label="Document">
 <div class=doc-head>
@@ -90,7 +90,8 @@
 <p id=error role=alert></p>
 </section>
 
-<aside class=findings-column id=findingsPanel aria-label="Findings">
+<aside class=findings-column id=findingsPanel aria-label="Review results" data-panel=findings>
+<div class=api-tabs id=resultTabs role=tablist aria-label="Results"><button id=resultFindings role=tab aria-selected=true aria-controls=cards>Findings</button><button id=resultStructure role=tab aria-selected=false aria-controls=structurePanel tabindex=-1>Structure<b id=structureCount class=structure-count hidden></b></button></div>
 <section id=changeEditor class=change-editor hidden aria-labelledby=changeEditorTitle>
 <h2 id=changeEditorTitle>Review change</h2>
 <p class=field-label>Before</p><pre id=changeBefore>Select a finding or a passage to prepare a change.</pre>
@@ -109,6 +110,7 @@
 </div>
 <div id=reviewStale class=review-stale role=status hidden><span id=reviewStaleText></span><button id=rerunFromReview class=primary>Re-run review</button></div>
 <div id=cards class=finding-list tabindex=-1><h3>Sample review</h3><p>For a single button, use “Click Save.” When the reader picks one of several options, use “Choose a region.”</p></div>
+<div id=structurePanel class=structure-panel role=tabpanel aria-labelledby=resultStructure hidden></div>
 <div class=shortcut-bar><span><kbd>J</kbd><kbd>K</kbd> move</span><span><kbd>A</kbd> accept</span><span class=bar-ignore><kbd>I</kbd> ignore</span><span class=bar-undo><kbd>⌘Z</kbd> undo</span><button id=reviewTour class="link-button tour-button" data-tour-menu=review aria-haspopup=dialog aria-expanded=false aria-controls=tourMenu><svg aria-hidden=true viewBox="0 0 24 24" width=13 height=13 fill=none stroke=currentColor stroke-width=2 stroke-linecap=round stroke-linejoin=round><circle cx=12 cy=12 r=9 /><path d="M10 8.5l5 3.5-5 3.5z"/></svg>Tour</button><button id=showShortcuts class=link-button><kbd>?</kbd> All shortcuts</button></div>
 </aside>
 </div>
@@ -355,6 +357,7 @@ const db=INVENTORY,example=SAMPLE_TEXT,apiExample=API_SAMPLE_TEXT,helpPages=HELP
 // Where the review copy came from. The sample keeps its name after approved changes and edits.
 let docOrigin='';
 ENGINE_CODE
+STRUCTURE_CODE
 COMPARE_CODE
 PROFILES_CODE
 CONTEXT_CODE
@@ -386,13 +389,13 @@ function showDocument(){
 const apiFile=()=>!imported&&!filename&&OpenApi.looksLike(src.value);
 const editedNote=()=>'Edited copy. Findings use source lines only.';
 function stats(){ if(!src.value)docOrigin='';if(!filename)$('documentLabel').textContent=docLabel();$('docCopy').disabled=$('docClear').disabled=!src.value;settingsSummary();const w=src.value.trim()?src.value.trim().split(/\s+/).length:0,l=src.value.split('\n').length;$('stats').textContent=src.value?w+(w===1?' word · ':' words · ')+l+(l===1?' line':' lines'):'' }
-function reset(){syncComparison();reviewRevision++;clearEditorial();invalidateWriter();invalidateWordExport();if(imported&&src.value!==imported.text){imported=null;$('docState').textContent=editedNote()}if(sourceKey!==src.value){sourceKey=src.value;evidence={}}$('audit').disabled=true;$('summary').innerHTML='';coverageClear();clearAI();stats();result=null;$('csv').disabled=$('json').disabled=true;setCards('<p class=empty>Your review needs refreshing. Click Review content to see current findings.</p>');$('error').textContent='';$('heading').textContent='Findings';$('notice').textContent='Review the current text to see findings.';$('selfLinkWrap').hidden=true;settingsStale='';clearTextChanges();settingsPanel();wordStatus();staleWorkspace()}
+function reset(){syncComparison();reviewRevision++;clearEditorial();invalidateWriter();invalidateWordExport();if(imported&&src.value!==imported.text){imported=null;$('docState').textContent=editedNote()}if(sourceKey!==src.value){sourceKey=src.value;evidence={}}$('audit').disabled=true;$('summary').innerHTML='';coverageClear();clearAI();stats();result=null;$('csv').disabled=$('json').disabled=true;setCards('<p class=empty>Your review needs refreshing. Click Review content to see current findings.</p>');$('error').textContent='';$('heading').textContent='Findings';$('notice').textContent='Review the current text to see findings.';$('selfLinkWrap').hidden=true;settingsStale='';clearTextChanges();settingsPanel();wordStatus();staleWorkspace();structureUpdate()}
 function render(){
  if(!result)return;wordStatus();if(imported)attachLocations(result,imported);statusPanel();
  let query=$('findingSearch').value.trim().toLowerCase(),matched=result.findings.filter(filterMatch).filter(f=>!query||[db.rules[f.id].title,f.id,...(f.also||[]).map(x=>x.id),f.before,f.change,f.why,f.origin].some(v=>String(v).toLowerCase().includes(query))),a=visibleFindings(matched);$('clearSearch').hidden=!query&&!findingFilter.size;
  $('heading').textContent=result.findings.length+(result.findings.length===1?' finding':' findings');
  $('notice').textContent=a.length+' shown';
- renderFindings(a,matched);
+ renderFindings(a,matched);structureUpdate();
  $('cards').onclick=e=>{const t=e.target.closest?.('[data-i],[data-change],[data-related],[data-accept],[data-ignore],[data-ignorerule],[data-askrule],[data-cancelrule],[data-copyid],[data-openrule],[data-next],[data-restore],[data-pick]')||e.target,d=t.dataset||{};
   if(d.next!==undefined){nextStep(d.next);return}
   if(d.askrule!==undefined){askRuleKey=findingKey(a[Number(d.askrule)]);render();document.querySelector?.('#cards [data-ignorerule]')?.focus?.();return}
@@ -410,8 +413,8 @@ function render(){
 function run(){reset();if(!src.value.trim()){$('error').textContent='Enter content first.';return}if(apiFile()){apiNote();$('notice').textContent='This text is an API file.';setCards('<p class=empty>Review API files on their own page. Click <b>Open on the API files page</b> above the document.</p>');return}if(!comparison)comparison=Compare.create(src.value);result=OrganizationProfiles.run(src.value,db,{organizationProfile:organizationActive(),documentInfo:imported,layout:evidence,audience:$('audience').value||"technical",team:conventionsOn(),guides:guidesOn,preferred:preferredGuide(),documentType:docType,provider:$('vendor').value,history:$('historyMode').checked,protectedTerms:conventionsOn()?sessionTerms:[...sessionTerms,...organizationDraft.protectedTerms],productTerms:conventionsOn()?sessionProducts:allProducts()});autoContext();pruneFindingFilter();rememberReviewBase();render();$('csv').disabled=$('json').disabled=false;
  aiReady();$('audit').disabled=false;layoutForm();statusPanel();wordStatus();editorialControls();editorialPanel();settingsPanel()}
 // Reports leave out ignored findings unless the writer includes them; included ones are marked as ignored.
-function exportFile(json){if(!result||reviewOutdated())return;const withIgnored=$('reportIgnored').checked,ignoreKey=ignoreKeys(),findings=result.findings.filter(f=>withIgnored||!isIgnored(f,ignoreKey)).map(f=>withIgnored&&isIgnored(f,ignoreKey)?{...f,ignored:true}:f);let text=reportText(result,findings,json,withIgnored);let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([text],{type:json?'application/json':'text/csv;charset=utf-8'}));a.download='docstylelens-report.'+(json?'json':'csv');a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000)}
-function reportText(result,findings,json,withIgnored){const keys=['location','line','column','origin','id','authority','severity','confidence','before','change','why','reference','context','editorialCheck','relatedLines','organizationProfile','organizationProfileApplied',...(withIgnored?['ignored']:[])];const cell=s=>'"'+String(s??"").replace(/^([\s]*[=+@-])/,"'$1").replaceAll('"','""')+'"';return json?JSON.stringify({...result,findings,ignoredFindings:withIgnored?'included':'excluded'},null,2):'\ufeff'+[keys,...findings.map(f=>keys.map(k=>k==='organizationProfile'?result.organizationProfile?.name:k==='organizationProfileApplied'?result.organizationProfile?.applied:f[k]))].map(r=>r.map(cell).join(',')).join('\r\n')}
+function exportFile(json){if(!result||reviewOutdated())return;const withIgnored=$('reportIgnored').checked,ignoreKey=ignoreKeys(),findings=result.findings.filter(f=>withIgnored||!isIgnored(f,ignoreKey)).map(f=>withIgnored&&isIgnored(f,ignoreKey)?{...f,ignored:true}:f);let text=reportText(result,findings,json,withIgnored,structureReport());let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([text],{type:json?'application/json':'text/csv;charset=utf-8'}));a.download='docstylelens-report.'+(json?'json':'csv');a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000)}
+function reportText(result,findings,json,withIgnored,structure=null){const keys=['location','line','column','origin','id','authority','severity','confidence','before','change','why','reference','context','editorialCheck','relatedLines','organizationProfile','organizationProfileApplied',...(withIgnored?['ignored']:[])];const cell=s=>'"'+String(s??"").replace(/^([\s]*[=+@-])/,"'$1").replaceAll('"','""')+'"';return json?JSON.stringify({...result,findings,ignoredFindings:withIgnored?'included':'excluded',...(structure?{structure}:{})},null,2):'\ufeff'+[keys,...findings.map(f=>keys.map(k=>k==='organizationProfile'?result.organizationProfile?.name:k==='organizationProfileApplied'?result.organizationProfile?.applied:f[k])),...structureRows(structure,withIgnored).map(f=>keys.map(k=>f[k]))].map(r=>r.map(cell).join(',')).join('\r\n')}
 $('openFile').onclick=()=>$('file').click();
 function replaceText(t,doc=null,name=''){if((changeEvents.length||src.value!==example&&src.value.trim())&&!confirm('Replace the current review copy? Its approved changes and comparison with the original are cleared. Copy or export the text first if you need it.'))return false;wordSession=null;changeHistory=[];changeEvents=[];changeSequence=0;clearIgnored();src.value=t;keepText();comparison=Compare.create(t);imported=doc;filename=name;docOrigin=t===example&&!doc&&!name?'sample':t?'text':'';sourceKey='';showDocument();run();setDocMode('review');return true}
 $('file').onchange=async e=>{let f=e.target.files[0];if(!f)return;e.target.value='';$('openFile').disabled=true;$('error').textContent='Reading file…';
@@ -427,6 +430,7 @@ PROFILES_UI_CODE
 COMPARE_UI_CODE
 RULES_UI_CODE
 WORKSPACE_UI_CODE
+STRUCTURE_UI_CODE
 MARKDOWN_EDIT_UI_CODE
 COMPOSE_UI_CODE
 API_UI_CODE

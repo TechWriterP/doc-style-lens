@@ -63,13 +63,15 @@ $('showContextFindings').onclick=()=>{setFindingFilter('origin:Context pattern')
 
 // ---------- Review panes, document mode, and theme ----------
 let docMode='edit';
-function showPane(pane){
+function showPane(pane,keep=false){
+ // Going to a finding shows the Findings tab. The pane button keeps the tab that the writer chose.
+ if(pane==='findings'&&!keep)showResults('findings');
  $('viewReview').dataset.tab=pane;
  $('tabDocument').setAttribute?.('aria-selected',String(pane==='document'));$('tabFindings').setAttribute?.('aria-selected',String(pane==='findings'));
  if(pane==='document')paneLayout();
 }
 $('tabDocument').onclick=()=>showPane('document');
-$('tabFindings').onclick=()=>showPane('findings');
+$('tabFindings').onclick=()=>showPane('findings',true);
 // Preview is independent of the mode: Review shows formatted text with findings, Edit shows the editor beside a
 // live formatted preview, and Compare shows the formatted comparison.
 let previewOn=false,previewTimer=0;
@@ -171,7 +173,7 @@ function ignoreKeys(){
  return keys;
 }
 const isIgnored=(f,keys=ignoreKeys())=>ignoredFindings.has(keys.get(f));
-function clearIgnored(){aiSendAsIs.clear();ignoredFindings.clear();undoStack=[];findingFilter=new Set();showIgnored=false;activeKey='';activePos=0}
+function clearIgnored(){structureReset();aiSendAsIs.clear();ignoredFindings.clear();undoStack=[];findingFilter=new Set();showIgnored=false;activeKey='';activePos=0}
 function visibleFindings(matched){
  const keys=ignoreKeys();
  return matched.filter(f=>showIgnored||!ignoredFindings.has(keys.get(f)));
@@ -188,6 +190,7 @@ function rememberUndo(entry){undoStack.push(entry);if(undoStack.length>100)undoS
 function undoLast(){
  while(undoStack.length){
   const entry=undoStack.pop();
+  if(entry.kind==='structure'){structureRestore(entry);toast('Undone.');return true}
   if(entry.kind==='ignore'){entry.keys.forEach(k=>ignoredFindings.delete(k));render();toast('Ignore undone.');return true}
   if(entry.kind==='batch'){const tail=changeHistory.slice(-entry.events.length);if(tail.length===entry.events.length&&tail.every((h,i)=>h.event===entry.events[i])&&src.value===changeHistory.at(-1).afterSource)return undoBatch(entry.events);continue}
   const last=changeHistory.at(-1);
@@ -253,7 +256,7 @@ function renderFindings(a,matched){
  const allIgnored=result.findings.length-open.length,approved=changeHistory.length,remaining=open.length;
  $('progressText').textContent=approved+' approved · '+allIgnored+' ignored · '+remaining+' open';
  $('progressBar').max=Math.max(1,approved+allIgnored+remaining);$('progressBar').value=approved+allIgnored;
- $('tabFindings').textContent='Findings ('+remaining+')';
+ $('tabFindings').textContent='Results ('+remaining+')';
  selfLink();
  const bulk=bulkCandidates(a);$('bulkAccept').disabled=!bulk.length;$('bulkAccept').textContent=bulk.length?'Accept all ('+bulk.length+')':'Accept all';
  // Nothing is selected until the writer picks a finding. After a finding is resolved or hidden, the next one is selected.
@@ -383,7 +386,7 @@ function whileReviewing(work){
  setTimeout(()=>{try{work()}finally{reviewing=false;button.textContent=label;button.removeAttribute?.('aria-disabled');if($('heading').textContent==='Reviewing…')$('heading').textContent=heading}},50);
 }
 function staleWorkspace(){
- reviewDue(true);lastVisible=[];$('bulkAccept').disabled=true;$('bulkAccept').textContent='Accept all';$('findingFilters').innerHTML='';$('progressText').textContent='';$('progressBar').value=0;$('tabFindings').textContent='Findings';
+ reviewDue(true);lastVisible=[];$('bulkAccept').disabled=true;$('bulkAccept').textContent='Accept all';$('findingFilters').innerHTML='';$('progressText').textContent='';$('progressBar').value=0;$('tabFindings').textContent='Results';
  if(docMode==='review')renderAnnotated();
  renderPreview();renderCompare();
 }
@@ -662,6 +665,8 @@ function workspaceKey(e){
  if(currentRoute==='rules'&&e.key==='/'&&!e.metaKey&&!e.ctrlKey&&!e.altKey&&!openPopover()){e.preventDefault?.();if(libTab!=='rules'){libTab='rules';rulesPanel()}$('libSearch').focus?.();return}
  if(e.metaKey||e.ctrlKey||e.altKey||currentRoute!=='review'||openPopover()||$('shortcutHelp').open||$('bulkDialog').open)return;
  const key=e.key.length===1?e.key.toLowerCase():e.key,f=activeFinding();
+ // The keys that act on findings do nothing while the Structure tab hides the list.
+ if(resultTab==='structure'&&['j','k','a','i','Enter'].includes(key))return;
  if(key==='j'||key==='k'){e.preventDefault?.();moveFinding(key==='j'?1:-1)}
  else if(e.key==='A'&&!$('bulkAccept').disabled){e.preventDefault?.();openBulk()}
  else if((key==='a'||key==='i')&&!f){e.preventDefault?.();moveFinding(1)}

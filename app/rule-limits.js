@@ -465,6 +465,25 @@ const RULE_LIMITS=(()=>{
  [877,'Finds alt text of two or more words that has no lowercase letters.','![BACKUPS page](backup.png)']
  ]);
  // End of Google topic rules.
+ // Topic structure rules run in structure.js, on the Structure tab. structure-test.cjs checks these statements.
+ put('STR-RULE-',4,[
+ [1,'Finds a heading of level 1, or a title in the front matter. It can’t tell whether the title fits the topic.'],
+ [2,'Counts five words or more of text before the first section. It can’t tell whether the text says what the topic covers.'],
+ [3,'Looks for a phrase such as “you learn how to” and a bulleted list before the first section. It misses a list that describes something else.'],
+ [4,'Knows heading names such as Prerequisites, Before you begin, and Requirements, and phrases such as “you need” in the introduction. It can’t tell whether something is left out of the list.'],
+ [5,'Accepts a numbered list that starts with common action verbs, a sentence with an action, or a code block. It can’t tell whether the steps are complete or in the right order.'],
+ [6,'Accepts any picture, and words such as “for example” and “such as.” It can’t tell whether the example helps.'],
+ [7,'Accepts any table or list, or three or more sections. It can’t tell whether facts are missing.'],
+ [8,'Looks for headings such as Symptoms, and words such as “error” and “can’t” in the title or introduction. A topic that uses such a word for another reason isn’t flagged.'],
+ [9,'Looks for headings such as Cause, and words such as “because” and “due to” anywhere in the topic. It can’t tell whether they explain this problem.'],
+ [10,'Looks for headings such as Resolution, for steps, and for sentences with an action. It can’t tell whether they fix the problem.'],
+ [11,'Asks only when the text says that readers create something such as a workspace, a server, or a database. It misses other things that cost money or take up space.'],
+ [12,'Knows headings of level 2 such as Next step, What’s next, Related content, See also, and Resources. It misses links under other headings.'],
+ [13,'Flags a numbered list of two or more items when at least half of them start with a common action verb. It can also flag a list that describes how something works.'],
+ [14,'Flags only headings of level 2 with names such as Next step and Related content.'],
+ [15,'Compares the first prerequisites heading with the first numbered list of steps. It misses steps that are written as paragraphs.'],
+ [16,'Flags a title that starts with a word ending in -ing, except common nouns such as “Billing.” It can flag other nouns.']
+ ]);
  return all;
 })();
 const RULE_LIMIT_WORD='Looks for the wording in the example and a few close forms, sometimes only in certain phrases. It can miss plurals, other verb forms, and other wordings with the same problem.';

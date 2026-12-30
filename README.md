@@ -28,6 +28,7 @@ It runs entirely in your browser. There's no account, no server, and no upload: 
 - Checks **246 rules**: 235 that summarize the Microsoft Writing Style Guide, 10 team conventions, and one for your own product names, kept separate and labeled by source.
 - Checks **627 rules** from the Google developer documentation style guide when you select the **Google** guide: 384 word list entries and 243 rules for headings, lists, tables, links, dates, numbers, punctuation, and other topics.
 - Reviews OpenAPI files on a separate **API files** page. **82 checks** cover every object in versions 2.0, 3.0, 3.1, and 3.2 of the OpenAPI Specification, find missing descriptions and examples, and point out unclear summaries and inconsistent names. With the **Google** guide, 11 more rules cover the wording of API reference text. When a field is missing, the finding shows the lines to add, and one click adds them.
+- Checks the **structure** of a topic on its own tab. Confirm the topic type, such as how-to or concept, to see which sections are there and which ones may be missing. The 16 checks follow the public templates of Microsoft Learn and common practice there.
 - Reads **Word (.docx), Markdown, MDX, plain text, and OpenAPI files (YAML or JSON)**. Code, link targets, and the names you protect are never flagged.
 - Underlines each finding in the document by severity, Major, Minor, or Suggestion, and lists it with its rule ID, an explanation, and a link to the guidance.
 - Recognizes **753 product names** from AWS, Azure, Google Cloud, and VMware, so official names stay intact.
@@ -87,6 +88,10 @@ New to the app? Select **Take the tour**, or open **Help** for the full guide.
 | Compare every change | Browse the rule library |
 | --- | --- |
 | <img src="docs/images/compare.png" alt="Compare mode, showing deleted text struck through in red and inserted text underlined in green on each changed line."> | <img src="docs/images/rules.png" alt="The Rules view, with filters by style guide and topic, a list of rules, and the details of one rule with correct and incorrect examples."> |
+
+**Check the structure of a topic**
+
+<img src="docs/images/structure.png" alt="The Structure tab: a how-to on the left, and its sections on the right, with a suggestion to add prerequisites and the lines to add.">
 
 **Check an OpenAPI file**
 
