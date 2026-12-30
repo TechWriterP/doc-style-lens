@@ -16,7 +16,8 @@ review(text);
 // Start: Microsoft and team conventions, no Google rules, and no question about disagreements.
 assert.equal(e.guideMicrosoft.checked,true);assert.equal(e.guideGoogle.checked,false);assert.equal(e.guideFirstRow.hidden,true);
 assert.equal(run('result.execution.length'),246);assert(!e.findingFilters.innerHTML.includes('src:Google'));assert.equal(run('result.documentType'),undefined);
-for(const id of ['setGuideApple'])assert.match(html,new RegExp('<input type=checkbox id='+id+' disabled>'));
+// Settings offers only guides that have rules.
+assert.deepEqual([...html.matchAll(/id=(setGuide(?!First|s)\w+)/g)].map(m=>m[1]),['setGuideMicrosoft','setGuideGoogle']);
 
 // Google without Microsoft: Google rules and team conventions. Microsoft settings are off and say why.
 e.guideGoogle.onchange({target:{checked:true}});e.setGuideMicrosoft.onchange({target:{checked:false}});e.run.onclick();
@@ -24,7 +25,7 @@ assert.equal(run('result.profile'),'Google + Team');assert.deepEqual([...new Set
 assert(run("result.findings.some(f=>f.id==='ORG-007')"));assert(!e.cards.innerHTML.includes('auth-ms'));
 for(const id of ['audience','setAudience','contextAuto'])assert.equal(e[id].disabled,true,id);assert(!e.vendor.disabled&&!e.historyMode.disabled);
 assert.match(e.settingsWho.innerHTML,/<span>Google<\/span>/);assert(!/audience|Context checks/.test(e.settingsWho.innerHTML));assert.equal(e.audienceGeneral.disabled,true);assert.equal(e.audienceHelp.hidden,false);assert.equal(run('settingsSummary()'),'Google · All products');
-// Exception: the last guide can't be turned off, and a planned guide can't be turned on.
+// Exception: the last guide can't be turned off, and an unknown guide can't be turned on.
 run("setGuide('Google',false)");assert.deepEqual(run('guidesOn'),['Google']);assert.equal(e.guideGoogle.checked,true);run("setGuide('Apple',true)");assert.deepEqual(run('guidesOn'),['Google']);e.run.onclick();
 // A replacement is a one-click fix. Advice never replaces text by itself and never becomes a draft.
 for(const [literal,after] of run("result.findings.filter(f=>f.authority==='Google').map(f=>[f.literal,quickReplacement(f)])"))assert.equal(after!==null,literal);

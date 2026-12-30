@@ -21,7 +21,7 @@ let guidesOn=['Microsoft'],guidePreferred='Microsoft';
 const usesGuide=name=>guidesOn.includes(name),severalGuides=()=>guidesOn.length>1;
 const preferredGuide=()=>usesGuide(guidePreferred)?guidePreferred:guidesOn[0];
 const guideNames=()=>guidesOn.join(' + '),conventionsOn=()=>organizationActive().enabledRules.length>0;
-// Stored and typed values are checked here, so an unknown or planned guide is never used.
+// Stored and typed values are checked here, so an unknown guide is never used.
 // OpenAPI rules are for the API files page, where they’re always on.
 function chooseGuides(names){const next=OrganizationProfiles.WORDING.filter(g=>Array.isArray(names)&&names.includes(g));if(!next.length)return false;guidesOn=next;return true}
 const productLabel=()=>({All:'All products',Organization:'Your products only'})[$('vendor').value||'All']||$('vendor').value;

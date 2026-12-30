@@ -129,7 +129,7 @@ async function scenario(b,name,fn){
    assert.equal(await b.q("const p=$('settingsPanel');return p.scrollWidth<=p.clientWidth"),true);await b.click('#settingsDone');await b.size(1440,900);await sleep(150);
    // Settings shows the same choices, and nothing in the controls is cut off.
    await b.eval("location.hash='#settings'");await b.waitFor("!document.getElementById('viewSettings').hidden",'Settings');
-   assert.deepEqual(await b.q("return ['setGuideMicrosoft','setGuideGoogle','setGuideApple'].map(id=>[document.getElementById(id).checked,document.getElementById(id).disabled])"),[[true,false],[true,false],[false,true]]);
+   assert.deepEqual(await b.q("return ['setGuideMicrosoft','setGuideGoogle'].map(id=>[document.getElementById(id).checked,document.getElementById(id).disabled])"),[[true,false],[true,false]]);
    assert.equal(await b.q("return [...document.querySelectorAll('.set-field select,.guide-list span')].every(s=>s.scrollWidth<=s.clientWidth+1)"),true);
    await b.eval("location.hash='#review'");await b.waitFor("!document.getElementById('viewReview').hidden",'Review');
    await b.click('#run');await b.waitFor(findings(2),'2 findings');

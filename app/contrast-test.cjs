@@ -18,7 +18,7 @@ const surfaces=['card','raised','canvas'];
 const pairs=[
  ['ink',surfaces],['muted',surfaces],['faint',surfaces],['teal',[...surfaces,'teal-soft']],
  ['minor',['card','minor-bg']],['major',['card','major-bg']],['suggestion',['card','suggestion-bg']],
- ['ins',['ins-bg']],['ms-ink',['ms-bg']],['team-ink',['team-bg']],['google-ink',['google-bg']],['openapi-ink',['openapi-bg']],['apple-ink',['apple-bg']],['typed',['typed-bg']],
+ ['ins',['ins-bg']],['ms-ink',['ms-bg']],['team-ink',['team-bg']],['google-ink',['google-bg']],['openapi-ink',['openapi-bg']],['typed',['typed-bg']],
  ['teal-ink',['teal']],['toast-link',['ink']],['card',['ink']]
 ];
 let count=0;const failures=[];
