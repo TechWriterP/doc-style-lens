@@ -38,4 +38,4 @@ The **Export** view also saves reports of the review:
 - **Export CSV** saves the findings in a file that you can open in a spreadsheet.
 - **Export JSON** saves the findings, the settings used, and the document structure.
 
-Ignored findings are left out of reports unless you include them. The **Coverage** view exports the status of each rule. If the review is out of date, click **Review content** before you export a report.
+If you confirmed a topic type on the **Structure** tab, both reports also include the structure items. Ignored findings and dismissed structure items are left out of the CSV file unless you include them. The **Coverage** view exports the status of each rule. If the review is out of date, click **Review content** before you export a report.

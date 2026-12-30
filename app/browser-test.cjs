@@ -171,6 +171,36 @@ async function scenario(b,name,fn){
    assert.equal(await b.eval("(()=>{const m=document.getElementById('workspace');return m.scrollHeight<=m.clientHeight+1&&document.documentElement.scrollWidth<=innerWidth})()"),true);
    await b.q("api.start=api.source");await b.open(fileUrl);
   });
+  await scenario(b,'Structure tab: confirm the type, add, dismiss, restore, undo, keyboard, several topics, and a new document',async()=>{
+   await b.open(fileUrl);
+   const DOC='# Create a report\n\nCreate a report to see how your team uses storage.\n\n## Choose the data\n\n1. Select **New report**.\n2. Select **Save**.\n';
+   const load=t=>b.eval('replaceText('+JSON.stringify(t)+')'),head="document.getElementById('structureHeading')?.textContent",act=(a,n)=>`[data-str=${a}][data-id="STR-RULE-${n}"]`,visible=s=>b.eval(`!!document.querySelector(${JSON.stringify(s)})?.getClientRects().length`);
+   await load(DOC);const before=await b.eval(heading);
+   await b.click('#resultStructure');assert.equal(await visible('#cards'),false);assert.equal(await visible('.findings-head'),false);
+   assert.equal(await b.eval("document.querySelector('[name=structureType]:checked').value"),'how-to');
+   await b.click('[data-str=confirm]');await b.waitFor(head+"==='2 things to decide'",'the sections');assert.equal(await b.eval("document.activeElement.id"),'structureHeading');assert.equal(await b.eval("document.getElementById('structureCount').textContent"),'2');
+   // Keys for findings do nothing here.
+   await b.key('a');await b.key('i');await b.key('j');assert.equal(await b.eval("document.getElementById('source').value"),DOC);assert.equal(await b.eval('resultTab'),'structure');
+   // Add puts the section in place and selects the placeholder. Typing fills it in, and the list follows.
+   await b.click(act('add','0004'));assert.equal(await b.eval("document.getElementById('source').value.split('\\n').slice(4,8).join('|')"),'## Prerequisites||- <Role, license, or item that’s needed>|');
+   assert.equal(await b.eval("(s=>s.value.slice(s.selectionStart,s.selectionEnd))(document.getElementById('source'))"),'<Role, license, or item that’s needed>');assert.equal(await b.eval("document.activeElement.id"),'source');
+   assert.match(await b.eval(`document.querySelector('${act('row','0004')}').textContent`),/Needs your text/);
+   await b.type('The Editor role');await b.waitFor(head+"==='1 thing to decide'",'the filled section');
+   await b.click('#modeCompare');assert.match(await b.eval("document.getElementById('compareBody').textContent"),/Prerequisites/);await b.click('#modeReview');
+   // Dismiss, Restore, and Undo.
+   await b.click(act('dismiss','0012'));await b.waitFor(head+"==='Nothing left to decide'",'nothing left');assert.equal(await visible('#structureCount'),false);
+   await b.click('#toastUndo');await b.waitFor(head+"==='1 thing to decide'",'undo');await b.click(act('dismiss','0012'));await b.click(act('restore','0012'));assert.equal(await b.eval(head),'1 thing to decide');
+   // Undo right after Add takes the section out.
+   const text=await b.eval("document.getElementById('source').value");await b.click(act('add','0012'));await b.click('#toastUndo');assert.equal(await b.eval("document.getElementById('source').value"),text);
+   // Slash goes to the findings. Arrow keys move between the tabs.
+   await b.click('#resultStructure');await b.key('ArrowLeft');assert.equal(await b.eval("document.activeElement.id"),'resultFindings');assert.equal(await visible('#cards'),true);await b.key('ArrowRight');assert.equal(await visible('#structurePanel'),true);
+   // A new document asks for the type again. A document with several topics isn't checked.
+   await load(DOC);assert.equal(await visible('.str-types'),true);assert.equal(await b.eval(heading),before);
+   await load(DOC+'\n'+DOC);assert.equal(await b.eval(head),'This document has 2 topics');
+   await load('# Tutorial: <img src=x onerror=alert(1)>\n\nText.');assert.equal(await b.eval("document.querySelectorAll('#structurePanel img').length"),0);
+   // The scenarios that follow start from an empty document.
+   await b.open(fileUrl);
+  });
   await scenario(b,'Type and review',async()=>{
    await b.click('#source');await b.type('In order to start, open the web site.');
    await b.click('#run');await b.waitFor(findings(2),'2 findings');

@@ -2,6 +2,22 @@
 
 Doc Style Lens uses [semantic versioning](https://semver.org/), starting with version 1.0.0. The version is shown at the bottom of the **Help** view.
 
+## Unreleased
+
+### Topic structure
+
+- The **Review** page has a **Structure** tab. Confirm the type of the topic (how-to, concept, reference, troubleshooting, quickstart, or tutorial) to see which sections it has and which ones it may need.
+- **Add section** puts a section in the right place with a placeholder. Items can also be dismissed, restored, and undone. For a Word file, the text can be copied.
+- 16 new rules, STR-RULE-0001 to 0016, have their own source in the rule library, which now lists 982 rules. They follow the public templates of Microsoft Learn, or common practice there, and aren't part of the Microsoft Writing Style Guide.
+- CSV and JSON reports include the structure items after a type is confirmed. The command line has a new `--structure` option.
+- Findings, the number of findings, and **Accept all** are unchanged.
+- The checks show whether sections exist, not whether their content is right. A document with several titles isn't checked.
+
+### Other changes
+
+- Opening a rule from a source that isn't selected, such as an OpenAPI rule, now shows that rule the first time that the **Rules** view opens. Before, the view could show another rule.
+- In a narrow window, the tab for the findings list is named **Results**.
+
 ## 2.0.0 (December 29, 2026)
 
 Doc Style Lens now checks OpenAPI files as well as documents. Reviews of documents are unchanged.

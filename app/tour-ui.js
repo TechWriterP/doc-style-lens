@@ -31,6 +31,7 @@ const SHOW_ME={
  review:{title:'Review content',target:()=>['#run'],prepare:()=>showPane('document'),text:'Click <b>Review content</b> to check the current text.'},
  export:{title:'Export',target:()=>['#exportShortcut'],prepare:()=>showPane('document'),text:'Click <b>Export</b> to save the review copy or a Word copy, or to copy the text. CSV and JSON reports are in the <b>Export</b> view.'},
  compare:{title:'Review, Edit, and Compare',target:()=>['.doc-head .segmented'],prepare:()=>showPane('document'),text:'Click <b>Review</b> to read the findings, <b>Edit</b> to type in the document, or <b>Compare</b> to see every change against the original text.'},
+ structure:{title:'Structure',target:()=>['#resultStructure'],prepare:()=>showPane('findings'),text:'Click <b>Structure</b> to see which sections the topic has and which ones it may need.'},
  preview:{title:'Preview',target:()=>['#previewToggle'],prepare:()=>showPane('document'),text:'Turn on <b>Preview</b> to see the formatted document.'}
 };
 // View tours: a few steps for each of the other views, started from the picker that the Tour button at the bottom of

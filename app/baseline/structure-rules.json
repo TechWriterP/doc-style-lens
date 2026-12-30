@@ -1,0 +1,432 @@
+{
+ "source": "Microsoft Learn content templates (MicrosoftDocs/content-templates)",
+ "note": "Guidance is written for Doc Style Lens. The checks look for sections, not for the quality of their content.",
+ "entries": [
+  {
+   "id": "STR-RULE-0001",
+   "title": "Title",
+   "guidance": "Give the topic one title that says what it’s about.",
+   "exception": "A title in the front matter counts.",
+   "tests": {
+    "flag": "Create a report to see how your team uses storage.",
+    "accept": "# Create a monthly usage report\n\nCreate a report to see how your team uses storage."
+   },
+   "severity": "Major",
+   "level": "finding",
+   "types": [
+    "how-to",
+    "concept",
+    "reference",
+    "troubleshooting",
+    "quickstart",
+    "tutorial"
+   ],
+   "status": "Template matched",
+   "authority": "Structure",
+   "topic": "structure",
+   "related": [],
+   "scope": "in how-to, concept, reference, troubleshooting, quickstart, and tutorial topics",
+   "reference": "https://github.com/MicrosoftDocs/content-templates/blob/main/templates/docs-how-to-article.md",
+   "references": {
+    "how-to": "https://github.com/MicrosoftDocs/content-templates/blob/main/templates/docs-how-to-article.md",
+    "concept": "https://github.com/MicrosoftDocs/content-templates/blob/main/templates/docs-concept-article.md",
+    "quickstart": "https://github.com/MicrosoftDocs/content-templates/blob/main/templates/docs-quickstart-article.md",
+    "tutorial": "https://github.com/MicrosoftDocs/content-templates/blob/main/templates/docs-tutorial-article.md"
+   }
+  },
+  {
+   "id": "STR-RULE-0002",
+   "title": "Introduction",
+   "guidance": "Start with a short introduction that says what the topic covers and why it’s useful.",
+   "exception": "A first section named Summary, Overview, or Introduction counts.",
+   "tests": {
+    "flag": "# Create a report\n\n## Choose the data",
+    "accept": "# Create a report\n\nCreate a report to see how your team uses storage.\n\n## Choose the data"
+   },
+   "severity": "Major",
+   "level": "finding",
+   "types": [
+    "how-to",
+    "concept",
+    "reference",
+    "troubleshooting",
+    "quickstart",
+    "tutorial"
+   ],
+   "status": "Template matched",
+   "authority": "Structure",
+   "topic": "structure",
+   "related": [],
+   "scope": "in how-to, concept, reference, troubleshooting, quickstart, and tutorial topics",
+   "reference": "https://github.com/MicrosoftDocs/content-templates/blob/main/templates/docs-how-to-article.md",
+   "references": {
+    "how-to": "https://github.com/MicrosoftDocs/content-templates/blob/main/templates/docs-how-to-article.md",
+    "concept": "https://github.com/MicrosoftDocs/content-templates/blob/main/templates/docs-concept-article.md",
+    "quickstart": "https://github.com/MicrosoftDocs/content-templates/blob/main/templates/docs-quickstart-article.md",
+    "tutorial": "https://github.com/MicrosoftDocs/content-templates/blob/main/templates/docs-tutorial-article.md"
+   }
+  },
+  {
+   "id": "STR-RULE-0003",
+   "title": "What readers learn",
+   "guidance": "Before the first section, list what readers will be able to do, so they can decide whether to start.",
+   "exception": "Skip this list in a very short tutorial that teaches one skill.",
+   "tests": {
+    "flag": "In this tutorial, you build a dashboard for your team.",
+    "accept": "In this tutorial, you learn how to:\n\n- Create a workspace\n- Add a chart"
+   },
+   "severity": "Suggestion",
+   "level": "suggestion",
+   "types": [
+    "tutorial"
+   ],
+   "status": "Template matched",
+   "authority": "Structure",
+   "topic": "structure",
+   "related": [],
+   "scope": "in tutorial topics",
+   "reference": "https://github.com/MicrosoftDocs/content-templates/blob/main/templates/docs-tutorial-article.md",
+   "references": {
+    "tutorial": "https://github.com/MicrosoftDocs/content-templates/blob/main/templates/docs-tutorial-article.md"
+   }
+  },
+  {
+   "id": "STR-RULE-0004",
+   "title": "Prerequisites",
+   "guidance": "Tell readers what they need before they start, such as a role, a license, or a file. When they need nothing, Microsoft’s template says so with “None.”",
+   "exception": "Prerequisites in the introduction count. Dismiss this suggestion when readers need nothing.",
+   "tests": {
+    "flag": "# Create a report\n\nCreate a report for your team.\n\n1. Select **New report**.",
+    "accept": "## Prerequisites\n\n- The Editor role"
+   },
+   "severity": "Suggestion",
+   "level": "suggestion",
+   "types": [
+    "how-to",
+    "quickstart",
+    "tutorial"
+   ],
+   "status": "Template matched",
+   "authority": "Structure",
+   "topic": "structure",
+   "related": [],
+   "scope": "in how-to, quickstart, and tutorial topics",
+   "reference": "https://github.com/MicrosoftDocs/content-templates/blob/main/templates/docs-how-to-article.md",
+   "references": {
+    "how-to": "https://github.com/MicrosoftDocs/content-templates/blob/main/templates/docs-how-to-article.md",
+    "quickstart": "https://github.com/MicrosoftDocs/content-templates/blob/main/templates/docs-quickstart-article.md",
+    "tutorial": "https://github.com/MicrosoftDocs/content-templates/blob/main/templates/docs-tutorial-article.md"
+   }
+  },
+  {
+   "id": "STR-RULE-0005",
+   "title": "Steps",
+   "guidance": "Tell readers what to do, in order.",
+   "exception": "Steps can be a numbered list, a sentence with an action, or code to run.",
+   "tests": {
+    "flag": "# Create a report\n\nReports show how your team uses storage.",
+    "accept": "1. Select **New report**.\n2. Select **Save**."
+   },
+   "severity": "Major",
+   "level": "finding",
+   "types": [
+    "how-to",
+    "quickstart",
+    "tutorial"
+   ],
+   "status": "Template matched",
+   "authority": "Structure",
+   "topic": "structure",
+   "related": [],
+   "scope": "in how-to, quickstart, and tutorial topics",
+   "reference": "https://github.com/MicrosoftDocs/content-templates/blob/main/templates/docs-how-to-article.md",
+   "references": {
+    "how-to": "https://github.com/MicrosoftDocs/content-templates/blob/main/templates/docs-how-to-article.md",
+    "quickstart": "https://github.com/MicrosoftDocs/content-templates/blob/main/templates/docs-quickstart-article.md",
+    "tutorial": "https://github.com/MicrosoftDocs/content-templates/blob/main/templates/docs-tutorial-article.md"
+   }
+  },
+  {
+   "id": "STR-RULE-0006",
+   "title": "Example or picture",
+   "guidance": "Show the idea in use with an example or a picture, so readers can connect it to their work.",
+   "exception": "Skip this when the idea is already familiar to your readers.",
+   "tests": {
+    "flag": "A retention policy controls how long reports are kept.",
+    "accept": "For example, a policy of 30 days deletes a report after 30 days."
+   },
+   "severity": "Suggestion",
+   "level": "suggestion",
+   "types": [
+    "concept"
+   ],
+   "status": "Template matched",
+   "authority": "Structure",
+   "topic": "structure",
+   "related": [],
+   "scope": "in concept topics",
+   "reference": "https://github.com/MicrosoftDocs/content-templates/blob/main/templates/docs-concept-article.md",
+   "references": {
+    "concept": "https://github.com/MicrosoftDocs/content-templates/blob/main/templates/docs-concept-article.md"
+   }
+  },
+  {
+   "id": "STR-RULE-0007",
+   "title": "Table or list",
+   "guidance": "Put the facts in a table or a list, so readers can find them quickly.",
+   "exception": "Three or more sections of facts count as a list.",
+   "tests": {
+    "flag": "The timeout is 30 seconds and the size limit is 10 MB.",
+    "accept": "| Limit | Value |\n| --- | --- |\n| Timeout | 30 seconds |"
+   },
+   "severity": "Major",
+   "level": "finding",
+   "types": [
+    "reference"
+   ],
+   "status": "Common practice",
+   "authority": "Structure",
+   "topic": "structure",
+   "related": [],
+   "scope": "in reference topics",
+   "reference": "",
+   "basis": "Common on Microsoft Learn. No public template was found for this type.",
+   "references": {}
+  },
+  {
+   "id": "STR-RULE-0008",
+   "title": "Problem or symptoms",
+   "guidance": "Describe what readers see when the problem happens, such as the exact error message.",
+   "exception": "A title or an introduction that names the problem counts.",
+   "tests": {
+    "flag": "# Email reports\n\nReports are sent every month to your team.",
+    "accept": "## Symptoms\n\nThe report shows **Sent**, but nobody receives an email."
+   },
+   "severity": "Major",
+   "level": "finding",
+   "types": [
+    "troubleshooting"
+   ],
+   "status": "Common practice",
+   "authority": "Structure",
+   "topic": "structure",
+   "related": [],
+   "scope": "in troubleshooting topics",
+   "reference": "",
+   "basis": "Common on Microsoft Learn. No public template was found for this type.",
+   "references": {}
+  },
+  {
+   "id": "STR-RULE-0009",
+   "title": "Cause",
+   "guidance": "Explain why the problem happens, so readers can tell whether the topic applies to them.",
+   "exception": "Dismiss this suggestion when the cause isn’t known.",
+   "tests": {
+    "flag": "Scheduled reports don’t arrive.",
+    "accept": "## Cause\n\nThe address in the schedule is incorrect."
+   },
+   "severity": "Suggestion",
+   "level": "suggestion",
+   "types": [
+    "troubleshooting"
+   ],
+   "status": "Common practice",
+   "authority": "Structure",
+   "topic": "structure",
+   "related": [],
+   "scope": "in troubleshooting topics",
+   "reference": "",
+   "basis": "Common on Microsoft Learn. No public template was found for this type.",
+   "references": {}
+  },
+  {
+   "id": "STR-RULE-0010",
+   "title": "Solution",
+   "guidance": "Tell readers how to fix the problem or work around it.",
+   "exception": "Steps, a sentence with an action, or a section with a name such as Workaround counts.",
+   "tests": {
+    "flag": "# Scheduled reports don’t arrive\n\nNobody receives an email.",
+    "accept": "## Resolution\n\n1. Open the report.\n2. Correct the email address."
+   },
+   "severity": "Major",
+   "level": "finding",
+   "types": [
+    "troubleshooting"
+   ],
+   "status": "Common practice",
+   "authority": "Structure",
+   "topic": "structure",
+   "related": [],
+   "scope": "in troubleshooting topics",
+   "reference": "",
+   "basis": "Common on Microsoft Learn. No public template was found for this type.",
+   "references": {}
+  },
+  {
+   "id": "STR-RULE-0011",
+   "title": "Clean up",
+   "guidance": "Readers create something in this topic. Should they delete it when they finish, to avoid cost or clutter?",
+   "exception": "Dismiss this question when readers keep what they create.",
+   "tests": {
+    "flag": "Create a workspace, and name it **Practice**.",
+    "accept": "## Clean up resources\n\n1. Delete the **Practice** workspace."
+   },
+   "severity": "Suggestion",
+   "level": "question",
+   "types": [
+    "quickstart",
+    "tutorial"
+   ],
+   "status": "Template matched",
+   "authority": "Structure",
+   "topic": "structure",
+   "related": [],
+   "scope": "in quickstart and tutorial topics",
+   "reference": "https://github.com/MicrosoftDocs/content-templates/blob/main/templates/docs-quickstart-article.md",
+   "references": {
+    "quickstart": "https://github.com/MicrosoftDocs/content-templates/blob/main/templates/docs-quickstart-article.md",
+    "tutorial": "https://github.com/MicrosoftDocs/content-templates/blob/main/templates/docs-tutorial-article.md"
+   }
+  },
+  {
+   "id": "STR-RULE-0012",
+   "title": "Next step or related content",
+   "guidance": "Help readers continue. Use Next step for one link in a sequence, or Related content for one to three links.",
+   "exception": "Microsoft’s templates make this section optional. Dismiss this suggestion when there’s nothing to link to.",
+   "tests": {
+    "flag": "The report appears in the **Scheduled** list.",
+    "accept": "## Related content\n\n- [Share a report](share-report.md)"
+   },
+   "severity": "Suggestion",
+   "level": "suggestion",
+   "types": [
+    "how-to",
+    "concept",
+    "quickstart",
+    "tutorial"
+   ],
+   "status": "Template matched",
+   "authority": "Structure",
+   "topic": "structure",
+   "related": [],
+   "scope": "in how-to, concept, quickstart, and tutorial topics",
+   "reference": "https://github.com/MicrosoftDocs/content-templates/blob/main/templates/docs-how-to-article.md",
+   "references": {
+    "how-to": "https://github.com/MicrosoftDocs/content-templates/blob/main/templates/docs-how-to-article.md",
+    "concept": "https://github.com/MicrosoftDocs/content-templates/blob/main/templates/docs-concept-article.md",
+    "quickstart": "https://github.com/MicrosoftDocs/content-templates/blob/main/templates/docs-quickstart-article.md",
+    "tutorial": "https://github.com/MicrosoftDocs/content-templates/blob/main/templates/docs-tutorial-article.md"
+   }
+  },
+  {
+   "id": "STR-RULE-0013",
+   "title": "Topic type",
+   "guidance": "Numbered steps are a sign of a how-to. Concept topics explain something; they rarely give steps.",
+   "exception": "Ignore this suggestion when the numbered list describes how something works.",
+   "tests": {
+    "flag": "1. Open **Settings**.\n2. Select **Retention**.",
+    "accept": "To change the policy, see [Change the retention policy](change-retention.md)."
+   },
+   "severity": "Suggestion",
+   "level": "suggestion",
+   "types": [
+    "concept"
+   ],
+   "status": "Template matched",
+   "authority": "Structure",
+   "topic": "structure",
+   "related": [],
+   "scope": "in concept topics",
+   "reference": "https://github.com/MicrosoftDocs/content-templates/blob/main/templates/docs-concept-article.md",
+   "references": {
+    "concept": "https://github.com/MicrosoftDocs/content-templates/blob/main/templates/docs-concept-article.md"
+   }
+  },
+  {
+   "id": "STR-RULE-0014",
+   "title": "Two closing sections",
+   "guidance": "Use either Next step or Related content, not both.",
+   "exception": "Your own template can use both. If so, ignore this suggestion.",
+   "tests": {
+    "flag": "## Next step\n\n## Related content",
+    "accept": "## Related content"
+   },
+   "severity": "Suggestion",
+   "level": "suggestion",
+   "types": [
+    "how-to",
+    "concept",
+    "quickstart",
+    "tutorial"
+   ],
+   "status": "Template matched",
+   "authority": "Structure",
+   "topic": "structure",
+   "related": [],
+   "scope": "in how-to, concept, quickstart, and tutorial topics",
+   "reference": "https://github.com/MicrosoftDocs/content-templates/blob/main/templates/docs-how-to-article.md",
+   "references": {
+    "how-to": "https://github.com/MicrosoftDocs/content-templates/blob/main/templates/docs-how-to-article.md",
+    "concept": "https://github.com/MicrosoftDocs/content-templates/blob/main/templates/docs-concept-article.md",
+    "quickstart": "https://github.com/MicrosoftDocs/content-templates/blob/main/templates/docs-quickstart-article.md",
+    "tutorial": "https://github.com/MicrosoftDocs/content-templates/blob/main/templates/docs-tutorial-article.md"
+   }
+  },
+  {
+   "id": "STR-RULE-0015",
+   "title": "Place of the prerequisites",
+   "guidance": "Put the prerequisites before the first step, so readers don’t start something they can’t finish.",
+   "exception": "A reminder in the introduction counts.",
+   "tests": {
+    "flag": "1. Select **New report**.\n2. Select **Save**.\n\n## Prerequisites",
+    "accept": "## Prerequisites\n\n## Create the report"
+   },
+   "severity": "Suggestion",
+   "level": "suggestion",
+   "types": [
+    "how-to",
+    "quickstart",
+    "tutorial"
+   ],
+   "status": "Template matched",
+   "authority": "Structure",
+   "topic": "structure",
+   "related": [],
+   "scope": "in how-to, quickstart, and tutorial topics",
+   "reference": "https://github.com/MicrosoftDocs/content-templates/blob/main/templates/docs-how-to-article.md",
+   "references": {
+    "how-to": "https://github.com/MicrosoftDocs/content-templates/blob/main/templates/docs-how-to-article.md",
+    "quickstart": "https://github.com/MicrosoftDocs/content-templates/blob/main/templates/docs-quickstart-article.md",
+    "tutorial": "https://github.com/MicrosoftDocs/content-templates/blob/main/templates/docs-tutorial-article.md"
+   }
+  },
+  {
+   "id": "STR-RULE-0016",
+   "title": "Form of the title",
+   "guidance": "Start the title of a topic that gives steps with a verb, such as “Create,” not “Creating.”",
+   "exception": "A noun that ends in -ing, such as “Billing,” isn’t a verb form.",
+   "tests": {
+    "flag": "# Creating a report",
+    "accept": "# Create a report"
+   },
+   "severity": "Suggestion",
+   "level": "suggestion",
+   "types": [
+    "how-to",
+    "quickstart",
+    "tutorial"
+   ],
+   "status": "Template matched",
+   "authority": "Structure",
+   "topic": "structure",
+   "related": [],
+   "scope": "in how-to, quickstart, and tutorial topics",
+   "reference": "https://github.com/MicrosoftDocs/content-templates/blob/main/templates/docs-how-to-article.md",
+   "references": {
+    "how-to": "https://github.com/MicrosoftDocs/content-templates/blob/main/templates/docs-how-to-article.md",
+    "quickstart": "https://github.com/MicrosoftDocs/content-templates/blob/main/templates/docs-quickstart-article.md",
+    "tutorial": "https://github.com/MicrosoftDocs/content-templates/blob/main/templates/docs-tutorial-article.md"
+   }
+  }
+ ]
+}

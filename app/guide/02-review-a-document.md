@@ -69,3 +69,30 @@ Filters change only the visible list. The count and every export keep all findin
 To type in the document, click **Edit** in the document header, or press ++E++. Your findings remain, and each one moves with its line as you type. [Show me](#show/compare)
 
 After you change a line, its findings show **Text changed**, and a bar above the list offers **Re-run review**. Findings on other lines still apply. Reports and the Word export are unavailable until you review again.
+
+## Check the structure of a topic
+
+The **Structure** tab, next to **Findings**, shows which sections a topic has and which ones it may need, such as prerequisites. [Show me](#show/structure)
+
+1. Open or paste one topic.
+2. Click **Structure**.
+3. If the suggested topic type isn't right, select another one. **Other** is for documents that don't fit the listed types.
+4. Click **Confirm type**. The list shows every section for that type. A check mark means that the section is there.
+5. For each remaining item, choose what to do:
+   - **Add section** puts the heading and a placeholder in the right place, and selects the placeholder. Type your text over it.
+   - **Not needed**, **None needed**, or **Ignore** dismisses the item for this session. To bring it back, click **Restore**.
+
+The list follows the text as you type. A section that's empty, or that still has its placeholder in angle brackets, counts as missing.
+
+Each item has a level:
+
+- **Finding**. The topic doesn't work without this part, such as the steps of a how-to.
+- **Suggestion**. Most topics of this type have it, but yours may not need it.
+- **Question**. Only you know the answer, such as whether readers should delete what they created.
+
+The sections for how-to, concept, quickstart, and tutorial topics come from the public templates of Microsoft Learn. No public template was found for reference and troubleshooting topics, so those sections follow what's common on Microsoft Learn. They aren't rules of the Microsoft Writing Style Guide.
+
+Structure items aren't findings. They don't change the number of findings, and **Accept all** never adds a section.
+
+> [!NOTE]
+> This tab checks whether sections exist, not whether their content is right. It checks one topic at a time, so a document with several titles isn't checked. If the titles are the sections of one topic, as in some Word files, click **Check as one topic**. For a Word file, copy the suggested text and paste it into the document in Word. Plain text needs headings, such as `# Title`.

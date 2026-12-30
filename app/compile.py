@@ -16,10 +16,10 @@ for i,j,a,c,scope in [(178,1,'command line tool','command-line tool','when comma
 for x in o['entries']:
  x['reference']=x.get('url') or s[int(x['related'][0][-4:])-1]['url']
 w.append(dict(id='MSWSG-RULE-0072',title='Product name capitalization',scope='Known product names in prose',guidance='Use the established spelling and capitalization of a product name.',exception='Keep exact labels, filenames and code. Check the product edition.',severity='Minor',method='Hybrid',autofix=False,status='Source matched',authority='Microsoft',sources=['SRC-0900'],anchor='P0977-001',page=977,reference=s[899]['url'],tests=dict(flag='Concierto migrate',accept='Concierto Migrate')))
-g=read('google-words')['entries']+read('google-rules')['entries'];a=read('openapi-rules')['entries']+read('api-style-rules')['entries']
-data=dict(rules={x['id']:x for x in w+t+o['entries']+g+a},cloud=o['cloud_terms'],new=t[129:]+w[-1:])
+g=read('google-words')['entries']+read('google-rules')['entries'];a=read('openapi-rules')['entries']+read('api-style-rules')['entries'];d=read('structure-rules')['entries']
+data=dict(rules={x['id']:x for x in w+t+o['entries']+g+a+d},cloud=o['cloud_terms'],new=t[129:]+w[-1:])
 P('inventory.json').write_text(json.dumps(data,ensure_ascii=False))
-print(len(w),len(t),len(o['entries']),len(data['new']),len(g),len(a))
+print(len(w),len(t),len(o['entries']),len(data['new']),len(g),len(a),len(d))
 js=lambda x:json.dumps(x,ensure_ascii=False).replace('</','<\\/')
 # The user guide: one page per Markdown file in guide/, in file-name order. The number prefix sets the order and is
 # left out of the page address, so 02-review-a-document.md opens at #help/review-a-document.
@@ -61,6 +61,8 @@ def render(inventory,site=False):
         'MARKDOWN_EDIT_CODE':P('markdown-edit.js').read_text(),
         'COMPOSE_CODE':P('compose.js').read_text(),
         'DRAFTS_CODE':P('drafts.js').read_text(),
+        'STRUCTURE_CODE':P('structure.js').read_text(),
+        'STRUCTURE_UI_CODE':P('structure-ui.js').read_text(),
         'COMPARE_CODE':P('compare.js').read_text(),
         'COMPARE_UI_CODE':P('compare-ui.js').read_text(),
         'RULES_UI_CODE':P('rule-limits.js').read_text()+'\n'+P('rules-ui.js').read_text(),
