@@ -2,7 +2,9 @@
 
 Doc Style Lens uses [semantic versioning](https://semver.org/), starting with version 1.0.0. The version is shown at the bottom of the **Help** view.
 
-## Unreleased
+## 2.1.0 (December 30, 2026)
+
+Doc Style Lens now shows which sections a topic has and which ones it may need. Findings in documents are unchanged.
 
 ### Topic structure
 
@@ -17,6 +19,8 @@ Doc Style Lens uses [semantic versioning](https://semver.org/), starting with ve
 
 - Opening a rule from a source that isn't selected, such as an OpenAPI rule, now shows that rule the first time that the **Rules** view opens. Before, the view could show another rule.
 - In a narrow window, the tab for the findings list is named **Results**.
+
+structure-test.cjs, structure-ui-test.cjs, and a browser-test.cjs scenario cover these changes. Reports for 40 documents, each with two guide settings, were identical to version 2.0.0. The type suggestion matched Microsoft's label on about 9 in 10 of 175 Microsoft Learn pages; it was tuned on the same pages, and none were reference topics. Observed in headless Chrome 159.0.8154.113 on macOS, opened through the file URL: the Structure tab at 1,440 by 900 pixels in the light and dark themes, and at 390 by 800 pixels in the dark theme. Not tested: Safari, Firefox, and screen readers. How often the checks miss a real gap hasn't been measured, and a person hasn't reviewed the new rules yet.
 
 ## 2.0.0 (December 29, 2026)
 

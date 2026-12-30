@@ -89,6 +89,10 @@ New to the app? Select **Take the tour**, or open **Help** for the full guide.
 | --- | --- |
 | <img src="docs/images/compare.png" alt="Compare mode, showing deleted text struck through in red and inserted text underlined in green on each changed line."> | <img src="docs/images/rules.png" alt="The Rules view, with filters by style guide and topic, a list of rules, and the details of one rule with correct and incorrect examples."> |
 
+**Check the structure of a topic**
+
+<img src="docs/images/structure.png" alt="The Structure tab: a how-to on the left, and its sections on the right, with a suggestion to add prerequisites and the lines to add.">
+
 **Check an OpenAPI file**
 
 <img src="docs/images/api-files.png" alt="The API files page: the components of an API description on the left, the file in the middle, and a finding on the right that shows the description line to add to an operation.">
