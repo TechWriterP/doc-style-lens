@@ -2,7 +2,9 @@
 
 Doc Style Lens uses [semantic versioning](https://semver.org/), starting with version 1.0.0. The version is shown at the bottom of the **Help** view.
 
-## Unreleased
+## 2.3.1 (December 31, 2026)
+
+This version fixes one Google check.
 
 - The Google check for numbers from 10 (GDSG-RULE-0367) no longer flags a spelled-out number directly before a numeral, as in "fifteen 100-page files". The guide recommends this wording.
 
