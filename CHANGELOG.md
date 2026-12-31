@@ -4,6 +4,19 @@ Doc Style Lens uses [semantic versioning](https://semver.org/), starting with ve
 
 ## Unreleased
 
+### Check your knowledge
+
+- The new **Quiz** view has 120 beginner questions, 30 each about general practices, the Microsoft guide, the Google guide, and the OpenAPI Specification.
+- A quick check asks ten questions. After each answer, you see the reason, the rule, and the published guidance.
+- **Practice my mistakes** repeats the questions that you missed until you answer them correctly.
+- Progress stays in the browser, contains no document text, and follows **Remember settings on this device**. **Reset progress** deletes it.
+- The questions don't include team conventions.
+- On a phone, the menu now has two rows, so that its ten labels don't touch. In a very short window, only the open view has a label.
+
+Real-browser checks ran in headless Chrome 159.0.8154.113 on macOS, opened through the file URL. They answer questions with the mouse and the keyboard, and show every question in a window 390 pixels wide without sideways scrolling. The menu labels are also separate at 320, 390, and 480 pixels. Not tested: Safari, Firefox, and screen readers.
+
+### Other changes
+
 - The Apple style guide is no longer listed as planned in **Settings** and **Rules**. It had no rules, so findings are unchanged. The JSON rule catalog no longer lists it.
 
 Headless Chrome 159.0.8154.113 on macOS, opened through the file URL, shows **Microsoft** and **Google** in **Settings**, and five sources in **Rules**, with no planned entry.

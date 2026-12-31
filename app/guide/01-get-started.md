@@ -33,6 +33,7 @@ The navigation rail on the left opens the views. On a narrow screen, the rail mo
 | **AI** | Optionally ask an approved AI chat for a second opinion. |
 | **Coverage** | See which rules were checked and what to check yourself. |
 | **Rules** | Browse every rule, with examples and guidance links. |
+| **Quiz** | Check your knowledge of style guides, OpenAPI, and general practices. |
 | **Settings** | Choose review options, protected names, and team conventions. |
 | **Help** | Search and read this guide, and take the tour. |
 

@@ -263,7 +263,7 @@ async function scenario(b,name,fn){
    await b.click('#openMenuButton');await b.click('#sample');await b.waitFor(findings(17),'17 findings');
    await b.click('#modeCompare');await b.waitFor("document.getElementById('viewReview').dataset.mode==='compare'",'Compare mode');
    await b.click('#modeReview');await b.click('#previewToggle');await b.waitFor("!document.getElementById('preview').hidden",'the preview');await b.click('#previewToggle');
-   for(const [nav,view] of [['navWord','viewWord'],['navAI','viewAI'],['navCoverage','viewCoverage'],['navRules','viewRules'],['navSettings','viewSettings'],['navHelp','viewHelp'],['navWorkspace','viewReview']]){
+   for(const [nav,view] of [['navWord','viewWord'],['navAI','viewAI'],['navCoverage','viewCoverage'],['navRules','viewRules'],['navQuiz','viewQuiz'],['navSettings','viewSettings'],['navHelp','viewHelp'],['navWorkspace','viewReview']]){
     await b.click('#'+nav);await b.waitFor(`!document.getElementById('${view}')?.hidden`,view);
    }
    await b.click('#navCoverage');await b.waitFor("document.querySelectorAll('#ruleTable tr').length>10",'the Coverage rule table');
@@ -422,7 +422,7 @@ async function scenario(b,name,fn){
   });
   await scenario(b,'Narrow window: no sideways scrolling',async()=>{
    await b.size(760,1000);
-   for(const nav of ['navWorkspace','navApi','navWord','navAI','navCoverage','navRules','navSettings','navHelp']){
+   for(const nav of ['navWorkspace','navApi','navWord','navAI','navCoverage','navRules','navQuiz','navSettings','navHelp']){
     await b.click('#'+nav);await sleep(150);const over=await b.eval('document.documentElement.scrollWidth-innerWidth');assert(over<=0,nav+' scrolls sideways by '+over+' px');
    }
    await b.click('#navWorkspace');await b.size(1440,900);
@@ -453,7 +453,7 @@ async function scenario(b,name,fn){
   await scenario(b,'Lists: every list item is in a list, and Coverage answers keep keyboard focus',async()=>{
    // The document has a table, so Coverage shows its table layout questions.
    await b.q("$('source').value='## Regions\\n\\nUse these regions.\\n\\n| Region | Code |\\n| --- | --- |\\n| East | 1 |\\n\\n1. Open the job.\\n2. Run it.';$('source').oninput();$('run').click();return 1");
-   for(const nav of ['navWorkspace','navApi','navWord','navAI','navRules','navSettings','navHelp','navCoverage']){
+   for(const nav of ['navWorkspace','navApi','navWord','navAI','navRules','navQuiz','navSettings','navHelp','navCoverage']){
     await b.click('#'+nav);await sleep(100);
     assert.deepEqual(await b.q("return [...document.querySelectorAll('li')].filter(e=>!e.parentElement.matches('ul,ol,menu')).map(e=>e.parentElement.id||e.parentElement.className)"),[],nav+' has list items outside a list');
    }
@@ -468,7 +468,7 @@ async function scenario(b,name,fn){
    // 640 by 360 is a 1280 by 720 window at 200% zoom. 320 by 256 is 1280 by 1024 at 400%.
    for(const [w,h,least] of [[640,360,.78],[720,450,.82],[960,540,.9],[320,256,.65]]){
     await b.size(w,h);
-    for(const nav of ['navWorkspace','navApi','navWord','navAI','navCoverage','navRules','navSettings','navHelp']){
+    for(const nav of ['navWorkspace','navApi','navWord','navAI','navCoverage','navRules','navQuiz','navSettings','navHelp']){
      await b.click('#'+nav);await sleep(100);
      const [share,over]=await b.q("const m=document.getElementById('workspace').getBoundingClientRect(),s=document.querySelector('.set-savebar'),r=s.getBoundingClientRect();return [(m.height-(getComputedStyle(s).position==='sticky'?r.height:0))/innerHeight,document.documentElement.scrollWidth-innerWidth]");
      assert(share>=least,nav+' at '+w+' by '+h+' keeps only '+Math.round(share*100)+'% of the height');assert(over<=0,nav+' at '+w+' by '+h+' scrolls sideways by '+over+' px');
@@ -714,7 +714,7 @@ async function scenario(b,name,fn){
     }
     return n;
    };
-   for(const [view,label] of [['create','Create'],['export','Export'],['ai','AI'],['coverage','Coverage'],['rules','Rules'],['settings','Settings']]){
+   for(const [view,label] of [['create','Create'],['export','Export'],['ai','AI'],['coverage','Coverage'],['rules','Rules'],['quiz','Quiz'],['settings','Settings']]){
     await b.q(`location.hash='#${view}';return 1`);await b.waitFor(`currentRoute==='${view}'`,'the '+label+' view');
     const seen=await b.eval("localStorage.getItem('docstylelens.settings')");
     await pick(`#${await b.eval(`routes['${view}'][1]`)} .view-foot [data-tour-menu=${view}]`,view);
@@ -772,7 +772,7 @@ async function scenario(b,name,fn){
     await pick(`#${await b.eval(`routes['${view}'][1]`)} .view-foot [data-tour-menu=${view}]`,view);await walk(view,label);await b.key('Escape');await b.waitFor("!document.getElementById('tourDialog').open",'close');
    }
    // Every footer wraps on a narrow screen without sideways scrolling.
-   for(const view of ['create','export','ai','coverage','rules','settings']){
+   for(const view of ['create','export','ai','coverage','rules','quiz','settings']){
     await b.q(`location.hash='#${view}';return 1`);await b.waitFor(`currentRoute==='${view}'`,view);await sleep(120);
     assert(await b.eval(`(()=>{const f=document.querySelector('#'+routes['${view}'][1]+' .view-foot').getBoundingClientRect();return f.width>0&&f.right<=innerWidth+1&&document.documentElement.scrollWidth<=innerWidth})()`),view+' footer fits at 390 px');
    }
@@ -785,6 +785,39 @@ async function scenario(b,name,fn){
    await b.click('#navSettings');await b.click('#rememberSettings');await b.reload();
    assert.deepEqual(await b.q("return [document.getElementById('audience').value,document.getElementById('rememberSettings').checked]"),['technical',false]);
    await b.eval('localStorage.clear()');
+  });
+  await scenario(b,'Quiz: every kind of question with the mouse and the keyboard, results, practice, a reload, and a phone',async()=>{
+   await b.open(fileUrl);await b.eval('localStorage.clear()');await b.reload();await b.click('#navQuiz');
+   assert.deepEqual(await b.q("return [document.querySelectorAll('.quiz-topic').length,$('quizMistakes').disabled,$('quizReset').hidden]"),[4,true,true]);
+   // Puts one question of each kind first, so that the check doesn't depend on chance.
+   const ask=ids=>b.q("quizRun={what:'openapi',i:0,pick:-1,done:false,results:[],list:"+JSON.stringify(ids)+".map(id=>{const q=quizById.get(id);return {q,choices:q.parts||q.a}})};quizAsk();return 1");
+   const fits=what=>b.q("return document.documentElement.scrollWidth<=innerWidth&&$('workspace').scrollWidth<=$('workspace').clientWidth").then(x=>assert(x,what+' fits the window'));
+   const press=async(code,text,vk)=>{const k={key:code==='Space'?' ':code,code,windowsVirtualKeyCode:vk};await b.send('Input.dispatchKeyEvent',{type:'keyDown',text,...k});await b.send('Input.dispatchKeyEvent',{type:'keyUp',...k})};
+   await b.click('[data-quiz=openapi]');await b.waitFor("document.activeElement.id==='quizPrompt'",'focus on the question');assert.equal(await b.eval("$('quizCount').textContent"),'Question 1 of 10');
+   await ask(['o1','o3','m5','m4']);
+   // Mouse: an incorrect answer, marked in words. The mark stays inside its box.
+   await b.click('.quiz-choice:nth-of-type(2)');await b.click('#quizNext');
+   assert.deepEqual(await b.q("return [$('quizVerdict').textContent,document.activeElement.id,[...document.querySelectorAll('.quiz-mark')].map(x=>x.textContent),[...document.querySelectorAll('.quiz-mark')].every(x=>x.getBoundingClientRect().right<=x.parentElement.getBoundingClientRect().right)]"),['Not quite','quizVerdict',['✓ Correct answer','✗ Your answer'],true]);
+   await b.click('#quizNext');await b.click('[data-quizpart="3"]');assert.equal(await b.eval("document.querySelector('[data-quizpart=\"3\"]').getAttribute('aria-pressed')"),'true');await b.click('#quizNext');assert.equal(await b.eval("$('quizVerdict').textContent"),'Correct');await b.click('#quizNext');
+   // Keyboard: Tab to the choices, Space to choose, and Enter to check and to go on.
+   await b.key('Tab');await press('Space',' ',32);assert.equal(await b.eval("$('quizNext').disabled"),false);await press('Enter','\r',13);await b.waitFor("document.activeElement.id==='quizVerdict'",'the verdict after Enter');assert.equal(await b.eval("$('quizVerdict').textContent"),'Correct');
+   for(let i=0;i<5&&await b.eval("document.activeElement.id!=='quizNext'");i++)await b.key('Tab');
+   await press('Enter','\r',13);await b.waitFor("$('quizCount').textContent==='Question 4 of 4'",'the next question after Enter');
+   await b.click('.quiz-choice:nth-of-type(1)');await b.click('#quizNext');await b.click('#quizNext');
+   assert.match(await b.eval("$('quizResultBody').textContent"),/3 of 4/);assert.equal(await b.eval('document.activeElement.id'),'quizResultTitle');
+   // After a reload, the missed question still waits, and a correct answer removes it.
+   await b.reload();await b.click('#navQuiz');assert.match(await b.eval("$('quizMistakesText').textContent"),/^1 question to try again/);
+   await b.click('#quizMistakes');assert.match(await b.eval("$('quizPrompt').textContent"),/^This path parameter/);
+   await b.eval("[...document.querySelectorAll('.quiz-choice')].find(x=>x.textContent==='required: true').click()");await b.click('#quizNext');await b.click('.quiz-why [data-quizrule]');
+   await b.waitFor("currentRoute==='rules'&&/OAS-RULE-0033/.test($('libDetail').textContent)",'the rule in Rules');
+   await b.click('#navQuiz');await b.click('#quizNext');await b.click('#quizResults [data-quizhome]');assert.equal(await b.eval("$('quizMistakes').disabled"),true);
+   // Every question fits a phone, before and after the answer.
+   // The ten labels of the menu don't touch each other on a phone, also in a short window.
+   for(const [w,h] of [[320,640],[390,844],[480,900],[320,256]]){await b.size(w,h);
+    assert.deepEqual(await b.q("const r=[...document.querySelectorAll('.rail button')].map(x=>{const s=x.querySelector('span'),c=s.getBoundingClientRect();return {t:s.textContent,l:c.left,r:c.right,y:c.top,seen:c.width>1}}).filter(x=>x.seen);return r.filter((x,i)=>r[i+1]&&Math.abs(r[i+1].y-x.y)<3&&r[i+1].l-x.r<2||x.l<0||x.r>innerWidth).map(x=>x.t)"),[],'menu labels at '+w+' by '+h)}
+   await b.size(390,844);await fits('The topic list');
+   for(const id of await b.eval('QUIZ_QUESTIONS.map(q=>q.id)')){await ask([id]);await fits(id);await b.q("quizChoose(quizRun.list[0].q.parts?.[0].startsWith('*')?1:0);quizCheck();return 1");await fits(id+' after the answer')}
+   await b.size(1440,900);await b.eval('localStorage.clear()');await b.reload();
   });
   await scenario(b,'Two tabs: a team profile saved in one tab stays when the other tab saves',async()=>{
    await b.open(fileUrl);await b.eval('localStorage.clear()');await b.reload();

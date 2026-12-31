@@ -150,14 +150,14 @@ function load({store}={}){
  assert.match(html,/<div class=shortcut-bar>.*<button id=reviewTour class="link-button tour-button" data-tour-menu=review aria-haspopup=dialog aria-expanded=false aria-controls=tourMenu><svg[^>]*>.*?<\/svg>Tour<\/button><button id=showShortcuts/);
  // Every Tour button looks the same as Review's: the same classes, icon, and label.
  const tourButtons=[...html.matchAll(/<button (?:id=reviewTour )?class="link-button tour-button" data-tour-menu=\w+ aria-haspopup=dialog aria-expanded=false aria-controls=tourMenu>(<svg[^>]*>.*?<\/svg>Tour)<\/button>/g)].map(m=>m[1]);
- assert.equal(tourButtons.length,8,'eight Tour buttons');assert.equal(new Set(tourButtons).size,1,'every Tour button has the same icon and label');
+ assert.equal(tourButtons.length,9,'nine Tour buttons');assert.equal(new Set(tourButtons).size,1,'every Tour button has the same icon and label');
  assert.equal(run("startTour('review')"),true);assert.equal(e.tourCount.textContent,'Step 1 of 8','Review starts the main tour');assert.equal(run('currentRoute'),'review');
  for(let i=0;i<7;i++)e.tourNext.onclick();assert.equal(e.tourHelp.hidden,false,'the main tour keeps Open Help');e.tourNext.onclick();
  assert.equal(run('tourSeen'),true,'taking it from Review counts as the main tour');assert.equal(run('src.value'),'');
 }
 // The tour picker: each view's Tour button opens it with that view's tour chosen, and any tour can be started from it.
 {const p=load(),{e,run,raw}=p;
- const order=['review','api','create','export','ai','coverage','rules','settings'];
+ const order=['review','api','create','export','ai','coverage','rules','quiz','settings'];
  const menu=html.match(/<div id=tourMenu [^]*?<\/form><\/div>/)?.[0]||'';
  assert(menu.startsWith('<div id=tourMenu class=tour-menu role=dialog aria-labelledby=tourMenuTitle hidden><form id=tourMenuForm><fieldset><legend id=tourMenuTitle>Choose a tour</legend>'),'the picker is a labeled dialog with a radio group');
  assert.deepEqual([...menu.matchAll(/<input type=radio name=tourView value=(\w+)>/g)].map(m=>m[1]),order,'the picker lists every tour in rail order');
