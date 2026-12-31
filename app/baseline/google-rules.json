@@ -3849,109 +3849,109 @@
    "covers": [],
    "checks": [
     {
-     "match": "ten(?!-| (?:hundred|thousand|million|billion|times out of))",
+     "match": "ten(?!-| (?:hundred|thousand|million|billion|times out of|[$€£]?\\d))",
      "replace": "10",
      "example": "You can add ten files.",
      "position": "middle"
     },
     {
-     "match": "eleven(?!-| (?:hundred|thousand|million|billion|times out of))",
+     "match": "eleven(?!-| (?:hundred|thousand|million|billion|times out of|[$€£]?\\d))",
      "replace": "11",
      "example": "You can add eleven files.",
      "position": "middle"
     },
     {
-     "match": "twelve(?!-| (?:hundred|thousand|million|billion|times out of))",
+     "match": "twelve(?!-| (?:hundred|thousand|million|billion|times out of|[$€£]?\\d))",
      "replace": "12",
      "example": "You can add twelve files.",
      "position": "middle"
     },
     {
-     "match": "thirteen(?!-| (?:hundred|thousand|million|billion|times out of))",
+     "match": "thirteen(?!-| (?:hundred|thousand|million|billion|times out of|[$€£]?\\d))",
      "replace": "13",
      "example": "You can add thirteen files.",
      "position": "middle"
     },
     {
-     "match": "fourteen(?!-| (?:hundred|thousand|million|billion|times out of))",
+     "match": "fourteen(?!-| (?:hundred|thousand|million|billion|times out of|[$€£]?\\d))",
      "replace": "14",
      "example": "You can add fourteen files.",
      "position": "middle"
     },
     {
-     "match": "fifteen(?!-| (?:hundred|thousand|million|billion|times out of))",
+     "match": "fifteen(?!-| (?:hundred|thousand|million|billion|times out of|[$€£]?\\d))",
      "replace": "15",
      "example": "You can add fifteen files.",
      "position": "middle"
     },
     {
-     "match": "sixteen(?!-| (?:hundred|thousand|million|billion|times out of))",
+     "match": "sixteen(?!-| (?:hundred|thousand|million|billion|times out of|[$€£]?\\d))",
      "replace": "16",
      "example": "You can add sixteen files.",
      "position": "middle"
     },
     {
-     "match": "seventeen(?!-| (?:hundred|thousand|million|billion|times out of))",
+     "match": "seventeen(?!-| (?:hundred|thousand|million|billion|times out of|[$€£]?\\d))",
      "replace": "17",
      "example": "You can add seventeen files.",
      "position": "middle"
     },
     {
-     "match": "eighteen(?!-| (?:hundred|thousand|million|billion|times out of))",
+     "match": "eighteen(?!-| (?:hundred|thousand|million|billion|times out of|[$€£]?\\d))",
      "replace": "18",
      "example": "You can add eighteen files.",
      "position": "middle"
     },
     {
-     "match": "nineteen(?!-| (?:hundred|thousand|million|billion|times out of))",
+     "match": "nineteen(?!-| (?:hundred|thousand|million|billion|times out of|[$€£]?\\d))",
      "replace": "19",
      "example": "You can add nineteen files.",
      "position": "middle"
     },
     {
-     "match": "twenty(?!-| (?:hundred|thousand|million|billion|times out of))",
+     "match": "twenty(?!-| (?:hundred|thousand|million|billion|times out of|[$€£]?\\d))",
      "replace": "20",
      "example": "You can add twenty files.",
      "position": "middle"
     },
     {
-     "match": "thirty(?!-| (?:hundred|thousand|million|billion|times out of))",
+     "match": "thirty(?!-| (?:hundred|thousand|million|billion|times out of|[$€£]?\\d))",
      "replace": "30",
      "example": "You can add thirty files.",
      "position": "middle"
     },
     {
-     "match": "forty(?!-| (?:hundred|thousand|million|billion|times out of))",
+     "match": "forty(?!-| (?:hundred|thousand|million|billion|times out of|[$€£]?\\d))",
      "replace": "40",
      "example": "You can add forty files.",
      "position": "middle"
     },
     {
-     "match": "fifty(?!-| (?:hundred|thousand|million|billion|times out of))",
+     "match": "fifty(?!-| (?:hundred|thousand|million|billion|times out of|[$€£]?\\d))",
      "replace": "50",
      "example": "You can add fifty files.",
      "position": "middle"
     },
     {
-     "match": "sixty(?!-| (?:hundred|thousand|million|billion|times out of))",
+     "match": "sixty(?!-| (?:hundred|thousand|million|billion|times out of|[$€£]?\\d))",
      "replace": "60",
      "example": "You can add sixty files.",
      "position": "middle"
     },
     {
-     "match": "seventy(?!-| (?:hundred|thousand|million|billion|times out of))",
+     "match": "seventy(?!-| (?:hundred|thousand|million|billion|times out of|[$€£]?\\d))",
      "replace": "70",
      "example": "You can add seventy files.",
      "position": "middle"
     },
     {
-     "match": "eighty(?!-| (?:hundred|thousand|million|billion|times out of))",
+     "match": "eighty(?!-| (?:hundred|thousand|million|billion|times out of|[$€£]?\\d))",
      "replace": "80",
      "example": "You can add eighty files.",
      "position": "middle"
     },
     {
-     "match": "ninety(?!-| (?:hundred|thousand|million|billion|times out of))",
+     "match": "ninety(?!-| (?:hundred|thousand|million|billion|times out of|[$€£]?\\d))",
      "replace": "90",
      "example": "You can add ninety files.",
      "position": "middle"
