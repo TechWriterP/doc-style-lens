@@ -8,7 +8,7 @@ The navigation rail opens ten views: Review, API files, Create, Export, AI, Cove
 
 ## Check your knowledge
 
-**Quiz** (#quiz) has 120 beginner questions, 30 for each of four topics: general practices, the Microsoft guide, the Google guide, and OpenAPI. A quick check asks ten, new ones first. After each answer, the page explains the reason and links to the rule and the published guidance. **Practice my mistakes** repeats missed questions until they're answered correctly. The questions are in quiz.js, and the view is in quiz-ui.js. Team conventions aren't included, because they differ by organization. Progress is two lists of question IDs in local storage, kept only while **Remember settings on this device** is on.
+**Quiz** (#quiz) has 240 questions, 30 beginner and 30 advanced ones for each of four topics: general practices, the Microsoft guide, the Google guide, and OpenAPI. A quick check asks ten, new ones first. After each answer, the page explains the reason and links to the rule and the published guidance. **Practice my mistakes** repeats missed questions until they're answered correctly. The questions are in quiz.js, and the view is in quiz-ui.js. Team conventions aren't included, because they differ by organization. Progress is two lists of question IDs and the level in local storage, kept only while **Remember settings on this device** is on.
 
 ## Help and the tour
 

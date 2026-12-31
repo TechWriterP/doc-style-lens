@@ -2,6 +2,15 @@
 
 Doc Style Lens uses [semantic versioning](https://semver.org/), starting with version 1.0.0. The version is shown at the bottom of the **Help** view.
 
+## Unreleased
+
+### Advanced quiz questions
+
+- The **Quiz** view has a second level. **Advanced** adds 120 questions, 30 for each topic, about exceptions, rules that seem to conflict, and decisions that need judgment.
+- Each level counts its own correct answers. **Practice my mistakes** has the missed questions of both levels. Earlier progress is kept.
+
+Real-browser checks ran in headless Chrome 159.0.8154.113 on macOS, opened through the file URL. They change the level with the mouse and the keyboard, find it unchanged after a reload, and show all 240 questions in a window 390 pixels wide without sideways scrolling. Not tested: Safari, Firefox, and screen readers.
+
 ## 2.2.0 (December 31, 2026)
 
 This version adds a quiz for technical writers. The rules are unchanged.

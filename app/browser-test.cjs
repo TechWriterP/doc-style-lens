@@ -789,11 +789,14 @@ async function scenario(b,name,fn){
   await scenario(b,'Quiz: every kind of question with the mouse and the keyboard, results, practice, a reload, and a phone',async()=>{
    await b.open(fileUrl);await b.eval('localStorage.clear()');await b.reload();await b.click('#navQuiz');
    assert.deepEqual(await b.q("return [document.querySelectorAll('.quiz-topic').length,$('quizMistakes').disabled,$('quizReset').hidden]"),[4,true,true]);
+   // The level switch works with the mouse and the keyboard, and keeps the focus.
+   const level=()=>b.q("return [$('quizBeginner').getAttribute('aria-pressed'),$('quizAdvanced').getAttribute('aria-pressed'),document.activeElement.id]");
+   await b.click('#quizAdvanced');assert.deepEqual(await level(),['false','true','quizAdvanced']);
    // Puts one question of each kind first, so that the check doesn't depend on chance.
    const ask=ids=>b.q("quizRun={what:'openapi',i:0,pick:-1,done:false,results:[],list:"+JSON.stringify(ids)+".map(id=>{const q=quizById.get(id);return {q,choices:q.parts||q.a}})};quizAsk();return 1");
    const fits=what=>b.q("return document.documentElement.scrollWidth<=innerWidth&&$('workspace').scrollWidth<=$('workspace').clientWidth").then(x=>assert(x,what+' fits the window'));
    const press=async(code,text,vk)=>{const k={key:code==='Space'?' ':code,code,windowsVirtualKeyCode:vk};await b.send('Input.dispatchKeyEvent',{type:'keyDown',text,...k});await b.send('Input.dispatchKeyEvent',{type:'keyUp',...k})};
-   await b.click('[data-quiz=openapi]');await b.waitFor("document.activeElement.id==='quizPrompt'",'focus on the question');assert.equal(await b.eval("$('quizCount').textContent"),'Question 1 of 10');
+   await b.click('[data-quiz=openapi]');await b.waitFor("document.activeElement.id==='quizPrompt'",'focus on the question');assert.match(await b.eval("$('quizTopicName').textContent"),/ · Advanced$/);assert.equal(await b.eval("$('quizCount').textContent"),'Question 1 of 10');
    await ask(['o1','o3','m5','m4']);
    // Mouse: an incorrect answer, marked in words. The mark stays inside its box.
    await b.click('.quiz-choice:nth-of-type(2)');await b.click('#quizNext');
@@ -807,6 +810,7 @@ async function scenario(b,name,fn){
    assert.match(await b.eval("$('quizResultBody').textContent"),/3 of 4/);assert.equal(await b.eval('document.activeElement.id'),'quizResultTitle');
    // After a reload, the missed question still waits, and a correct answer removes it.
    await b.reload();await b.click('#navQuiz');assert.match(await b.eval("$('quizMistakesText').textContent"),/^1 question to try again/);
+   assert.equal(await b.eval("$('quizAdvanced').getAttribute('aria-pressed')"),'true');await b.eval("$('quizBeginner').focus()");await press('Space',' ',32);assert.deepEqual(await level(),['true','false','quizBeginner']);
    await b.click('#quizMistakes');assert.match(await b.eval("$('quizPrompt').textContent"),/^This path parameter/);
    await b.eval("[...document.querySelectorAll('.quiz-choice')].find(x=>x.textContent==='required: true').click()");await b.click('#quizNext');await b.click('.quiz-why [data-quizrule]');
    await b.waitFor("currentRoute==='rules'&&/OAS-RULE-0033/.test($('libDetail').textContent)",'the rule in Rules');

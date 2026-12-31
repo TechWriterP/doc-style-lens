@@ -27,7 +27,7 @@ const store=memoryStore();
  assert.deepEqual([...e.quizTopics.innerHTML.matchAll(/<h2>([^<]+)/g)].map(m=>m[1]),['General practices','Style guides','OpenAPI specs']);
  assert.deepEqual([...e.quizTopics.innerHTML.matchAll(/data-quiz=(\w+)/g)].map(m=>m[1]),['general','msft','google','openapi']);
  assert.equal((e.quizTopics.innerHTML.match(/Not started<\/span><b>0 of 30/g)||[]).length,4);assert(!/ORG-|Team/.test(e.quizTopics.innerHTML));
- assert.equal(e.quizMistakes.disabled,true);assert.equal(e.quizReset.hidden,true);assert.match(e.quizKept.textContent,/^Level: Beginner\. Your progress is kept only in this browser\.$/);assert.equal(store.data.has(KEY),false);
+ assert.equal(e.quizMistakes.disabled,true);assert.equal(e.quizReset.hidden,true);assert.match(e.quizKept.textContent,/^Your progress is kept only in this browser\.$/);assert.equal(store.data.has(KEY),false);
  // Negative: no answer, no check. Unknown topics and an empty list start nothing.
  for(const x of ['nope','constructor','mistakes'])assert.equal(run("quizStart('"+x+"')"),false,x);
  click(p,{quiz:'msft'});assert.equal(e.quizHome.hidden,true);assert.equal(e.quizQuestion.hidden,false);assert.equal(e.quizPrompt.focused,true);
@@ -43,7 +43,7 @@ const store=memoryStore();
  for(let i=1;i<10;i++){answer(p,true);assert.match(e.quizFeedback.innerHTML,/>Correct</);assert(!/✗/.test(e.quizBody.innerHTML));assert.equal(e.quizNext.textContent,i<9?'Next question':'See results');submit(p)}
  assert.equal(e.quizResults.hidden,false);assert.match(e.quizResultBody.innerHTML,/9 of 10/);assert.match(e.quizResultBody.innerHTML,/What to study next/);assert.equal((e.quizResultBody.innerHTML.match(/>Missed</g)||[]).length,1);
  // Only question IDs are stored, apart from the settings.
- const v=JSON.parse(store.data.get(KEY));assert.deepEqual(Object.keys(v).sort(),['missed','right','version']);assert.deepEqual([v.right.length,v.missed],[9,[first.id]]);assert(!String(store.data.get(SETTINGS)).includes(first.id+'"'));
+ const v=JSON.parse(store.data.get(KEY));assert.deepEqual(Object.keys(v).sort(),['level','missed','right','version']);assert.deepEqual([v.right.length,v.missed],[9,[first.id]]);assert(!String(store.data.get(SETTINGS)).includes(first.id+'"'));
  // Practice: the question leaves the list after a correct answer, and the topic counts it.
  click(p,{quiz:'mistakes'});assert.equal(e.quizCount.textContent,'Question 1 of 1');assert.equal(answer(p,true).id,first.id);submit(p);assert.match(e.quizResultBody.innerHTML,/You answered every question correctly/);assert(!/data-quiz=mistakes/.test(e.quizResultBody.innerHTML));
  click(p,{quizhome:''});assert.equal(e.quizHome.hidden,false);assert.equal(e.quizMistakes.disabled,true);assert.match(e.quizTopics.innerHTML,/Answered correctly<\/span><b>10 of 30/);
@@ -72,6 +72,15 @@ const store=memoryStore();
  e.rememberSettings.onchange({target:{checked:false}});assert.equal(s.data.has(KEY),false);assert.equal(run('quizRight.size'),1);submit(p);answer(p,false);assert.equal(s.data.has(KEY),false);
  run("showRoute('quiz')");assert.match(e.quizKept.textContent,/lasts until you close this page/);assert.equal(load(s).run('quizRight.size'),0);
  e.rememberSettings.onchange({target:{checked:true}});assert.equal(JSON.parse(s.data.get(KEY)).right.length,1)}
+// Levels: each has its own questions and count, practice mixes them, and the level returns after a reload.
+{const s=memoryStore(),p=load(s),{e,run}=p,levels=()=>run('[...new Set(quizRun.list.map(x=>x.q.level))]');
+ click(p,{quiz:'msft'});assert.deepEqual(levels(),['beginner']);assert.match(e.quizTopicName.textContent,/ · Beginner$/);answer(p,false);click(p,{quizhome:''});
+ click(p,{quizlevel:'advanced'});assert.equal((e.quizTopics.innerHTML.match(/<b>0 of 30/g)||[]).length,4);assert.match(e.quizMistakesText.textContent,/^1 question .*both levels/);
+ for(let n=0;n<3;n++){click(p,{quiz:'msft'});assert.deepEqual(levels(),['advanced']);assert.match(e.quizTopicName.textContent,/ · Advanced$/);for(let i=0;i<10;i++){answer(p,n>0||i>0);submit(p)}}
+ run('quizHome()');assert.match(e.quizTopics.innerHTML,/<b>(29|30) of 30/);click(p,{quizlevel:'beginner'});assert(!/<b>(29|30) of 30/.test(e.quizTopics.innerHTML));click(p,{quizlevel:'advanced'});
+ assert.equal(load(s).run('quizLevel'),'advanced');run("quizMissed.add('g1')");click(p,{quiz:'mistakes'});assert.deepEqual(levels().sort(),['advanced','beginner'])}
+// Progress from version 2.2.0 has no level. It's kept, and an unknown level is the beginner level.
+for(const x of ['',',"level":"expert"'])assert.deepEqual(load(memoryStore(new Map([[KEY,'{"version":1,"right":["g1"],"missed":["m1"]'+x+'}']]))).run('[quizLevel,quizRight.size,quizMissed.size]'),['beginner',1,1]);
 // Another tab: its progress appears here, and saving a setting doesn't touch it.
 {const s=memoryStore(),p=load(s);s.setItem(KEY,JSON.stringify({version:1,right:['g1'],missed:['m1']}));for(const f of p.listeners.storage)f({key:KEY});
  assert.deepEqual(p.run('[[...quizRight],[...quizMissed]]'),[['g1'],['m1']]);p.run('saveSettings()');assert.deepEqual(JSON.parse(s.data.get(KEY)).right,['g1'])}
@@ -79,4 +88,4 @@ const store=memoryStore();
 for(const [raw,want] of [['{',[0,0]],['null',[0,0]],['[]',[0,0]],['{"version":2,"right":["g1"]}',[0,0]],['{"version":1,"right":"g1","missed":{}}',[0,0]],['{"version":1,"right":["g1","g1","zz",5,"<b>"],"missed":["m1","g1"]}',[0,2]],['{"version":1,"right":["g2","constructor"]}',[1,0]]])
  assert.deepEqual(load(memoryStore(new Map([[KEY,raw]]))).run('[quizRight.size,quizMissed.size]'),want,raw);
 {const p=load(null);p.run("quizStart('google')");answer(p,true);assert.equal(p.run('quizRight.size'),1);assert.match(p.e.quizKept.textContent,/lasts until you close this page/)}
-console.log('Quiz view passed: topics, four kinds of questions, results, practice, stored progress, other tabs, and blocked storage.');
+console.log('Quiz view passed: topics, two levels, four kinds of questions, results, practice, stored progress, other tabs, and blocked storage.');
