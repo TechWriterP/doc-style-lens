@@ -26,14 +26,12 @@ for(const t of QUIZ_TOPICS)for(const l of LEVELS){const list=QUIZ_QUESTIONS.filt
 const plain=s=>s.replace(/\[\[(.+?)\]\]/g,'[$1](https://example.com/a)');
 // These mistakes depend on meaning, on the reader, or on a whole list, table, or procedure, so one line isn't enough to see them.
 const UNSEEN=['m2','m9','m12','m13','m14','m16','m17','m18','m19','m30','m44','m47','m48','m50','m54','m60','d14','d28'];
-// The app flags this correct answer, although the exception of the rule allows it. Remove the entry when the check is fixed.
-const KNOWN={d31:['GDSG-RULE-0367']};
 for(const q of QUIZ_QUESTIONS.filter(q=>q.t==='msft'||q.t==='google')){
  const heading=/heading/i.test(q.q),own=PREFIX[q.t];
  const found=t=>review(heading?'## '+plain(t)+'\n\nText.':plain(t),db,{guide:q.t==='msft'?'microsoft':'google'}).findings.flatMap(f=>[f,...(f.also||[])]).map(f=>f.id).filter(id=>own.test(id));
  const wrong=q.kind==='choose'?q.a.slice(1):q.kind==='find'?[q.parts.map(p=>p.replace('*','')).join(' ')]:q.sample&&q.a[0]==='It needs a fix'?[q.sample]:[];
  const right=q.kind==='choose'?q.a[0]:q.kind==='judge'&&q.a[0]!=='It needs a fix'?q.sample:'';
- if(right){checks++;assert.deepEqual(found(right),KNOWN[q.id]||[],q.id+': the correct answer has a finding')}
+ if(right){checks++;assert.deepEqual(found(right),[],q.id+': the correct answer has a finding')}
  if(!wrong.length)continue;
  checks++;assert.equal(wrong.some(t=>found(t).includes(q.rule)),!UNSEEN.includes(q.id),q.id+': '+q.rule+' and the incorrect answers');
 }
