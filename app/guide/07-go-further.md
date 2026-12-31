@@ -45,13 +45,14 @@ The **Rules** view lists every rule that Doc Style Lens can check. It starts wit
 
 ## Check your knowledge
 
-The **Quiz** view has short questions for writers who want to learn or refresh a topic: general practices, the Microsoft Writing Style Guide, the Google developer documentation style guide, and the OpenAPI Specification. Each topic has 30 questions for beginners.
+The **Quiz** view has short questions for writers who want to learn or refresh a topic: general practices, the Microsoft Writing Style Guide, the Google developer documentation style guide, and the OpenAPI Specification. Each topic has 30 beginner questions and 30 advanced ones. Advanced questions cover exceptions, rules that seem to conflict, and decisions that need judgment.
 
-1. Under a topic, click **Start a quick check**. A check has ten questions, and those you haven't answered yet come first.
-2. Choose an answer, or select the word or line that has a problem, and then click **Check answer**.
-3. Read the explanation. To learn more, click the name of the rule to open it in **Rules**, or click **Published guidance ↗**.
-4. After the last question, see your score and what to study next.
+1. Next to **Level**, click **Beginner** or **Advanced**.
+2. Under a topic, click **Start a quick check**. A check has ten questions, and those you haven't answered yet come first.
+3. Choose an answer, or select the word or line that has a problem, and then click **Check answer**.
+4. Read the explanation. To learn more, click the name of the rule to open it in **Rules**, or click **Published guidance ↗**.
+5. After the last question, see your score and what to study next.
 
-To try the questions that you missed, click **Practice my mistakes**. A question leaves the list when you answer it correctly.
+To try the questions that you missed, click **Practice my mistakes**. The list has questions from both levels. A question leaves the list when you answer it correctly.
 
 Your progress stays in this browser, and nobody else sees it. To delete it, click **Reset progress**. The questions follow the published guides, not your team conventions, so an answer can differ from what your team prefers.

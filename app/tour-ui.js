@@ -98,8 +98,8 @@ const VIEW_TOURS={
   {title:'Download the catalog',target:()=>['#libDownload'],
    text:'<b>Download rule catalog</b> saves every rule as CSV or JSON.'}]},
  quiz:{name:'Quiz',steps:[
-  {title:'Choose a topic',target:()=>['#quizTopics'],
-   text:'Start a <b>quick check</b> of ten questions about general practices, the Microsoft guide, the Google guide, or OpenAPI. After each answer, you see the reason and a link to the rule. Questions that you haven’t answered yet come first.'},
+  {title:'Choose a level and a topic',target:()=>['#quizTopics'],
+   text:'Select <b>Beginner</b> or <b>Advanced</b>, and then start a <b>quick check</b> of ten questions about general practices, the Microsoft guide, the Google guide, or OpenAPI. After each answer, you see the reason and a link to the rule. Questions that you haven’t answered yet come first.'},
   {title:'Practice your mistakes',target:()=>['#quizMistakesCard'],
    text:'Questions that you miss wait here. Each one leaves the list when you answer it correctly.'},
   {title:'Your progress',target:()=>['.quiz-note'],

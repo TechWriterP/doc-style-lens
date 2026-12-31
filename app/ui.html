@@ -257,6 +257,7 @@
 <section id=viewQuiz class=view hidden tabindex=-1 aria-label="Check your knowledge">
 <div id=quizHome>
 <div class=view-head><p class=eyebrow>Learn at your own pace</p><h1 id=quizTitle tabindex=-1>Check your knowledge</h1><p>Short questions about documentation practices, style guides, and API files. After each answer, you see why it’s right and where the guidance comes from. There’s no timer, and nobody else sees your answers.</p></div>
+<div class=quiz-level><span id=quizLevelName>Level</span><div class=segmented role=group aria-labelledby=quizLevelName><button type=button id=quizBeginner data-quizlevel=beginner aria-pressed=true>Beginner</button><button type=button id=quizAdvanced data-quizlevel=advanced aria-pressed=false>Advanced</button></div><small>Advanced questions cover exceptions and decisions that need judgment.</small></div>
 <div id=quizTopics></div>
 <section id=quizMistakesCard class="view-card quiz-row" aria-labelledby=quizMistakesTitle><div><h2 id=quizMistakesTitle>Practice my mistakes</h2><p id=quizMistakesText></p></div><button id=quizMistakes data-quiz=mistakes disabled>Practice my mistakes</button></section>
 <p class=quiz-note><span id=quizKept></span> <button id=quizReset class=link-button hidden>Reset progress</button></p>
