@@ -1355,7 +1355,7 @@ function start(what){
 const name=()=>run.what==='mistakes'?'Practice my mistakes':topic(run.what).name;
 function question(){
  const q=run.list[run.i],n=run.list.length;run.pick=null;run.done=false;document.title='Question '+(run.i+1)+' of '+n+' (mock-up)';
- const body=q.kind==='find'?'<div class="kq-parts'+(q.lines?' is-lines':'')+(q.code?' is-code':'')+'" role=group aria-labelledby=kqQ>'+q.parts.map((p,i)=>'<button data-part='+i+' aria-pressed=false>'+esc(p.replace('*',''))+'</button>').join('')+'</div>':
+ const body=q.kind==='find'?'<div class="kq-parts'+(q.lines?' is-lines':'')+(q.code?' is-code':'')+'" role=group aria-labelledby=kqQ>'+q.parts.map((p,i)=>'<button data-part='+i+' aria-pressed=false>'+esc(p.replace(/^\*/,''))+'</button>').join('')+'</div>':
   (q.sample?(q.code?'<pre class=kq-sample>'+esc(q.sample)+'</pre>':'<p class=kq-sample>'+rich(q.sample)+'</p>'):'')+'<fieldset class=kq-opts aria-labelledby=kqQ>'+q.choices.map((c,i)=>'<label class=kq-opt><input type=radio name=kq value='+i+'><span>'+(q.kind==='repair'?'<code>'+esc(c)+'</code>':rich(c))+'</span></label>').join('')+'</fieldset>';
  view.innerHTML='<div class=kq-run><div class=kq-top><button class=quiet id=kqEnd>← End this check</button><span class=muted>Question '+(run.i+1)+' of '+n+'</span></div><div class=kq-bar aria-hidden=true><i style="width:'+run.i/n*100+'%"></i></div>'+
  '<section class="view-card kq-card"><p class=eyebrow>'+esc(run.what==='mistakes'?topic(q.t).name:name())+'</p><h1 id=kqQ tabindex=-1>'+esc(q.q)+'</h1><p class=kq-kind>'+KIND[q.kind]+(q.version?' · OpenAPI '+q.version:'')+'</p>'+body+
