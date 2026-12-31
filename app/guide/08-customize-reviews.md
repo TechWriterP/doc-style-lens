@@ -62,6 +62,6 @@ The built-in profile, Approved software conventions, can't be changed or removed
 
 ## Remember settings on this device
 
-**Remember settings on this device** is on by default. It keeps your style guides, review options, theme, editor layout, and saved team profiles in this browser, so they're available the next time you open Doc Style Lens. It also remembers whether you've seen the tour.
+**Remember settings on this device** is on by default. It keeps your style guides, review options, theme, editor layout, saved team profiles, and quiz progress in this browser, so they're available the next time you open Doc Style Lens. It also remembers whether you've seen the tour.
 
 Your documents, findings, and decisions are never stored. Turn off the setting to remove the saved settings from this browser.

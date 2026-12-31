@@ -1077,6 +1077,9 @@ dialog .tools{justify-content:flex-end;margin-bottom:0}
  .help-toc ol{display:flex;flex-wrap:wrap;gap:2px 14px}.help-toc a{box-shadow:none;padding:2px 0}.help-toc a[aria-current=location]{box-shadow:inset 0 -2px 0 var(--teal)}}
 @media(max-width:900px){.help-layout{grid-template-columns:minmax(0,1fr)}.help-nav,.help-toc,.help-main{position:static;grid-column:1;grid-row:auto}.help-toc{order:1}.help-main{order:2}.help-page{padding:16px 18px}.help-hero{padding:22px 18px 18px}.help-hero h1{font-size:26px}}
 @media(max-width:480px){.rail button{min-width:0;padding:8px 0}}
+/* Ten labels don't fit in one row on a phone: use two rows, or in a short window, label only the open view. */
+@media(max-width:480px) and (min-height:601px){.rail{flex-wrap:wrap}.rail button{flex:1 0 20%;padding:5px 0}}
+@media(max-width:480px) and (max-height:600px){.rail button:not(.nav-current) span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}}
 /* On-screen tour: a full-window modal dialog with a highlight ring and a card beside the highlighted controls */
 dialog.tour{position:fixed;inset:0;width:100vw;height:100vh;max-width:none;max-height:none;margin:0;padding:0;border:0;border-radius:0;background:transparent;overflow:hidden}
 dialog.tour::backdrop{background:transparent}
@@ -1240,3 +1243,46 @@ button.str-row:hover{background:var(--raised)}button.str-row:focus-visible,.find
 .str-source{color:var(--muted);font-size:12.5px}.str-source .link-button{font-size:12px;padding:2px 0}
 .str-note{margin:14px 18px;padding:10px 13px;border:1px solid var(--line);border-radius:10px;background:var(--raised);font-size:13px}
 @media(max-width:480px){.str-detail{padding-left:18px}}
+
+/* Quiz: topics, questions, and results */
+#quizTopics{display:grid;grid-template-columns:1fr 2fr 1fr;gap:14px;margin-bottom:14px}
+.quiz-group{display:flex;flex-direction:column}.quiz-group>h2{font-size:13px;color:var(--muted);margin:0 0 8px}
+.quiz-cards{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:14px;flex:1}
+.quiz-topic{margin:0;display:flex;flex-direction:column;border-top:3px solid var(--teal)}
+.quiz-topic.is-msft{border-top-color:var(--ms-ink)}.quiz-topic.is-google{border-top-color:var(--google-ink)}.quiz-topic.is-openapi{border-top-color:var(--openapi-ink)}
+.quiz-topic h3{font-size:16px;margin-bottom:6px}.quiz-topic p{margin:0 0 10px;color:var(--muted)}
+.quiz-tags{display:flex;flex-wrap:wrap;gap:5px;margin:0 0 16px;padding:0;list-style:none}
+.quiz-tags li{font-size:11.5px;border:1px solid var(--line);border-radius:999px;padding:1px 8px;color:var(--muted)}
+.quiz-topic .grow{flex:1}.quiz-topic .quiz-score{display:flex;justify-content:space-between;font-size:12.5px;margin:0 0 5px;color:var(--ink)}
+.quiz-bar{height:6px;border-radius:9px;background:var(--line);overflow:hidden;margin-bottom:14px}.quiz-bar i{display:block;height:100%;background:var(--teal)}
+.quiz-topic button{width:100%;padding:8px}
+.quiz-row{display:flex;align-items:center;gap:16px;flex-wrap:wrap}.quiz-row>div,.quiz-row>p{flex:1;min-width:min(240px,100%);margin:0}.quiz-row p{margin:0;color:var(--muted)}
+.quiz-note{color:var(--muted);font-size:12.5px}
+#quizQuestion,#quizResults{max-width:780px;margin:0 auto}
+.quiz-top{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:8px;color:var(--muted)}
+.quiz-card{padding:24px 28px}.quiz-card h1{font-size:20px;margin:6px 0 16px}#quizResults h1{font-size:26px;margin:2px 0 14px}
+#viewQuiz h1:focus,#viewQuiz h2:focus{outline:none}
+.quiz-card h1 code,.quiz-why code,.quiz-sample code,.quiz-choice code,.quiz-list code{font-family:var(--mono);font-size:.92em}
+.quiz-kind{color:var(--muted);font-size:12px;font-weight:600}
+.quiz-sample{font-size:16px;background:var(--raised);border:1px solid var(--line);border-radius:10px;padding:12px 16px;margin:0 0 16px}pre.quiz-sample{font:13.5px/1.65 var(--mono)}
+.quiz-choices{border:0;padding:0;margin:0;display:grid;gap:9px;min-width:0}
+.quiz-choices .quiz-choice{display:flex;align-items:center;gap:12px;margin:0;padding:12px 14px;border:1px solid var(--line);border-radius:10px;font-size:15px;cursor:pointer}
+.quiz-choice:hover{border-color:var(--faint)}.quiz-choice:has(input:checked){border-color:var(--teal);background:var(--teal-soft)}
+.quiz-choice:has(input:focus-visible){outline:2px solid var(--focus);outline-offset:2px}
+.view-card .quiz-choice input:not([type=checkbox]):not([type=file]){accent-color:var(--teal);width:16px;height:16px;flex:none;margin:0}
+.quiz-choice>span:first-of-type{flex:1;min-width:0;overflow-wrap:anywhere}.quiz-choice u{color:var(--teal)}
+.quiz-parts{display:flex;flex-wrap:wrap;gap:6px}.quiz-part{font-size:16px;font-weight:500;padding:6px 10px;text-align:left}
+.quiz-parts.is-lines{flex-direction:column;gap:4px}.is-lines .quiz-part{font-size:14px;white-space:pre-wrap;overflow-wrap:anywhere}.is-code .quiz-part{font-family:var(--mono);font-size:13.5px}
+.quiz-part[aria-pressed=true]{border-color:var(--teal);background:var(--teal-soft)}.quiz-part:disabled{opacity:1;cursor:default}
+.quiz-choices .quiz-choice.is-right,.quiz-part.is-right{border-color:var(--ins);background:var(--ins-bg)}
+.quiz-choices .quiz-choice.is-wrong,.quiz-part.is-wrong{border-color:var(--del);background:var(--del-bg)}
+.quiz-mark{flex:none;font:600 12px/1.3 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;margin-left:8px;color:var(--ins)}.is-wrong .quiz-mark{color:var(--del)}
+.quiz-why{margin-top:18px;border-left:4px solid var(--del);background:var(--raised);border-radius:0 10px 10px 0;padding:14px 18px}.quiz-why.is-ok{border-color:var(--ins)}
+.quiz-why h2{font-size:16px;margin:0 0 4px}.quiz-why p{margin:0 0 8px}.quiz-why small{color:var(--muted)}
+.quiz-why .link-button,.quiz-list .link-button{text-align:left;padding-left:0}
+.quiz-card .tools{margin:18px 0 0}.quiz-card .tools .primary{padding:9px 18px}
+.quiz-total{font-size:40px;font-weight:700;letter-spacing:-.03em;line-height:1}
+.quiz-list{list-style:none;padding:0;margin:0}.quiz-list li{display:flex;gap:10px;padding:9px 0;border-top:1px solid var(--line)}.quiz-list li:first-child{border:0}.quiz-list li>span:not(.muted,[aria-hidden]){flex:1;min-width:0}
+.quiz-yes{color:var(--ins);font-weight:700}.quiz-no{color:var(--del);font-weight:700}
+@media(max-width:1100px){#quizTopics{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:640px){.quiz-cards{grid-auto-flow:row}.quiz-card{padding:18px 16px}}

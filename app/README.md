@@ -4,7 +4,11 @@ Extract docstylelens.zip, then open docstylelens.html in a recent browser that s
 
 ## Find your way around
 
-The navigation rail opens eight views: Review, Create, Export, AI, Coverage, Rules, Settings, and Help. Each view has its own address, such as #review, #create, or #export, so the browser Back and Forward buttons work. Switching views does not reload the page or change the review. The top bar is available on every view. From left to right, it shows the product name, **Review settings**, the **Private** badge, and the theme switch. The Private badge means reviews run in your browser and documents are never sent to a service. The name of the current document and its word and line counts appear in the footer under the text in the Review view, like a status bar, for example Sample document · 92 words · 23 lines.
+The navigation rail opens ten views: Review, API files, Create, Export, AI, Coverage, Rules, Quiz, Settings, and Help. Each view has its own address, such as #review, #create, or #export, so the browser Back and Forward buttons work. Switching views does not reload the page or change the review. The top bar is available on every view. From left to right, it shows the product name, **Review settings**, the **Private** badge, and the theme switch. The Private badge means reviews run in your browser and documents are never sent to a service. The name of the current document and its word and line counts appear in the footer under the text in the Review view, like a status bar, for example Sample document · 92 words · 23 lines.
+
+## Check your knowledge
+
+**Quiz** (#quiz) has 120 beginner questions, 30 for each of four topics: general practices, the Microsoft guide, the Google guide, and OpenAPI. A quick check asks ten, new ones first. After each answer, the page explains the reason and links to the rule and the published guidance. **Practice my mistakes** repeats missed questions until they're answered correctly. The questions are in quiz.js, and the view is in quiz-ui.js. Team conventions aren't included, because they differ by organization. Progress is two lists of question IDs in local storage, kept only while **Remember settings on this device** is on.
 
 ## Help and the tour
 

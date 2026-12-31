@@ -7,7 +7,7 @@
 // changed while it runs. Whether the tour was seen is remembered with the other settings (device-ui.js).
 const TOUR_STEPS=[
  {title:'Find your way around',target:()=>['.rail'],
-  text:'Use these icons to switch views. <b>Review</b> checks a document, <b>Create</b> is for writing a new draft, and <b>Export</b> saves your files and reports. <b>AI</b>, <b>Coverage</b>, <b>Rules</b>, <b>Settings</b>, and <b>Help</b> are here too. Switching views doesn’t change your review.'},
+  text:'Use these icons to switch views. <b>Review</b> checks a document, <b>Create</b> is for writing a new draft, and <b>Export</b> saves your files and reports. <b>AI</b>, <b>Coverage</b>, <b>Rules</b>, <b>Quiz</b>, <b>Settings</b>, and <b>Help</b> are here too. Switching views doesn’t change your review.'},
  {title:'Bring in your content',target:()=>['.doc-tools','#run'],prepare:()=>showPane('document'),
   text:'Click <b>Open</b> to open a Word, Markdown, MDX, or text file, paste text, or load the sample. You can also type in the document. Then click <b>Review content</b>. Doc Style Lens works on a copy; your original file is never changed.'},
  {title:'Choose what to check',target:()=>['#settingsButton','.privacy-badge'],
@@ -97,6 +97,13 @@ const VIEW_TOURS={
    text:'Select a rule to see its guidance, a flagged and a correct example, when it doesn’t apply, and what the check can miss. <b>Guidance ↗</b> opens the published guide.'},
   {title:'Download the catalog',target:()=>['#libDownload'],
    text:'<b>Download rule catalog</b> saves every rule as CSV or JSON.'}]},
+ quiz:{name:'Quiz',steps:[
+  {title:'Choose a topic',target:()=>['#quizTopics'],
+   text:'Start a <b>quick check</b> of ten questions about general practices, the Microsoft guide, the Google guide, or OpenAPI. After each answer, you see the reason and a link to the rule. Questions that you haven’t answered yet come first.'},
+  {title:'Practice your mistakes',target:()=>['#quizMistakesCard'],
+   text:'Questions that you miss wait here. Each one leaves the list when you answer it correctly.'},
+  {title:'Your progress',target:()=>['.quiz-note'],
+   text:'Your progress stays in this browser, and nobody else sees it. <b>Reset progress</b> appears here after your first answer. To keep nothing, turn off <b>Remember settings on this device</b> in <b>Settings</b>.'}]},
  settings:{name:'Settings',steps:[
   {title:'Review settings',target:()=>['.set-guides'],
    text:'Choose one or more style guides, the audience, and the product-specific terms. These are the same choices as <b>Review settings</b> in the top bar. Changing a setting marks the review out of date.'},

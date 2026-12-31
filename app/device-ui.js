@@ -1,7 +1,7 @@
 // ---------- Remembered settings and the installable web app ----------
 // Settings can be kept in this browser's local storage so that they survive a reload. Only settings are stored:
 // the style guides, audience, product-specific terms, review options, theme, editor layout, saved team profiles, and whether
-// the tour was seen. Document text,
+// the tour was seen. Quiz progress has its own key (quiz-ui.js) and follows the same switch. Document text,
 // findings, decisions, and names added for this session only are never stored. Stored values are untrusted data:
 // each value is checked, and anything unknown or invalid is ignored.
 const STORE_KEY='docstylelens.settings',STORE_VERSION=1,STORE_VENDORS=['All','Organization','AWS','Azure','Google Cloud','VMware'];
@@ -83,7 +83,7 @@ function storePanel(){
  $('installApp').hidden=!installPrompt;
 }
 $('rememberSettings').onchange=e=>{
- storeOn=e.target.checked!==false;saveSettings();organizationBar();
+ storeOn=e.target.checked!==false;saveSettings();quizSave();organizationBar();
  toast(storeOn?'Settings are remembered on this device.':'Saved settings removed from this browser.');
 };
 

@@ -10,7 +10,7 @@ function load(page,{store,protocol='file:'}={}){
  const document={documentElement:{dataset:{}},getElementById:k=>ids.has(k)?elements[k]??={value:k==='vendor'?'All':'',dataset:{},selectedIndex:0,checked:false,selectionStart:0,selectionEnd:0,attrs:{},setAttribute(n,v){this.attrs[n]=v},getAttribute(n){return this.attrs[n]},focus(){},setSelectionRange(){}}:null,
   createElement:()=>({click(){}}),querySelector:s=>s==='link[rel=manifest]'&&page.includes('<link rel=manifest')?{}:null};
  const sandbox={document,confirm:()=>true,console,setTimeout,clearTimeout,TextEncoder,TextDecoder,URL,Blob,structuredClone,queueMicrotask,atob,btoa,
-  location:{protocol,hash:''},navigator:{serviceWorker:{register:url=>{registered.push(url);return Promise.resolve()}}},addEventListener:(name,fn)=>{listeners[name]=fn}};
+  location:{protocol,hash:''},navigator:{serviceWorker:{register:url=>{registered.push(url);return Promise.resolve()}}},addEventListener:(name,fn)=>{const before=listeners[name];listeners[name]=before?e=>{before(e);fn(e)}:fn}};
  if(store!==undefined)Object.defineProperty(sandbox,'localStorage',{get(){if(store==='blocked')throw Error('SecurityError');return store}});
  const ctx=vm.createContext(sandbox);vm.runInContext(page.split('<script>')[1].split('</script>')[0],ctx);vm.runInContext("$('sample').onclick()",ctx);
  return {e:new Proxy({},{get:(_,k)=>document.getElementById(k)}),ctx,listeners,registered,document,run:code=>{const v=vm.runInContext(code,ctx);return v&&typeof v==='object'?JSON.parse(JSON.stringify(v)):v}};

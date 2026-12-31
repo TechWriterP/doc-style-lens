@@ -11,6 +11,7 @@
 <span class=rail-spacer></span>
 <button id=navCoverage data-route=coverage title="Rule coverage"><svg viewBox="0 0 24 24" aria-hidden=true><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg><span>Coverage</span></button>
 <button id=navRules data-route=rules title="Rule library"><svg viewBox="0 0 24 24" aria-hidden=true><path d="M5 4.5A1.5 1.5 0 0 1 6.5 3H19v15H6.5A1.5 1.5 0 0 0 5 19.5z"/><path d="M5 19.5A1.5 1.5 0 0 0 6.5 21H19M9 7h6M9 11h4"/></svg><span>Rules</span></button>
+<button id=navQuiz data-route=quiz title="Check your knowledge"><svg viewBox="0 0 24 24" aria-hidden=true><path d="M2.500 9L12 4.500 21.500 9 12 13.500zM6.500 11v5c1.500 1.500 3.300 2.200 5.500 2.200s4-.7 5.500-2.200v-5M21.500 9v5.500"/></svg><span>Quiz</span></button>
 <button id=navSettings data-route=settings title="Settings and organization profiles"><svg viewBox="0 0 24 24" aria-hidden=true><circle cx=12 cy=12 r=3 /><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M5 19l2-2M17 7l2-2"/></svg><span>Settings</span></button>
 <button id=navHelp data-route=help title="Help and user guide"><svg viewBox="0 0 24 24" aria-hidden=true><circle cx=12 cy=12 r=9 /><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.7.3-1 .9-1 1.7M12 17h0"/></svg><span>Help</span></button>
 </nav>
@@ -253,6 +254,21 @@
 <div id=libOther class=lib-other role=tabpanel aria-label="Other checks" hidden><div class=view-card><h2>Context checks</h2><p class=muted>They compare related lines rather than a single passage, so they aren’t single rules and don’t belong to one style guide. They run with every review that uses the Microsoft guide, unless they’re turned off in Settings.</p><ul><li>Procedure introductions</li><li>Repeated adjacent actions</li><li>Sibling list phrasing</li><li>Actions across UI locations</li></ul><button id=libGoCoverage class=link-button>See their results in Coverage</button></div><div class=view-card><h2>Ask AI for a second opinion</h2><p class=muted>Optional. AI reviews a section against rules you choose and returns suggestions for you to approve. Your text isn’t sent anywhere unless you copy the request yourself.</p><button id=libGoAI class=link-button>Open Ask AI</button></div></div>
 <footer class=view-foot><button class="link-button tour-button" data-tour-menu=rules aria-haspopup=dialog aria-expanded=false aria-controls=tourMenu><svg aria-hidden=true viewBox="0 0 24 24" width=13 height=13 fill=none stroke=currentColor stroke-width=2 stroke-linecap=round stroke-linejoin=round><circle cx=12 cy=12 r=9 /><path d="M10 8.5l5 3.5-5 3.5z"/></svg>Tour</button></footer>
 </section>
+<section id=viewQuiz class=view hidden tabindex=-1 aria-label="Check your knowledge">
+<div id=quizHome>
+<div class=view-head><p class=eyebrow>Learn at your own pace</p><h1 id=quizTitle tabindex=-1>Check your knowledge</h1><p>Short questions about documentation practices, style guides, and API files. After each answer, you see why it’s right and where the guidance comes from. There’s no timer, and nobody else sees your answers.</p></div>
+<div id=quizTopics></div>
+<section id=quizMistakesCard class="view-card quiz-row" aria-labelledby=quizMistakesTitle><div><h2 id=quizMistakesTitle>Practice my mistakes</h2><p id=quizMistakesText></p></div><button id=quizMistakes data-quiz=mistakes disabled>Practice my mistakes</button></section>
+<p class=quiz-note><span id=quizKept></span> <button id=quizReset class=link-button hidden>Reset progress</button></p>
+<p class=quiz-note>The questions are written for this tool, and some shorten or adapt the guides. Google questions are based on work by Google, used under <a target=_blank rel="noopener noreferrer" href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.</p>
+</div>
+<div id=quizQuestion hidden>
+<div class=quiz-top><button class=quiet data-quizhome>← End this check</button><span id=quizCount></span></div><div id=quizProgress class=quiz-bar aria-hidden=true></div>
+<form id=quizForm class="view-card quiz-card"><p id=quizTopicName class=eyebrow></p><h1 id=quizPrompt tabindex=-1></h1><p id=quizKind class=quiz-kind></p><div id=quizBody></div><div id=quizFeedback></div><p class=tools><button id=quizNext class=primary disabled>Check answer</button></p></form>
+</div>
+<div id=quizResults hidden><p id=quizResultName class=eyebrow></p><h1 id=quizResultTitle tabindex=-1></h1><div id=quizResultBody></div></div>
+<footer class=view-foot><button class="link-button tour-button" data-tour-menu=quiz aria-haspopup=dialog aria-expanded=false aria-controls=tourMenu><svg aria-hidden=true viewBox="0 0 24 24" width=13 height=13 fill=none stroke=currentColor stroke-width=2 stroke-linecap=round stroke-linejoin=round><circle cx=12 cy=12 r=9 /><path d="M10 8.5l5 3.5-5 3.5z"/></svg>Tour</button></footer>
+</section>
 <section id=viewSettings class=view hidden tabindex=-1 aria-labelledby=settingsTitle>
 <div class=view-head><p class=eyebrow>How Doc Style Lens reviews</p><h1 id=settingsTitle>Settings</h1><p>Choose what to check and which names to leave alone. Export a team profile to share it with your team.</p></div>
 <p class=set-who id=settingsWho></p>
@@ -283,7 +299,7 @@
 <div class=view-card><h2>Importing Word files</h2>
 <label class=set-opt><span class=set-switch><input id=extras type=checkbox aria-describedby=extrasHelp><i></i></span><b>Include headers, footers, footnotes, and endnotes</b><small id=extrasHelp>Applies the next time you import a file. The current document isn’t affected.</small></label></div>
 <div class=view-card id=deviceCard><h2>Saved on this device</h2>
-<label class=set-opt><span class=set-switch><input id=rememberSettings type=checkbox checked aria-describedby=rememberHelp><i></i></span><b>Remember settings on this device</b><small id=rememberHelp>Keeps the style guides, review options, theme, editor layout, and saved team profiles in this browser when you close the page, and whether you’ve seen the tour. Document text, findings, and names added for this session only are never saved. Turn this off on a shared computer; turning it off removes the saved settings.</small></label>
+<label class=set-opt><span class=set-switch><input id=rememberSettings type=checkbox checked aria-describedby=rememberHelp><i></i></span><b>Remember settings on this device</b><small id=rememberHelp>Keeps the style guides, review options, theme, editor layout, saved team profiles, and quiz progress in this browser when you close the page, and whether you’ve seen the tour. Document text, findings, and names added for this session only are never saved. Turn this off on a shared computer; turning it off removes the saved settings.</small></label>
 <p class=set-note id=rememberState role=status></p>
 <p class=set-install><button id=installApp hidden>Install as an app</button></p></div>
 <div class="view-card set-about" id=aboutCard><h2>About Doc Style Lens</h2>
@@ -305,7 +321,7 @@
 <div id=helpResults class="view-card help-results" hidden><p id=helpCount class=help-count role=status></p><ul id=helpResultList class=help-result-list></ul></div>
 <div id=helpBrowse class=help-browse><h2>Browse by task</h2><ol id=helpCards class=help-cards></ol>
 <div class=help-popular><h2 id=helpPopularTitle>Popular topics</h2><ul id=helpPopular aria-labelledby=helpPopularTitle></ul></div>
-<div class="help-popular help-view-tours"><h2 id=helpToursTitle>View tours</h2><ul aria-labelledby=helpToursTitle><li><button data-view-tour=review>Review</button></li><li><button data-view-tour=api>API files</button></li><li><button data-view-tour=create>Create</button></li><li><button data-view-tour=export>Export</button></li><li><button data-view-tour=ai>AI</button></li><li><button data-view-tour=coverage>Coverage</button></li><li><button data-view-tour=rules>Rules</button></li><li><button data-view-tour=settings>Settings</button></li></ul></div></div>
+<div class="help-popular help-view-tours"><h2 id=helpToursTitle>View tours</h2><ul aria-labelledby=helpToursTitle><li><button data-view-tour=review>Review</button></li><li><button data-view-tour=api>API files</button></li><li><button data-view-tour=create>Create</button></li><li><button data-view-tour=export>Export</button></li><li><button data-view-tour=ai>AI</button></li><li><button data-view-tour=coverage>Coverage</button></li><li><button data-view-tour=rules>Rules</button></li><li><button data-view-tour=quiz>Quiz</button></li><li><button data-view-tour=settings>Settings</button></li></ul></div></div>
 <p class=help-version>Doc Style Lens <span id=appVersion>APP_VERSION</span></p>
 </div>
 <div id=helpArticle class=help-layout hidden><nav id=helpNav class="view-card help-nav" aria-label="Guide contents"></nav>
@@ -344,7 +360,7 @@
 <tr><td>Review content</td><td><kbd>⌘</kbd>/<kbd>Ctrl</kbd> <kbd>Enter</kbd></td></tr>
 <tr><td>Export the main copy for the open file</td><td><kbd>⌘</kbd>/<kbd>Ctrl</kbd> <kbd>S</kbd></td></tr>
 </table><div class=tools><button id=shortcutTour>Take the tour</button><button id=closeShortcuts>Close</button></div></dialog>
-<div id=tourMenu class=tour-menu role=dialog aria-labelledby=tourMenuTitle hidden><form id=tourMenuForm><fieldset><legend id=tourMenuTitle>Choose a tour</legend><label><input type=radio name=tourView value=review>Review</label><label><input type=radio name=tourView value=api>API files</label><label><input type=radio name=tourView value=create>Create</label><label><input type=radio name=tourView value=export>Export</label><label><input type=radio name=tourView value=ai>AI</label><label><input type=radio name=tourView value=coverage>Coverage</label><label><input type=radio name=tourView value=rules>Rules</label><label><input type=radio name=tourView value=settings>Settings</label></fieldset><div class=tools><button type=button id=tourMenuCancel class=link-button>Cancel</button><button id=tourMenuStart class=primary>Start tour</button></div></form></div>
+<div id=tourMenu class=tour-menu role=dialog aria-labelledby=tourMenuTitle hidden><form id=tourMenuForm><fieldset><legend id=tourMenuTitle>Choose a tour</legend><label><input type=radio name=tourView value=review>Review</label><label><input type=radio name=tourView value=api>API files</label><label><input type=radio name=tourView value=create>Create</label><label><input type=radio name=tourView value=export>Export</label><label><input type=radio name=tourView value=ai>AI</label><label><input type=radio name=tourView value=coverage>Coverage</label><label><input type=radio name=tourView value=rules>Rules</label><label><input type=radio name=tourView value=quiz>Quiz</label><label><input type=radio name=tourView value=settings>Settings</label></fieldset><div class=tools><button type=button id=tourMenuCancel class=link-button>Cancel</button><button id=tourMenuStart class=primary>Start tour</button></div></form></div>
 <dialog id=tourDialog class=tour aria-labelledby=tourTitle aria-describedby=tourText><div id=tourRing class=tour-ring hidden></div>
 <div id=tourCard class=tour-card><p id=tourCount class=tour-count></p><h2 id=tourTitle>Tour</h2><p id=tourText></p>
 <div class=tools><button id=tourSkip class=link-button>Skip tour</button><span class=toolbar-grow></span><button id=tourBack>Back</button><button id=tourHelp hidden>Open Help</button><button id=tourNext class=primary>Next</button></div>
@@ -432,6 +448,7 @@ MARKDOWN_EDIT_UI_CODE
 COMPOSE_UI_CODE
 API_UI_CODE
 DEVICE_UI_CODE
+QUIZ_UI_CODE
 HELP_UI_CODE
 TOUR_UI_CODE
 $('json').onclick=()=>exportFile(true);$('csv').onclick=()=>exportFile(false);reset();

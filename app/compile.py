@@ -31,7 +31,7 @@ def guide_pages():
         pages.append(dict(slug=re.sub(r'^\d+-','',f.stem),title=first[2:].strip(),markdown=text))
     return pages
 # The release version shown in Help. Change it together with the top release in CHANGELOG.md.
-VERSION='2.1.1'
+VERSION='2.2.0'
 def render(inventory,site=False):
     template=P('ui.html').read_text()
     licenses=(P('SAX-LICENSE.md').read_text()+'\n'+P('MARKED-LICENSE.md').read_text()).replace('--','—')
@@ -66,6 +66,7 @@ def render(inventory,site=False):
         'COMPARE_CODE':P('compare.js').read_text(),
         'COMPARE_UI_CODE':P('compare-ui.js').read_text(),
         'RULES_UI_CODE':P('rule-limits.js').read_text()+'\n'+P('rules-ui.js').read_text(),
+        'QUIZ_UI_CODE':P('quiz.js').read_text()+'\n'+P('quiz-ui.js').read_text(),
         'WORD_EXPORT_CODE':P('word-export.js').read_text(),
         'WORD_UI_CODE':P('word-ui.js').read_text(),
         'WRITER_UI_CODE':P('writer-ui.js').read_text(),

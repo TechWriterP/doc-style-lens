@@ -11,12 +11,13 @@ const routes={
  ai:['navAI','viewAI','AI assistance'],
  coverage:['navCoverage','viewCoverage','Rule coverage'],
  rules:['navRules','viewRules','Rule library'],
+ quiz:['navQuiz','viewQuiz','Check your knowledge'],
  settings:['navSettings','viewSettings','Settings'],
  help:['navHelp','viewHelp','Help']
 };
 // Help for this view: the guide page and topic that the top bar's help link opens for each view. Help itself has none.
 const VIEW_HELP={review:'review-a-document',api:'review-an-api-file',create:'create-documentation',export:'save-and-export',ai:'go-further/ask-ai-for-a-second-opinion',
- coverage:'go-further/see-what-was-checked',rules:'go-further/browse-the-rule-library',settings:'customize-reviews'};
+ coverage:'go-further/see-what-was-checked',rules:'go-further/browse-the-rule-library',quiz:'go-further/check-your-knowledge',settings:'customize-reviews'};
 function contextHelp(name){
  const link=$('contextHelp'),path=VIEW_HELP[name];if(!link)return;
  link.hidden=!path;if(!path)return;
@@ -42,6 +43,7 @@ function showRoute(name,focus=true){
  if(name==='ai')aiRefresh();
  if(name==='coverage')statusPanel();
  if(name==='rules')rulesPanel();
+ if(name==='quiz')quizHome();
  if(name==='help')Help.show(helpPath,focus);
  if(focus&&name!=='review'&&!(name==='help'&&helpPath.length))$(routes[name][1]).focus?.({preventScroll:true});
  // A link to one part of a view moves there once the view is shown.
