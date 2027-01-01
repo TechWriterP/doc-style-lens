@@ -84,8 +84,35 @@ for(const x of ['',',"level":"expert"'])assert.deepEqual(load(memoryStore(new Ma
 // Another tab: its progress appears here, and saving a setting doesn't touch it.
 {const s=memoryStore(),p=load(s);s.setItem(KEY,JSON.stringify({version:1,right:['g1'],missed:['m1']}));for(const f of p.listeners.storage)f({key:KEY});
  assert.deepEqual(p.run('[[...quizRight],[...quizMissed]]'),[['g1'],['m1']]);p.run('saveSettings()');assert.deepEqual(JSON.parse(s.data.get(KEY)).right,['g1'])}
+// Learn from my document. The card follows the review, and nothing from the document is stored.
+{const s=memoryStore(),p=load(s),{e,run}=p,start=()=>click(p,{quiz:'document'});
+ run("showRoute('quiz')");assert.match(e.quizDocumentText.innerHTML,/^Open a document in Review first/);assert.deepEqual([e.quizDocumentStart.hidden,e.quizDocumentOpen.hidden,e.quizDocumentOpen.textContent],[true,false,'Open a document']);
+ start();assert.equal(run('quizRun'),null);assert.equal(e.quizHome.hidden,false);
+ const text='# Set up backups\n\nIn order to protect your zebra project, open the page.\n\nThe web site shows the progress.\n\nPlease select a region.\n\nRead the off-line copy.';
+ run('replaceText('+JSON.stringify(text)+",null,'<b>.md')");run('quizHome()');assert.match(e.quizDocumentText.innerHTML,/^<b>&lt;b&gt;\.md<\/b> · 4 questions from/);assert.deepEqual([e.quizDocumentStart.hidden,e.quizDocumentOpen.hidden],[false,true]);
+ start();assert.equal(e.quizCount.textContent,'Question 1 of 4');assert.equal(e.quizTopicName.textContent,'Your document · Line 3');assert.match(e.quizKind.textContent,/ · Microsoft Writing Style Guide$/);
+ // Two incorrect answers; the second doesn't count. The label appears once, also on a problem of three words.
+ const q=answer(p,false);assert.equal(q.kind,'find');assert.equal((e.quizBody.innerHTML.match(/is-right/g)||[]).length,3);assert.equal((e.quizBody.innerHTML.match(/✓ Correct answer/g)||[]).length,1);
+ assert.match(e.quizFeedback.innerHTML,/Write <b>To<\/b> instead of <b>In order to<\/b>\./);assert.match(e.quizFeedback.innerHTML,/data-quizfinding=0>Show in Review/);submit(p);
+ e.quizFeedback.onchange({target:{name:'quizSkip',checked:true}});assert.equal(run('quizRun.results[0].skip'),undefined,'no answer to leave out yet');
+ answer(p,false);e.quizFeedback.onchange({target:{name:'quizSkip',checked:true}});submit(p);
+ // Show in Review leaves the question open.
+ answer(p,true);click(p,{quizfinding:'2'});run("showRoute('review')");assert.equal(run('currentRoute'),'review');assert.equal(run('activeKey===findingKey(quizRun.list[2].q.finding)'),true);run("showRoute('quiz')");assert.equal(e.quizQuestion.hidden,false);submit(p);
+ answer(p,true);submit(p);assert.match(e.quizResultBody.innerHTML,/>2 of 3</);assert.match(e.quizResultBody.innerHTML,/1 question isn’t counted/);assert.match(e.quizResultBody.innerHTML,/>Not counted</);assert.match(e.quizResultName.textContent,/^Learn from my document · /);
+ assert.deepEqual(run('[quizRight.size,quizMissed.size]'),[0,0]);assert.equal(s.data.has(KEY),false);assert(![...s.data.values()].join().includes('zebra'));assert.equal(run('src.value'),text);
+ // A fixed or ignored finding makes no question. After typing, the card asks for a new review.
+ run("acceptFinding(result.findings.find(f=>f.before==='web site'));quizHome()");assert.match(e.quizDocumentText.innerHTML,/ · 3 questions from/);
+ run("ignoreFindings(result.findings.filter(f=>f.before==='Please'));quizHome()");assert.match(e.quizDocumentText.innerHTML,/ · 2 questions from/);
+ run("src.value+=' More.';textEdited();quizHome()");assert.match(e.quizDocumentText.innerHTML,/Review the document again/);assert.equal(e.quizDocumentStart.hidden,true);
+ click(p,{quizreview:''});run("showRoute('review')");assert.equal(run('currentRoute'),'review');
+ // Another document: the open question and the results leave the page with the old text. A quick check on a topic stays open.
+ run("run();showRoute('quiz')");start();assert.match(e.quizBody.innerHTML,/zebra/);run("replaceText('Backups run every night.');showRoute('quiz')");
+ assert.equal(run('quizRun'),null);assert.equal(e.quizHome.hidden,false);assert(!/zebra/.test(e.quizBody.innerHTML+e.quizFeedback.innerHTML+e.quizResultBody.innerHTML));assert.match(e.quizDocumentText.innerHTML,/No finding is left/);assert.equal(e.quizDocumentOpen.textContent,'Go to Review');
+ run('replaceText('+JSON.stringify(text)+')');start();click(p,{quizhome:''});click(p,{quiz:'msft'});run("replaceText('');showRoute('quiz')");assert.equal(run("quizRun.what"),'msft');
+ // Text from the document is shown as text.
+ run("replaceText('Open the web site & <img src=x onerror=alert(1)> now.\\n\\nOpen \"A & B\" on the web site.')");run('quizClose()');start();assert(!/<img/.test(e.quizBody.innerHTML));assert.match(e.quizBody.innerHTML,/&amp;/)}
 // Exceptions: stored values that aren't valid, and storage that the browser blocks.
 for(const [raw,want] of [['{',[0,0]],['null',[0,0]],['[]',[0,0]],['{"version":2,"right":["g1"]}',[0,0]],['{"version":1,"right":"g1","missed":{}}',[0,0]],['{"version":1,"right":["g1","g1","zz",5,"<b>"],"missed":["m1","g1"]}',[0,2]],['{"version":1,"right":["g2","constructor"]}',[1,0]]])
  assert.deepEqual(load(memoryStore(new Map([[KEY,raw]]))).run('[quizRight.size,quizMissed.size]'),want,raw);
 {const p=load(null);p.run("quizStart('google')");answer(p,true);assert.equal(p.run('quizRight.size'),1);assert.match(p.e.quizKept.textContent,/lasts until you close this page/)}
-console.log('Quiz view passed: topics, two levels, four kinds of questions, results, practice, stored progress, other tabs, and blocked storage.');
+console.log('Quiz view passed: topics, two levels, four kinds of questions, questions from a document, results, practice, stored progress, other tabs, and blocked storage.');

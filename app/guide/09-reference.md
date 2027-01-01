@@ -71,7 +71,7 @@ Make sure that **Remember settings on this device** is on in **Settings**. Some 
 
 ## Privacy
 
-Reviews run in your browser. Doc Style Lens makes no network requests: it blocks connections to other websites in both the file and the online version. Remembered settings and quiz progress stay in this browser and contain no document text.
+Reviews run in your browser. Doc Style Lens makes no network requests: it blocks connections to other websites in both the file and the online version. Remembered settings and quiz progress stay in this browser and contain no document text. Quiz questions about your own document are never saved.
 
 Exports can contain your document text, so store and share them as you would the document. If you use the **AI** view, read each request before you copy it to an approved AI chat.
 
