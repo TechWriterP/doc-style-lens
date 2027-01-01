@@ -100,6 +100,8 @@ const VIEW_TOURS={
  quiz:{name:'Quiz',steps:[
   {title:'Choose a level and a topic',target:()=>['#quizTopics'],
    text:'Select <b>Beginner</b> or <b>Advanced</b>, and then start a <b>quick check</b> of ten questions about general practices, the Microsoft guide, the Google guide, or OpenAPI. After each answer, you see the reason and a link to the rule. Questions that you haven’t answered yet come first.'},
+  {title:'Learn from your document',target:()=>['#quizDocumentCard'],
+   text:'After a review, answer questions about your own sentences. They’re made from the findings, and they’re never saved.'},
   {title:'Practice your mistakes',target:()=>['#quizMistakesCard'],
    text:'Questions that you miss wait here. Each one leaves the list when you answer it correctly.'},
   {title:'Your progress',target:()=>['.quiz-note'],

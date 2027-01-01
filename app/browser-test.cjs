@@ -786,6 +786,26 @@ async function scenario(b,name,fn){
    assert.deepEqual(await b.q("return [document.getElementById('audience').value,document.getElementById('rememberSettings').checked]"),['technical',false]);
    await b.eval('localStorage.clear()');
   });
+  await scenario(b,'Learn from my document: questions from a review, Show in Review and back, results, and a phone',async()=>{
+   await b.open(fileUrl);await b.eval('localStorage.clear()');await b.reload();await b.click('#navQuiz');
+   assert.deepEqual(await b.q("return [$('quizDocumentStart').checkVisibility(),$('quizDocumentOpen').textContent]"),[false,'Open a document']);
+   await b.click('#quizDocumentOpen');await b.waitFor("currentRoute==='review'",'Review');
+   await b.q("replaceText('# Set Up Your Backups\\n\\nIn order to protect your project, open the page.\\n\\nThe web site shows the progress.\\n\\nThe name will appear in reports.\\n\\nPlease select a region.',null,'backup.md');return 1");
+   await b.click('#navQuiz');assert.match(await b.eval("$('quizDocumentText').textContent"),/^backup\.md · \d questions/);
+   await b.click('#quizDocumentStart');await b.waitFor("document.activeElement.id==='quizPrompt'",'focus on the question');const n=await b.eval('quizRun.list.length');assert(n>=4,n+' questions');
+   for(let i=0;i<n;i++){
+    const [kind,at]=await b.q("const x=quizRun.list[quizRun.i];return [x.q.kind,x.choices.findIndex((c,i)=>quizCorrect(x,i)==="+(i!==0)+")]");
+    await b.click(kind==='find'?'[data-quizpart="'+at+'"]':'input[name=quizChoice][value="'+at+'"]');await b.click('#quizNext');assert.equal(await b.eval("$('quizVerdict').textContent"),i?'Correct':'Not quite');
+    await b.size(390,844);assert(await b.q("return document.documentElement.scrollWidth<=innerWidth&&$('workspace').scrollWidth<=$('workspace').clientWidth"),kind+' fits a phone');await b.size(1440,900);
+    if(i===1){await b.click('[name=quizSkip]');
+     await b.click('[data-quizfinding]');await b.waitFor("currentRoute==='review'&&document.activeElement.matches('#cards .finding.is-active')",'the finding in Review');
+     assert.equal(await b.eval('activeKey===findingKey(quizRun.list[1].q.finding)'),true);await b.click('#navQuiz');assert.deepEqual(await b.q("return [$('quizQuestion').checkVisibility(),document.querySelector('[name=quizSkip]').checked]"),[true,true])}
+    await b.click('#quizNext');
+   }
+   assert.match(await b.eval("$('quizResultBody').textContent"),new RegExp((n-2)+' of '+(n-1)));assert(!/backup|protect/.test(await b.eval('JSON.stringify(localStorage)')),'no document text is stored');
+   await b.click('#quizResultBody [data-quizreview]');await b.waitFor("currentRoute==='review'",'Review from the results');
+   await b.q("replaceText('');return 1");await b.click('#navQuiz');assert.deepEqual(await b.q("return [$('quizHome').checkVisibility(),$('quizResultBody').textContent]"),[true,'']);await b.click('#navWorkspace');
+  });
   await scenario(b,'Quiz: every kind of question with the mouse and the keyboard, results, practice, a reload, and a phone',async()=>{
    await b.open(fileUrl);await b.eval('localStorage.clear()');await b.reload();await b.click('#navQuiz');
    assert.deepEqual(await b.q("return [document.querySelectorAll('.quiz-topic').length,$('quizMistakes').disabled,$('quizReset').hidden]"),[4,true,true]);

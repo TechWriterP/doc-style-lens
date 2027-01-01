@@ -53,6 +53,19 @@ The **Quiz** view has short questions for writers who want to learn or refresh a
 4. Read the explanation. To learn more, click the name of the rule to open it in **Rules**, or click **Published guidance ↗**.
 5. After the last question, see your score and what to study next.
 
+### Learn from my document
+
+After you review a document, you can answer questions about your own sentences. The app makes them from the findings that are still open in **Review**, one for each rule and up to ten at a time.
+
+1. In **Review**, open and review a document.
+2. In **Quiz**, under **Learn from my document**, click **Start with my document**.
+3. Answer each question. To see the finding in your document, click **Show in Review**. To return to the question, click **Quiz**.
+4. If a finding isn't right for your text, select **Don't count this question**.
+
+These questions come from automatic checks, and nobody has reviewed them. They cover the Microsoft and Google guides, but not team conventions or API files. They don't change your document, and they're never saved.
+
+### Practice and progress
+
 To try the questions that you missed, click **Practice my mistakes**. The list has questions from both levels. A question leaves the list when you answer it correctly.
 
 Your progress stays in this browser, and nobody else sees it. To delete it, click **Reset progress**. The questions follow the published guides, not your team conventions, so an answer can differ from what your team prefers.

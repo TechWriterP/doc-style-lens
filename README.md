@@ -56,7 +56,7 @@ It runs entirely in your browser. There's no account, no server, and no upload: 
 ### Learn
 
 - A searchable **user guide**, an eight-step tour, and a short tour for each view, all built in and available offline.
-- A **quiz** with 240 questions, for beginners and advanced writers, about general practices, the Microsoft and Google guides, and OpenAPI. Each answer explains why and links to the rule.
+- A **quiz** with 240 questions, for beginners and advanced writers, about general practices, the Microsoft and Google guides, and OpenAPI. Each answer explains why and links to the rule. It can also ask about your own sentences, based on the findings of a review.
 - A **rule library** with what each rule asks for, examples, exceptions, and what the check can miss.
 
 ### Optional AI

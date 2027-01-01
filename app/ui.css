@@ -1258,6 +1258,9 @@ button.str-row:hover{background:var(--raised)}button.str-row:focus-visible,.find
 .quiz-bar{height:6px;border-radius:9px;background:var(--line);overflow:hidden;margin-bottom:14px}.quiz-bar i{display:block;height:100%;background:var(--teal)}
 .quiz-topic button{width:100%;padding:8px}
 .quiz-row{display:flex;align-items:center;gap:16px;flex-wrap:wrap}.quiz-row>div,.quiz-row>p{flex:1;min-width:min(240px,100%);margin:0}.quiz-row p{margin:0;color:var(--muted)}
+#quizDocumentCard{border-left:3px solid var(--teal)}.quiz-row p b{color:var(--ink);overflow-wrap:anywhere}
+.quiz-sample u,.quiz-list u{color:var(--teal);text-underline-offset:3px}
+.view-card .quiz-skip{display:flex;align-items:center;gap:8px;margin:12px 0 0;color:var(--muted);font-size:13px;font-weight:400}
 .quiz-note{color:var(--muted);font-size:12.5px}
 #quizQuestion,#quizResults{max-width:780px;margin:0 auto}
 .quiz-top{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:8px;color:var(--muted)}

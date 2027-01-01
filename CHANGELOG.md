@@ -2,6 +2,18 @@
 
 Doc Style Lens uses [semantic versioning](https://semver.org/), starting with version 1.0.0. The version is shown at the bottom of the **Help** view.
 
+## 2.4.0 (January 1, 2027)
+
+This version adds quiz questions from the writer's own document. The rules are unchanged.
+
+### Learn from my document
+
+- The **Quiz** view can ask about the writer's own sentences. After a review, **Learn from my document** makes up to ten questions from the open Microsoft and Google findings, one for each rule.
+- Each answer shows the fix, the rule, and a link to the finding in **Review**. A writer can leave out a question when the finding isn't right for the text.
+- The questions don't change the document and are never saved. Team conventions, context checks, AI suggestions, and API files aren't included.
+
+Real-browser checks ran in headless Chrome 159.0.8154.113 on macOS, opened through the file URL. They answer the questions made from a reviewed document, open a finding in **Review** and return to the question, show the results, and find no document text in the browser's storage. The questions fit a window 390 pixels wide without sideways scrolling. Not tested: Safari, Firefox, and screen readers.
+
 ## 2.3.1 (December 31, 2026)
 
 This version fixes one Google check.
