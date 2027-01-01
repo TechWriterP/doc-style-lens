@@ -2,7 +2,9 @@
 
 Doc Style Lens uses [semantic versioning](https://semver.org/), starting with version 1.0.0. The version is shown at the bottom of the **Help** view.
 
-## Unreleased
+## 2.4.0 (January 1, 2027)
+
+This version adds quiz questions from the writer's own document. The rules are unchanged.
 
 ### Learn from my document
 
